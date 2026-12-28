@@ -129,7 +129,7 @@ const handleDelete = async (support: SupportCours) => {
                 : 'bg-amber-500/15 text-amber-700'
             "
           >
-            <Radio class="h-3 w-3 animate-pulse" />
+            <Radio class="h-3 w-3" />
             {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
           </span>
           <span
@@ -400,7 +400,7 @@ const handleDelete = async (support: SupportCours) => {
     <!-- Lecteur audio flottant global pour la page de gestion -->
     <div
       v-if="isAudioBarOpen && !activeSupportToPreview"
-      class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-40 shadow-2xl rounded-xl overflow-hidden border border-border"
+      class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-40 shadow-sm rounded-xl overflow-hidden border border-border"
     >
       <AudioSpeechBar
         :title="currentAudioTitle"

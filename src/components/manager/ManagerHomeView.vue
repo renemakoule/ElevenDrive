@@ -160,16 +160,16 @@ onUnmounted(() => {
   <!-- Skeleton Loader d'initialisation -->
   <ManagerDashboardSkeleton v-if="isInitialLoading && !guichetStore.gerantDashboardData" />
 
-  <div v-else class="space-y-4">
+  <div v-else class="space-y-4 sm:space-y-4">
     <!-- En-tête de la vue -->
     <div
-      class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+      class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"
     >
       <div>
-        <h1 class="text-sm font-semibold leading-tight text-foreground">
+        <h1 class="text-[15px] sm:text-sm font-semibold leading-tight text-foreground tracking-tight">
           {{ t("Tableau de bord Direction") }}
         </h1>
-        <p class="text-xs text-muted-foreground">
+        <p class="text-[11px] sm:text-xs text-muted-foreground/85 mt-0.5">
           {{
             t(
               "Analyses des recettes, effectifs candidats et suivi de la flotte automobile en temps réel",
@@ -178,51 +178,51 @@ onUnmounted(() => {
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap sm:gap-2">
         <button
           type="button"
           @click="
             guichetStore.loadGerantDashboard();
             authStore.loadProfileByRole();
           "
-          class="min-h-[38px] sm:min-h-0 flex items-center gap-1.5 rounded-[3px] border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition"
+          class="h-7 sm:h-auto shrink-0 flex items-center gap-1.5 rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition"
           :title="t('Actualiser les données')"
         >
           <RefreshCw
-            class="h-3.5 w-3.5"
+            class="h-3 w-3 sm:h-3.5 sm:w-3.5"
             :class="{ 'animate-spin': guichetStore.loading }"
           />
-          <span class="hidden sm:inline">{{ t("Actualiser") }}</span>
+          <span>{{ t("Actualiser") }}</span>
         </button>
 
         <button
           type="button"
           @click="authStore.setActiveSection('conduite-planning')"
-          class="min-h-[38px] sm:min-h-0 flex items-center gap-1.5 rounded-[3px] border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
+          class="h-7 sm:h-auto shrink-0 flex items-center gap-1.5 rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-foreground hover:bg-muted transition"
         >
-          <Calendar class="h-3.5 w-3.5 text-brand" />
+          <Calendar class="h-3 w-3 sm:h-3.5 sm:w-3.5 text-brand" />
           {{ t("Planning Conduite") }}
         </button>
 
         <button
           type="button"
           @click="authStore.setActiveSection('finance')"
-          class="min-h-[38px] sm:min-h-0 flex items-center gap-1.5 rounded-[3px] border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
+          class="h-7 sm:h-auto shrink-0 flex items-center gap-1.5 rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-foreground hover:bg-muted transition"
         >
-          <FileText class="h-3.5 w-3.5 text-muted-foreground" />
+          <FileText class="h-3 w-3 sm:h-3.5 sm:w-3.5 text-muted-foreground" />
           {{ t("Audit financier") }}
         </button>
 
         <button
           type="button"
           @click="authStore.setActiveSection('flotte')"
-          class="min-h-[38px] sm:min-h-0 flex items-center gap-1.5 rounded-[3px] bg-brand-dark px-3 py-1.5 text-xs font-medium text-white hover:bg-brand transition"
+          class="h-7 sm:h-auto shrink-0 flex items-center gap-1.5 rounded-full sm:rounded-[3px] bg-brand-dark px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-white hover:bg-brand transition"
         >
-          <Car class="h-3.5 w-3.5" />
+          <Car class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
           {{ t("Flotte") }}
           <span
             v-if="alertesFlotte"
-            class="rounded-full bg-rose-500 px-1.5 py-0.2 text-[10px] font-bold text-white"
+            class="rounded-full bg-rose-500 px-1.5 py-0.2 text-[9px] font-bold text-white"
             >{{ alertesFlotte }}</span
           >
         </button>
@@ -239,24 +239,24 @@ onUnmounted(() => {
       <div
         v-for="i in indicateurs"
         :key="i.label"
-        class="min-w-[74%] sm:min-w-0 snap-start shrink-0 rounded-[3px] border border-border bg-card px-4 py-3 transition hover:border-brand/40"
+        class="min-w-[66%] sm:min-w-0 snap-start shrink-0 rounded-xl sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-3.5 py-3 sm:px-4 transition hover:border-brand/40"
       >
         <div class="flex items-center justify-between">
           <span
-            class="flex h-7 w-7 items-center justify-center rounded-lg"
+            class="flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-lg"
             :class="tonIcone[i.ton]"
           >
-            <component :is="i.icone" class="h-4 w-4" />
+            <component :is="i.icone" class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </span>
           <span
-            class="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
+            class="rounded-full sm:rounded bg-muted/80 px-2 py-0.5 text-[9.5px] sm:text-[10px] font-medium text-muted-foreground"
             >{{ i.periode }}</span
           >
         </div>
-        <div class="mt-2 text-xs text-muted-foreground">{{ i.label }}</div>
+        <div class="mt-2 text-[11px] sm:text-xs text-muted-foreground">{{ i.label }}</div>
         <div class="flex items-baseline justify-between gap-1 mt-0.5">
           <span
-            class="text-base font-bold leading-tight text-foreground tabular-nums"
+            class="text-[15px] sm:text-base font-bold leading-tight text-foreground tabular-nums"
             >{{ i.valeur }}</span
           >
           <span class="text-[10px] font-semibold text-brand">{{

@@ -326,7 +326,7 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
             <tr v-if="isLoading && filteredSchools.length === 0">
               <td
                 colspan="9"
-                class="text-center py-12 text-muted-foreground font-sans font-mono animate-pulse"
+                class="text-center py-12 text-muted-foreground font-sans font-mono"
               >
                 Chargement des auto-écoles...
               </td>

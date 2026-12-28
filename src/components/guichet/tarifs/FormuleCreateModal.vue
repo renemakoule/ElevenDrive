@@ -113,7 +113,7 @@ const handleCreateFormule = async () => {
     aria-modal="true"
   >
     <div
-      class="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-[4px] border border-border bg-card shadow-xl animate-in fade-in zoom-in-95 my-auto"
+      class="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-[4px] border border-border bg-card shadow-sm my-auto"
     >
       <header
         class="sticky top-0 z-10 flex items-center justify-between border-b border-border px-5 py-3.5 bg-card/95 backdrop-blur-sm"

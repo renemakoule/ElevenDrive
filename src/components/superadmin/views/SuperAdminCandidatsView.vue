@@ -267,7 +267,7 @@ defineExpose({
           <tr v-if="isLoading && filteredCandidats.length === 0">
             <td
               colspan="8"
-              class="text-center py-12 text-muted-foreground font-sans font-mono animate-pulse"
+              class="text-center py-12 text-muted-foreground font-sans font-mono"
             >
               Chargement des candidats...
             </td>

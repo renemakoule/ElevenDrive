@@ -179,9 +179,6 @@ const resetChat = () => {
             <Bot class="w-4 h-4 text-brand" />
             <span class="absolute -top-1 -right-1 flex h-2 w-2">
               <span
-                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
-              ></span>
-              <span
                 class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
               ></span>
             </span>
@@ -283,7 +280,7 @@ const resetChat = () => {
           v-if="isTyping"
           class="flex items-center space-x-2 text-muted-foreground text-xs italic"
         >
-          <Bot class="w-3.5 h-3.5 text-brand animate-pulse" />
+          <Bot class="w-3.5 h-3.5 text-brand" />
           <span>{{ t("ElevenDrive IA analyse votre demande...") }}</span>
         </div>
       </div>

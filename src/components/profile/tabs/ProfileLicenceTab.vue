@@ -7,7 +7,7 @@ import {
   Monitor,
   Lock,
   CheckCircle2,
-  Sparkles,
+  Crown,
   RefreshCw,
 } from "lucide-vue-next";
 
@@ -43,7 +43,7 @@ const modulesList = [
     <!-- Barre de synchronisation directe -->
     <div class="flex items-center justify-between text-xs">
       <div class="flex items-center gap-2 text-muted-foreground">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
         <span>Synchronisé en temps réel avec la console Super-Admin & PostgreSQL</span>
       </div>
       <button
@@ -242,11 +242,11 @@ const modulesList = [
     <!-- Section Bon Plan & Surclassement (Directeur) -->
     <div
       v-if="perms.canManageSchool"
-      class="p-4 rounded-[6px] bg-gradient-to-r from-amber-500/10 via-brand/10 to-sky-500/10 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+      class="p-4 rounded-[6px] bg-card border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
     >
       <div>
         <div class="flex items-center gap-2">
-          <Sparkles class="w-4 h-4 text-amber-500 animate-pulse" />
+          <Crown class="w-4 h-4 text-amber-500" />
           <h4 class="font-bold text-xs text-foreground">
             Gérer la Formule ou Ajouter des Postes
           </h4>
@@ -260,9 +260,9 @@ const modulesList = [
       <button
         type="button"
         @click="emit('open-pricing')"
-        class="px-4 py-2 rounded-[4px] bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs shrink-0"
+        class="px-4 py-2 rounded-[4px] bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0"
       >
-        <Sparkles class="w-3.5 h-3.5" />
+        <Crown class="w-3.5 h-3.5" />
         <span>Voir les Bons Plans & Tarifs</span>
       </button>
     </div>

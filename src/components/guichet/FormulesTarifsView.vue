@@ -280,7 +280,7 @@ const handleViderCatalogue = async () => {
       aria-modal="true"
     >
       <div
-        class="w-full max-w-sm overflow-hidden rounded-[4px] border border-amber-300 dark:border-amber-700 bg-card p-5 text-center space-y-3 shadow-xl"
+        class="w-full max-w-sm overflow-hidden rounded-[4px] border border-amber-300 dark:border-amber-700 bg-card p-5 text-center space-y-3 shadow-sm"
       >
         <div
           class="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-950 flex items-center justify-center mx-auto text-amber-600"

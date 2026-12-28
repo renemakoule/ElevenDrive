@@ -97,17 +97,17 @@ const exportPdfHistory = async () => {
       class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-4"
     >
       <div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <div
-            class="h-8 w-8 rounded-[4px] bg-brand/10 text-brand flex items-center justify-center font-bold"
+            class="h-7 w-7 sm:h-8 sm:w-8 rounded-full sm:rounded-[4px] bg-brand/10 text-brand flex items-center justify-center font-bold shrink-0"
           >
-            <History class="h-4 w-4" />
+            <History class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </div>
-          <h1 class="text-lg font-bold text-foreground">
-            Historique & Activités en Temps Réel
+          <h1 class="text-[15px] sm:text-lg font-semibold sm:font-bold text-foreground tracking-tight">
+            Historique & Activités
           </h1>
           <span
-            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border"
+            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] sm:text-[11px] font-semibold border"
             :class="
               isWsConnected
                 ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30 dark:text-emerald-400'
@@ -115,19 +115,19 @@ const exportPdfHistory = async () => {
             "
           >
             <span
-              class="h-2 w-2 rounded-full"
+              class="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full"
               :class="
-                isWsConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
+                isWsConnected ? 'bg-emerald-500' : 'bg-amber-500'
               "
             />
-            {{ isWsConnected ? "Flux WebSocket Connecté" : "Mode Hors-Ligne" }}
+            {{ isWsConnected ? "En direct" : "Hors-ligne" }}
           </span>
         </div>
-        <p class="text-xs text-muted-foreground mt-1">
+        <p class="text-[11px] sm:text-xs text-muted-foreground/85 mt-1">
           Journal d'audit et suivi des opérations pour le rôle :
           <span class="font-semibold text-foreground">{{ roleTitle }}</span>
           <span v-if="lastSyncAt" class="ml-2">
-            • Dernière mise à jour : {{ lastSyncAt }}
+            • Maj : {{ lastSyncAt }}
           </span>
         </p>
       </div>
@@ -137,7 +137,7 @@ const exportPdfHistory = async () => {
           type="button"
           @click="refreshAllData"
           :disabled="isRefreshing"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] border border-border bg-card text-xs font-medium text-foreground hover:bg-muted transition active:scale-95 disabled:opacity-50"
+          class="inline-flex h-7 sm:h-auto items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full sm:rounded-[4px] border border-border/70 sm:border-border bg-card text-[11px] sm:text-xs font-medium text-foreground hover:bg-muted transition active:scale-95 disabled:opacity-50"
           title="Actualiser les données"
         >
           <RefreshCw

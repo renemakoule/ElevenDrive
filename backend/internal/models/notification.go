@@ -6,6 +6,7 @@ import "time"
 type SystemNotification struct {
 	ID          string                 `json:"id"`
 	AutoEcoleID *string                `json:"auto_ecole_id,omitempty"`
+	AgenceID    *string                `json:"agence_id,omitempty"`
 	UserID      *string                `json:"user_id,omitempty"`
 	RoleCible   *string                `json:"role_cible,omitempty"`
 	Titre       string                 `json:"titre"`
@@ -21,6 +22,7 @@ type SystemNotification struct {
 // CreateNotificationInput charge utile pour persister et diffuser une notification
 type CreateNotificationInput struct {
 	AutoEcoleID *string                `json:"auto_ecole_id,omitempty"`
+	AgenceID    *string                `json:"agence_id,omitempty"`
 	UserID      *string                `json:"user_id,omitempty"`
 	RoleCible   *string                `json:"role_cible,omitempty"`
 	Titre       string                 `json:"titre"`

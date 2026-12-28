@@ -94,7 +94,7 @@ const handleDelete = async (video: TutorielVideo) => {
                 : 'bg-amber-500/15 text-amber-700'
             "
           >
-            <Radio class="h-3 w-3 animate-pulse" />
+            <Radio class="h-3 w-3" />
             {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
           </span>
         </div>
@@ -108,7 +108,7 @@ const handleDelete = async (video: TutorielVideo) => {
         <button
           type="button"
           @click="isUploadModalOpen = true"
-          class="flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-brand-dark font-bold text-xs uppercase tracking-wider transition shadow-xs cursor-pointer"
+          class="flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition shadow-xs cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Ajouter un tutoriel vidéo</span>
@@ -231,7 +231,7 @@ const handleDelete = async (video: TutorielVideo) => {
             v-if="v.miniature_url"
             :src="v.miniature_url"
             :alt="v.titre"
-            class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-90 group-hover:opacity-100"
+            class="w-full h-full object-cover transition duration-300 opacity-90 group-hover:opacity-100"
           />
           <div
             v-else
@@ -245,7 +245,7 @@ const handleDelete = async (video: TutorielVideo) => {
             class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition"
           >
             <div
-              class="w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition"
+              class="w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center transition"
             >
               <Play class="w-5 h-5 fill-current ml-0.5" />
             </div>

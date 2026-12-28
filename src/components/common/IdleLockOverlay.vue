@@ -7,6 +7,10 @@ import { api } from "../../db/api";
 
 const IDLE_TIMEOUT_MS = 15 * 60 * 1000; // 15 minutes d'inactivité
 
+const isDesktopTauri =
+  typeof window !== "undefined" &&
+  ("__TAURI_INTERNALS__" in window || "__TAURI__" in window);
+
 const authStore = useAuthStore();
 const isLocked = ref(false);
 const secretInput = ref("");
@@ -106,12 +110,13 @@ const logoutNow = () => {
 <template>
   <div
     v-if="isLocked && authStore.isAuthenticated"
-    class="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 select-none"
+    class="fixed inset-x-0 bottom-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 select-none"
+    :class="isDesktopTauri ? 'top-9' : 'top-0'"
     role="dialog"
     aria-modal="true"
   >
     <div
-      class="w-full max-w-sm rounded-[6px] border border-border bg-card p-6 shadow-2xl space-y-4"
+      class="w-full max-w-sm rounded-[6px] border border-border bg-card p-6 shadow-sm space-y-4"
     >
       <div class="flex items-center gap-3">
         <div

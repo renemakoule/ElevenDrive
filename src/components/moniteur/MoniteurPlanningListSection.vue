@@ -37,7 +37,7 @@ const statusMap = {
   EFFECTUE: { label: "Terminé", dot: "bg-brand", text: "text-brand-dark" },
   EN_COURS: {
     label: "En cours",
-    dot: "bg-sky-500 animate-pulse",
+    dot: "bg-sky-500",
     text: "text-sky-600 dark:text-sky-400",
   },
   PROGRAMME: {
@@ -69,22 +69,22 @@ const trajet = (s: SeanceConduite) => {
   <!-- ═════════ Planning Réel (Vue Journée) ═════════ -->
   <section
     v-if="viewMode === 'jour'"
-    class="overflow-hidden rounded-[4px] border border-border bg-card lg:col-span-8"
+    class="overflow-hidden rounded-xl sm:rounded-[4px] border border-border/70 sm:border-border bg-card lg:col-span-8"
   >
     <div class="flex items-center justify-between px-4 py-3">
       <div class="flex items-center gap-2">
-        <h2 class="text-sm font-semibold text-foreground capitalize">
+        <h2 class="text-[13.5px] sm:text-sm font-semibold text-foreground capitalize">
           {{ dateAfficheeLongue }}
         </h2>
         <span
           v-if="selectedDate === todayIso"
-          class="rounded-full border border-brand-border bg-brand-light px-2 py-0.5 text-[10px] font-semibold text-primary"
+          class="rounded-full border border-brand-border bg-brand-light px-2 py-0.5 text-[9.5px] sm:text-[10px] font-semibold text-primary"
         >
           Aujourd'hui
         </span>
       </div>
-      <span class="text-xs text-muted-foreground">
-        {{ sessions.length }} leçon(s) planifiée(s)
+      <span class="text-[11px] sm:text-xs text-muted-foreground">
+        {{ sessions.length }} leçon(s)
       </span>
     </div>
 
@@ -186,35 +186,35 @@ const trajet = (s: SeanceConduite) => {
           </div>
         </div>
 
-        <!-- Actions tactiles -->
-        <div class="flex flex-wrap sm:flex-nowrap shrink-0 items-center gap-1.5 pt-1 sm:pt-0">
+        <!-- Actions tactiles fines -->
+        <div class="flex flex-wrap sm:flex-nowrap shrink-0 items-center gap-1.5 pt-0.5 sm:pt-0">
           <a
             v-if="session.telephone_whatsapp"
             :href="`tel:${session.telephone_whatsapp}`"
-            class="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-[3px] border border-border bg-card text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
+            class="flex h-8 w-8 items-center justify-center rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
             aria-label="Appeler l'élève"
           >
-            <Phone class="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+            <Phone class="h-3.5 w-3.5" />
           </a>
           <a
             v-if="session.telephone_whatsapp"
             :href="whatsappLink(session.telephone_whatsapp)"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-[3px] border border-border bg-card text-primary transition hover:bg-brand-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
+            class="flex h-8 w-8 items-center justify-center rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card text-primary transition hover:bg-brand-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
             aria-label="Écrire sur WhatsApp"
           >
-            <MessageCircle class="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+            <MessageCircle class="h-3.5 w-3.5" />
           </a>
           <!-- Bouton direct 1-clic pour valider la présence si leçon non terminée -->
           <button
             v-if="session.statut !== 'EFFECTUE'"
             type="button"
             @click.stop="emit('quickValidate', session)"
-            class="flex-1 sm:flex-initial inline-flex h-10 sm:h-8 items-center justify-center gap-1.5 rounded-[3px] px-3 sm:px-2.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition active:scale-95"
+            class="flex-1 sm:flex-initial inline-flex h-8 items-center justify-center gap-1.5 rounded-full sm:rounded-[3px] px-3 sm:px-2.5 text-[11px] sm:text-xs font-medium sm:font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition active:scale-95"
             title="Cocher l'élève présent et valider la leçon en 1 clic"
           >
-            <Check class="h-3.5 w-3.5 stroke-[3]" />
+            <Check class="h-3 w-3 sm:h-3.5 sm:w-3.5 stroke-[2.5]" />
             <span class="hidden sm:inline">Présent (1 clic)</span>
             <span class="sm:hidden">Présent</span>
           </button>
@@ -222,10 +222,10 @@ const trajet = (s: SeanceConduite) => {
           <button
             type="button"
             @click="emit('openSession', session)"
-            class="flex-1 sm:flex-initial inline-flex h-10 sm:h-8 items-center justify-center gap-1 rounded-[3px] px-3 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
+            class="flex-1 sm:flex-initial inline-flex h-8 items-center justify-center gap-1 rounded-full sm:rounded-[3px] px-3 text-[11px] sm:text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
             :class="
               session.statut === 'EFFECTUE'
-                ? 'border border-border bg-card text-foreground hover:bg-muted'
+                ? 'border border-border/70 sm:border-border bg-card text-foreground hover:bg-muted'
                 : 'bg-brand-dark text-white hover:bg-brand'
             "
           >

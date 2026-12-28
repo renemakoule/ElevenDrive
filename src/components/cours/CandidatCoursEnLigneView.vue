@@ -145,7 +145,7 @@ const rejoindreSession = (s: SeanceCode) => {
                     : 'bg-amber-500/15 text-amber-700'
                 "
               >
-                <Radio class="h-3 w-3 animate-pulse" />
+                <Radio class="h-3 w-3" />
                 {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
               </span>
             </div>
@@ -224,7 +224,7 @@ const rejoindreSession = (s: SeanceCode) => {
                 : 'bg-card text-muted-foreground border-border'
             "
           >
-            💻 En Ligne ({{
+            En Ligne ({{
               coursStore.seances.filter((s) => s.type_seance === "EN_LIGNE")
                 .length
             }})
@@ -239,7 +239,7 @@ const rejoindreSession = (s: SeanceCode) => {
                 : 'bg-card text-muted-foreground border-border'
             "
           >
-            🏫 En Salle ({{
+            En Salle ({{
               coursStore.seances.filter((s) => s.type_seance === "PRESENTIEL")
                 .length
             }})
@@ -277,16 +277,16 @@ const rejoindreSession = (s: SeanceCode) => {
                 class="inline-flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-sky-500/10 text-sky-600 border border-sky-500/20 uppercase"
               >
                 <span
-                  class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"
+                  class="w-1.5 h-1.5 rounded-full bg-sky-500"
                 />
-                💻 Visioconférence Jitsi
+                Visioconférence Jitsi
               </span>
               <span
                 v-else
                 class="inline-flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 uppercase"
               >
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                🏫 Cours Théorique en Salle
+                Cours Théorique en Salle
               </span>
 
               <span

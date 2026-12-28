@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { ref, computed } from "vue";
 import { useCoursCodeStore } from "../../../stores/coursCodeStore";
 import type {
   SeanceConduite,
   CompetenceItem,
   ModeFormationTheorique,
 } from "../../../types";
+import type { CandidatMainTab } from "./CandidatNavTabs.vue";
 import {
   Radio,
   Video,
@@ -14,6 +15,16 @@ import {
   Phone,
   MapPin,
   CalendarDays,
+  Search,
+  BookOpen,
+  Wallet,
+  Award,
+  Folder,
+  FileText,
+  Film,
+  Brain,
+  ChevronRight,
+  Receipt,
 } from "lucide-vue-next";
 
 export interface CandidatRecuItem {
@@ -59,18 +70,33 @@ export interface LiveLivretEval {
   updatedAt: string;
 }
 
-const props = defineProps<{
-  candidat: CandidatProfileSummary;
-  liveLivretEvaluation: LiveLivretEval | null;
-  seancesConduite: SeanceConduite[];
-  lastQuizScore: number | null;
-}>();
+const props = withDefaults(
+  defineProps<{
+    candidat: CandidatProfileSummary;
+    liveLivretEvaluation: LiveLivretEval | null;
+    seancesConduite: SeanceConduite[];
+    lastQuizScore: number | null;
+    epreuvesCount?: number;
+    supportsCount?: number;
+    videosCount?: number;
+    quizzesCount?: number;
+  }>(),
+  {
+    epreuvesCount: 0,
+    supportsCount: 0,
+    videosCount: 0,
+    quizzesCount: 0,
+  },
+);
 
 const emit = defineEmits<{
   (e: "open-cours"): void;
+  (e: "open-tab", tab: CandidatMainTab): void;
   (e: "open-reservation"): void;
   (e: "start-payment", provider: string): void;
 }>();
+
+const searchQuery = ref("");
 
 const coursStore = useCoursCodeStore();
 
@@ -108,41 +134,104 @@ const score = computed(
 );
 const eligible = computed(() => score.value >= SEUIL_EXAMEN);
 
-const stats = computed(() => {
+const moduleCards = computed(() => {
   const c = props.candidat;
+  const conduitePct = pct(c.heuresConduite, c.heuresConduiteMax);
+  const codePct = pct(c.heuresCode, c.heuresCodeMax);
+  const paiementPct = pct(c.dejaPaye, c.montantTotal);
+  const quizPct = score.value > 0 ? pct(score.value, 40) : 0;
+
   return [
     {
-      key: "solde",
-      label: "Solde à régler",
-      value: `${fcfa(c.soldeRestant)} FCFA`,
-      progress: pct(c.dejaPaye, c.montantTotal),
-      caption: `${fcfa(c.dejaPaye)} réglés sur ${fcfa(c.montantTotal)}`,
+      key: "conduite",
+      featured: true,
+      tag: `${c.heuresConduite}/${c.heuresConduiteMax} h`,
+      title: "Conduite",
+      subtitle: `Permis ${c.categoriePermis}`,
+      icon: Car,
+      progress: conduitePct,
+      onClick: () => emit("open-reservation"),
     },
     {
       key: "code",
-      label: "Code de la route",
-      value: `${c.heuresCode} / ${c.heuresCodeMax} h`,
-      progress: pct(c.heuresCode, c.heuresCodeMax),
-      caption:
-        score.value > 0
-          ? `Dernier test : ${score.value}/40`
-          : "Aucun test blanc effectué",
-      badge:
-        score.value > 0
-          ? eligible.value
-            ? "Éligible examen"
-            : "À retravailler"
-          : "Entraînement",
-      badgeOk: eligible.value,
+      featured: false,
+      tag: `${c.heuresCode}/${c.heuresCodeMax} h`,
+      title: "Code Route",
+      subtitle: "Cours & Visio",
+      icon: BookOpen,
+      progress: codePct,
+      onClick: () => emit("open-cours"),
     },
     {
-      key: "conduite",
-      label: "Conduite",
-      value: `${c.heuresConduite} / ${c.heuresConduiteMax} h`,
-      progress: pct(c.heuresConduite, c.heuresConduiteMax),
-      caption: `${Math.max(0, c.heuresConduiteMax - c.heuresConduite)} h restantes au programme`,
+      key: "solde",
+      featured: false,
+      tag: `${fcfa(c.soldeRestant)} F`,
+      title: "Règlement",
+      subtitle: `${fcfa(c.dejaPaye)} F payés`,
+      icon: Wallet,
+      progress: paiementPct,
+      onClick: () => emit("open-tab", "historique"),
+    },
+    {
+      key: "quiz",
+      featured: false,
+      tag: score.value > 0 ? `${score.value}/40` : "À passer",
+      title: "Quiz & Tests",
+      subtitle: eligible.value ? "Éligible examen" : "Entraînement",
+      icon: Award,
+      progress: quizPct,
+      onClick: () => emit("open-tab", "quiz"),
     },
   ];
+});
+
+const quickFolders = computed(() => [
+  {
+    id: "supports" as CandidatMainTab,
+    label: "Supports PDF",
+    meta: `${props.supportsCount} document(s)`,
+    icon: FileText,
+  },
+  {
+    id: "epreuves" as CandidatMainTab,
+    label: "Épreuves",
+    meta: `${props.epreuvesCount} sujet(s)`,
+    icon: Folder,
+  },
+  {
+    id: "tutoriels" as CandidatMainTab,
+    label: "Tutoriels",
+    meta: `${props.videosCount} vidéo(s)`,
+    icon: Film,
+  },
+  {
+    id: "quiz" as CandidatMainTab,
+    label: "Quiz Moniteur",
+    meta: `${props.quizzesCount} quiz`,
+    icon: Brain,
+  },
+]);
+
+const filteredSeances = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase();
+  if (!q) return props.seancesConduite;
+  return props.seancesConduite.filter(
+    (s) =>
+      s.date_seance.toLowerCase().includes(q) ||
+      (s.moniteur_nom || "").toLowerCase().includes(q) ||
+      (s.vehicule_modele || "").toLowerCase().includes(q),
+  );
+});
+
+const filteredRecus = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase();
+  if (!q) return props.candidat.recus;
+  return props.candidat.recus.filter(
+    (r) =>
+      r.numero.toLowerCase().includes(q) ||
+      r.date.toLowerCase().includes(q) ||
+      r.mode.toLowerCase().includes(q),
+  );
 });
 
 const infos = computed(() => {
@@ -175,7 +264,7 @@ const infos = computed(() => {
           <span
             class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300"
           >
-            <Radio class="h-3 w-3 animate-pulse" />
+            <Radio class="h-3 w-3" />
             Émargement & Livret REMC en direct
           </span>
           <span class="text-xs font-semibold text-foreground">
@@ -227,30 +316,41 @@ const infos = computed(() => {
       </p>
     </div>
 
-    <!-- Bannière Prochain Cours Théorique ou Classe Virtuelle si disponible -->
+    <!-- Barre de recherche compacte (style Image 2) -->
+    <div class="relative">
+      <Search
+        class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
+      />
+      <input
+        v-model="searchQuery"
+        type="text"
+        placeholder="Rechercher une séance, un reçu ou un horaire..."
+        class="h-9 w-full rounded-xl sm:rounded-[4px] border border-border/70 bg-muted/40 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:bg-card focus:outline-none transition"
+      />
+    </div>
+
+    <!-- Bannière Prochain Cours Théorique ou Classe Virtuelle -->
     <div
       v-if="coursStore.prochaineSeanceEnLigne || coursStore.seances[0]"
-      class="rounded-[5px] border border-sky-500/30 bg-sky-500/5 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+      class="rounded-xl sm:rounded-[4px] border border-border bg-card p-3 flex items-center justify-between gap-3"
     >
-      <div class="flex items-center space-x-3">
+      <div class="flex items-center gap-2.5 min-w-0">
         <div
-          class="w-10 h-10 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0"
+          class="w-9 h-9 rounded-lg bg-brand/10 text-brand flex items-center justify-center shrink-0"
         >
-          <Video class="w-5 h-5" />
+          <Video class="w-4 h-4" />
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span
-              class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-700 dark:text-sky-300"
-            >
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-semibold text-brand uppercase">
               {{
                 (coursStore.prochaineSeanceEnLigne || coursStore.seances[0])
                   .type_seance === "EN_LIGNE"
-                  ? "Cours de Code en Direct (Visio)"
-                  : "Cours de Code en Salle"
+                  ? "Prochain cours · Visio"
+                  : "Prochain cours · Salle"
               }}
             </span>
-            <span class="text-xs text-muted-foreground font-mono">
+            <span class="text-[10px] text-muted-foreground font-mono truncate">
               {{
                 (coursStore.prochaineSeanceEnLigne || coursStore.seances[0])
                   .date_seance
@@ -260,23 +360,13 @@ const infos = computed(() => {
                 (coursStore.prochaineSeanceEnLigne || coursStore.seances[0])
                   .heure_debut
               }}
-              -
-              {{
-                (coursStore.prochaineSeanceEnLigne || coursStore.seances[0])
-                  .heure_fin
-              }}
             </span>
           </div>
-          <h4 class="text-xs sm:text-sm font-bold text-foreground mt-0.5">
+          <h4 class="text-xs font-semibold text-foreground truncate">
             {{
               (coursStore.prochaineSeanceEnLigne || coursStore.seances[0])
                 .theme_traite
             }}
-            (avec
-            {{
-              (coursStore.prochaineSeanceEnLigne || coursStore.seances[0])
-                .formateur_nom
-            }})
           </h4>
         </div>
       </div>
@@ -284,58 +374,141 @@ const infos = computed(() => {
       <button
         type="button"
         @click="emit('open-cours')"
-        class="w-full sm:w-auto min-h-[40px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[3px] bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition cursor-pointer"
+        class="shrink-0 inline-flex h-7 items-center gap-1 rounded-full sm:rounded-[3px] bg-brand px-2.5 text-[10.5px] font-semibold text-white transition hover:bg-brand-dark cursor-pointer"
       >
-        <Video class="w-3.5 h-3.5" />
-        <span>Voir les cours ({{ coursStore.seances.length }})</span>
+        <span>Ouvrir</span>
+        <ChevronRight class="w-3 h-3" />
       </button>
     </div>
 
-    <!-- Indicateurs 3 colonnes (Carrousel horizontal tactile sur mobile) -->
-    <section
-      class="flex overflow-x-auto snap-x snap-mandatory gap-2.5 no-scrollbar md:grid md:grid-cols-3 md:gap-0 md:divide-x md:divide-border md:rounded-[3px] md:border md:border-border md:bg-card"
-    >
-      <div
-        v-for="s in stats"
-        :key="s.key"
-        class="min-w-[78%] sm:min-w-[260px] md:min-w-0 snap-start rounded-[3px] border border-border bg-card md:border-0 md:rounded-none p-3.5 md:p-4 shrink-0"
-      >
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs text-muted-foreground">{{ s.label }}</span>
-          <span
-            v-if="s.badge"
-            class="rounded-full px-2 py-0.5 text-[10px] font-medium"
-            :class="
-              s.badgeOk
-                ? 'bg-brand-light text-brand-dark'
-                : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
-            "
-          >
-            {{ s.badge }}
-          </span>
-        </div>
+    <!-- Grille 2x2 compacte "Progression Formation" (style exact Image 2) -->
+    <section class="space-y-2">
+      <div class="flex items-center justify-between px-0.5">
+        <h2 class="text-xs font-semibold text-foreground">
+          Votre formation
+        </h2>
+        <button
+          type="button"
+          @click="emit('open-tab', 'historique')"
+          class="text-[10.5px] font-medium text-muted-foreground hover:text-foreground transition cursor-pointer"
+        >
+          Tout voir
+        </button>
+      </div>
 
-        <p class="mt-1 text-lg font-semibold tabular-nums text-foreground">
-          {{ s.value }}
-        </p>
+      <div class="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+        <button
+          v-for="card in moduleCards"
+          :key="card.key"
+          type="button"
+          @click="card.onClick"
+          class="rounded-xl sm:rounded-[4px] border p-3 text-left transition cursor-pointer focus:outline-none"
+          :class="
+            card.featured
+              ? 'bg-brand text-white border-brand hover:bg-brand-dark'
+              : 'bg-card text-foreground border-border hover:border-foreground/20'
+          "
+        >
+          <div class="flex items-center justify-between gap-1">
+            <span
+              class="text-[10px] font-medium truncate"
+              :class="card.featured ? 'text-white/80' : 'text-muted-foreground'"
+            >
+              {{ card.tag }}
+            </span>
+          </div>
 
-        <div
-          class="mt-2.5 h-1 overflow-hidden rounded-full bg-muted"
-          role="progressbar"
-          :aria-valuenow="s.progress"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          :aria-label="s.label"
+          <div class="mt-2 flex items-center gap-2">
+            <div
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+              :class="
+                card.featured
+                  ? 'bg-white/15 text-white'
+                  : 'bg-muted text-brand'
+              "
+            >
+              <component :is="card.icon" class="h-3.5 w-3.5" :stroke-width="1.9" />
+            </div>
+            <div class="min-w-0">
+              <div class="truncate text-xs font-semibold leading-tight">
+                {{ card.title }}
+              </div>
+              <div
+                class="truncate text-[10px] leading-tight mt-0.5"
+                :class="card.featured ? 'text-white/75' : 'text-muted-foreground'"
+              >
+                {{ card.subtitle }}
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-2.5 space-y-1">
+            <div class="flex items-center justify-between text-[9.5px]">
+              <span
+                :class="card.featured ? 'text-white/75' : 'text-muted-foreground'"
+              >
+                Progression
+              </span>
+              <span class="font-semibold tabular-nums">
+                {{ card.progress }}%
+              </span>
+            </div>
+            <div
+              class="h-1 w-full overflow-hidden rounded-full"
+              :class="card.featured ? 'bg-white/25' : 'bg-muted'"
+              role="progressbar"
+              :aria-valuenow="card.progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div
+                class="h-full rounded-full transition-all duration-300"
+                :class="card.featured ? 'bg-white' : 'bg-brand'"
+                :style="{ width: card.progress + '%' }"
+              />
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Dossiers & Ressources pédagogiques (style Folders Image 2) -->
+    <section class="space-y-2">
+      <div class="flex items-center justify-between px-0.5">
+        <h2 class="text-xs font-semibold text-foreground">
+          Ressources & Dossiers
+        </h2>
+        <button
+          type="button"
+          @click="emit('open-tab', 'downloads')"
+          class="text-[10.5px] font-medium text-muted-foreground hover:text-foreground transition cursor-pointer"
+        >
+          Hors-ligne
+        </button>
+      </div>
+
+      <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-0.5 sm:grid sm:grid-cols-4">
+        <button
+          v-for="f in quickFolders"
+          :key="f.id"
+          type="button"
+          @click="emit('open-tab', f.id)"
+          class="min-w-[148px] sm:min-w-0 shrink-0 rounded-xl sm:rounded-[4px] border border-border bg-card px-3 py-2.5 flex items-center gap-2.5 text-left hover:bg-muted/40 transition cursor-pointer"
         >
           <div
-            class="h-full rounded-full bg-brand transition-all duration-500"
-            :style="{ width: s.progress + '%' }"
-          />
-        </div>
-
-        <p class="mt-2 text-[11px] text-muted-foreground">
-          {{ s.caption }}
-        </p>
+            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-muted text-brand"
+          >
+            <component :is="f.icon" class="h-4 w-4" :stroke-width="1.8" />
+          </div>
+          <div class="min-w-0">
+            <div class="truncate text-[11.5px] font-semibold text-foreground">
+              {{ f.label }}
+            </div>
+            <div class="truncate text-[10px] text-muted-foreground">
+              {{ f.meta }}
+            </div>
+          </div>
+        </button>
       </div>
     </section>
 
@@ -354,34 +527,38 @@ const infos = computed(() => {
           >
         </div>
 
-        <!-- Cartes reçus sur mobile (< md) -->
+        <!-- Cartes reçus sur mobile (< md) style liste fine Image 2 -->
         <div class="md:hidden divide-y divide-border border-t border-border">
           <div
-            v-if="candidat.recus.length === 0"
-            class="px-4 py-6 text-center text-xs text-muted-foreground"
+            v-if="filteredRecus.length === 0"
+            class="px-4 py-5 text-center text-[11px] text-muted-foreground"
           >
             Aucun paiement enregistré pour ce dossier.
           </div>
           <div
-            v-for="rec in candidat.recus"
+            v-for="rec in filteredRecus"
             :key="rec.numero"
-            class="px-3.5 py-3 flex items-center justify-between gap-2 text-xs"
+            class="px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs"
           >
-            <div class="min-w-0 space-y-0.5">
-              <div class="font-mono font-semibold text-foreground truncate">
-                {{ rec.numero }}
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-brand">
+                <Receipt class="h-3.5 w-3.5" />
               </div>
-              <div class="text-[11px] text-muted-foreground">
-                {{ rec.date }} · {{ rec.heure }} ·
-                {{ modeLabels[rec.mode] ?? rec.mode }}
+              <div class="min-w-0 space-y-0.5">
+                <div class="font-mono text-[11.5px] font-semibold text-foreground truncate">
+                  {{ rec.numero }}
+                </div>
+                <div class="text-[10px] text-muted-foreground truncate">
+                  {{ rec.date }} · {{ modeLabels[rec.mode] ?? rec.mode }}
+                </div>
               </div>
             </div>
             <div class="text-right shrink-0">
-              <div class="font-semibold tabular-nums text-foreground">
+              <div class="text-xs font-semibold tabular-nums text-foreground">
                 {{ fcfa(rec.montant) }} F
               </div>
               <div
-                class="font-mono text-[10px] text-muted-foreground truncate max-w-[90px]"
+                class="font-mono text-[9.5px] text-muted-foreground truncate max-w-[78px]"
               >
                 {{ rec.hash }}
               </div>
@@ -464,9 +641,9 @@ const infos = computed(() => {
             </button>
           </div>
 
-          <div v-if="seancesConduite.length > 0" class="space-y-2">
+          <div v-if="filteredSeances.length > 0" class="space-y-2">
             <div
-              v-for="sc in seancesConduite"
+              v-for="sc in filteredSeances"
               :key="sc.id"
               class="rounded-[4px] border border-border bg-card p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
             >

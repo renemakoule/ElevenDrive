@@ -119,7 +119,7 @@ const supprimer = async () => {
 
 <template>
   <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 select-none backdrop-blur-xs">
-    <div class="flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
+    <div class="flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
       <!-- En-tête -->
       <header class="flex items-center justify-between border-b border-border px-5 py-3.5 bg-muted/30">
         <div class="flex items-center gap-2.5">

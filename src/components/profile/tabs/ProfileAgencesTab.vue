@@ -143,7 +143,7 @@ const removeAgence = async (agence: Agence) => {
         v-if="perms.canManageAgences && !isEditingAgence"
         type="button"
         @click="startAddAgence"
-        class="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-brand hover:bg-brand-dark text-brand-dark font-bold text-xs uppercase tracking-wider transition"
+        class="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition"
       >
         <Plus class="w-4 h-4" />
         <span>Ajouter une agence</span>
@@ -275,7 +275,7 @@ const removeAgence = async (agence: Agence) => {
           type="button"
           @click="saveAgence"
           :disabled="isSavingAgence"
-          class="px-5 py-2 rounded-xl bg-brand hover:bg-brand-dark text-brand-dark font-bold text-xs uppercase tracking-wider transition disabled:opacity-50 disabled:cursor-not-allowed"
+          class="px-5 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {{
             isSavingAgence

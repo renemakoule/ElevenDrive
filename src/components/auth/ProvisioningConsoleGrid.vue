@@ -71,7 +71,7 @@ defineProps<{
           <FileCode class="w-3 h-3 text-cyan-400" />
           <span>TERMINAL DE DÉPLOIEMENT</span>
         </span>
-        <span class="text-emerald-400 animate-pulse">● LIVE STREAM</span>
+        <span class="text-emerald-400">● LIVE STREAM</span>
       </div>
 
       <div

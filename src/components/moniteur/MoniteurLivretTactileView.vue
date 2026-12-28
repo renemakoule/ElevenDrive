@@ -44,7 +44,7 @@ const statusMap = {
   EFFECTUE: { label: "Terminé", dot: "bg-brand", text: "text-brand-dark" },
   EN_COURS: {
     label: "En cours",
-    dot: "bg-sky-500 animate-pulse",
+    dot: "bg-sky-500",
     text: "text-sky-600 dark:text-sky-400",
   },
   PROGRAMME: {
@@ -434,7 +434,7 @@ const handleQuickInlinePresent = () => {
                   : 'bg-amber-500/15 text-amber-700'
               "
             >
-              <Radio class="h-3 w-3 animate-pulse" />
+              <Radio class="h-3 w-3" />
               Diffusion WebSocket instantanée
             </span>
           </div>

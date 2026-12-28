@@ -135,7 +135,7 @@ const rows = computed(() => [
               <span
                 v-for="(h, i) in bars"
                 :key="i"
-                class="flex-1 rounded-t-[2px] bg-gradient-to-t from-brand-500/60 to-brand-500"
+                class="flex-1 rounded-t-[2px] bg-brand-500"
                 :style="{
                   height: h + '%',
                   opacity: 0.55 + (i / bars.length) * 0.45,

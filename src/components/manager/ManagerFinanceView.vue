@@ -179,36 +179,36 @@ const exporterCsv = () => {
   <div class="space-y-4">
     <!-- En-tête -->
     <div
-      class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"
     >
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2.5">
         <button
           type="button"
           @click="authStore.setActiveSection('overview')"
-          class="min-h-[38px] min-w-[38px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded-[3px] border border-border bg-card p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition"
+          class="h-8 w-8 sm:h-auto sm:w-auto inline-flex items-center justify-center rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition shrink-0"
           aria-label="Retour"
         >
           <ArrowLeft class="h-4 w-4" />
         </button>
         <div>
-          <h1 class="text-sm font-semibold leading-tight text-foreground">
+          <h1 class="text-[15px] sm:text-sm font-semibold leading-tight text-foreground tracking-tight">
             Audit financier & Caisse
           </h1>
-          <p class="text-xs text-muted-foreground">
+          <p class="text-[11px] sm:text-xs text-muted-foreground/85 mt-0.5">
             Ventilation réelle des encaissements et recouvrement des créances
           </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
         <button
           type="button"
           @click="guichetStore.loadGerantDashboard()"
-          class="min-h-[38px] sm:min-h-0 flex items-center gap-1.5 rounded-[3px] border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition"
+          class="h-7 sm:h-auto flex items-center gap-1.5 rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition"
           title="Actualiser les données financières"
         >
           <RefreshCw
-            class="h-3.5 w-3.5"
+            class="h-3 w-3 sm:h-3.5 sm:w-3.5"
             :class="{ 'animate-spin': guichetStore.loading }"
           />
           Actualiser
@@ -216,9 +216,9 @@ const exporterCsv = () => {
         <button
           type="button"
           @click="exporterCsv"
-          class="flex-1 sm:flex-initial min-h-[38px] sm:min-h-0 flex items-center justify-center gap-1.5 rounded-[3px] border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
+          class="flex-1 sm:flex-initial h-7 sm:h-auto flex items-center justify-center gap-1.5 rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-foreground hover:bg-muted transition"
         >
-          <Download class="h-3.5 w-3.5 text-muted-foreground" />
+          <Download class="h-3 w-3 sm:h-3.5 sm:w-3.5 text-muted-foreground" />
           Exporter en CSV
         </button>
       </div>
@@ -229,9 +229,9 @@ const exporterCsv = () => {
       <div
         v-for="m in repartition"
         :key="m.label"
-        class="rounded-[3px] border border-border bg-card px-3.5 py-3"
+        class="rounded-xl sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-3.5 py-3"
       >
-        <div class="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <div class="flex items-center gap-1.5 text-[11px] sm:text-xs text-muted-foreground">
           <span class="h-2 w-2 rounded-full" :class="m.dot"></span>
           {{ m.label }}
         </div>
@@ -240,7 +240,7 @@ const exporterCsv = () => {
             class="text-sm sm:text-base font-semibold text-foreground tabular-nums truncate"
             >{{ fmt(m.montant) }} F</span
           >
-          <span class="text-xs text-muted-foreground tabular-nums shrink-0"
+          <span class="text-[10.5px] sm:text-xs text-muted-foreground tabular-nums shrink-0"
             >{{ m.part }} %</span
           >
         </div>
@@ -248,7 +248,7 @@ const exporterCsv = () => {
     </div>
 
     <!-- Tableau de Recouvrement des Impayés -->
-    <div class="overflow-hidden rounded-[3px] border border-border bg-card">
+    <div class="overflow-hidden rounded-xl sm:rounded-[3px] border border-border/70 sm:border-border bg-card">
       <div
         class="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3"
       >

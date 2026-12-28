@@ -65,7 +65,8 @@ func (r *GuichetRepository) GetSessionExamenActive(ctx context.Context, autoEcol
 		JOIN formules_permis f ON f.id = d.formule_id
 		LEFT JOIN candidats_examen ce ON ce.dossier_id = d.id AND ce.session_examen_id = $2
 		WHERE d.auto_ecole_id = $1
-		ORDER BY d.created_at ASC
+		  AND (COALESCE(d.statut_dossier, '') <> 'ADMIS' OR ce.id IS NOT NULL)
+		ORDER BY CASE WHEN d.statut_dossier = 'AJOURNE' THEN 0 ELSE 1 END, d.created_at ASC
 	`
 	candsSessID := sess.ID
 	if !hasSession {

@@ -63,13 +63,13 @@ const currentStyle = colorStyles[props.color] || colorStyles.purple;
 <template>
   <div
     @click="emit('select', role)"
-    class="group relative flex flex-col justify-between rounded-[4px] border border-border bg-card p-6 hover:shadow-md transition cursor-pointer"
+    class="group relative flex flex-col justify-between rounded-[4px] border border-border bg-card p-6 transition cursor-pointer"
     :class="currentStyle.hoverBorder"
   >
     <div>
       <div class="flex items-center justify-between mb-4">
         <div
-          class="w-12 h-12 rounded-[4px] border flex items-center justify-center group-hover:scale-105 transition-transform"
+          class="w-12 h-12 rounded-[4px] border flex items-center justify-center"
           :class="[currentStyle.iconBox, currentStyle.iconText]"
         >
           <component :is="icon" class="w-6 h-6" />

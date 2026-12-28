@@ -258,7 +258,7 @@ defineExpose({
           <tr v-if="isLoading && filteredUsers.length === 0">
             <td
               colspan="7"
-              class="text-center py-12 text-muted-foreground font-sans font-mono animate-pulse"
+              class="text-center py-12 text-muted-foreground font-sans font-mono"
             >
               Chargement des utilisateurs globaux...
             </td>

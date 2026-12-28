@@ -66,7 +66,7 @@ func (r *GuichetRepository) EnregistrerSeanceCode(
 // GetSeancesCode : Liste les séances de code programmées (Présentiel / En ligne)
 func (r *GuichetRepository) GetSeancesCode(ctx context.Context, autoEcoleID, filtreType string) ([]models.SeanceCode, error) {
 	// Clôture automatique des séances dont la date et l'heure de fin sont expirées
-	_, _ = r.db.ExecContext(ctx, `
+	expRows, expErr := r.db.QueryContext(ctx, `
 		UPDATE seances_code sc
 		SET statut_seance = 'TERMINEE'
 		FROM agences a
@@ -77,7 +77,27 @@ func (r *GuichetRepository) GetSeancesCode(ctx context.Context, autoEcoleID, fil
 			sc.date_seance < CURRENT_DATE
 			OR (sc.date_seance = CURRENT_DATE AND COALESCE(NULLIF(sc.heure_fin, ''), '23:59') <= to_char(NOW(), 'HH24:MI'))
 		  )
+		RETURNING sc.id, sc.theme_traite, to_char(sc.date_seance, 'YYYY-MM-DD'), sc.heure_debut, sc.heure_fin
 	`, autoEcoleID)
+	if expErr == nil {
+		var expiredList []struct {
+			id, theme, date, debut, fin string
+		}
+		for expRows.Next() {
+			var item struct{ id, theme, date, debut, fin string }
+			if err := expRows.Scan(&item.id, &item.theme, &item.date, &item.debut, &item.fin); err == nil && item.theme != "" {
+				expiredList = append(expiredList, item)
+			}
+		}
+		expRows.Close()
+		for _, item := range expiredList {
+			msg := fmt.Sprintf("Le cours « %s » du %s (%s - %s) est terminé. L'accès est désormais fermé.", item.theme, item.date, item.debut, item.fin)
+			_, _ = r.db.ExecContext(ctx, `
+				INSERT INTO notifications_systeme (id, auto_ecole_id, role_cible, titre, message, type, module, est_lu)
+				VALUES (gen_random_uuid(), $1, 'ELEVE', 'Cours expiré — accès fermé', $2, 'warning', 'cours', FALSE)
+			`, autoEcoleID, msg)
+		}
+	}
 
 	query := `
 		SELECT sc.id, a.auto_ecole_id, sc.agence_id, to_char(sc.date_seance, 'YYYY-MM-DD'),

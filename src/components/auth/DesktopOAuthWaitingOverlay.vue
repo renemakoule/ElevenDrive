@@ -15,16 +15,16 @@ const emit = defineEmits<{
 <template>
   <div
     v-if="isWaiting"
-    class="absolute inset-0 z-50 bg-background/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-200"
+    class="absolute inset-0 z-50 bg-background/95 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center"
   >
     <div class="relative mb-6 flex items-center justify-center">
       <div
-        class="h-20 w-20 rounded-2xl bg-brand/10 border-2 border-brand/30 flex items-center justify-center shadow-lg shadow-brand/10"
+        class="h-20 w-20 rounded-2xl bg-brand/10 border border-brand/30 flex items-center justify-center"
       >
-        <Globe class="h-10 w-10 text-brand animate-pulse" />
+        <Globe class="h-10 w-10 text-brand" />
       </div>
       <div
-        class="absolute -bottom-1 -right-1 h-7 w-7 rounded-full bg-card border border-border flex items-center justify-center shadow-md"
+        class="absolute -bottom-1 -right-1 h-7 w-7 rounded-full bg-card border border-border flex items-center justify-center"
       >
         <Loader2 class="h-4 w-4 text-brand animate-spin" />
       </div>

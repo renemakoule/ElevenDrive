@@ -202,7 +202,7 @@ const onSubmit = () => {
         <button
           type="button"
           @click="onSubmit"
-          class="px-4 py-1.5 rounded-[4px] bg-brand text-brand-dark font-bold text-xs hover:bg-brand-dark hover:text-white transition"
+          class="px-4 py-1.5 rounded-[4px] bg-brand text-white font-bold text-xs hover:bg-brand-dark transition"
         >
           Téléverser et Sécuriser
         </button>

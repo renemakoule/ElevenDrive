@@ -119,7 +119,18 @@ const vehiculeInfo = computed(() => {
   };
 });
 
-const sessions = computed<SeanceConduite[]>(() => rawSessions.value);
+const searchQuery = ref("");
+
+const sessions = computed<SeanceConduite[]>(() => {
+  const q = searchQuery.value.trim().toLowerCase();
+  if (!q) return rawSessions.value;
+  return rawSessions.value.filter(
+    (s) =>
+      s.candidat_nom.toLowerCase().includes(q) ||
+      (s.formule_nom || "").toLowerCase().includes(q) ||
+      s.heure_debut.toLowerCase().includes(q),
+  );
+});
 const dateLongue = computed(() => dateAfficheeLongue.value);
 
 const pct = (value: number, max: number) =>
@@ -168,25 +179,40 @@ const enAttenteSync = computed(
 
 const stats = computed(() => [
   {
-    key: "vehicule",
-    label: "Véhicule assigné",
-    value: vehiculeInfo.value.modele,
-    tag: vehiculeInfo.value.immatriculation,
-    caption: `Compteur : ${num(compteur.value)} km`,
+    key: "emargement",
+    featured: true,
+    label: "Leçons du jour",
+    value: `${nbTerminees.value} / ${sessions.value.length}`,
+    tag: selectedDate.value === todayIso ? "Aujourd'hui" : selectedDate.value,
+    progress: pct(nbTerminees.value, sessions.value.length),
+    caption: `${nbEnCours.value} en cours · ${nbAVenir.value} à venir`,
   },
   {
     key: "heures",
-    label: "Heures du jour",
+    featured: false,
+    label: "Heures conduite",
     value: formatDuree(totalMinutes.value),
+    tag: `${formatDuree(minutesFaites.value)} faites`,
     progress: pct(minutesFaites.value, totalMinutes.value),
-    caption: `${formatDuree(minutesFaites.value)} effectuées · ${formatDuree(totalMinutes.value - minutesFaites.value)} restantes`,
+    caption: `${formatDuree(Math.max(0, totalMinutes.value - minutesFaites.value))} restantes`,
   },
   {
-    key: "emargement",
-    label: "Leçons émargées",
-    value: `${nbTerminees.value} / ${sessions.value.length}`,
-    progress: pct(nbTerminees.value, sessions.value.length),
-    caption: `${nbEnCours.value} en cours · ${nbAVenir.value} à venir`,
+    key: "vehicule",
+    featured: false,
+    label: "Véhicule assigné",
+    value: vehiculeInfo.value.immatriculation,
+    tag: `${num(compteur.value)} km`,
+    progress: 100,
+    caption: vehiculeInfo.value.modele,
+  },
+  {
+    key: "pedagogie",
+    featured: false,
+    label: "Quiz & Supports",
+    value: `${quizStore.soumissions.length} copies`,
+    tag: `${coursStore.seances.length} cours`,
+    progress: pct(quizStore.soumissions.length, Math.max(1, quizStore.soumissions.length + 2)),
+    caption: `${supportsStore.supportsList.length} supports · ${epreuvesStore.epreuvesList.length} épreuves`,
   },
 ]);
 
@@ -324,6 +350,7 @@ const handleChangerStatutVehicule = async (
     <template v-else>
       <MoniteurCalendarBar
         v-model:view-mode="viewMode"
+        v-model:search-query="searchQuery"
         :selected-date="selectedDate"
         :today-iso="todayIso"
         :date-longue="dateLongue"

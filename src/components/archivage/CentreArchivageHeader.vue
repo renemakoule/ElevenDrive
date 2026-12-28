@@ -69,7 +69,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
         <button
           type="button"
           @click="emit('open-archive')"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-brand text-brand-dark hover:bg-brand-dark hover:text-white text-xs font-semibold transition active:scale-95"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-brand text-white hover:bg-brand-dark text-xs font-semibold transition active:scale-95"
         >
           <FolderArchive class="h-4 w-4" />
           Archiver un Dossier

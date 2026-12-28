@@ -134,7 +134,7 @@ const archivePoints = computed(() => [
                 class="inline-flex items-center gap-1 rounded-[4px] bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 border border-emerald-200/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/40"
               >
                 <span
-                  class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"
+                  class="h-1.5 w-1.5 rounded-full bg-emerald-500"
                 />
                 {{ t("Synchronisé") }}
               </span>

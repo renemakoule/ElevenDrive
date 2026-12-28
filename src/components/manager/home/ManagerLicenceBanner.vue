@@ -96,7 +96,7 @@ const authStore = useAuthStore();
         <span
           class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300"
         >
-          <Radio class="h-3 w-3 animate-pulse" />
+          <Radio class="h-3 w-3" />
           Leçon en direct
         </span>
         <span class="font-semibold text-foreground">{{

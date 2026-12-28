@@ -1,7 +1,9 @@
 package handler
 
 import (
+	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"strings"
 
@@ -13,10 +15,69 @@ import (
 
 type GuichetHandler struct {
 	guichetService *service.GuichetService
+	notifService   *service.NotificationService
 }
 
 func NewGuichetHandler(guichetService *service.GuichetService) *GuichetHandler {
 	return &GuichetHandler{guichetService: guichetService}
+}
+
+func (h *GuichetHandler) SetNotificationService(notifService *service.NotificationService) {
+	h.notifService = notifService
+}
+
+func (h *GuichetHandler) notifyStudents(ctx context.Context, autoEcoleID, agenceID, titre, message, module string, metadata map[string]interface{}) {
+	if h.notifService == nil || autoEcoleID == "" {
+		return
+	}
+	var agPtr *string
+	if strings.TrimSpace(agenceID) != "" {
+		ag := strings.TrimSpace(agenceID)
+		agPtr = &ag
+	}
+	roleEleve := models.RoleEleve
+	_, _ = h.notifService.NotifyAndBroadcast(ctx, &models.CreateNotificationInput{
+		AutoEcoleID: &autoEcoleID,
+		AgenceID:    agPtr,
+		RoleCible:   &roleEleve,
+		Titre:       titre,
+		Message:     message,
+		Type:        "info",
+		Module:      module,
+		Metadata:    metadata,
+	})
+}
+
+func (h *GuichetHandler) notifyCandidateByDossier(ctx context.Context, autoEcoleID, fallbackAgenceID, dossierID, titre, message, module string, metadata map[string]interface{}) {
+	if h.notifService == nil || autoEcoleID == "" {
+		return
+	}
+	targetUserID, dossierAgenceID := h.notifService.ResolveUserByDossierID(ctx, autoEcoleID, dossierID)
+	agID := dossierAgenceID
+	if agID == "" {
+		agID = fallbackAgenceID
+	}
+	var agPtr, userPtr, rolePtr *string
+	if agID != "" {
+		agPtr = &agID
+	}
+	if targetUserID != "" {
+		userPtr = &targetUserID
+	} else {
+		rEleve := models.RoleEleve
+		rolePtr = &rEleve
+	}
+	_, _ = h.notifService.NotifyAndBroadcast(ctx, &models.CreateNotificationInput{
+		AutoEcoleID: &autoEcoleID,
+		AgenceID:    agPtr,
+		UserID:      userPtr,
+		RoleCible:   rolePtr,
+		Titre:       titre,
+		Message:     message,
+		Type:        "info",
+		Module:      module,
+		Metadata:    metadata,
+	})
 }
 
 func requireClaimsWithAgence(w http.ResponseWriter, r *http.Request) (*models.JWTClaims, string, bool) {
@@ -173,8 +234,14 @@ func (h *GuichetHandler) CreerCandidat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	targetAgenceID := agenceID
+	roleNorm := models.NormalizeRole(claims.Role)
+	if (roleNorm == models.RoleDirecteur || roleNorm == models.RoleSecretaire) && strings.TrimSpace(input.AgenceID) != "" {
+		targetAgenceID = strings.TrimSpace(input.AgenceID)
+	}
+
 	candidat, dossierComplet, err := h.guichetService.CreerCandidatAvecDossier(
-		r.Context(), claims.AutoEcoleID, agenceID, claims.UserID, claims.Role, &input,
+		r.Context(), claims.AutoEcoleID, targetAgenceID, claims.UserID, claims.Role, &input,
 	)
 	if err != nil {
 		Error(w, http.StatusBadRequest, err.Error())
@@ -267,6 +334,18 @@ func (h *GuichetHandler) EnregistrerPaiement(w http.ResponseWriter, r *http.Requ
 		"action":     "PAIEMENT",
 		"dossier_id": input.DossierID,
 	})
+	h.notifyCandidateByDossier(r.Context(), claims.AutoEcoleID, agenceID, input.DossierID,
+		"Paiement enregistré",
+		fmt.Sprintf("Versement de %.0f FCFA confirmé (Reçu %s). Reste à payer sur le dossier %s : %.0f FCFA.", resp.MontantVerse, resp.NumeroRecu, resp.NumeroDossier, resp.NouveauSoldeRestant),
+		"paiements",
+		map[string]interface{}{
+			"dossier_id":    input.DossierID,
+			"paiement_id":   resp.PaiementID,
+			"numero_recu":   resp.NumeroRecu,
+			"montant_verse": resp.MontantVerse,
+			"solde_restant": resp.NouveauSoldeRestant,
+		},
+	)
 	Success(w, http.StatusCreated, resp)
 }
 

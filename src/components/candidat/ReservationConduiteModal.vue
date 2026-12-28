@@ -28,6 +28,7 @@ const props = defineProps<{
   montantTotal: number;
   heuresEffectuees: number;
   heuresTotal: number;
+  derogationAccordee?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -136,7 +137,8 @@ if (vehiculesDisponibles.value.length > 0) {
 const isEligible = computed(
   () =>
     props.soldeRestant <= 0 ||
-    props.soldeRestant <= props.montantTotal * SEUIL_SOLDE,
+    props.soldeRestant <= props.montantTotal * SEUIL_SOLDE ||
+    Boolean(props.derogationAccordee),
 );
 
 const isSubmitting = ref(false);
@@ -189,7 +191,7 @@ const bouton = (actif: boolean) =>
                   : 'bg-amber-500/15 text-amber-700'
               "
             >
-              <Radio class="h-2.5 w-2.5 animate-pulse" />
+              <Radio class="h-2.5 w-2.5" />
               {{ isWsConnected ? "Temps réel WS" : "Sync..." }}
             </span>
           </div>

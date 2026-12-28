@@ -200,7 +200,7 @@ const shareOnWhatsApp = (url: string, title: string) => {
             </div>
           </div>
           <span class="mt-2 text-[10px] font-medium text-muted-foreground">
-            Visez avec l'appareil photo 📸
+            Visez avec l'appareil photo
           </span>
         </div>
 

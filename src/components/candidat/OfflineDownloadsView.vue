@@ -54,7 +54,7 @@ const handleClearAll = async () => {
     <!-- Bannière Mode Connectivité -->
     <div
       v-if="!offlineStore.isOnline"
-      class="p-3 rounded-[5px] bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 flex items-center justify-between text-xs font-semibold animate-pulse"
+      class="p-3 rounded-[5px] bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 flex items-center justify-between text-xs font-semibold"
     >
       <div class="flex items-center space-x-2">
         <WifiOff class="w-4 h-4 text-amber-500 shrink-0" />
@@ -65,23 +65,23 @@ const handleClearAll = async () => {
       </span>
     </div>
 
-    <!-- En-tête Espace Téléchargements (Style YouTube/Netflix Offline) -->
-    <section class="p-4 rounded-[5px] border border-border bg-card flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0">
-          <DownloadCloud class="w-5 h-5 text-emerald-600" />
+    <!-- En-tête Espace Téléchargements -->
+    <section class="p-3 sm:p-4 rounded-xl sm:rounded-[5px] border border-border bg-card flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+      <div class="flex items-center space-x-2.5">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+          <DownloadCloud class="w-4 h-4 text-emerald-600" />
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h2 class="text-sm sm:text-base font-bold text-foreground">
-              Mes Téléchargements Hors-Ligne
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h2 class="text-xs sm:text-sm font-bold text-foreground">
+              Téléchargements Hors-Ligne
             </h2>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
-              <CheckCircle2 class="w-3 h-3" /> Espace Hors-Ligne
+            <span class="inline-flex items-center gap-1 text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600">
+              <CheckCircle2 class="w-2.5 h-2.5" /> Local
             </span>
           </div>
-          <p class="text-xs text-muted-foreground mt-0.5">
-            Vos cours, annales d'examens et guides vidéo stockés en local pour réviser sans connexion Internet.
+          <p class="text-[11px] text-muted-foreground mt-0.5">
+            Cours, annales et guides vidéo accessibles sans connexion Internet.
           </p>
         </div>
       </div>

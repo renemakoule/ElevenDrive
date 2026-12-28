@@ -36,7 +36,31 @@ func Connect(databaseURL string) (*DB, error) {
 		return nil, fmt.Errorf("impossible d'établir la connexion avec la base de données: %w", err)
 	}
 
-	return &DB{db}, nil
+	wrapped := &DB{db}
+	wrapped.EnsureRuntimeMigrations(ctx)
+	return wrapped, nil
+}
+
+// EnsureRuntimeMigrations garantit la présence des colonnes/tables récentes sans casser le schéma existant.
+func (db *DB) EnsureRuntimeMigrations(ctx context.Context) {
+	_, _ = db.ExecContext(ctx, `ALTER TABLE dossiers_inscription ADD COLUMN IF NOT EXISTS date_echeance_paiement DATE`)
+	_, _ = db.ExecContext(ctx, `ALTER TABLE notifications_systeme ADD COLUMN IF NOT EXISTS agence_id UUID`)
+	_, _ = db.ExecContext(ctx, `
+		CREATE TABLE IF NOT EXISTS push_subscriptions (
+			id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+			auto_ecole_id UUID NOT NULL,
+			agence_id UUID,
+			user_id UUID NOT NULL,
+			role VARCHAR(40) NOT NULL,
+			endpoint TEXT NOT NULL UNIQUE,
+			p256dh TEXT NOT NULL,
+			auth TEXT NOT NULL,
+			created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+			updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+		)
+	`)
+	_, _ = db.ExecContext(ctx, `ALTER TABLE push_subscriptions ADD COLUMN IF NOT EXISTS agence_id UUID`)
+	_, _ = db.ExecContext(ctx, `CREATE INDEX IF NOT EXISTS idx_push_subs_school ON push_subscriptions(auto_ecole_id)`)
 }
 
 // WithTenantTx exécute une fonction transactionnelle en injectant l'isolation Row-Level Security (RLS)

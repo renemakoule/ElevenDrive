@@ -21,7 +21,7 @@ const emit = defineEmits<{
     @click.self="emit('close')"
   >
     <div
-      class="relative w-full max-w-md overflow-hidden rounded-[5px] border border-border bg-card shadow-2xl animate-in zoom-in-95 duration-200 p-6"
+      class="relative w-full max-w-md overflow-hidden rounded-[5px] border border-border bg-card shadow-sm p-6"
     >
       <div
         class="flex items-center gap-3 text-rose-600 dark:text-rose-400 mb-4"

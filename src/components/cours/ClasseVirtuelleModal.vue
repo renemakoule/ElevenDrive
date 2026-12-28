@@ -261,7 +261,7 @@ const handleValidateOnlinePresences = async () => {
     aria-modal="true"
   >
     <div
-      class="bg-card border border-border w-full max-w-6xl h-[94vh] rounded-[6px] flex flex-col overflow-hidden text-foreground shadow-2xl"
+      class="bg-card border border-border w-full max-w-6xl h-[94vh] rounded-[6px] flex flex-col overflow-hidden text-foreground shadow-sm"
     >
       <!-- En-tête de la classe virtuelle -->
       <header
@@ -271,7 +271,7 @@ const handleValidateOnlinePresences = async () => {
           <span
             class="inline-flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-rose-500/15 text-rose-600 border border-rose-500/30 uppercase tracking-wider"
           >
-            <span class="w-2 h-2 rounded-full bg-rose-600 animate-pulse" />
+            <span class="w-2 h-2 rounded-full bg-rose-600" />
             Direct Visio Jitsi
           </span>
 
@@ -430,7 +430,7 @@ const handleValidateOnlinePresences = async () => {
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
                   <span
-                    class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"
+                    class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"
                   />
                   <span class="text-xs font-semibold text-foreground truncate">
                     {{ student.nomComplet }}

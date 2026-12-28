@@ -120,7 +120,7 @@ defineExpose({
           <tr v-if="isLoading && logs.length === 0">
             <td
               colspan="5"
-              class="text-center py-12 text-muted-foreground font-sans font-mono animate-pulse"
+              class="text-center py-12 text-muted-foreground font-sans font-mono"
             >
               Chargement du journal d'audit...
             </td>

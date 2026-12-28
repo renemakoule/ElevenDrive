@@ -106,7 +106,7 @@ const emit = defineEmits<{
           <Brain class="w-3.5 h-3.5 text-brand" />
           <span>Quiz & Réponses</span>
           <span
-            class="rounded-full bg-brand px-1.5 py-0.2 text-[10px] font-bold text-brand-dark"
+            class="rounded-full bg-brand px-1.5 py-0.2 text-[10px] font-bold text-white"
           >
             {{ quizSoumissionsCount }}
           </span>

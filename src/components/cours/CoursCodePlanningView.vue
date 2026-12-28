@@ -133,31 +133,31 @@ const stats = computed(() => {
       <div class="space-y-1">
         <div class="flex items-center space-x-2">
           <div
-            class="w-8 h-8 rounded-[4px] bg-brand-light border border-brand-border text-brand-dark flex items-center justify-center"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full sm:rounded-[4px] bg-brand-light border border-brand-border text-brand-dark flex items-center justify-center shrink-0"
           >
-            <Video class="w-4 h-4 text-brand" />
+            <Video class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand" />
           </div>
-          <h1 class="text-base sm:text-lg font-bold text-foreground">
+          <h1 class="text-[15px] sm:text-lg font-semibold sm:font-bold text-foreground tracking-tight">
             Planning des Cours Théoriques & Visioconférences
           </h1>
           <span
-            class="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-brand-light text-brand-dark border border-brand-border"
+            class="hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-brand-light text-brand-dark border border-brand-border"
           >
             Pédagogie Code
           </span>
           <span
-            class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
+            class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] sm:text-[10px] font-semibold"
             :class="
               isWsConnected
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                : 'bg-amber-500/15 text-amber-700'
+                ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                : 'bg-amber-500/12 text-amber-700'
             "
           >
-            <Radio class="h-3 w-3 animate-pulse" />
-            {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
+            <Radio class="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+            {{ isWsConnected ? "En direct" : "Sync..." }}
           </span>
         </div>
-        <p class="text-xs text-muted-foreground">
+        <p class="text-[11px] sm:text-xs text-muted-foreground/85">
           Gérez l'emploi du temps des séances de code en salle et planifiez les
           cours en ligne interactifs pour vos apprenants.
         </p>
@@ -165,8 +165,8 @@ const stats = computed(() => {
     </header>
 
     <!-- Cartes d'indicateurs -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="p-3.5 rounded-[5px] bg-card border border-border">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+      <div class="p-3 sm:p-3.5 rounded-xl sm:rounded-[5px] bg-card border border-border/70 sm:border-border">
         <span class="text-[11px] text-muted-foreground font-medium"
           >Total Séances</span
         >
@@ -177,7 +177,7 @@ const stats = computed(() => {
 
       <div class="p-3.5 rounded-[5px] bg-card border border-border">
         <span class="text-[11px] text-sky-600 dark:text-sky-400 font-semibold"
-          >💻 Cours en Ligne (Visio)</span
+          >Cours en Ligne (Visio)</span
         >
         <p class="text-xl font-bold tabular-nums text-foreground mt-1">
           {{ stats.enLigne }}
@@ -187,7 +187,7 @@ const stats = computed(() => {
       <div class="p-3.5 rounded-[5px] bg-card border border-border">
         <span
           class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold"
-          >🏫 Cours en Salle</span
+          >Cours en Salle</span
         >
         <p class="text-xl font-bold tabular-nums text-foreground mt-1">
           {{ stats.enSalle }}
@@ -231,7 +231,7 @@ const stats = computed(() => {
               : 'bg-card text-muted-foreground border-border hover:text-foreground'
           "
         >
-          <span>💻 En Ligne / Visio</span>
+          <span>En Ligne / Visio</span>
           <span class="text-[10px] px-1 rounded-full bg-card/40">{{
             stats.enLigne
           }}</span>
@@ -247,7 +247,7 @@ const stats = computed(() => {
               : 'bg-card text-muted-foreground border-border hover:text-foreground'
           "
         >
-          <span>🏫 En Salle (Présentiel)</span>
+          <span>En Salle (Présentiel)</span>
           <span class="text-[10px] px-1 rounded-full bg-card/40">{{
             stats.enSalle
           }}</span>
@@ -299,8 +299,8 @@ const stats = computed(() => {
             >
               {{
                 s.type_seance === "EN_LIGNE"
-                  ? "💻 Cours en Ligne"
-                  : "🏫 En Salle"
+                  ? "Cours en Ligne"
+                  : "En Salle"
               }}
             </span>
 
@@ -352,7 +352,7 @@ const stats = computed(() => {
               class="text-emerald-600 font-bold flex items-center gap-1"
             >
               <span
-                class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"
+                class="w-1.5 h-1.5 rounded-full bg-emerald-500"
               />
               Salon actif
             </span>

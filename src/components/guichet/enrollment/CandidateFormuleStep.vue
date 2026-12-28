@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Building2, Video, Layers } from "lucide-vue-next";
 import type { FormulePermis } from "../../../types";
 
 defineProps<{
@@ -22,21 +23,21 @@ const modesFormationOptions = [
     value: "PRESENTIEL",
     label: "100% En Salle",
     desc: "Cours réguliers à l'agence",
-    icon: "🏫",
+    icon: Building2,
     badge: "Présentiel",
   },
   {
     value: "EN_LIGNE",
     label: "100% En Ligne",
     desc: "Visioconférence & supports à distance",
-    icon: "💻",
+    icon: Video,
     badge: "Virtuel",
   },
   {
     value: "HYBRIDE",
     label: "Hybride (Mixte)",
     desc: "Salle & Visio au choix de l'élève",
-    icon: "🔄",
+    icon: Layers,
     badge: "Recommandé",
   },
 ] as const;
@@ -141,7 +142,7 @@ const modesFormationOptions = [
         >
           <div>
             <div class="flex items-center justify-between">
-              <span class="text-base">{{ m.icon }}</span>
+              <component :is="m.icon" class="h-4 w-4 text-brand" />
               <span
                 class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded"
                 :class="

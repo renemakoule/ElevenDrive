@@ -30,43 +30,36 @@ const formatDate = (iso: string) => {
 
 <template>
   <div
-    class="group relative border border-border/80 rounded-[4px] bg-gradient-to-b from-card to-muted/20 overflow-hidden hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+    class="group relative border border-border/80 rounded-[4px] bg-card overflow-hidden hover:border-border transition-colors duration-150 flex flex-col justify-between"
   >
     <!-- Bouton "Fermer ce panneau Ads" directement en haut à droite -->
     <button
       type="button"
       @click.stop="emit('dismiss', announcement.id)"
-      class="absolute top-2.5 right-2.5 z-20 p-1.5 rounded-full bg-black/60 hover:bg-black text-white/90 hover:text-white backdrop-blur-xs transition shadow-sm cursor-pointer group-hover:scale-105"
+      class="absolute top-2.5 right-2.5 z-20 p-1.5 rounded-full bg-black/60 hover:bg-black text-white/90 hover:text-white transition cursor-pointer"
       title="Fermer et masquer cette annonce"
     >
       <X class="w-3.5 h-3.5" />
     </button>
 
     <div>
-      <!-- Vignette Image Ads responsive, 100% visible (sans rognage) avec fond flouté d'ambiance -->
+      <!-- Vignette Image Ads responsive, 100% visible (sans rognage) -->
       <div
         v-if="announcement.image_url"
         @click="emit('preview', announcement)"
         class="relative w-full h-40 sm:h-44 shrink-0 overflow-hidden bg-neutral-950 flex items-center justify-center cursor-pointer group/img select-none border-b border-border"
         title="Cliquer pour afficher l'image complète en plein écran"
       >
-        <!-- Fond d'ambiance flouté dérivé de l'image -->
-        <img
-          :src="announcement.image_url"
-          aria-hidden="true"
-          class="absolute inset-0 max-h-full max-w-full object-contain blur-xl opacity-35 scale-110 pointer-events-none"
-        />
-
         <!-- Image réelle intégrale (ratio naturel préservé) -->
         <img
           :src="announcement.image_url"
           :alt="announcement.titre"
-          class="relative z-10 max-h-full max-w-full object-contain p-2 transition-transform duration-300 group-hover/img:scale-[1.03]"
+          class="relative z-10 max-h-full max-w-full object-contain p-2"
         />
 
         <!-- Overlay interactif au survol -->
         <div
-          class="absolute inset-0 z-20 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white font-semibold text-xs backdrop-blur-xs"
+          class="absolute inset-0 z-20 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white font-semibold text-xs"
         >
           <ZoomIn class="w-4 h-4 text-white" />
           <span>Plein écran</span>
@@ -75,7 +68,7 @@ const formatDate = (iso: string) => {
         <!-- Badge catégorie sur l'image -->
         <div class="absolute bottom-2 left-2 z-20 pointer-events-none">
           <span
-            class="px-2 py-0.5 rounded-[3px] bg-brand text-white font-bold text-[9px] uppercase tracking-wider shadow-md"
+            class="px-2 py-0.5 rounded-[3px] bg-brand text-white font-bold text-[9px] uppercase tracking-wider"
           >
             Annonce · {{ announcement.categorie }}
           </span>

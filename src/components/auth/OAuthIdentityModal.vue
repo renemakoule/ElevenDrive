@@ -104,7 +104,7 @@ const handleSubmit = () => {
     aria-modal="true"
   >
     <div
-      class="w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card shadow-2xl animate-in zoom-in-95 duration-200"
+      class="w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
     >
       <!-- En-tête avec identité visuelle du provider -->
       <header class="flex items-center justify-between border-b border-border px-5 py-4 bg-muted/40">

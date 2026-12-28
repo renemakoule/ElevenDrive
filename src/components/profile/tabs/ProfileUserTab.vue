@@ -448,7 +448,7 @@ const saveUserProfile = async () => {
         <button
           type="submit"
           :disabled="isSaving"
-          class="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-brand-dark font-bold text-xs uppercase tracking-wider transition shadow-md disabled:opacity-50"
+          class="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition disabled:opacity-50"
         >
           <Save class="w-4 h-4" />
           <span>

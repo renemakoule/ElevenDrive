@@ -24,12 +24,6 @@ import appLogo from "@root/app-icon.png";
         );
       "
     ></div>
-    <div
-      class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand/15 blur-3xl"
-    ></div>
-    <div
-      class="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-brand/10 blur-3xl"
-    ></div>
 
     <!-- En-tête de marque -->
     <div class="relative flex items-center gap-2.5">

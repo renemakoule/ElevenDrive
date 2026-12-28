@@ -182,7 +182,7 @@ const handleSubmit = () => {
     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
   >
     <div
-      class="w-full max-w-lg bg-card border border-border rounded-[8px] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+      class="w-full max-w-lg bg-card border border-border rounded-[8px] shadow-sm overflow-hidden"
     >
       <!-- En-tête -->
       <div

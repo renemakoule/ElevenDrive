@@ -9,7 +9,7 @@ import {
   HardDrive,
   Activity,
   CheckCircle2,
-  Sparkles,
+  ShieldCheck,
   ArrowRight,
   Clock,
   Server,
@@ -116,7 +116,7 @@ onUnmounted(() => {
     >
       <div class="flex items-center gap-3">
         <div
-          class="h-9 w-9 rounded-lg bg-brand/20 border border-brand/40 flex items-center justify-center p-1.5 shadow-lg shadow-brand/10"
+          class="h-9 w-9 rounded-lg bg-brand/20 border border-brand/40 flex items-center justify-center p-1.5"
         >
           <img
             :src="appLogo"
@@ -147,7 +147,7 @@ onUnmounted(() => {
       <div
         class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 font-mono text-xs"
       >
-        <Clock class="w-3.5 h-3.5 text-brand animate-pulse" />
+        <Clock class="w-3.5 h-3.5 text-brand" />
         <span v-if="!isCompleted" class="text-white/80">
           Temps estimé :
           <strong class="text-brand">{{ remainingSeconds }}s</strong> / 60s
@@ -180,11 +180,11 @@ onUnmounted(() => {
 
       <!-- Progression & Métriques -->
       <div
-        class="p-5 rounded-xl bg-white/[0.03] border border-white/10 backdrop-blur-xl space-y-4 shadow-2xl"
+        class="p-5 rounded-xl bg-white/[0.03] border border-white/10 space-y-4"
       >
         <div class="flex items-center justify-between text-xs font-mono">
           <span class="text-white/70 flex items-center gap-2">
-            <Zap class="w-4 h-4 text-brand animate-bounce" />
+            <Zap class="w-4 h-4 text-brand" />
             <span>Progression globale :</span>
             <strong class="text-white font-bold"
               >{{ Math.round(progressPercent) }}%</strong
@@ -202,7 +202,7 @@ onUnmounted(() => {
           class="relative w-full h-3 rounded-full bg-black/60 overflow-hidden border border-white/10"
         >
           <div
-            class="h-full bg-gradient-to-r from-brand via-emerald-400 to-cyan-400 transition-all duration-300 ease-out shadow-[0_0_20px_rgba(16,185,129,0.7)]"
+            class="h-full bg-brand transition-all duration-300 ease-out"
             :style="{ width: `${progressPercent}%` }"
           ></div>
         </div>
@@ -275,17 +275,17 @@ onUnmounted(() => {
 
       <div
         v-if="isCompleted"
-        class="p-5 rounded-xl bg-gradient-to-r from-emerald-950/60 via-brand-dark/40 to-black/80 border border-emerald-500/40 text-center space-y-3 animate-in zoom-in-95 duration-300 shadow-2xl"
+        class="p-5 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-center space-y-3"
       >
         <div
           class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold uppercase tracking-wider"
         >
-          <Sparkles class="w-4 h-4 text-amber-400" />
+          <ShieldCheck class="w-4 h-4 text-emerald-400" />
           <span>Attribution Super-Admin Officielle</span>
         </div>
 
         <h3 class="text-lg font-bold text-white">
-          🎉 Félicitations ! Votre Auto-École est prête avec 30 jours gratuits
+          Félicitations ! Votre Auto-École est prête avec 30 jours gratuits
         </h3>
 
         <p class="text-xs text-white/80 max-w-xl mx-auto leading-relaxed">
@@ -301,7 +301,7 @@ onUnmounted(() => {
           <button
             type="button"
             @click="emit('finish')"
-            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-[4px] bg-emerald-500 hover:bg-emerald-600 text-black font-extrabold text-xs shadow-xl transition cursor-pointer hover:scale-105"
+            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-[4px] bg-emerald-500 hover:bg-emerald-600 text-black font-extrabold text-xs transition cursor-pointer"
           >
             <span>Accéder à mon tableau de bord Directeur</span>
             <ArrowRight class="w-4 h-4" />

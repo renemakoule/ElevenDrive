@@ -127,7 +127,38 @@ func (s *CommunicationService) CreateAnnouncement(ctx context.Context, input *mo
 		return nil, errors.New("une auto-école cible doit être sélectionnée")
 	}
 
-	return s.repo.CreateAnnouncement(ctx, input)
+	ann, err := s.repo.CreateAnnouncement(ctx, input)
+	if err != nil {
+		return nil, err
+	}
+
+	if s.notifService != nil && ann != nil {
+		var schoolID *string
+		if input.CibleType == "single" && input.CibleSchoolID != nil {
+			sID := strings.TrimSpace(*input.CibleSchoolID)
+			if sID != "" {
+				schoolID = &sID
+			}
+		}
+		msg := strings.TrimSpace(ann.Contenu)
+		if msg == "" {
+			msg = "Nouvelle annonce officielle publiée par l'administration ElevenDrive."
+		}
+		_, _ = s.notifService.NotifyAndBroadcast(ctx, &models.CreateNotificationInput{
+			AutoEcoleID: schoolID,
+			Titre:       "Annonce : " + ann.Titre,
+			Message:     msg,
+			Type:        "info",
+			Module:      "systeme",
+			Metadata: map[string]interface{}{
+				"announcement_id": ann.ID,
+				"cible_type":      ann.CibleType,
+				"type_format":     ann.TypeFormat,
+			},
+		})
+	}
+
+	return ann, nil
 }
 
 func (s *CommunicationService) DeleteAnnouncement(ctx context.Context, id string) error {

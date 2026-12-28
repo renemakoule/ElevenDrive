@@ -2,7 +2,7 @@
  * Moteur de notifications push natives (Bureau & Navigateur) et WebSocket temps réel
  */
 
-import { getWsApiBaseUrl } from "../config/env";
+import { API_BASE_URL, getWsApiBaseUrl } from "../config/env";
 
 type NotificationCallback = (event: {
   type: string;
@@ -71,7 +71,7 @@ class NativeNotificationService {
       return false;
     }
 
-    // Dans l'environnement Desktop Tauri (Windows / macOS)
+    // Dans l'environnement Desktop Tauri (Windows / macOS) via tauri-plugin-notification
     if (isTauriEnv()) {
       try {
         localStorage.setItem("autoschool_desktop_push_enabled", "true");
@@ -80,15 +80,19 @@ class NativeNotificationService {
       }
       this.playChime("success");
 
-      // Tenter d'enregistrer la permission Web si supportée par la WebView2
-      if ("Notification" in window && Notification.permission !== "denied") {
-        try {
-          await Notification.requestPermission();
-        } catch {
-          // ignore
+      try {
+        const { isPermissionGranted, requestPermission } = await import(
+          "@tauri-apps/plugin-notification"
+        );
+        let granted = await isPermissionGranted();
+        if (!granted) {
+          const perm = await requestPermission();
+          granted = perm === "granted";
         }
+        return granted;
+      } catch {
+        return true;
       }
-      return true;
     }
 
     // Dans le navigateur Web standard
@@ -97,13 +101,18 @@ class NativeNotificationService {
     }
 
     if (Notification.permission === "granted") {
+      void this.registerWebPushSubscription();
       return true;
     }
 
     if (Notification.permission !== "denied") {
       try {
         const permission = await Notification.requestPermission();
-        return permission === "granted";
+        if (permission === "granted") {
+          void this.registerWebPushSubscription();
+          return true;
+        }
+        return false;
       } catch {
         return false;
       }
@@ -141,6 +150,59 @@ class NativeNotificationService {
 
   public isSoundEnabled(): boolean {
     return this.soundEnabled;
+  }
+
+  /**
+   * Enregistre le Service Worker (/sw.js) et souscrit aux Web Push VAPID pour notifier même app fermée
+   */
+  public async registerWebPushSubscription(explicitToken?: string): Promise<void> {
+    if (
+      typeof window === "undefined" ||
+      isTauriEnv() ||
+      !("serviceWorker" in navigator) ||
+      !("PushManager" in window)
+    ) {
+      return;
+    }
+    const token = explicitToken || this.currentToken;
+    if (!token) return;
+
+    try {
+      const reg = await navigator.serviceWorker.register("/sw.js");
+      await navigator.serviceWorker.ready;
+
+      const resKey = await fetch(`${API_BASE_URL}/notifications/vapid-public-key`);
+      const keyJson = await resKey.json().catch(() => null);
+      const vapidPublicKey = keyJson?.data?.publicKey;
+      if (!vapidPublicKey) return;
+
+      const padding = "=".repeat((4 - (vapidPublicKey.length % 4)) % 4);
+      const base64 = (vapidPublicKey + padding).replace(/-/g, "+").replace(/_/g, "/");
+      const rawData = window.atob(base64);
+      const applicationServerKey = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) {
+        applicationServerKey[i] = rawData.charCodeAt(i);
+      }
+
+      let subscription = await reg.pushManager.getSubscription();
+      if (!subscription) {
+        subscription = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey,
+        });
+      }
+
+      await fetch(`${API_BASE_URL}/notifications/push-subscribe`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(subscription.toJSON()),
+      });
+    } catch {
+      // Silencieux si bloqué par le navigateur ou hors-ligne
+    }
   }
 
   /**
@@ -208,6 +270,27 @@ class NativeNotificationService {
   ) {
     this.playChime(options.type);
 
+    if (isTauriEnv()) {
+      try {
+        const { isPermissionGranted, requestPermission, sendNotification } =
+          await import("@tauri-apps/plugin-notification");
+        let granted = await isPermissionGranted();
+        if (!granted) {
+          const perm = await requestPermission();
+          granted = perm === "granted";
+        }
+        if (granted) {
+          sendNotification({
+            title: titre,
+            body: options.body,
+          });
+        }
+        return;
+      } catch {
+        // Fallback Web Notification ci-dessous si plugin indisponible
+      }
+    }
+
     const hasPermission = await this.requestPermission();
     if (!hasPermission) return;
 
@@ -253,6 +336,9 @@ class NativeNotificationService {
     }
 
     this.currentToken = token;
+    if (!isTauriEnv() && typeof Notification !== "undefined" && Notification.permission === "granted") {
+      void this.registerWebPushSubscription(token);
+    }
     try {
       const wsUrl = this.getWsUrl(token);
       if (!wsUrl) return;

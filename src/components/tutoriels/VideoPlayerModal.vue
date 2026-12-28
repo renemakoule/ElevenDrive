@@ -73,7 +73,7 @@ const openExternal = () => {
     role="dialog"
     aria-modal="true"
   >
-    <div class="bg-card border border-border w-full max-w-4xl max-h-[94vh] rounded-[5px] shadow-2xl flex flex-col overflow-hidden text-foreground">
+    <div class="bg-card border border-border w-full max-w-4xl max-h-[94vh] rounded-[5px] shadow-sm flex flex-col overflow-hidden text-foreground">
       <!-- En-tête -->
       <header class="px-4 py-3 border-b border-border flex items-center justify-between bg-muted/30">
         <div class="flex items-center space-x-2.5 min-w-0">

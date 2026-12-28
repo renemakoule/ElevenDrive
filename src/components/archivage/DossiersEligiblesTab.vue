@@ -53,7 +53,7 @@ const onCheckboxChange = (id: string, checked: boolean) => {
         v-if="selectedIds.length > 0"
         type="button"
         @click="emit('batch-archive')"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-brand text-brand-dark font-bold text-xs hover:bg-brand-dark hover:text-white transition"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-brand text-white font-bold text-xs hover:bg-brand-dark transition"
       >
         <FolderArchive class="h-4 w-4" />
         Archiver la sélection ({{ selectedIds.length }})

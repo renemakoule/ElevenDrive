@@ -248,7 +248,7 @@ onUnmounted(() => {
     aria-modal="true"
   >
     <div
-      class="bg-card border border-border w-full max-w-5xl h-[92vh] rounded-[8px] shadow-2xl flex flex-col overflow-hidden text-foreground"
+      class="bg-card border border-border w-full max-w-5xl h-[92vh] rounded-[8px] shadow-sm flex flex-col overflow-hidden text-foreground"
     >
       <!-- En-tête de la visionneuse avec onglets bilingues -->
       <header class="px-3 sm:px-5 py-2.5 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-muted/40 shrink-0">
@@ -318,7 +318,7 @@ onUnmounted(() => {
             "
             :title="isAudioBarOpen ? 'Fermer la barre audio' : 'Écouter la lecture vocale complète du document'"
           >
-            <Volume2 class="w-3.5 h-3.5" :class="isSpeechPlaying ? 'animate-pulse' : ''" />
+            <Volume2 class="w-3.5 h-3.5" />
             <span class="hidden sm:inline">{{ isSpeechPlaying ? 'En lecture...' : 'Écouter' }}</span>
           </button>
 
@@ -449,7 +449,7 @@ onUnmounted(() => {
                   </span>
                   <Volume2
                     v-if="isAudioBarOpen && currentPlayingSegmentIndex === idx && isSpeechPlaying"
-                    class="w-4 h-4 text-brand animate-pulse shrink-0 mt-0.5"
+                    class="w-4 h-4 text-brand shrink-0 mt-0.5"
                   />
                   <Play
                     v-else

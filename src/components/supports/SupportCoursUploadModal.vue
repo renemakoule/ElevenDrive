@@ -113,7 +113,7 @@ const handleSubmit = async () => {
     role="dialog"
     aria-modal="true"
   >
-    <div class="bg-card border border-border w-full max-w-xl max-h-[92vh] rounded-[5px] shadow-2xl flex flex-col overflow-hidden text-foreground">
+    <div class="bg-card border border-border w-full max-w-xl max-h-[92vh] rounded-[5px] shadow-sm flex flex-col overflow-hidden text-foreground">
       <!-- En-tête -->
       <header class="px-5 py-3.5 border-b border-border flex items-center justify-between bg-muted/20">
         <div class="flex items-center space-x-2">

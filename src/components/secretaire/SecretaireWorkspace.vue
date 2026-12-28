@@ -240,7 +240,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
               : 'bg-amber-500/15 text-amber-700'
           "
         >
-          <Radio class="h-3 w-3 animate-pulse" />
+          <Radio class="h-3 w-3" />
           {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
         </span>
         <span
@@ -375,7 +375,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
                 class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800"
               >
                 <span
-                  class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"
+                  class="h-1.5 w-1.5 rounded-full bg-emerald-500"
                 />
                 Session active
               </span>

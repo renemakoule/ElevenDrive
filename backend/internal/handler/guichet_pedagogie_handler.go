@@ -2,6 +2,7 @@ package handler
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 
 	"autoschool/backend/internal/models"
@@ -33,6 +34,12 @@ func (h *GuichetHandler) EnregistrerSeanceCode(w http.ResponseWriter, r *http.Re
 	}
 
 	realtime.Broadcast(claims.AutoEcoleID, "COURS_CODE_UPDATED", resp)
+	h.notifyStudents(r.Context(), claims.AutoEcoleID, agenceID,
+		"Séance de code enregistrée",
+		fmt.Sprintf("Une séance de code (%s) a été enregistrée pour le %s.", input.ThemeTraite, resp.DateSeance),
+		"cours",
+		map[string]interface{}{"theme": input.ThemeTraite, "date_seance": resp.DateSeance},
+	)
 	Success(w, http.StatusCreated, resp)
 }
 
@@ -155,6 +162,12 @@ func (h *GuichetHandler) ReserverSeanceConduite(w http.ResponseWriter, r *http.R
 	}
 
 	realtime.Broadcast(claims.AutoEcoleID, "PLANNING_CONDUITE_UPDATED", seance)
+	h.notifyCandidateByDossier(r.Context(), claims.AutoEcoleID, "", input.DossierID,
+		"Leçon de conduite programmée",
+		fmt.Sprintf("Une leçon de conduite a été programmée le %s de %s à %s.", input.DateSeance, input.HeureDebut, input.HeureFin),
+		"conduite",
+		map[string]interface{}{"seance_id": seance.ID, "date_seance": input.DateSeance},
+	)
 	Success(w, http.StatusCreated, seance)
 }
 
@@ -190,6 +203,16 @@ func (h *GuichetHandler) HandleSeancesCode(w http.ResponseWriter, r *http.Reques
 			return
 		}
 		realtime.Broadcast(claims.AutoEcoleID, "COURS_CODE_UPDATED", seance)
+		modeLabel := "en salle"
+		if seance.TypeSeance == "EN_LIGNE" {
+			modeLabel = "en ligne (visio)"
+		}
+		h.notifyStudents(r.Context(), claims.AutoEcoleID, agenceID,
+			"Nouveau cours de code programmé",
+			fmt.Sprintf("Cours %s « %s » prévu le %s (%s - %s) avec %s.", modeLabel, seance.ThemeTraite, seance.DateSeance, seance.HeureDebut, seance.HeureFin, seance.FormateurNom),
+			"cours",
+			map[string]interface{}{"seance_id": seance.ID, "type_seance": seance.TypeSeance, "date_seance": seance.DateSeance},
+		)
 		Success(w, http.StatusCreated, seance)
 	case http.MethodPut:
 		role := models.NormalizeRole(claims.Role)
@@ -213,6 +236,12 @@ func (h *GuichetHandler) HandleSeancesCode(w http.ResponseWriter, r *http.Reques
 			return
 		}
 		realtime.Broadcast(claims.AutoEcoleID, "COURS_CODE_UPDATED", seance)
+		h.notifyStudents(r.Context(), claims.AutoEcoleID, agenceID,
+			"Cours de code reprogrammé",
+			fmt.Sprintf("Le cours « %s » a été reprogrammé au %s (%s - %s).", seance.ThemeTraite, seance.DateSeance, seance.HeureDebut, seance.HeureFin),
+			"cours",
+			map[string]interface{}{"seance_id": seance.ID, "date_seance": seance.DateSeance},
+		)
 		Success(w, http.StatusOK, seance)
 	default:
 		Error(w, http.StatusMethodNotAllowed, "Méthode non autorisée")
@@ -221,7 +250,7 @@ func (h *GuichetHandler) HandleSeancesCode(w http.ResponseWriter, r *http.Reques
 
 // GET, POST, DELETE /api/pedagogie/tutoriels
 func (h *GuichetHandler) HandleTutorielsVideos(w http.ResponseWriter, r *http.Request) {
-	claims, _, ok := requireClaimsWithAgence(w, r)
+	claims, agenceID, ok := requireClaimsWithAgence(w, r)
 	if !ok {
 		return
 	}
@@ -251,6 +280,12 @@ func (h *GuichetHandler) HandleTutorielsVideos(w http.ResponseWriter, r *http.Re
 			return
 		}
 		realtime.Broadcast(claims.AutoEcoleID, "TUTORIELS_UPDATED", tut)
+		h.notifyStudents(r.Context(), claims.AutoEcoleID, agenceID,
+			"Nouveau tutoriel vidéo disponible",
+			fmt.Sprintf("Le tutoriel « %s » (Permis %s) est disponible dans votre espace.", tut.Titre, tut.CategoriePermis),
+			"tutoriels",
+			map[string]interface{}{"tutoriel_id": tut.ID, "categorie": tut.CategoriePermis},
+		)
 		Success(w, http.StatusCreated, tut)
 	case http.MethodDelete:
 		role := models.NormalizeRole(claims.Role)
@@ -298,7 +333,7 @@ func (h *GuichetHandler) IncrementerVueTutoriel(w http.ResponseWriter, r *http.R
 
 // GET, POST, DELETE /api/pedagogie/supports-cours
 func (h *GuichetHandler) HandleSupportsCours(w http.ResponseWriter, r *http.Request) {
-	claims, _, ok := requireClaimsWithAgence(w, r)
+	claims, agenceID, ok := requireClaimsWithAgence(w, r)
 	if !ok {
 		return
 	}
@@ -328,6 +363,12 @@ func (h *GuichetHandler) HandleSupportsCours(w http.ResponseWriter, r *http.Requ
 			return
 		}
 		realtime.Broadcast(claims.AutoEcoleID, "SUPPORTS_COURS_UPDATED", sup)
+		h.notifyStudents(r.Context(), claims.AutoEcoleID, agenceID,
+			"Nouveau support de cours disponible",
+			fmt.Sprintf("Le document/lien « %s » (Permis %s) a été publié par l'administration.", sup.Titre, sup.CategoriePermis),
+			"supports",
+			map[string]interface{}{"support_id": sup.ID, "categorie": sup.CategoriePermis, "type_support": sup.TypeSupport},
+		)
 		Success(w, http.StatusCreated, sup)
 	case http.MethodDelete:
 		role := models.NormalizeRole(claims.Role)

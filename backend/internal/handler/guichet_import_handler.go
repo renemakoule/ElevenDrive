@@ -3,6 +3,7 @@ package handler
 import (
 	"encoding/json"
 	"net/http"
+	"strings"
 
 	"autoschool/backend/internal/models"
 	"autoschool/backend/internal/realtime"
@@ -26,8 +27,14 @@ func (h *GuichetHandler) ImporterCandidatsBatch(w http.ResponseWriter, r *http.R
 		return
 	}
 
+	targetAgenceID := agenceID
+	roleNorm := models.NormalizeRole(claims.Role)
+	if (roleNorm == models.RoleDirecteur || roleNorm == models.RoleSecretaire) && strings.TrimSpace(input.AgenceID) != "" {
+		targetAgenceID = strings.TrimSpace(input.AgenceID)
+	}
+
 	result, err := h.guichetService.ImporterCandidatsBatch(
-		r.Context(), claims.AutoEcoleID, agenceID, claims.UserID, &input,
+		r.Context(), claims.AutoEcoleID, targetAgenceID, claims.UserID, &input,
 	)
 	if err != nil {
 		Error(w, http.StatusBadRequest, err.Error())

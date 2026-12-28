@@ -440,7 +440,12 @@ watch(
         :live-livret-evaluation="liveLivretEvaluation"
         :seances-conduite="seancesConduiteCandidat"
         :last-quiz-score="lastQuizScore"
+        :epreuves-count="studentEpreuves.length"
+        :supports-count="studentSupports.length"
+        :videos-count="studentVideos.length"
+        :quizzes-count="studentQuizzes.length"
         @open-cours="activeMainTab = 'cours'"
+        @open-tab="(tab) => (activeMainTab = tab)"
         @open-reservation="openReservation"
         @start-payment="startPayment"
       />
@@ -501,6 +506,7 @@ watch(
         :montant-total="activeCand.montantTotal"
         :heures-effectuees="activeCand.heuresConduite"
         :heures-total="activeCand.heuresConduiteMax"
+        :derogation-accordee="Boolean(store.activeDossierDetail?.dossier?.derogation_conduite_accordee)"
         @close="isReservationModalOpen = false"
         @reserved="handleReserved"
       />

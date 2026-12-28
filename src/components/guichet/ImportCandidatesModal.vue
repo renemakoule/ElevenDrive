@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { useGuichetStore } from "../../stores/guichetStore";
+import { useAuthStore } from "../../stores/authStore";
 import {
   downloadCandidatesTemplate,
   inspectExcelFile,
@@ -19,6 +20,11 @@ import ImportResultSummary from "./enrollment/ImportResultSummary.vue";
 import { Download, FileSpreadsheet, Upload, X } from "lucide-vue-next";
 
 const store = useGuichetStore();
+const authStore = useAuthStore();
+
+const agenceId = ref(
+  authStore.currentAgence?.id || authStore.agencesList[0]?.id || "",
+);
 
 const fileInputRef = ref<HTMLInputElement | null>(null);
 const selectedFile = ref<File | null>(null);
@@ -47,6 +53,18 @@ watch(
       }
       if (!defaultFormuleId.value && store.formules.length > 0) {
         defaultFormuleId.value = store.formules[0].id;
+      }
+      if (
+        authStore.currentRole === "manager" ||
+        authStore.currentRole === "secretaire"
+      ) {
+        if (authStore.agencesList.length === 0) {
+          await authStore.loadProfileByRole();
+        }
+        if (!agenceId.value) {
+          agenceId.value =
+            authStore.currentAgence?.id || authStore.agencesList[0]?.id || "";
+        }
       }
     }
   },
@@ -165,6 +183,12 @@ const submitImport = async () => {
     candidats: validRows.value.map((r) => r.payload),
     ignorer_doublons: ignorerDoublons.value,
     impacter_caisse_jour: impacterCaisseJour.value,
+    agence_id:
+      (authStore.currentRole === "manager" ||
+        authStore.currentRole === "secretaire") &&
+      agenceId.value
+        ? agenceId.value
+        : undefined,
   });
 };
 </script>
@@ -229,6 +253,40 @@ const submitImport = async () => {
         </div>
 
         <template v-if="!importResult">
+          <div
+            v-if="
+              (authStore.currentRole === 'manager' ||
+                authStore.currentRole === 'secretaire') &&
+              authStore.agencesList.length > 0
+            "
+            class="rounded-[3px] border border-border bg-muted/20 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+          >
+            <div>
+              <label
+                for="import-cand-agence"
+                class="block text-xs font-semibold text-foreground"
+              >
+                Agence d'affectation des candidats importés
+              </label>
+              <p class="text-[11px] text-muted-foreground">
+                Tous les dossiers créés par cet import Excel seront rattachés à cette agence.
+              </p>
+            </div>
+            <select
+              id="import-cand-agence"
+              v-model="agenceId"
+              class="h-8 sm:w-64 rounded-[4px] border border-border bg-background px-2.5 text-xs font-medium text-foreground focus:border-brand focus:outline-none"
+            >
+              <option
+                v-for="ag in authStore.agencesList"
+                :key="ag.id"
+                :value="ag.id"
+              >
+                {{ ag.nom }} ({{ ag.ville || "Agence" }})
+              </option>
+            </select>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
               <label class="mb-1 block text-[11px] font-medium text-muted-foreground">

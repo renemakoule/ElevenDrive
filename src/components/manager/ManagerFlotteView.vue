@@ -124,44 +124,44 @@ const handleStatutChange = async (vehiculeId: string, event: Event) => {
         <button
           type="button"
           @click="authStore.setActiveSection('overview')"
-          class="rounded-lg border border-border bg-card p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition"
+          class="h-8 w-8 sm:h-auto sm:w-auto inline-flex items-center justify-center rounded-full sm:rounded-lg border border-border/70 sm:border-border bg-card p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition shrink-0"
           aria-label="Retour"
         >
           <ArrowLeft class="h-4 w-4" />
         </button>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-sm font-semibold leading-tight text-foreground">
+            <h1 class="text-[15px] sm:text-sm font-semibold leading-tight text-foreground tracking-tight">
               Flotte automobile
             </h1>
             <span
-              class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
+              class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] sm:text-[10px] font-semibold"
               :class="
                 isWsConnected
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                  : 'bg-amber-500/15 text-amber-700'
+                  ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                  : 'bg-amber-500/12 text-amber-700'
               "
             >
-              <Radio class="h-3 w-3 animate-pulse" />
-              {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
+              <Radio class="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+              {{ isWsConnected ? "En direct" : "Sync..." }}
             </span>
           </div>
-          <p class="text-xs text-muted-foreground">
+          <p class="text-[11px] sm:text-xs text-muted-foreground/85 mt-0.5">
             Parc de véhicules, contrôle technique et assurances officielles
             synchronisés en direct
           </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
         <button
           type="button"
           @click="guichetStore.loadVehicules()"
-          class="min-h-[38px] sm:min-h-0 flex items-center gap-1.5 rounded-[3px] border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition"
+          class="h-7 sm:h-auto flex items-center gap-1.5 rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition"
           title="Actualiser la liste"
         >
           <RefreshCw
-            class="h-3.5 w-3.5"
+            class="h-3 w-3 sm:h-3.5 sm:w-3.5"
             :class="{ 'animate-spin': guichetStore.flotteLoading }"
           />
           <span class="hidden sm:inline">Actualiser</span>
@@ -169,9 +169,9 @@ const handleStatutChange = async (vehiculeId: string, event: Event) => {
         <button
           type="button"
           @click="isAddModalOpen = true"
-          class="flex-1 sm:flex-initial min-h-[38px] sm:min-h-0 flex items-center justify-center gap-1.5 rounded-[3px] bg-brand-dark px-3 py-1.5 text-xs font-medium text-white hover:bg-brand transition"
+          class="flex-1 sm:flex-initial h-7 sm:h-auto flex items-center justify-center gap-1.5 rounded-full sm:rounded-[3px] bg-brand-dark px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-white hover:bg-brand transition"
         >
-          <Plus class="h-3.5 w-3.5" />
+          <Plus class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
           Ajouter un véhicule
         </button>
       </div>
@@ -182,7 +182,7 @@ const handleStatutChange = async (vehiculeId: string, event: Event) => {
       <div
         v-for="v in alertes"
         :key="v.id"
-        class="flex items-center gap-2 rounded-[5px] border border-amber-500/20 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-600 dark:text-amber-400"
+        class="flex items-center gap-2 rounded-xl sm:rounded-[5px] border border-amber-500/20 bg-amber-500/10 px-3.5 py-2 text-[11.5px] sm:text-xs text-amber-600 dark:text-amber-400"
       >
         <AlertTriangle
           class="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400"
@@ -221,7 +221,7 @@ const handleStatutChange = async (vehiculeId: string, event: Event) => {
         </div>
         <div
           v-if="guichetStore.flotteLoading"
-          class="text-xs text-muted-foreground animate-pulse"
+          class="text-xs text-muted-foreground"
         >
           Chargement...
         </div>

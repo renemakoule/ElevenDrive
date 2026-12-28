@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   RefreshCw,
   LogOut,
-  Sparkles,
+  Crown,
   Sun,
   Moon,
   QrCode,
@@ -110,7 +110,7 @@ const syncBadge = computed(() => {
   if (syncState.value.isSyncing) {
     return {
       label: languageStore.t("Synchronisation..."),
-      box: "bg-transparent border-sky-500/20 text-sky-600 dark:text-sky-400 animate-pulse",
+      box: "bg-transparent border-sky-500/20 text-sky-600 dark:text-sky-400",
       dot: "bg-transparent",
       isOffline: false,
     };
@@ -140,18 +140,18 @@ const togglePlatform = () => {
 
 <template>
   <header
-    class="h-12 md:h-14 pt-safe bg-card px-3 md:px-4 border-b border-border md:border-b-0 flex items-center justify-between select-none z-20 shrink-0"
+    class="h-[52px] md:h-14 pt-safe bg-background/95 md:bg-card backdrop-blur-md px-3.5 md:px-4 border-b border-border/50 md:border-b-0 flex items-center justify-between select-none z-20 shrink-0"
   >
     <!-- Section Gauche : Logo + Toggle Sidebar + Salutation -->
-    <div class="flex items-center space-x-3 md:space-x-4 min-w-0">
+    <div class="flex items-center space-x-2.5 md:space-x-4 min-w-0">
       <!-- Logo AutoSchool. (style MaryamE-logistic) -->
       <div class="flex items-center space-x-2 md:space-x-2.5 mr-1 md:mr-2 min-w-0">
         <img
           :src="appLogo"
           alt="AutoSchool Logo"
-          class="h-6 w-6 object-contain rounded-[3px] shrink-0"
+          class="h-5 w-5 md:h-6 md:w-6 object-contain rounded-[3px] shrink-0"
         />
-        <span class="text-sm md:text-base font-extrabold tracking-tight text-foreground truncate">
+        <span class="text-[15px] md:text-base font-semibold md:font-extrabold tracking-tight text-foreground truncate">
           {{ authStore.schoolName }}<span class="text-brand">.</span>
         </span>
         <button
@@ -205,7 +205,7 @@ const togglePlatform = () => {
       <button
         type="button"
         @click="isSyncModalOpen = true"
-        class="flex items-center space-x-1.5 px-2.5 py-1 rounded-[3px] text-[11px] font-medium border transition cursor-pointer"
+        class="flex items-center space-x-1 px-2 py-1 md:px-2.5 md:py-1 rounded-full md:rounded-[3px] text-[10px] md:text-[11px] font-medium border border-border/50 md:border transition cursor-pointer"
         :class="syncBadge.box"
         :title="
           syncBadge.isOffline
@@ -222,12 +222,6 @@ const togglePlatform = () => {
           class="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400"
           :class="syncBadge.dot"
         />
-        <!-- <span
-          v-else
-          class="w-1.5 h-1.5 rounded-full"
-          :class="syncBadge.dot"
-        ></span> -->
-        <!-- Toujours visible si Hors ligne, masqué sur petits écrans uniquement si connecté -->
         <span
           class="text-[10px]"
           :class="syncBadge.isOffline ? 'inline font-bold' : 'hidden lg:inline'"
@@ -244,7 +238,7 @@ const togglePlatform = () => {
         class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold transition cursor-pointer"
         title="Consulter les formules d'abonnement & Bons Plans"
       >
-        <Sparkles class="w-3.5 h-3.5 text-amber-500 animate-pulse" />
+        <Crown class="w-3.5 h-3.5 text-amber-500" />
         <span>Bon Plan</span>
         <span
           v-if="authStore.trialDaysRemaining > 0"
@@ -278,7 +272,7 @@ const togglePlatform = () => {
         <!-- Indicateur chiffré affiché uniquement en cas de nouvelles notifications non lues -->
         <span
           v-if="notifStore.unreadCount > 0"
-          class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white font-bold text-[9px] flex items-center justify-center animate-pulse shadow-xs"
+          class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white font-bold text-[9px] flex items-center justify-center"
         >
           {{ notifStore.unreadCount > 9 ? "9+" : notifStore.unreadCount }}
         </span>

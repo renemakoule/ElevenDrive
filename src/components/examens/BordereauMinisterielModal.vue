@@ -28,7 +28,7 @@ const imprimer = () => window.print();
 
 <template>
   <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 select-none backdrop-blur-sm">
-    <div class="flex max-h-[95vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
+    <div class="flex max-h-[95vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
       <!-- En-tête -->
       <header class="flex items-center justify-between border-b border-border px-4 py-3">
         <div class="flex items-center gap-2 text-foreground">

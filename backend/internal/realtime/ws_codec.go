@@ -50,8 +50,10 @@ func (c *Client) readLoop() {
 					_ = c.writeTextFrame(pong)
 					continue
 				}
-				// Relayer en temps réel strictement au tenant authentifié de la session active
-				c.hub.BroadcastToTenant(c.autoEcoleID, incoming.Type, incoming.Data)
+				// Autoriser uniquement les événements client non-critiques (ex: saisie live livret moniteur)
+				if incoming.Type == "LIVRET_EMARGEMENT_LIVE" {
+					c.hub.BroadcastToTenant(c.autoEcoleID, incoming.Type, incoming.Data)
+				}
 			}
 		}
 	}
@@ -66,26 +68,27 @@ func (c *Client) readFrame() (byte, []byte, error) {
 
 	opcode := header[0] & 0x0F
 	masked := (header[1] & 0x80) != 0
-	payloadLen := int64(header[1] & 0x7F)
+	rawLen := uint64(header[1] & 0x7F)
 
-	switch payloadLen {
+	switch rawLen {
 	case 126:
 		ext := make([]byte, 2)
 		if _, err := io.ReadFull(c.rw, ext); err != nil {
 			return 0, nil, err
 		}
-		payloadLen = int64(binary.BigEndian.Uint16(ext))
+		rawLen = uint64(binary.BigEndian.Uint16(ext))
 	case 127:
 		ext := make([]byte, 8)
 		if _, err := io.ReadFull(c.rw, ext); err != nil {
 			return 0, nil, err
 		}
-		payloadLen = int64(binary.BigEndian.Uint64(ext))
+		rawLen = binary.BigEndian.Uint64(ext)
 	}
 
-	if payloadLen > 10*1024*1024 {
+	if rawLen > 10*1024*1024 {
 		return 0, nil, io.ErrShortBuffer
 	}
+	payloadLen := int(rawLen)
 
 	var maskKey [4]byte
 	if masked {

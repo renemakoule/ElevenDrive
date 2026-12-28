@@ -21,6 +21,7 @@ export interface ImporterCandidatsBatchInput {
   candidats: CreerCandidatBatchItem[];
   ignorer_doublons: boolean;
   impacter_caisse_jour: boolean;
+  agence_id?: string;
 }
 
 export interface ImportErreurLigne {

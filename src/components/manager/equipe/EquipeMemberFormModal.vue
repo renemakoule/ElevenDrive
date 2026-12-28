@@ -134,7 +134,7 @@ const handleSubmit = () => {
     @click.self="emit('close')"
   >
     <div
-      class="relative w-full max-w-lg overflow-hidden rounded-[5px] border border-border bg-card shadow-2xl animate-in zoom-in-95 duration-200"
+      class="relative w-full max-w-lg overflow-hidden rounded-[5px] border border-border bg-card shadow-sm"
     >
       <div
         class="flex items-center justify-between border-b border-border bg-muted/30 px-6 py-4"
@@ -417,7 +417,7 @@ const handleSubmit = () => {
 
         <div
           v-if="isSubmitting"
-          class="rounded-[5px] bg-brand/5 border border-brand/20 p-2.5 text-center text-[11px] text-brand animate-pulse"
+          class="rounded-[5px] bg-brand/5 border border-brand/20 p-2.5 text-center text-[11px] text-brand"
         >
           Enregistrement sécurisé en cours sur le serveur cloud...
         </div>

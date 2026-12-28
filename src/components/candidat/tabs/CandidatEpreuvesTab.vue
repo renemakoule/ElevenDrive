@@ -26,37 +26,36 @@ const offlineStore = useOfflineDownloadsStore();
   <div class="space-y-4">
     <!-- Bannière explicative & Catégorie active -->
     <div
-      class="p-4 rounded-[4px] bg-brand-light/30 border border-brand-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+      class="p-3 sm:p-4 rounded-xl sm:rounded-[4px] bg-card border border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5"
     >
-      <div class="flex items-center space-x-3">
+      <div class="flex items-center space-x-2.5">
         <div
-          class="w-10 h-10 rounded-[4px] bg-brand-light border border-brand-border text-brand-dark flex items-center justify-center font-black"
+          class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-[4px] bg-brand/10 text-brand flex items-center justify-center shrink-0"
         >
-          <BookOpen class="w-5 h-5 text-brand" />
+          <BookOpen class="w-4 h-4 text-brand" />
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h2 class="text-sm font-bold text-foreground">
-              Annales & Épreuves Officielles · Permis {{ studentCategory }}
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h2 class="text-xs sm:text-sm font-bold text-foreground">
+              Annales & Épreuves · Permis {{ studentCategory }}
             </h2>
             <span
-              class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-emerald-500/10 text-emerald-600 border border-emerald-500/20"
+              class="inline-flex items-center gap-1 text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600"
             >
-              <CheckCircle2 class="w-3 h-3" /> Catégorie active
+              <CheckCircle2 class="w-2.5 h-2.5" /> Actif
             </span>
           </div>
-          <p class="text-xs text-muted-foreground mt-0.5">
-            Consultez et téléchargez les sujets d'examens théoriques mis à
-            disposition par votre auto-école pour votre catégorie.
+          <p class="text-[11px] text-muted-foreground mt-0.5">
+            Sujets d'examens théoriques mis à disposition par votre auto-école.
           </p>
         </div>
       </div>
 
       <div
-        class="px-2.5 py-1 rounded-[4px] bg-card border border-border text-[11px] text-muted-foreground flex items-center gap-1.5 shrink-0"
+        class="px-2 py-1 rounded-lg sm:rounded-[4px] bg-muted/50 border border-border text-[10.5px] text-muted-foreground flex items-center gap-1.5 shrink-0"
       >
-        <Lock class="w-3.5 h-3.5 text-brand" />
-        <span>Accès réservé au <strong>Permis {{ studentCategory }}</strong></span>
+        <Lock class="w-3 h-3 text-brand" />
+        <span>Permis <strong>{{ studentCategory }}</strong></span>
       </div>
     </div>
 
@@ -140,7 +139,7 @@ const offlineStore = useOfflineDownloadsStore();
           <button
             type="button"
             @click="epreuvesStore.previewPdf(ep)"
-            class="flex-1 flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-[4px] bg-brand hover:bg-brand-dark text-brand-dark font-bold text-xs transition"
+            class="flex-1 flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-bold text-xs transition"
           >
             <Eye class="w-3.5 h-3.5" />
             <span>Consulter le Sujet</span>

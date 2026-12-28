@@ -7,7 +7,7 @@ import { generateSchoolSlug } from '../../services/authBackendService';
 import { getPublicAppOrigin } from '../../config/env';
 import { 
   X, Download, Copy, CheckCircle2, Share2, Printer, 
-  QrCode, Sparkles, Globe 
+  QrCode, Loader2, Globe 
 } from 'lucide-vue-next';
 
 interface Props {
@@ -205,11 +205,11 @@ const handleShareWhatsApp = () => {
 <template>
   <div
     v-if="isOpen"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 select-none"
+    class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 select-none"
     @click.self="emit('close')"
   >
     <div
-      class="relative w-full max-w-md overflow-hidden rounded-[5px] border border-border bg-card animate-in zoom-in-95 duration-200"
+      class="relative w-full max-w-md overflow-hidden rounded-t-2xl sm:rounded-[5px] border-t sm:border border-border bg-card animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200 pb-safe sm:pb-0"
     >
       <!-- En-tête de la modale -->
       <div class="flex items-center justify-between border-b border-border bg-muted/30 px-5 py-3.5">
@@ -254,9 +254,8 @@ const handleShareWhatsApp = () => {
         </div>
 
         <!-- Cadre QR Code Unique -->
-        <div class="relative group">
-          <div class="absolute -inset-1 rounded-[5px] bg-gradient-to-tr from-brand to-emerald-400 opacity-20 blur-md group-hover:opacity-30 transition duration-300"></div>
-          <div class="relative flex h-60 w-60 items-center justify-center rounded-[5px] border-2 border-brand-border bg-white p-3">
+        <div class="relative">
+          <div class="flex h-60 w-60 items-center justify-center rounded-[5px] border border-border bg-white p-3">
             <img
               v-if="qrDataUrl"
               :src="qrDataUrl"
@@ -264,14 +263,14 @@ const handleShareWhatsApp = () => {
               class="h-full w-full object-contain rounded select-none"
             />
             <div v-else class="flex flex-col items-center gap-2 text-muted-foreground">
-              <Sparkles class="h-5 w-5 animate-spin text-brand" />
+              <Loader2 class="h-5 w-5 animate-spin text-brand" />
               <span class="text-xs">Génération du QR Code...</span>
             </div>
           </div>
         </div>
 
         <p class="mt-3.5 text-xs font-medium text-foreground">
-          Visez ce QR Code avec l'appareil photo d'un smartphone 📸
+          Visez ce QR Code avec l'appareil photo d'un smartphone
         </p>
 
         <!-- Champ URL Unique & Bouton Copier -->
@@ -280,7 +279,7 @@ const handleShareWhatsApp = () => {
             type="text"
             readonly
             :value="webPortalUrl"
-            class="h-9 min-w-0 flex-1 select-all rounded-lg border border-border bg-muted/40 px-3 font-mono text-xs text-foreground focus:outline-none focus:border-brand"
+            class="h-9 min-w-0 flex-1 select-all rounded-lg border border-border bg-background px-3 font-mono text-xs text-foreground focus:outline-none focus:border-brand"
           />
           <button
             type="button"

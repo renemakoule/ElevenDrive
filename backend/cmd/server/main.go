@@ -61,6 +61,19 @@ func main() {
 	// 4. Initialisation des services métiers
 	notifService := service.NewNotificationService(notifRepo)
 	notifService.SetSchoolRepository(schoolRepo)
+	notifService.SetVAPIDConfig(cfg.VAPIDPublicKey, cfg.VAPIDPrivateKey, cfg.VAPIDSubject)
+
+	// Surveillance périodique des échéances de paiement (avant, jour J, après) toutes les 6 heures
+	go func() {
+		ticker := time.NewTicker(6 * time.Hour)
+		defer ticker.Stop()
+		for {
+			ctxCheck, cancelCheck := context.WithTimeout(context.Background(), 30*time.Second)
+			notifService.CheckPaymentDueReminders(ctxCheck, "")
+			cancelCheck()
+			<-ticker.C
+		}
+	}()
 	authService := service.NewAuthService(cfg, schoolRepo, userRepo, sessRepo)
 	authService.SetNotificationService(notifService)
 	superAdminService := service.NewSuperAdminService(cfg, superAdminRepo, schoolRepo, userRepo, sessRepo)
@@ -79,8 +92,10 @@ func main() {
 	commHandler := handler.NewCommunicationHandler(commService)
 	notifHandler := handler.NewNotificationHandler(notifService)
 	guichetHandler := handler.NewGuichetHandler(guichetService)
+	guichetHandler.SetNotificationService(notifService)
 	flotteHandler := handler.NewFlotteHandler(flotteService)
 	epreuveHandler := handler.NewEpreuveHandler(epreuveService)
+	epreuveHandler.SetNotificationService(notifService)
 	translationHandler := handler.NewTranslationHandler(translationService)
 	archivageHandler := handler.NewArchivageHandler(r2Service)
 
@@ -156,6 +171,8 @@ func main() {
 	mux.Handle("/api/notifications/read", requireAuth(http.HandlerFunc(notifHandler.MarkAsRead)))
 	mux.Handle("/api/notifications/read-all", requireAuth(http.HandlerFunc(notifHandler.MarkAllAsRead)))
 	mux.Handle("/api/notifications/audit", requireAuth(http.HandlerFunc(notifHandler.GetAuditLogs)))
+	mux.HandleFunc("/api/notifications/vapid-public-key", notifHandler.GetVAPIDPublicKey)
+	mux.Handle("/api/notifications/push-subscribe", requireAuth(http.HandlerFunc(notifHandler.SubscribePush)))
 
 	// Routes publiques d'authentification (compatibilité /api/auth et /api direct)
 	mux.HandleFunc("/api/auth/register-school", authHandler.RegisterSchool)
@@ -273,34 +290,59 @@ func main() {
 		}
 	})))
 	mux.Handle("/api/formules/prix", requireAuth(requireDirecteur(http.HandlerFunc(guichetHandler.ModifierPrixFormule))))
+	requireStaff := middleware.RequireRole(models.RoleDirecteur, models.RoleSecretaire, models.RoleCaissier, models.RoleMoniteur)
 	mux.Handle("/api/candidats", requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPost {
-			guichetHandler.CreerCandidat(w, r)
+			requireStaff(http.HandlerFunc(guichetHandler.CreerCandidat)).ServeHTTP(w, r)
 		} else {
 			guichetHandler.SearchCandidats(w, r)
 		}
 	})))
-	mux.Handle("/api/candidats/import", requireAuth(http.HandlerFunc(guichetHandler.ImporterCandidatsBatch)))
+	mux.Handle("/api/candidats/import", requireAuth(requireStaff(http.HandlerFunc(guichetHandler.ImporterCandidatsBatch))))
 	mux.Handle("/api/candidats/dossier", requireAuth(http.HandlerFunc(guichetHandler.GetCandidatDossier)))
 	mux.Handle("/api/candidats/", requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if strings.HasSuffix(r.URL.Path, "/photo") {
-			guichetHandler.UpdateCandidatPhoto(w, r)
+			requireStaff(http.HandlerFunc(guichetHandler.UpdateCandidatPhoto)).ServeHTTP(w, r)
 			return
 		}
 		guichetHandler.GetCandidatDossier(w, r)
 	})))
-	mux.Handle("/api/paiements", requireAuth(http.HandlerFunc(guichetHandler.EnregistrerPaiement)))
+	mux.Handle("/api/paiements", requireAuth(requireStaff(http.HandlerFunc(guichetHandler.EnregistrerPaiement))))
 	mux.Handle("/api/paiements/recu", requireAuth(http.HandlerFunc(guichetHandler.ReimprimerRecu)))
-	mux.Handle("/api/caisse/session-detail", requireAuth(http.HandlerFunc(guichetHandler.GetSessionCaisse)))
+	mux.Handle("/api/caisse/session-detail", requireAuth(requireStaff(http.HandlerFunc(guichetHandler.GetSessionCaisse))))
 	mux.Handle("/api/caisse/cloturer", requireAuth(requireManager(http.HandlerFunc(guichetHandler.CloturerSessionCaisse))))
-	mux.Handle("/api/pedagogie/seance-code", requireAuth(http.HandlerFunc(guichetHandler.EnregistrerSeanceCode)))
-	mux.Handle("/api/pedagogie/seances-code", requireAuth(http.HandlerFunc(guichetHandler.HandleSeancesCode)))
-	mux.Handle("/api/pedagogie/tutoriels", requireAuth(http.HandlerFunc(guichetHandler.HandleTutorielsVideos)))
+	mux.Handle("/api/pedagogie/seance-code", requireAuth(requireStaff(http.HandlerFunc(guichetHandler.EnregistrerSeanceCode))))
+	mux.Handle("/api/pedagogie/seances-code", requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodGet {
+			guichetHandler.HandleSeancesCode(w, r)
+			return
+		}
+		requireStaff(http.HandlerFunc(guichetHandler.HandleSeancesCode)).ServeHTTP(w, r)
+	})))
+	mux.Handle("/api/pedagogie/tutoriels", requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodGet {
+			guichetHandler.HandleTutorielsVideos(w, r)
+			return
+		}
+		requireStaff(http.HandlerFunc(guichetHandler.HandleTutorielsVideos)).ServeHTTP(w, r)
+	})))
 	mux.Handle("/api/pedagogie/tutoriels/vue", requireAuth(http.HandlerFunc(guichetHandler.IncrementerVueTutoriel)))
-	mux.Handle("/api/pedagogie/supports-cours", requireAuth(http.HandlerFunc(guichetHandler.HandleSupportsCours)))
+	mux.Handle("/api/pedagogie/supports-cours", requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodGet {
+			guichetHandler.HandleSupportsCours(w, r)
+			return
+		}
+		requireStaff(http.HandlerFunc(guichetHandler.HandleSupportsCours)).ServeHTTP(w, r)
+	})))
 	mux.Handle("/api/pedagogie/supports-cours/telecharger", requireAuth(http.HandlerFunc(guichetHandler.IncrementerTelechargementSupport)))
-	mux.Handle("/api/pedagogie/planning-conduite", requireAuth(http.HandlerFunc(guichetHandler.GetPlanningConduite)))
-	mux.Handle("/api/pedagogie/seance-conduite/valider", requireAuth(http.HandlerFunc(guichetHandler.ValiderSeanceConduite)))
+	mux.Handle("/api/pedagogie/planning-conduite", requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodDelete {
+			requireStaff(http.HandlerFunc(guichetHandler.GetPlanningConduite)).ServeHTTP(w, r)
+			return
+		}
+		guichetHandler.GetPlanningConduite(w, r)
+	})))
+	mux.Handle("/api/pedagogie/seance-conduite/valider", requireAuth(requireStaff(http.HandlerFunc(guichetHandler.ValiderSeanceConduite))))
 	mux.Handle("/api/pedagogie/reserver-conduite", requireAuth(http.HandlerFunc(guichetHandler.ReserverSeanceConduite)))
 	mux.Handle("/api/pedagogie/quiz-resultat", requireAuth(http.HandlerFunc(guichetHandler.EnregistrerQuizResultat)))
 	mux.Handle("/api/pedagogie/quiz-forms", requireAuth(http.HandlerFunc(guichetHandler.HandleQuizFormulaires)))
@@ -316,12 +358,23 @@ func main() {
 	mux.Handle("/api/examens/resultats", requireAuth(requireManager(http.HandlerFunc(guichetHandler.EnregistrerResultatsExamen))))
 
 	// Gestion de la Flotte Automobile & Alertes Techniques
-	requireStaff := middleware.RequireRole(models.RoleDirecteur, models.RoleSecretaire, models.RoleCaissier, models.RoleMoniteur)
-	mux.Handle("/api/flotte/vehicules", requireAuth(http.HandlerFunc(flotteHandler.HandleVehicules)))
+	mux.Handle("/api/flotte/vehicules", requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodGet {
+			flotteHandler.HandleVehicules(w, r)
+			return
+		}
+		requireStaff(http.HandlerFunc(flotteHandler.HandleVehicules)).ServeHTTP(w, r)
+	})))
 	mux.Handle("/api/flotte/vehicules/statut", requireAuth(requireStaff(http.HandlerFunc(flotteHandler.UpdateStatut))))
 
 	// Banque d'Épreuves Pédagogiques & Annales PDF (Multi-Tenant & Filtrage Catégorie)
-	mux.Handle("/api/epreuves", requireAuth(http.HandlerFunc(epreuveHandler.HandleEpreuves)))
+	mux.Handle("/api/epreuves", requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodGet {
+			epreuveHandler.HandleEpreuves(w, r)
+			return
+		}
+		requireStaff(http.HandlerFunc(epreuveHandler.HandleEpreuves)).ServeHTTP(w, r)
+	})))
 	mux.Handle("/api/epreuves/telecharger", requireAuth(http.HandlerFunc(epreuveHandler.HandleTelechargement)))
 
 	// Moteur de Synchronisation Offline-First (Ingestion par lots vers Neon PostgreSQL)
@@ -363,8 +416,8 @@ func main() {
 
 	// Centre d'Archivage Cloudflare R2 (Bucket : maryam-logistic-bucket)
 	mux.Handle("/api/archivage/cloud/statut", requireAuth(http.HandlerFunc(archivageHandler.GetCloudStatut)))
-	mux.Handle("/api/archivage/cloud/upload", requireAuth(http.HandlerFunc(archivageHandler.UploadDocumentToCloud)))
-	mux.Handle("/api/archivage/cloud/dossier", requireAuth(http.HandlerFunc(archivageHandler.ArchiveDossierToCloud)))
+	mux.Handle("/api/archivage/cloud/upload", requireAuth(requireStaff(http.HandlerFunc(archivageHandler.UploadDocumentToCloud))))
+	mux.Handle("/api/archivage/cloud/dossier", requireAuth(requireStaff(http.HandlerFunc(archivageHandler.ArchiveDossierToCloud))))
 
 	// 7. Enveloppe globale des middlewares : Logger + CORS + Sécurité/Taille + Rate Limiting anti-DoS
 	finalHandler := middleware.Logger(

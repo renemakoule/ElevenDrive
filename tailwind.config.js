@@ -46,14 +46,14 @@ export default {
           dark: 'var(--brand-emerald-dark)',
           light: 'var(--brand-emerald-light)',
           border: 'var(--brand-emerald-border)',
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          500: '#10b981',
-          600: '#059669',
-          700: '#047857',
-          800: '#065f46',
-          900: '#064e3b'
+          50: '#eff6ff',
+          100: '#dbeafe',
+          200: '#bfdbfe',
+          500: '#1d4ed8',
+          600: '#1e40af',
+          700: '#1e3a8a',
+          800: '#172554',
+          900: '#0f172a'
         },
         slate: {
           850: '#172033',

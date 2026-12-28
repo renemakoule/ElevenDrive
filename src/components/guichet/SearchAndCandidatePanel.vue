@@ -220,10 +220,10 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
                 >
                   {{
                     detail.dossier.mode_formation_theorique === "EN_LIGNE"
-                      ? "💻 En Ligne"
+                      ? "En Ligne"
                       : detail.dossier.mode_formation_theorique === "HYBRIDE"
-                        ? "🔄 Hybride"
-                        : "🏫 En Salle"
+                        ? "Hybride"
+                        : "En Salle"
                   }}
                 </span>
               </p>

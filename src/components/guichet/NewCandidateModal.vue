@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from "vue";
 import { useGuichetStore } from "../../stores/guichetStore";
+import { useAuthStore } from "../../stores/authStore";
 import WebcamCaptureModal from "../webcam/WebcamCaptureModal.vue";
 import CandidateFormuleStep from "./enrollment/CandidateFormuleStep.vue";
 import CandidateIdentityStep from "./enrollment/CandidateIdentityStep.vue";
@@ -8,6 +9,11 @@ import CandidateContactAcompteStep from "./enrollment/CandidateContactAcompteSte
 import { FileSpreadsheet, X } from "lucide-vue-next";
 
 const store = useGuichetStore();
+const authStore = useAuthStore();
+
+const agenceId = ref(
+  authStore.currentAgence?.id || authStore.agencesList[0]?.id || "",
+);
 
 const nom = ref("");
 const prenoms = ref("");
@@ -38,6 +44,19 @@ watch(
     if (store.formules.length > 0 && !formuleId.value) {
       formuleId.value = store.formules[0].id;
       acompteInitial.value = store.formules[0].acompte_minimum;
+    }
+    if (
+      isOpen &&
+      (authStore.currentRole === "manager" ||
+        authStore.currentRole === "secretaire")
+    ) {
+      if (authStore.agencesList.length === 0) {
+        await authStore.loadProfileByRole();
+      }
+      if (!agenceId.value) {
+        agenceId.value =
+          authStore.currentAgence?.id || authStore.agencesList[0]?.id || "";
+      }
     }
   },
 );
@@ -158,6 +177,12 @@ const submitEnrollment = () => {
     photo_url: photoUrl.value || undefined,
     visite_medicale_statut: visiteMedicale.value,
     mode_formation_theorique: modeFormationTheorique.value,
+    agence_id:
+      (authStore.currentRole === "manager" ||
+        authStore.currentRole === "secretaire") &&
+      agenceId.value
+        ? agenceId.value
+        : undefined,
   });
 };
 </script>
@@ -220,6 +245,40 @@ const submitEnrollment = () => {
         class="flex min-h-0 flex-1 flex-col"
       >
         <div class="flex-1 divide-y divide-border overflow-y-auto">
+          <div
+            v-if="
+              (authStore.currentRole === 'manager' ||
+                authStore.currentRole === 'secretaire') &&
+              authStore.agencesList.length > 0
+            "
+            class="px-4 py-3 bg-muted/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+          >
+            <div>
+              <label
+                for="new-cand-agence"
+                class="block text-xs font-semibold text-foreground"
+              >
+                Agence d'affectation du candidat
+              </label>
+              <p class="text-[11px] text-muted-foreground">
+                Choisissez l'agence à laquelle ce dossier et son premier acompte seront rattachés.
+              </p>
+            </div>
+            <select
+              id="new-cand-agence"
+              v-model="agenceId"
+              class="h-8 sm:w-64 rounded-[4px] border border-border bg-background px-2.5 text-xs font-medium text-foreground focus:border-brand focus:outline-none"
+            >
+              <option
+                v-for="ag in authStore.agencesList"
+                :key="ag.id"
+                :value="ag.id"
+              >
+                {{ ag.nom }} ({{ ag.ville || "Agence" }})
+              </option>
+            </select>
+          </div>
+
           <CandidateFormuleStep
             :formules="store.formules"
             :formule-id="formuleId"

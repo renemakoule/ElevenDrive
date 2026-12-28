@@ -276,6 +276,17 @@ const handleHeaderDblClick = async (e: MouseEvent) => {
   await toggleMaximizeWindow();
 };
 
+const setAppearanceMode = (mode: "light" | "dark") => {
+  currentTheme.value = mode;
+  try {
+    localStorage.setItem("autoschool_theme", mode);
+  } catch {
+    // ignore
+  }
+  authStore.applyTheme(mode === "dark");
+  authStore.isDark = mode === "dark";
+};
+
 /**
  * Contrôles de la fenêtre Tauri (Minimize, Maximize, Close)
  */
@@ -375,7 +386,7 @@ const closeWindow = async () => {
           <div
             v-if="activeMenu === 'affichage'"
             @click.stop
-            class="absolute left-0 top-full mt-0.5 w-48 rounded-[3px] border border-border bg-background p-1 text-xs z-50 animate-in fade-in zoom-in-95 duration-100 shadow-xl"
+            class="absolute left-0 top-full mt-0.5 w-48 rounded-[3px] border border-border bg-background p-1 text-xs z-50 shadow-sm"
           >
             <!-- Sous-menu Thème -->
             <div
@@ -473,7 +484,7 @@ const closeWindow = async () => {
               <!-- Sous-menu Personnaliser (Thème de couleur & Background) -->
               <div
                 v-if="activeSubmenu === 'personnaliser'"
-                class="absolute left-full top-0 ml-1 w-48 rounded-[3px] border border-border bg-background p-1 text-xs z-50 animate-in fade-in slide-in-from-left-1 duration-100 shadow-xl"
+                class="absolute left-full top-0 ml-1 w-48 rounded-[3px] border border-border bg-background p-1 text-xs z-50 shadow-sm"
               >
                 <!-- Option 1 : Thème de couleur -->
                 <div
@@ -503,8 +514,30 @@ const closeWindow = async () => {
                   <!-- Liste des thèmes de couleurs personnalisés -->
                   <div
                     v-if="activePersonnaliserSub === 'color-theme'"
-                    class="absolute left-full top-0 ml-1 w-56 max-h-80 overflow-y-auto rounded-[3px] border border-border bg-background p-1 text-xs z-50 animate-in fade-in slide-in-from-left-1 duration-100 shadow-xl"
+                    class="absolute left-full top-0 ml-1 w-60 max-h-80 overflow-y-auto rounded-[3px] border border-border bg-background p-1 text-xs z-50 shadow-sm"
                   >
+                    <!-- Sélecteur rapide Clair / Sombre pour le thème -->
+                    <div class="flex items-center gap-1 p-1 mb-1 rounded-[3px] bg-muted/60 border border-border/60">
+                      <button
+                        type="button"
+                        @click.stop="setAppearanceMode('light')"
+                        class="flex-1 flex items-center justify-center gap-1.5 py-1 rounded-[2px] text-[11px] font-medium transition"
+                        :class="!authStore.isDark ? 'bg-background text-foreground shadow-xs font-semibold' : 'text-muted-foreground hover:text-foreground'"
+                      >
+                        <Sun class="h-3 w-3 text-amber-500" />
+                        <span>{{ languageStore.t("Clair") }}</span>
+                      </button>
+                      <button
+                        type="button"
+                        @click.stop="setAppearanceMode('dark')"
+                        class="flex-1 flex items-center justify-center gap-1.5 py-1 rounded-[2px] text-[11px] font-medium transition"
+                        :class="authStore.isDark ? 'bg-background text-foreground shadow-xs font-semibold' : 'text-muted-foreground hover:text-foreground'"
+                      >
+                        <Moon class="h-3 w-3 text-indigo-400" />
+                        <span>{{ languageStore.t("Sombre") }}</span>
+                      </button>
+                    </div>
+
                     <button
                       v-for="theme in CUSTOM_COLOR_THEMES"
                       :key="theme.id"
@@ -561,7 +594,7 @@ const closeWindow = async () => {
                   <!-- Liste des backgrounds -->
                   <div
                     v-if="activePersonnaliserSub === 'background'"
-                    class="absolute left-full top-0 ml-1 w-48 rounded-[3px] border border-border bg-background p-1 text-xs z-50 animate-in fade-in slide-in-from-left-1 duration-100 shadow-xl"
+                    class="absolute left-full top-0 ml-1 w-48 rounded-[3px] border border-border bg-background p-1 text-xs z-50 shadow-sm"
                   >
                     <button
                       v-for="bg in CUSTOM_BACKGROUND_STYLES"
@@ -629,7 +662,7 @@ const closeWindow = async () => {
           <div
             v-if="activeMenu === 'aide'"
             @click.stop
-            class="absolute left-0 top-full mt-0.5 w-56 rounded-[3px] border border-border bg-background p-1 text-xs z-50 animate-in fade-in zoom-in-95 duration-100 shadow-xl"
+            class="absolute left-0 top-full mt-0.5 w-56 rounded-[3px] border border-border bg-background p-1 text-xs z-50 shadow-sm"
           >
             <button
               type="button"
@@ -729,7 +762,7 @@ const closeWindow = async () => {
           <div
             v-if="activeMenu === 'langue'"
             @click.stop
-            class="absolute left-0 top-full mt-0.5 w-48 rounded-[3px] border border-border bg-background p-1 text-xs z-50 animate-in fade-in zoom-in-95 duration-100 shadow-xl"
+            class="absolute left-0 top-full mt-0.5 w-48 rounded-[3px] border border-border bg-background p-1 text-xs z-50 shadow-sm"
           >
             <button
               v-for="lang in languageStore.availableLanguages"
@@ -966,7 +999,7 @@ const closeWindow = async () => {
 
       <div class="flex flex-col items-center gap-2">
         <div
-          class="flex h-14 w-14 items-center justify-center rounded-2xl bg-card border border-border shadow-md p-2"
+          class="flex h-14 w-14 items-center justify-center rounded-2xl bg-card border border-border p-2"
         >
           <img
             :src="appLogo"
@@ -976,7 +1009,7 @@ const closeWindow = async () => {
         </div>
         <h3 class="font-bold text-base">AutoSchool Desktop</h3>
         <span class="text-xs text-muted-foreground font-mono"
-          >Version 0.1.0 · ElevenDriver</span
+          >Version 1.1.7 · ElevenDriver</span
         >
       </div>
 

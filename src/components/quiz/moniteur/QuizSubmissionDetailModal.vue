@@ -37,7 +37,7 @@ const formatDuration = (sec: number) => {
     @click.self="emit('close')"
   >
     <div
-      class="max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-card shadow-2xl flex flex-col"
+      class="max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-card shadow-sm flex flex-col"
     >
       <div
         class="flex items-center justify-between border-b border-border bg-muted/40 px-5 py-4"

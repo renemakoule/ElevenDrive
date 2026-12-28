@@ -82,7 +82,7 @@ const handleScroll = (id: string) => {
             class="mt-5 inline-flex items-center gap-2 rounded-[4px] border border-border bg-background px-2.5 py-1 text-[11px] text-muted-foreground"
           >
             <span
-              class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"
+              class="h-1.5 w-1.5 rounded-full bg-emerald-500"
             />
             <span>{{ t("Tous les systèmes sont opérationnels") }}</span>
           </div>

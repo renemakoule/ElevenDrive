@@ -41,7 +41,7 @@ const availableCategories = ['B', 'A', 'A1', 'C', 'D', 'E'];
         @click="selectedCategory = cat"
         class="px-2.5 py-1 rounded-[4px] border font-semibold transition cursor-pointer"
         :class="selectedCategory === cat
-          ? 'bg-brand text-brand-dark border-brand font-bold'
+          ? 'bg-brand text-white border-brand font-bold'
           : 'bg-card text-muted-foreground border-border hover:text-foreground'"
       >
         Permis {{ cat }}

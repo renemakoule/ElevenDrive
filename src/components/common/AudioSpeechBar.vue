@@ -12,7 +12,7 @@ import {
   VolumeX,
   X,
   Gauge,
-  Sparkles,
+  Loader2,
   ChevronUp,
   ChevronDown,
 } from 'lucide-vue-next';
@@ -114,9 +114,9 @@ const cycleSpeed = () => {
     <!-- Indicateur d'extraction en cours -->
     <div
       v-if="isExtracting"
-      class="flex items-center justify-center space-x-2 py-1 text-xs text-brand font-medium animate-pulse"
+      class="flex items-center justify-center space-x-2 py-1 text-xs text-brand font-medium"
     >
-      <Sparkles class="w-4 h-4 animate-spin text-brand" />
+      <Loader2 class="w-4 h-4 animate-spin text-brand" />
       <span>Préparation de la lecture audio du document...</span>
     </div>
 
@@ -155,7 +155,7 @@ const cycleSpeed = () => {
             <!-- Popover volume -->
             <div
               v-if="showVolume"
-              class="absolute bottom-full left-0 mb-2 z-50 flex items-center gap-2 px-3 py-2 rounded-lg bg-card border border-border shadow-lg"
+              class="absolute bottom-full left-0 mb-2 z-50 flex items-center gap-2 px-3 py-2 rounded-lg bg-card border border-border shadow-sm"
             >
               <button
                 type="button"

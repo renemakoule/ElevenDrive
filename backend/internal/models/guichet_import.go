@@ -5,6 +5,7 @@ type ImporterCandidatsBatchInput struct {
 	Candidats          []CreerCandidatInput `json:"candidats"`
 	IgnorerDoublons    bool                 `json:"ignorer_doublons"`
 	ImpacterCaisseJour bool                 `json:"impacter_caisse_jour"`
+	AgenceID           string               `json:"agence_id,omitempty"`
 }
 
 // ImportErreurLigne décrit une ligne ignorée ou en erreur lors de l'import batch.

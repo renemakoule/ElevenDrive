@@ -183,7 +183,7 @@ const handleSubmit = async () => {
     aria-modal="true"
   >
     <div
-      class="bg-card border border-border w-full max-w-xl max-h-[92vh] rounded-[5px] shadow-2xl flex flex-col overflow-hidden text-foreground"
+      class="bg-card border border-border w-full max-w-xl max-h-[92vh] rounded-[5px] shadow-sm flex flex-col overflow-hidden text-foreground"
     >
       <!-- En-tête -->
       <header
@@ -243,7 +243,7 @@ const handleSubmit = async () => {
               "
             >
               <Video class="w-4 h-4 text-brand" />
-              <span>💻 Cours en ligne (Visioconférence)</span>
+              <span>Cours en ligne (Visioconférence)</span>
             </button>
 
             <button
@@ -256,7 +256,7 @@ const handleSubmit = async () => {
                   : 'border-border bg-card text-muted-foreground hover:bg-muted'
               "
             >
-              <span>🏫 En Salle (Présentiel à l'agence)</span>
+              <span>En Salle (Présentiel à l'agence)</span>
             </button>
           </div>
         </div>
@@ -324,7 +324,7 @@ const handleSubmit = async () => {
             </label>
             <span
               v-if="isLoadingMoniteurs"
-              class="text-[10px] text-muted-foreground animate-pulse"
+              class="text-[10px] text-muted-foreground"
             >
               Chargement des moniteurs...
             </span>

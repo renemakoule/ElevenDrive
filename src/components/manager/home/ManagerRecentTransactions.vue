@@ -54,34 +54,34 @@ const transactions = computed(() => {
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-[3px] border border-border bg-card">
+  <div class="overflow-hidden rounded-xl sm:rounded-[3px] border border-border/70 sm:border-border bg-card">
     <div
-      class="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3"
+      class="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 sm:border-border px-4 py-3"
     >
       <div class="flex items-center gap-2">
-        <span class="text-xs font-semibold text-foreground">{{
+        <span class="text-[13px] sm:text-xs font-semibold text-foreground">{{
           t("Derniers encaissements enregistrés")
         }}</span>
         <span
-          class="rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-semibold text-brand"
+          class="rounded-full bg-brand/10 px-2 py-0.5 text-[9.5px] sm:text-[10px] font-semibold text-brand"
           >{{ t("Base de données") }}</span
         >
       </div>
       <button
         type="button"
         @click="authStore.setActiveSection('finance')"
-        class="flex items-center gap-0.5 text-xs font-medium text-brand-dark hover:underline"
+        class="flex items-center gap-0.5 text-[11px] sm:text-xs font-medium text-brand-dark hover:underline"
       >
         {{ t("Audit complet") }}
         <ChevronRight class="h-3.5 w-3.5" />
       </button>
     </div>
 
-    <!-- Vue Cartes Mobile (< md) -->
-    <div class="md:hidden divide-y divide-border">
+    <!-- Vue Cartes Mobile (< md) style WhatsApp -->
+    <div class="md:hidden divide-y divide-border/50">
       <div
         v-if="transactions.length === 0"
-        class="px-4 py-6 text-center text-xs text-muted-foreground"
+        class="px-4 py-8 text-center text-[11.5px] text-muted-foreground"
       >
         {{
           t(
@@ -92,35 +92,36 @@ const transactions = computed(() => {
       <div
         v-for="tx in transactions"
         :key="tx.id"
-        class="px-3.5 py-3 flex items-center justify-between gap-3 text-xs"
+        class="px-3.5 py-3 flex items-center justify-between gap-3 active:bg-muted/40 transition"
       >
-        <div class="min-w-0 space-y-0.5">
-          <div class="font-medium text-foreground truncate">
-            {{ tx.candidat }}
-          </div>
+        <div class="flex items-center gap-3 min-w-0">
           <div
-            class="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-[11px] font-semibold text-brand"
           >
-            <span class="font-mono">{{ tx.recu }}</span>
-            <span>·</span>
-            <span
-              class="inline-flex items-center gap-1 text-foreground font-medium"
-            >
+            {{ (tx.candidat || "?").slice(0, 2).toUpperCase() }}
+          </div>
+          <div class="min-w-0 space-y-0.5">
+            <div class="text-[13px] font-medium text-foreground truncate">
+              {{ tx.candidat }}
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-muted-foreground truncate">
               <span
-                class="h-1.5 w-1.5 rounded-full"
+                class="h-1.5 w-1.5 rounded-full shrink-0"
                 :class="pointMode[tx.mode] || 'bg-slate-400'"
               />
-              {{ libelleMode[tx.mode] || tx.mode }}
-            </span>
-          </div>
-          <div class="text-[10px] text-muted-foreground">
-            {{ tx.formule }} · {{ tx.date }}
+              <span>{{ libelleMode[tx.mode] || tx.mode }}</span>
+              <span>·</span>
+              <span class="truncate">{{ tx.formule }}</span>
+            </div>
           </div>
         </div>
-        <div
-          class="shrink-0 text-right font-mono font-bold text-foreground tabular-nums"
-        >
-          +{{ fmt(tx.montant) }} F
+        <div class="shrink-0 text-right space-y-0.5">
+          <div class="text-[12.5px] font-semibold text-brand tabular-nums">
+            +{{ fmt(tx.montant) }} F
+          </div>
+          <div class="text-[10px] text-muted-foreground tabular-nums">
+            {{ tx.date }}
+          </div>
         </div>
       </div>
     </div>

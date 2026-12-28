@@ -2,7 +2,6 @@
 import { ref, computed, onMounted } from "vue";
 import {
   Check,
-  Sparkles,
   ArrowRight,
   MessageSquare,
   Mail,
@@ -355,7 +354,7 @@ onMounted(() => {
       class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 select-none backdrop-blur-xs"
     >
       <div
-        class="w-full max-w-lg overflow-hidden rounded-xl border border-border bg-card shadow-2xl animate-in fade-in zoom-in-95 duration-150"
+        class="w-full max-w-lg overflow-hidden rounded-xl border border-border bg-card shadow-sm"
       >
         <!-- En-tête -->
         <div
@@ -363,9 +362,9 @@ onMounted(() => {
         >
           <div class="flex items-center gap-2.5">
             <div
-              class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-600"
+              class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10 text-brand"
             >
-              <Sparkles class="h-4 w-4" />
+              <MessageSquare class="h-4 w-4" />
             </div>
             <div>
               <h3 class="text-sm font-semibold text-foreground">

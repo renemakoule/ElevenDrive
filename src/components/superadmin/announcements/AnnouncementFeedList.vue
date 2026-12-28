@@ -63,11 +63,6 @@ const formatDate = (iso: string) => {
       >
         <img
           :src="ann.imageUrl"
-          aria-hidden="true"
-          class="absolute inset-0 w-full h-full object-cover blur-xl opacity-30 scale-110 pointer-events-none"
-        />
-        <img
-          :src="ann.imageUrl"
           :alt="ann.titre"
           class="relative z-10 max-h-full max-w-full object-contain p-2"
         />

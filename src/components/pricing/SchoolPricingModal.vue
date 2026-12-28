@@ -149,11 +149,11 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
 <template>
   <div
     v-if="isOpen"
-    class="fixed inset-0 z-[110] flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-5 select-none animate-in fade-in duration-200"
+    class="fixed inset-0 z-[110] flex items-end sm:items-center justify-center bg-black/75 sm:bg-black/80 backdrop-blur-xs p-0 sm:p-5 select-none"
     @click.self="emit('close')"
   >
     <div
-      class="bg-card border border-border rounded-[3px] max-w-4xl w-full overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200 text-foreground"
+      class="bg-card border-t sm:border border-border rounded-t-2xl sm:rounded-[3px] max-w-4xl w-full overflow-hidden flex flex-col max-h-[90vh] sm:max-h-[92vh] animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200 text-foreground pb-safe sm:pb-0"
     >
       <!-- En-tête -->
       <div
@@ -294,9 +294,9 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
             class="relative rounded-[6px] border p-5 flex flex-col justify-between transition-all duration-200"
             :class="[
               plan.isActive
-                ? 'border-border/80 bg-muted/20 opacity-85 shadow-none'
+                ? 'border-border/80 bg-muted/20 opacity-85'
                 : plan.popular
-                  ? 'border-brand bg-gradient-to-b from-brand/5 via-card to-card ring-1 ring-brand/50 shadow-2xl'
+                  ? 'border-brand bg-card ring-1 ring-brand/40'
                   : 'border-border bg-card hover:border-border/80',
             ]"
           >
@@ -313,7 +313,7 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
             <!-- 2. CAS OÙ LE PLAN EST EXPIRÉ : Alerte de renouvellement -->
             <div
               v-else-if="plan.isCurrentPlan && isLicenceExpired"
-              class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-extrabold uppercase tracking-wider shadow-sm flex items-center gap-1 animate-pulse"
+              class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-extrabold uppercase tracking-wider flex items-center gap-1"
             >
               <AlertTriangle class="w-2.5 h-2.5" />
               <span>Expiré · À renouveler</span>
@@ -425,7 +425,7 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
                 v-else-if="plan.isCurrentPlan && isLicenceExpired"
                 type="button"
                 @click="handleSelectPlan(plan.id, false)"
-                class="w-full py-2.5 rounded-[4px] font-extrabold text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 bg-brand hover:bg-brand-dark text-white ring-2 ring-brand/30"
+                class="w-full py-2.5 rounded-[4px] font-extrabold text-xs transition cursor-pointer flex items-center justify-center gap-1.5 bg-brand hover:bg-brand-dark text-white"
               >
                 <span>Renouveler ce Bon Plan</span>
                 <ArrowRight class="w-3.5 h-3.5" />

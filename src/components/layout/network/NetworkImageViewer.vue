@@ -179,7 +179,7 @@ onUnmounted(() => {
   <Teleport to="body">
     <div
       v-if="image"
-      class="fixed inset-0 z-[9999] bg-[#07080c]/98 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 select-none animate-in fade-in duration-200"
+      class="fixed inset-0 z-[9999] bg-[#07080c]/95 backdrop-blur-xs flex flex-col justify-between p-4 sm:p-6 select-none"
       @click.self="handleClose"
     >
       <!-- 1. Barre supérieure épurée -->
@@ -216,7 +216,7 @@ onUnmounted(() => {
             :href="image.actionUrl"
             target="_blank"
             rel="noopener"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold backdrop-blur-md transition cursor-pointer"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition cursor-pointer"
           >
             <span>Ouvrir l'annonce</span>
             <ExternalLink class="w-3.5 h-3.5" />
@@ -226,7 +226,7 @@ onUnmounted(() => {
           <button
             type="button"
             @click="handleClose"
-            class="p-2 rounded-full bg-white/10 hover:bg-white/25 text-white/90 hover:text-white transition backdrop-blur-md cursor-pointer"
+            class="p-2 rounded-full bg-white/10 hover:bg-white/25 text-white/90 hover:text-white transition cursor-pointer"
             title="Fermer la visionneuse (Échap)"
           >
             <X class="w-5 h-5" />
@@ -244,18 +244,11 @@ onUnmounted(() => {
           v-if="totalImages > 1"
           type="button"
           @click.stop="emit('prev')"
-          class="absolute left-2 sm:left-6 z-40 p-2.5 rounded-full bg-black/40 hover:bg-black/75 text-white/80 hover:text-white backdrop-blur-md transition cursor-pointer border border-white/10 shadow-lg"
+          class="absolute left-2 sm:left-6 z-40 p-2.5 rounded-full bg-black/40 hover:bg-black/75 text-white/80 hover:text-white transition cursor-pointer border border-white/10"
           title="Image précédente (Flèche gauche)"
         >
           <ChevronLeft class="w-6 h-6" />
         </button>
-
-        <!-- Fond d'ambiance flouté (Glow naturel) -->
-        <img
-          :src="image.url"
-          aria-hidden="true"
-          class="absolute max-w-[85vw] max-h-[75vh] object-contain blur-3xl opacity-25 scale-125 pointer-events-none transition-all duration-300"
-        />
 
         <!-- Image principale avec Zoom et Rotation fluides -->
         <div
@@ -267,7 +260,7 @@ onUnmounted(() => {
           <img
             :src="image.url"
             :alt="image.title"
-            class="max-w-[90vw] max-h-[72vh] object-contain rounded-[4px] shadow-2xl drop-shadow-[0_20px_35px_rgba(0,0,0,0.85)] cursor-zoom-in"
+            class="max-w-[90vw] max-h-[72vh] object-contain rounded-[4px] border border-white/10 cursor-zoom-in"
             @dblclick="resetZoom"
             title="Double-cliquer pour réinitialiser le zoom"
           />
@@ -278,7 +271,7 @@ onUnmounted(() => {
           v-if="totalImages > 1"
           type="button"
           @click.stop="emit('next')"
-          class="absolute right-2 sm:right-6 z-40 p-2.5 rounded-full bg-black/40 hover:bg-black/75 text-white/80 hover:text-white backdrop-blur-md transition cursor-pointer border border-white/10 shadow-lg"
+          class="absolute right-2 sm:right-6 z-40 p-2.5 rounded-full bg-black/40 hover:bg-black/75 text-white/80 hover:text-white transition cursor-pointer border border-white/10"
           title="Image suivante (Flèche droite)"
         >
           <ChevronRight class="w-6 h-6" />
@@ -288,7 +281,7 @@ onUnmounted(() => {
       <!-- 3. Barre flottante de commandes minimaliste (Bottom Pill Bar) -->
       <div class="w-full flex flex-col items-center gap-2 shrink-0 z-50">
         <div
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-xl border border-white/15 shadow-2xl text-white text-xs"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 border border-white/15 text-white text-xs"
         >
           <!-- Bouton Image Précédente si plusieurs -->
           <button

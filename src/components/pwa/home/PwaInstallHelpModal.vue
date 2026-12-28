@@ -18,7 +18,7 @@ const emit = defineEmits<{
     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in"
     @click.self="emit('close')"
   >
-    <div class="w-full max-w-md rounded-[4px] border border-border bg-card p-6 space-y-4 animate-in zoom-in-95 shadow-2xl">
+    <div class="w-full max-w-md rounded-[4px] border border-border bg-card p-6 space-y-4 shadow-sm">
       <div class="flex items-center justify-between pb-3 border-b border-border">
         <div class="flex items-center gap-2">
           <Download class="w-5 h-5 text-brand" />

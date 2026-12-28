@@ -1,5 +1,6 @@
 import { ref } from "vue";
 import { useGuichetStore } from "../stores/guichetStore";
+import { nativeNotificationEngine } from "./nativeNotificationService";
 
 export const updateAvailable = ref(false);
 export const updateVersion = ref("");
@@ -25,11 +26,23 @@ export async function checkForAppUpdate(silent = true): Promise<void> {
     const { check } = await import("@tauri-apps/plugin-updater");
     const update = await check();
     if (update) {
+      const isNewAlert = updateVersion.value !== update.version;
       pendingUpdateHandle = update;
       updateVersion.value = update.version;
       updateNotes.value = update.body || "";
       updateAvailable.value = true;
       isUpdateDismissed.value = false;
+
+      if (isNewAlert) {
+        void nativeNotificationEngine.showNotification(
+          `Mise à jour ElevenDrive v${update.version} disponible`,
+          {
+            body: "Une nouvelle version du logiciel desktop est prête. Ouvrez ElevenDrive pour l'installer.",
+            type: "info",
+            tag: `update-${update.version}`,
+          },
+        );
+      }
     } else if (!silent) {
       useGuichetStore().showToast(
         "Votre application desktop est déjà à jour.",

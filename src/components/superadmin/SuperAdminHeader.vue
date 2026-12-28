@@ -86,7 +86,7 @@ const getPlaceholder = (tab: SuperAdminTab) => {
       <div
         class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-medium"
       >
-        <span class="w-1.5 h-1.5 rounded-full bg-brand animate-pulse"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
         <span>production</span>
       </div>
     </div>
@@ -161,7 +161,7 @@ const getPlaceholder = (tab: SuperAdminTab) => {
         <Bell class="w-3.5 h-3.5" />
         <span
           v-if="notifStore.unreadCount > 0"
-          class="absolute -top-1 -right-1 min-w-[15px] h-3.5 px-0.5 rounded-full bg-rose-600 text-white font-bold text-[8px] flex items-center justify-center animate-pulse"
+          class="absolute -top-1 -right-1 min-w-[15px] h-3.5 px-0.5 rounded-full bg-rose-600 text-white font-bold text-[8px] flex items-center justify-center"
         >
           {{ notifStore.unreadCount > 9 ? '9+' : notifStore.unreadCount }}
         </span>

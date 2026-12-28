@@ -43,7 +43,7 @@ const submit = () => {
     class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 select-none backdrop-blur-xs"
   >
     <div
-      class="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl animate-in fade-in zoom-in-95 duration-150"
+      class="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-sm"
     >
       <div
         class="flex items-center justify-between border-b border-border bg-amber-500/10 px-4 py-3"

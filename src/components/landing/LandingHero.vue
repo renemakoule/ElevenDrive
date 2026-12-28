@@ -195,16 +195,6 @@ onBeforeUnmount(() => {
           aria-hidden="true"
         />
 
-        <!-- Halos de marque statiques (un flou fixe n'est calculé qu'une fois) -->
-        <div
-          class="pointer-events-none absolute -left-16 -top-16 h-80 w-80 rounded-full bg-brand/15 blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          class="pointer-events-none absolute -bottom-20 -right-16 h-80 w-80 rounded-full bg-brand/10 blur-3xl"
-          aria-hidden="true"
-        />
-
         <!-- Contenu (au-dessus de la trame) -->
         <div class="relative">
           <span

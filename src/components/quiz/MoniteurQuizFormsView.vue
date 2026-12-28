@@ -74,7 +74,7 @@ onUnmounted(() => {
                 : 'bg-amber-500/15 text-amber-700'
             "
           >
-            <Radio class="h-3 w-3 animate-pulse" />
+            <Radio class="h-3 w-3" />
             {{ isWsConnected ? "Temps réel WS" : "Sync locale" }}
           </span>
         </div>
@@ -156,7 +156,7 @@ onUnmounted(() => {
         <span
           class="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white"
         >
-          <Radio class="h-3 w-3 animate-pulse" />
+          <Radio class="h-3 w-3" />
           Nouvelle copie reçue en direct
         </span>
         <span class="font-bold text-foreground">

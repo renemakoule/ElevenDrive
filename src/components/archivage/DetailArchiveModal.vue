@@ -157,7 +157,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
         <button
           type="button"
           @click="emit('close')"
-          class="px-4 py-1.5 rounded-[4px] bg-brand text-brand-dark font-bold text-xs"
+          class="px-4 py-1.5 rounded-[4px] bg-brand text-white hover:bg-brand-dark font-bold text-xs transition"
         >
           Fermer la consultation
         </button>

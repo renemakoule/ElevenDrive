@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"crypto/subtle"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -72,11 +73,11 @@ func (s *SuperAdminService) LoginSuperAdmin(
 	}
 
 	if user == nil {
-		// Vérification du mot de passe maître
+		// Vérification du mot de passe maître (exclusivement via variable d'environnement, en temps constant)
 		isValidMaster := false
-		if superAdminSecret != "" && motDePasse == superAdminSecret && (identifiant == superAdminEmail || identifiant == "superadmin" || identifiant == "admin") {
-			isValidMaster = true
-		} else if superAdminSecret == "" && (motDePasse == "Admin@Super2026" || motDePasse == "ElevenDrive@2026") && (identifiant == superAdminEmail || identifiant == "superadmin" || identifiant == "admin") {
+		if superAdminSecret != "" &&
+			(identifiant == superAdminEmail || identifiant == "superadmin" || identifiant == "admin") &&
+			subtle.ConstantTimeCompare([]byte(motDePasse), []byte(superAdminSecret)) == 1 {
 			isValidMaster = true
 		}
 

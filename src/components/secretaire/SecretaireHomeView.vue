@@ -204,41 +204,30 @@ const selectCandidate = async (id: string) => {
   <div v-else class="space-y-4 bg-background">
     <!-- ═════════ En-tête ═════════ -->
     <header
-      class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"
     >
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <h1 class="text-base font-semibold text-foreground">
+          <h1 class="text-[15px] sm:text-base font-semibold text-foreground tracking-tight">
             Vue d'ensemble Secrétariat
           </h1>
-          <!-- <span
-            class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
-            :class="
-              isWsConnected
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                : 'bg-amber-500/15 text-amber-700'
-            "
-          >
-            <Radio class="h-3 w-3 animate-pulse" />
-            {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
-          </span> -->
         </div>
-        <p class="text-xs text-muted-foreground">
+        <p class="text-[11px] sm:text-xs text-muted-foreground/85 mt-0.5">
           Guichet, inscriptions des candidats et tiroir-caisse de l'agence
           synchronisés en direct.
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap sm:gap-2">
         <button
           type="button"
           @click="refreshData"
           :disabled="isRefreshing"
-          class="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-[3px] border border-border bg-card text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 disabled:opacity-50"
+          class="inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 disabled:opacity-50"
           title="Rafraîchir les données du guichet"
         >
           <RefreshCw
-            class="h-3.5 w-3.5"
+            class="h-3 w-3 sm:h-3.5 sm:w-3.5"
             :class="{ 'animate-spin': isRefreshing }"
           />
         </button>
@@ -246,7 +235,7 @@ const selectCandidate = async (id: string) => {
         <button
           type="button"
           @click="goToGuichet"
-          class="inline-flex h-9 sm:h-8 items-center gap-2 rounded-[3px] border border-border bg-card px-3 text-xs font-medium text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+          class="inline-flex h-7 sm:h-8 shrink-0 items-center gap-1.5 rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-2.5 sm:px-3 text-[11px] sm:text-xs font-medium text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
         >
           Guichet rapide
           <kbd
@@ -258,18 +247,18 @@ const selectCandidate = async (id: string) => {
         <button
           type="button"
           @click="authStore.setActiveSection('conduite-planning')"
-          class="inline-flex h-9 sm:h-8 items-center gap-1.5 rounded-[3px] border border-border bg-card px-3 text-xs font-medium text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+          class="inline-flex h-7 sm:h-8 shrink-0 items-center gap-1.5 rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-2.5 sm:px-3 text-[11px] sm:text-xs font-medium text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
         >
-          <Car class="h-3.5 w-3.5 text-brand" />
+          <Car class="h-3 w-3 sm:h-3.5 sm:w-3.5 text-brand" />
           Planning Conduite
         </button>
 
         <button
           type="button"
           @click="openNewCandidate"
-          class="flex-1 sm:flex-initial inline-flex h-9 sm:h-8 items-center justify-center gap-1.5 rounded-[3px] bg-brand-dark px-3 text-xs font-medium text-white transition hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-1"
+          class="inline-flex h-7 sm:h-8 shrink-0 items-center justify-center gap-1.5 rounded-full sm:rounded-[3px] bg-brand-dark px-3 text-[11px] sm:text-xs font-medium text-white transition hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-1"
         >
-          <UserPlus class="h-3.5 w-3.5" />
+          <UserPlus class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
           Nouvelle inscription
           <kbd
             class="hidden sm:inline rounded bg-white/20 px-1 font-mono text-[10px] text-white/90"
@@ -286,18 +275,18 @@ const selectCandidate = async (id: string) => {
       <div
         v-for="s in stats"
         :key="s.key"
-        class="min-w-[74%] sm:min-w-0 snap-start shrink-0 rounded-[3px] border border-border bg-card sm:border-0 sm:rounded-none p-3.5 sm:p-4"
+        class="min-w-[64%] sm:min-w-0 snap-start shrink-0 rounded-xl sm:rounded-none border border-border/70 sm:border-0 bg-card p-3.5 sm:p-4"
       >
-        <span class="text-xs text-muted-foreground">{{ s.label }}</span>
-        <p class="mt-1 text-lg font-semibold tabular-nums text-foreground">
+        <span class="text-[11px] sm:text-xs text-muted-foreground">{{ s.label }}</span>
+        <p class="mt-1 text-[15px] sm:text-lg font-semibold tabular-nums text-foreground">
           {{ s.value }}
         </p>
         <p
-          class="mt-1.5 flex items-center gap-1.5 text-[11px] text-muted-foreground"
+          class="mt-1 flex items-center gap-1.5 text-[10.5px] sm:text-[11px] text-muted-foreground"
         >
           <span
             v-if="s.live"
-            class="h-1.5 w-1.5 rounded-full bg-brand animate-pulse"
+            class="h-1.5 w-1.5 rounded-full bg-brand"
           />
           {{ s.caption }}
         </p>
@@ -305,7 +294,7 @@ const selectCandidate = async (id: string) => {
     </section>
 
     <!-- ═════════ Dossiers récents ═════════ -->
-    <section class="rounded-[3px] border border-border bg-card">
+    <section class="rounded-xl sm:rounded-[3px] border border-border/70 sm:border-border bg-card overflow-hidden">
       <div
         class="flex flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between border-b border-border"
       >
@@ -322,13 +311,13 @@ const selectCandidate = async (id: string) => {
           <!-- Filtre rapide local / recherche -->
           <div class="relative w-full sm:w-60">
             <Search
-              class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground"
+              class="pointer-events-none absolute left-3 sm:left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground"
             />
             <input
               v-model="filtreLocal"
               type="text"
               placeholder="Filtrer nom, dossier..."
-              class="h-7 w-full rounded-[4px] border border-border bg-muted/40 pl-8 pr-2 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand/30"
+              class="h-8 sm:h-7 w-full rounded-full sm:rounded-[4px] border border-border/60 sm:border-border bg-muted/40 pl-8.5 sm:pl-8 pr-3 sm:pr-2 text-[12px] sm:text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand/30"
               @keyup.enter="handleBackendSearch"
             />
           </div>

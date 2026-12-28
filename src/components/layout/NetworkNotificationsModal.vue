@@ -193,7 +193,7 @@ watch(
     @click.self="emit('close')"
   >
     <div
-      class="bg-card border border-border rounded-[4px] max-w-4xl w-full overflow-hidden flex flex-col max-h-[90vh] shadow-2xl animate-in zoom-in-95 duration-200"
+      class="bg-card border border-border rounded-[4px] max-w-4xl w-full overflow-hidden flex flex-col max-h-[90vh] shadow-sm"
     >
       <!-- En-tête de la Modal -->
       <div

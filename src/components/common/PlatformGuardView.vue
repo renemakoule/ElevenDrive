@@ -39,7 +39,7 @@ const switchToPwa = () => {
 
 <template>
   <div class="flex-1 flex items-center justify-center p-6 bg-background">
-    <div class="bg-card border border-border rounded-xl max-w-lg w-full p-8 text-center space-y-5 shadow-xl">
+    <div class="bg-card border border-border rounded-xl max-w-lg w-full p-8 text-center space-y-5">
       <!-- Icône Statut -->
       <div class="mx-auto w-14 h-14 rounded-2xl flex items-center justify-center"
         :class="authStore.currentRole === 'secretaire' ? 'bg-amber-500/10 text-amber-600 border border-amber-500/20' : 'bg-sky-500/10 text-sky-600 border border-sky-500/20'"
@@ -68,12 +68,12 @@ const switchToPwa = () => {
 
       <!-- Aperçu QR Code pour scan smartphone immédiat -->
       <div v-if="authStore.currentRole !== 'secretaire' && qrDataUrl" class="my-2 flex flex-col items-center">
-        <div class="relative group rounded-2xl border-2 border-brand-border/60 bg-white p-2.5 shadow-md">
+        <div class="rounded-2xl border border-border bg-white p-2.5">
           <img :src="qrDataUrl" alt="QR Code PWA" class="h-32 w-32 object-contain rounded" />
         </div>
         <span class="mt-2 text-[11px] font-medium text-foreground flex items-center gap-1.5">
           <QrCode class="h-3 w-3 text-brand" />
-          Scannez avec l'appareil photo du smartphone 📸
+          Scannez avec l'appareil photo du smartphone
         </span>
       </div>
 

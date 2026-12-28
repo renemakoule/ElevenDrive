@@ -296,7 +296,7 @@ const handleQuickPresent = () => {
                     : 'bg-amber-500/15 text-amber-700'
                 "
               >
-                <Radio class="h-2.5 w-2.5 animate-pulse" />
+                <Radio class="h-2.5 w-2.5" />
                 {{ isWsConnected ? "Direct WS" : "Sync locale" }}
               </span>
             </div>

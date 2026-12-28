@@ -15,6 +15,7 @@
     "core:window:allow-is-maximized",
     "core:window:allow-is-minimized",
     "updater:default",
-    "process:default"
+    "process:default",
+    "notification:default"
   ]
 }

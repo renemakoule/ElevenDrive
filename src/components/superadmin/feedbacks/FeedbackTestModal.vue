@@ -54,7 +54,7 @@ const submit = () => {
     @click.self="emit('close')"
   >
     <div
-      class="bg-card border border-border rounded-[3px] max-w-lg w-full p-5 space-y-4 shadow-xl text-xs"
+      class="bg-card border border-border rounded-[3px] max-w-lg w-full p-5 space-y-4 shadow-sm text-xs"
     >
       <div
         class="flex items-center justify-between border-b border-border pb-3"

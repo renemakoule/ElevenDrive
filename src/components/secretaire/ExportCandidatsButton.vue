@@ -70,7 +70,7 @@ const runExport = async (format: "pdf" | "excel") => {
 
     <div
       v-if="isOpen"
-      class="absolute right-0 mt-1.5 w-48 rounded-[4px] border border-border bg-card py-1 shadow-lg z-50"
+      class="absolute right-0 mt-1.5 w-48 rounded-[4px] border border-border bg-card py-1 shadow-sm z-50"
     >
       <button
         type="button"

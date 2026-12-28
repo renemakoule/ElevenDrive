@@ -184,7 +184,7 @@ onUnmounted(() => {
 
     <!-- Fenêtre modale centrée -->
     <div
-      class="relative w-full max-w-3xl rounded-[6px] border border-border bg-card p-5 sm:p-6 shadow-md text-foreground flex flex-col max-h-[90vh] overflow-hidden"
+      class="relative w-full max-w-3xl rounded-[6px] border border-border bg-card p-5 sm:p-6 shadow-sm text-foreground flex flex-col max-h-[90vh] overflow-hidden"
     >
       <!-- En-tête de la modale -->
       <div

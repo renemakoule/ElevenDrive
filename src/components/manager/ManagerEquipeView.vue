@@ -293,10 +293,10 @@ const shareWhatsAppCredentials = () => {
             <Users class="h-5 w-5" />
           </div>
           <div>
-            <h1 class="text-base font-bold text-foreground">
+            <h1 class="text-[15px] sm:text-base font-semibold sm:font-bold text-foreground tracking-tight">
               Équipe & Collaborateurs
             </h1>
-            <p class="text-xs text-muted-foreground">
+            <p class="text-[11px] sm:text-xs text-muted-foreground/85">
               Gestion du personnel, rôles, affectations aux agences et accès
               applicatifs
             </p>
@@ -304,14 +304,14 @@ const shareWhatsAppCredentials = () => {
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
         <button
           type="button"
           @click="loadData"
-          class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-medium text-foreground transition hover:bg-muted"
+          class="inline-flex h-7 sm:h-9 items-center gap-1.5 rounded-full sm:rounded-lg border border-border/70 sm:border-border bg-card px-2.5 sm:px-3 text-[11px] sm:text-xs font-medium text-foreground transition hover:bg-muted"
         >
           <RefreshCw
-            class="h-3.5 w-3.5 text-muted-foreground"
+            class="h-3 w-3 sm:h-3.5 sm:w-3.5 text-muted-foreground"
             :class="{ 'animate-spin': isLoading }"
           />
           <span>Actualiser</span>
@@ -320,9 +320,9 @@ const shareWhatsAppCredentials = () => {
         <button
           type="button"
           @click="handleOpenAddModal"
-          class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand px-3.5 text-xs font-semibold text-white transition hover:bg-brand-dark shadow-sm"
+          class="flex-1 sm:flex-initial inline-flex h-7 sm:h-9 items-center justify-center gap-1.5 rounded-full sm:rounded-lg bg-brand px-3 sm:px-3.5 text-[11px] sm:text-xs font-medium sm:font-semibold text-white transition hover:bg-brand-dark shadow-sm"
         >
-          <UserPlus class="h-4 w-4" />
+          <UserPlus class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           <span>Nouveau Collaborateur</span>
         </button>
       </div>

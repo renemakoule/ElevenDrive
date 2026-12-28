@@ -46,7 +46,7 @@ const selectLanguage = (code: SupportedLanguage) => {
       <!-- Logo & Identité officielle de l'Auto-école -->
       <div class="flex items-center gap-3 min-w-0">
         <div class="relative shrink-0">
-          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand to-brand-dark text-white flex items-center justify-center font-bold text-sm tracking-wider border border-brand-border">
+          <div class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center font-bold text-sm tracking-wider border border-brand-border">
             {{ schoolInitials }}
           </div>
           <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-card" title="Établissement vérifié"></span>

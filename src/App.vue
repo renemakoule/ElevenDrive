@@ -214,6 +214,7 @@ onMounted(async () => {
     document.addEventListener("visibilitychange", handleVisibilitySync);
     if (isDesktopTauri.value) {
       setTimeout(() => checkForAppUpdate(true), 3000);
+      setInterval(() => checkForAppUpdate(true), 4 * 60 * 60 * 1000);
     }
   } finally {
     isAppInitializing.value = false;
@@ -305,7 +306,7 @@ onUnmounted(() => {
           class="flex-1 min-h-0 flex flex-col overflow-hidden bg-card px-0 pb-0 pt-0 md:px-4 md:pb-2 md:pt-2"
         >
           <div
-            class="flex-1 min-h-0 flex flex-col border-0 md:border md:border-border rounded-none md:rounded-[4px] overflow-y-auto bg-background p-3 sm:p-4 md:p-5"
+            class="flex-1 min-h-0 flex flex-col border-0 md:border md:border-border rounded-none md:rounded-[4px] overflow-y-auto bg-background px-4 py-3.5 sm:p-4 md:p-5"
           >
             <!-- Règle de restriction de plateforme (Secrétaire = Desktop, Moniteur/Élève = PWA) -->
             <template v-if="!authStore.isCurrentRoleAllowed">

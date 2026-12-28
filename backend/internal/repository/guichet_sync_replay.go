@@ -198,7 +198,7 @@ func replayEntityMutation(ctx context.Context, tx *sql.Tx, autoEcoleID, agenceID
 			return err
 		}
 		if aff, _ := res.RowsAffected(); aff > 0 {
-			_, _ = tx.ExecContext(ctx, `UPDATE dossiers_inscription SET solde_restant = $1, updated_at = NOW() WHERE id = $2`, newSolde, dosID)
+			_, _ = tx.ExecContext(ctx, `UPDATE dossiers_inscription SET solde_restant = $1, updated_at = NOW() WHERE id = $2 AND auto_ecole_id = $3`, newSolde, dosID, autoEcoleID)
 		}
 		return nil
 
@@ -255,7 +255,7 @@ func replayEntityMutation(ctx context.Context, tx *sql.Tx, autoEcoleID, agenceID
 			if statut == "" {
 				return nil
 			}
-			_, err := tx.ExecContext(ctx, `UPDATE vehicules SET statut = $1, updated_at = NOW() WHERE id = $2`, statut, id)
+			_, err := tx.ExecContext(ctx, `UPDATE vehicules SET statut = $1, updated_at = NOW() WHERE id = $2 AND agence_id IN (SELECT id FROM agences WHERE auto_ecole_id = $3)`, statut, id, autoEcoleID)
 			return err
 		}
 		_, err := tx.ExecContext(ctx, `
@@ -311,8 +311,8 @@ func replayEntityMutation(ctx context.Context, tx *sql.Tx, autoEcoleID, agenceID
 			_, err := tx.ExecContext(ctx, `
 				UPDATE seances_code
 				SET date_seance = $1::date, heure_debut = $2, heure_fin = $3, statut_seance = 'PLANIFIEE'
-				WHERE id = $4
-			`, getStr("date_seance"), getStr("heure_debut"), getStr("heure_fin"), id)
+				WHERE id = $4 AND auto_ecole_id = $5
+			`, getStr("date_seance"), getStr("heure_debut"), getStr("heure_fin"), id, autoEcoleID)
 			return err
 		}
 		theme := getStr("theme_traite")

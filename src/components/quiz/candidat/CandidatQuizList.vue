@@ -58,7 +58,7 @@ const getMyBestSubmission = (
                   : 'bg-amber-500/15 text-amber-700'
               "
             >
-              <Radio class="h-3 w-3 animate-pulse" />
+              <Radio class="h-3 w-3" />
               {{ isWsConnected ? "En direct" : "Sync" }}
             </span>
           </div>

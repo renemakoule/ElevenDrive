@@ -41,6 +41,9 @@ type Config struct {
 	AppleTeamID          string
 	AppleKeyID           string
 	AppleRedirectURI     string
+	VAPIDPublicKey       string
+	VAPIDPrivateKey      string
+	VAPIDSubject         string
 }
 
 // Load charge la configuration depuis l'environnement ou un fichier .env.
@@ -144,6 +147,13 @@ func Load() (*Config, error) {
 	appleKeyID := strings.TrimSpace(os.Getenv("APPLE_KEY_ID"))
 	appleRedirectURI := strings.TrimSpace(os.Getenv("APPLE_REDIRECT_URI"))
 
+	vapidPublicKey := strings.TrimSpace(os.Getenv("VAPID_PUBLIC_KEY"))
+	vapidPrivateKey := strings.TrimSpace(os.Getenv("VAPID_PRIVATE_KEY"))
+	vapidSubject := strings.TrimSpace(os.Getenv("VAPID_SUBJECT"))
+	if vapidSubject == "" {
+		vapidSubject = "mailto:admin@elevendrive.com"
+	}
+
 	return &Config{
 		Port:                 port,
 		AppEnv:               appEnv,
@@ -173,5 +183,8 @@ func Load() (*Config, error) {
 		AppleTeamID:          appleTeamID,
 		AppleKeyID:           appleKeyID,
 		AppleRedirectURI:     appleRedirectURI,
+		VAPIDPublicKey:       vapidPublicKey,
+		VAPIDPrivateKey:      vapidPrivateKey,
+		VAPIDSubject:         vapidSubject,
 	}, nil
 }

@@ -83,14 +83,29 @@ func (h *ArchivageHandler) UploadDocumentToCloud(w http.ResponseWriter, r *http.
 	if mimeType == "" {
 		mimeType = http.DetectContentType(dataBytes)
 	}
+	baseMime := strings.ToLower(strings.TrimSpace(strings.Split(mimeType, ";")[0]))
+	allowedMimes := map[string]bool{
+		"application/pdf": true,
+		"image/jpeg":      true,
+		"image/jpg":       true,
+		"image/png":       true,
+		"image/webp":      true,
+	}
+	if !allowedMimes[baseMime] {
+		Error(w, http.StatusBadRequest, "Type de fichier non autorisé (PDF, JPEG, PNG, WEBP uniquement)")
+		return
+	}
 
-	// Construction de la clé de stockage Cloudflare R2
+	// Construction de la clé de stockage Cloudflare R2 (assainie contre path traversal)
 	annee := time.Now().Format("2006")
 	dosRef := input.NumeroDossier
 	if dosRef == "" {
 		dosRef = input.DossierID
 	}
-	if dosRef == "" {
+	dosRef = strings.ReplaceAll(filepath.Base(strings.TrimSpace(dosRef)), "..", "")
+	dosRef = strings.ReplaceAll(dosRef, "/", "_")
+	dosRef = strings.ReplaceAll(dosRef, "\\", "_")
+	if dosRef == "" || dosRef == "." {
 		dosRef = "DOS-ARCHIVE"
 	}
 

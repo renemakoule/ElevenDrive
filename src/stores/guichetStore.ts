@@ -248,6 +248,7 @@ export const useGuichetStore = defineStore("guichet", {
         | "VALIDE_AVEC_VERRES"
         | "EN_ATTENTE";
       mode_formation_theorique?: "PRESENTIEL" | "EN_LIGNE" | "HYBRIDE";
+      agence_id?: string;
     }) {
       this.loading = true;
       try {

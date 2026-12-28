@@ -125,7 +125,7 @@ onMounted(async () => {
     @click.self="emit('close')"
   >
     <div
-      class="bg-card border-t sm:border border-border w-full sm:max-w-4xl max-h-[92dvh] rounded-t-[3px] sm:rounded-[3px] flex flex-col overflow-hidden text-foreground pb-safe"
+      class="bg-card border-t sm:border border-border w-full sm:max-w-4xl max-h-[92dvh] rounded-t-2xl sm:rounded-[3px] flex flex-col overflow-hidden text-foreground pb-safe"
       @keydown.esc="emit('close')"
     >
       <div

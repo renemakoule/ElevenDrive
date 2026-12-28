@@ -94,7 +94,7 @@ const openVideo = (v: TutorielVideo) => {
                   : 'bg-amber-500/15 text-amber-700'
               "
             >
-              <Radio class="h-3 w-3 animate-pulse" />
+              <Radio class="h-3 w-3" />
               {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
             </span>
           </div>
@@ -150,7 +150,7 @@ const openVideo = (v: TutorielVideo) => {
             v-if="v.miniature_url"
             :src="v.miniature_url"
             :alt="v.titre"
-            class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-90 group-hover:opacity-100"
+            class="w-full h-full object-cover transition duration-300 opacity-90 group-hover:opacity-100"
           />
           <div
             v-else
@@ -163,7 +163,7 @@ const openVideo = (v: TutorielVideo) => {
             class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition"
           >
             <div
-              class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition"
+              class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center transition"
             >
               <Play class="w-4 h-4 fill-current ml-0.5" />
             </div>

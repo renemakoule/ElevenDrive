@@ -276,16 +276,6 @@ const marqueeItems = computed(() => [
             aria-hidden="true"
           />
 
-          <!-- Halos lumineux doux aux couleurs du thème -->
-          <div
-            class="pointer-events-none absolute -left-16 -top-16 h-80 w-80 rounded-full bg-brand/15 blur-3xl"
-            aria-hidden="true"
-          />
-          <div
-            class="pointer-events-none absolute -bottom-20 -right-16 h-80 w-80 rounded-full bg-brand/10 blur-3xl"
-            aria-hidden="true"
-          />
-
           <!-- Contenu au-dessus de la trame -->
           <div class="relative w-full max-w-md mx-auto text-center">
             <!-- Badge Pill supérieur -->
@@ -401,7 +391,7 @@ const marqueeItems = computed(() => [
                 class="mt-3.5 pt-2.5 border-t border-border flex items-center justify-between text-[10px] text-muted-foreground font-mono"
               >
                 <div class="flex items-center gap-1.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse" />
+                  <span class="h-1.5 w-1.5 rounded-full bg-brand-500" />
                   <span>PostgreSQL Cluster</span>
                 </div>
                 <span>Télémétrie 24/7</span>

@@ -83,21 +83,21 @@ const formatDate = (iso: string) => {
     @click.self="emit('close')"
   >
     <div
-      class="bg-card border-l border-border h-full w-full max-w-md flex flex-col animate-in slide-in-from-right duration-200"
+      class="bg-background sm:bg-card border-l border-border/60 sm:border-border h-full w-full max-w-md flex flex-col animate-in slide-in-from-right duration-200"
     >
       <!-- En-tête -->
       <div
-        class="p-4 border-b border-border bg-muted/30 flex items-center justify-between shrink-0"
+        class="px-4 py-3 border-b border-border/60 bg-background/95 backdrop-blur-md flex items-center justify-between shrink-0"
       >
-        <div class="flex items-center space-x-2">
+        <div class="flex items-center space-x-2.5">
           <div
-            class="w-8 h-8 rounded-[4px] bg-brand-light text-brand-dark flex items-center justify-center font-bold"
+            class="w-8 h-8 rounded-full sm:rounded-[4px] bg-brand/12 sm:bg-brand-light text-brand-dark flex items-center justify-center font-bold"
           >
             <Bell class="w-4 h-4 text-brand" />
           </div>
           <div>
             <div
-              class="font-bold text-foreground text-sm flex items-center gap-2"
+              class="font-semibold text-foreground text-[13.5px] sm:text-sm flex items-center gap-2"
             >
               <span>Centre de Notifications</span>
               <span
@@ -145,7 +145,7 @@ const formatDate = (iso: string) => {
 
       <!-- Bandeau d'accès direct aux Panneaux Ads et Notation Réseau -->
       <div
-        class="px-4 py-2 bg-gradient-to-r from-brand/10 via-brand/5 to-transparent border-b border-border flex items-center justify-between text-xs"
+        class="px-4 py-2 bg-muted/30 border-b border-border flex items-center justify-between text-xs"
       >
         <button
           type="button"
@@ -335,7 +335,7 @@ const formatDate = (iso: string) => {
       >
         <div class="flex items-center gap-1.5">
           <span
-            class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"
+            class="w-2 h-2 rounded-full bg-emerald-500"
           ></span>
           <span>Connecté</span>
         </div>

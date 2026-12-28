@@ -7,6 +7,7 @@ import (
 
 	"autoschool/backend/internal/middleware"
 	"autoschool/backend/internal/models"
+	"autoschool/backend/internal/repository"
 	"autoschool/backend/internal/service"
 )
 
@@ -40,9 +41,15 @@ func (h *NotificationHandler) GetNotifications(w http.ResponseWriter, r *http.Re
 		}
 	}
 
+	agenceID := ""
+	if claims.AgenceID != nil {
+		agenceID = *claims.AgenceID
+	}
+
 	list, unreadCount, err := h.notifService.GetUserNotifications(
 		r.Context(),
 		claims.AutoEcoleID,
+		agenceID,
 		claims.UserID,
 		claims.Role,
 		limit,
@@ -84,7 +91,7 @@ func (h *NotificationHandler) MarkAsRead(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	if err := h.notifService.MarkAsRead(r.Context(), body.ID); err != nil {
+	if err := h.notifService.MarkAsRead(r.Context(), body.ID, claims.AutoEcoleID, claims.Role); err != nil {
 		Error(w, http.StatusInternalServerError, err.Error())
 		return
 	}
@@ -155,4 +162,57 @@ func (h *NotificationHandler) GetAuditLogs(w http.ResponseWriter, r *http.Reques
 	Success(w, http.StatusOK, map[string]interface{}{
 		"logs": logs,
 	})
+}
+
+// GetVAPIDPublicKey retourne la clé publique VAPID pour l'abonnement Web Push (notifications app fermée).
+func (h *NotificationHandler) GetVAPIDPublicKey(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		Error(w, http.StatusMethodNotAllowed, "Méthode non autorisée")
+		return
+	}
+	Success(w, http.StatusOK, map[string]interface{}{
+		"publicKey": h.notifService.GetVAPIDPublicKey(),
+	})
+}
+
+// SubscribePush enregistre l'abonnement Web Push d'un navigateur/mobile pour les notifications hors-application.
+func (h *NotificationHandler) SubscribePush(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		Error(w, http.StatusMethodNotAllowed, "Méthode non autorisée")
+		return
+	}
+	claims := middleware.GetClaims(r.Context())
+	if claims == nil {
+		Error(w, http.StatusUnauthorized, "Authentification requise")
+		return
+	}
+	var body struct {
+		Endpoint string `json:"endpoint"`
+		Keys     struct {
+			P256dh string `json:"p256dh"`
+			Auth   string `json:"auth"`
+		} `json:"keys"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil || body.Endpoint == "" || body.Keys.P256dh == "" || body.Keys.Auth == "" {
+		Error(w, http.StatusBadRequest, "Souscription Web Push invalide")
+		return
+	}
+	agenceID := ""
+	if claims.AgenceID != nil {
+		agenceID = *claims.AgenceID
+	}
+	err := h.notifService.SavePushSubscription(r.Context(), repository.PushSubscriptionItem{
+		AutoEcoleID: claims.AutoEcoleID,
+		AgenceID:    agenceID,
+		UserID:      claims.UserID,
+		Role:        models.NormalizeRole(claims.Role),
+		Endpoint:    body.Endpoint,
+		P256dh:      body.Keys.P256dh,
+		Auth:        body.Keys.Auth,
+	})
+	if err != nil {
+		Error(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	Success(w, http.StatusOK, map[string]interface{}{"subscribed": true})
 }

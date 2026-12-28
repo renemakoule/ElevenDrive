@@ -5,10 +5,16 @@ import {
   ChevronLeft,
   ChevronRight,
   Calendar,
+  Search,
+  CheckCircle2,
+  Clock,
+  Car,
+  Brain,
 } from "lucide-vue-next";
 
 defineProps<{
   viewMode: "jour" | "semaine";
+  searchQuery?: string;
   selectedDate: string;
   todayIso: string;
   dateLongue: string;
@@ -22,6 +28,7 @@ defineProps<{
   }>;
   stats: Array<{
     key: string;
+    featured?: boolean;
     label: string;
     value: string;
     tag?: string;
@@ -32,48 +39,146 @@ defineProps<{
 
 const emit = defineEmits<{
   "update:viewMode": [mode: "jour" | "semaine"];
+  "update:searchQuery": [query: string];
   prevDay: [];
   nextDay: [];
   resetToday: [];
   selectDate: [iso: string];
 }>();
+
+const iconForKey = (key: string) => {
+  if (key === "emargement") return CheckCircle2;
+  if (key === "heures") return Clock;
+  if (key === "vehicule") return Car;
+  return Brain;
+};
 </script>
 
 <template>
   <div class="space-y-4">
+    <!-- ═════════ BARRE DE RECHERCHE COMPACTE (style Image 2) ═════════ -->
+    <div class="relative">
+      <Search
+        class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
+      />
+      <input
+        :value="searchQuery || ''"
+        @input="emit('update:searchQuery', ($event.target as HTMLInputElement).value)"
+        type="text"
+        placeholder="Rechercher un élève, un horaire ou une formule..."
+        class="h-9 w-full rounded-xl sm:rounded-[4px] border border-border/70 bg-muted/40 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:bg-card focus:outline-none transition"
+      />
+    </div>
+
+    <!-- ═════════ GRILLE 2x2 COMPACTE KPIs (style exact Image 2) ═════════ -->
+    <section class="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+      <div
+        v-for="s in stats"
+        :key="s.key"
+        class="rounded-xl sm:rounded-[4px] border p-3 transition"
+        :class="
+          s.featured
+            ? 'bg-brand text-white border-brand'
+            : 'bg-card text-foreground border-border'
+        "
+      >
+        <div class="flex items-center justify-between gap-1">
+          <span
+            class="text-[10px] font-medium truncate"
+            :class="s.featured ? 'text-white/80' : 'text-muted-foreground'"
+          >
+            {{ s.tag || s.label }}
+          </span>
+        </div>
+
+        <div class="mt-2 flex items-center gap-2">
+          <div
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+            :class="
+              s.featured
+                ? 'bg-white/15 text-white'
+                : 'bg-muted text-brand'
+            "
+          >
+            <component :is="iconForKey(s.key)" class="h-3.5 w-3.5" :stroke-width="1.9" />
+          </div>
+          <div class="min-w-0">
+            <div class="truncate text-xs font-semibold leading-tight">
+              {{ s.label }}
+            </div>
+            <div
+              class="truncate text-[10.5px] font-bold tabular-nums leading-tight mt-0.5"
+              :class="s.featured ? 'text-white/95' : 'text-foreground'"
+            >
+              {{ s.value }}
+            </div>
+          </div>
+        </div>
+
+        <div v-if="s.progress !== undefined" class="mt-2.5 space-y-1">
+          <div class="flex items-center justify-between text-[9.5px]">
+            <span
+              class="truncate"
+              :class="s.featured ? 'text-white/75' : 'text-muted-foreground'"
+            >
+              {{ s.caption }}
+            </span>
+            <span class="font-semibold tabular-nums shrink-0 ml-1">
+              {{ s.progress }}%
+            </span>
+          </div>
+          <div
+            class="h-1 w-full overflow-hidden rounded-full"
+            :class="s.featured ? 'bg-white/25' : 'bg-muted'"
+            role="progressbar"
+            :aria-valuenow="s.progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            :aria-label="s.label"
+          >
+            <div
+              class="h-full rounded-full transition-all duration-300"
+              :class="s.featured ? 'bg-white' : 'bg-brand'"
+              :style="{ width: s.progress + '%' }"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ═════════ BARRE DE NAVIGATION TEMPORELLE & CALENDRIER ═════════ -->
-    <div class="space-y-2.5 rounded-[4px] border border-border bg-card p-3">
+    <div class="space-y-2.5 rounded-xl sm:rounded-[4px] border border-border/70 sm:border-border bg-card p-3">
       <!-- Ligne 1 : Commandes principales et Commutateur Jour / Semaine -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <!-- Sélecteur de mode d'affichage -->
         <div
-          class="inline-flex rounded-[4px] border border-border bg-muted/50 p-0.5"
+          class="inline-flex rounded-full sm:rounded-[4px] border border-border/70 sm:border-border bg-muted/50 p-0.5"
         >
           <button
             type="button"
             @click="emit('update:viewMode', 'jour')"
-            class="inline-flex items-center gap-1.5 rounded-[4px] px-3 py-1 text-xs font-medium transition"
+            class="inline-flex items-center gap-1.5 rounded-full sm:rounded-[4px] px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-medium transition"
             :class="
               viewMode === 'jour'
                 ? 'bg-background text-foreground font-semibold'
                 : 'text-muted-foreground hover:text-foreground'
             "
           >
-            <LayoutList class="h-3.5 w-3.5" />
-            <span>Vue Journée</span>
+            <LayoutList class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            <span>Journée</span>
           </button>
           <button
             type="button"
             @click="emit('update:viewMode', 'semaine')"
-            class="inline-flex items-center gap-1.5 rounded-[4px] px-3 py-1 text-xs font-medium transition"
+            class="inline-flex items-center gap-1.5 rounded-full sm:rounded-[4px] px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-medium transition"
             :class="
               viewMode === 'semaine'
                 ? 'bg-background text-foreground font-semibold'
                 : 'text-muted-foreground hover:text-foreground'
             "
           >
-            <CalendarRange class="h-3.5 w-3.5" />
-            <span>Vue Semaine</span>
+            <CalendarRange class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            <span>Semaine</span>
           </button>
         </div>
 
@@ -83,9 +188,9 @@ const emit = defineEmits<{
             type="button"
             @click="emit('prevDay')"
             title="Jour précédent"
-            class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-border bg-background text-foreground hover:bg-muted transition"
+            class="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full sm:rounded-[4px] border border-border/70 sm:border-border bg-background text-foreground hover:bg-muted transition"
           >
-            <ChevronLeft class="h-4 w-4" />
+            <ChevronLeft class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
 
           <button
@@ -173,54 +278,5 @@ const emit = defineEmits<{
         </button>
       </div>
     </div>
-
-    <!-- ═════════ Indicateurs KPIs Réels (Carrousel horizontal tactile sur mobile) ═════════ -->
-    <section
-      class="flex overflow-x-auto snap-x snap-mandatory gap-2.5 no-scrollbar md:grid md:grid-cols-3 md:gap-0 md:divide-x md:divide-border md:rounded-[3px] md:border md:border-border md:bg-card"
-    >
-      <div
-        v-for="s in stats"
-        :key="s.key"
-        class="min-w-[78%] sm:min-w-[260px] md:min-w-0 snap-start rounded-[3px] border border-border bg-card md:border-0 md:rounded-none p-3.5 md:p-4 shrink-0"
-      >
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs text-muted-foreground">{{ s.label }}</span>
-          <span
-            v-if="s.tag"
-            class="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] font-medium text-foreground ring-1 ring-border"
-          >
-            {{ s.tag }}
-          </span>
-        </div>
-
-        <p
-          class="mt-1 truncate text-lg font-semibold tabular-nums text-foreground"
-        >
-          {{ s.value }}
-        </p>
-
-        <div
-          v-if="s.progress !== undefined"
-          class="mt-2.5 h-1 overflow-hidden rounded-full bg-muted"
-          role="progressbar"
-          :aria-valuenow="s.progress"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          :aria-label="s.label"
-        >
-          <div
-            class="h-full rounded-full bg-brand transition-all duration-500"
-            :style="{ width: s.progress + '%' }"
-          />
-        </div>
-
-        <p
-          class="text-[11px] text-muted-foreground"
-          :class="s.progress !== undefined ? 'mt-2' : 'mt-3.5'"
-        >
-          {{ s.caption }}
-        </p>
-      </div>
-    </section>
   </div>
 </template>

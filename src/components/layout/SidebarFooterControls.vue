@@ -143,7 +143,7 @@ const closeLangMenu = () => {
 
       <div
         v-if="isLangMenuOpen"
-        class="absolute z-50 rounded-lg border border-border bg-card p-1 shadow-2xl text-xs animate-in fade-in zoom-in-95 duration-100"
+        class="absolute z-50 rounded-lg border border-border bg-card p-1 shadow-sm text-xs"
         :class="
           authStore.isSidebarCollapsed
             ? 'left-full bottom-0 ml-2 w-44'

@@ -45,7 +45,16 @@ func (l *ipLimiter) allow(ip string) bool {
 			}
 		}
 		if len(l.buckets) > l.maxIps {
-			l.buckets = make(map[string]*tokenBucket)
+			// Éviction partielle des entrées les plus anciennes sans réinitialiser tous les limiteurs actifs
+			removed := 0
+			targetRemove := len(l.buckets) / 4
+			for k := range l.buckets {
+				delete(l.buckets, k)
+				removed++
+				if removed >= targetRemove {
+					break
+				}
+			}
 		}
 		l.lastPurge = now
 	}
@@ -110,6 +119,10 @@ func RateLimit(next http.Handler) http.Handler {
 		isStrict := (strings.HasPrefix(path, "/api/auth/login") ||
 			strings.HasPrefix(path, "/api/auth/register-school") ||
 			strings.HasPrefix(path, "/api/auth/verify-pin") ||
+			strings.HasPrefix(path, "/api/auth/refresh") ||
+			strings.HasPrefix(path, "/api/auth/oauth") ||
+			strings.HasPrefix(path, "/api/manager/derogation") ||
+			strings.HasPrefix(path, "/api/support/ticket") ||
 			strings.HasPrefix(path, "/api/traduire") ||
 			path == "/api/super-admin/login" ||
 			path == "/api/login" ||
@@ -143,6 +156,8 @@ func SecurityAndBodyLimit(next http.Handler) http.Handler {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("X-Frame-Options", "DENY")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		w.Header().Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+		w.Header().Set("Permissions-Policy", "camera=(self), microphone=(self), geolocation=()")
 
 		if r.Body != nil && r.Method != http.MethodGet && r.Method != http.MethodHead {
 			var maxBytes int64 = 10 << 20 // 10 Mo par défaut

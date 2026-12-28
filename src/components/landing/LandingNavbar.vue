@@ -62,7 +62,7 @@ onUnmounted(() => {
 
 <template>
   <header
-    class="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md"
+    class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xs"
   >
     <nav
       class="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:px-6"
@@ -124,7 +124,7 @@ onUnmounted(() => {
           <!-- Dropdown langues -->
           <div
             v-if="isLangMenuOpen"
-            class="absolute right-0 top-full mt-1.5 w-44 rounded-[4px] border border-border bg-card p-1 shadow-lg text-xs z-50 animate-in fade-in zoom-in-95 duration-100"
+            class="absolute right-0 top-full mt-1.5 w-44 rounded-[4px] border border-border bg-card p-1 shadow-sm text-xs z-50"
           >
             <button
               v-for="lang in languageStore.availableLanguages"

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {
-  Sparkles,
   MapPin,
   Building2,
   Award,
@@ -32,7 +31,7 @@ const ROWS = 32;
 
 <template>
   <section
-    class="relative z-10 shrink-0 w-full overflow-hidden border-b border-border bg-gradient-to-b from-brand/5 via-background to-background py-10 sm:py-16"
+    class="relative z-10 shrink-0 w-full overflow-hidden border-b border-border bg-background py-10 sm:py-16"
   >
     <!-- Trame de fond géométrique estompée -->
     <div
@@ -74,20 +73,13 @@ const ROWS = 32;
       />
     </div>
 
-    <div
-      class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand/15 blur-3xl"
-    ></div>
-    <div
-      class="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-brand/10 blur-3xl"
-    ></div>
-
     <!-- Contenu Principal Hero -->
     <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
       <!-- Tag Portail officiel -->
       <div
-        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-muted-foreground text-muted border border-brand-border mb-4"
+        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border mb-4"
       >
-        <Sparkles class="w-3.5 h-3.5 text-muted" />
+        <Award class="w-3.5 h-3.5 text-brand" />
         <span>Portail Numérique Officiel</span>
       </div>
 
@@ -139,7 +131,7 @@ const ROWS = 32;
         <button
           type="button"
           @click="emit('navigate-auth')"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[4px] bg-brand px-6 py-3.5 text-sm font-bold text-white hover:bg-brand-dark hover:shadow-lg transition transform active:scale-98 shadow-sm"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[4px] bg-brand px-6 py-3.5 text-sm font-bold text-white hover:bg-brand-dark transition"
         >
           <span>Se connecter à mon espace</span>
           <ArrowRight class="w-4 h-4" />

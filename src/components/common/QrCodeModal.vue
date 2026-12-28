@@ -3,7 +3,7 @@ import { ref, watch } from 'vue';
 import { generateQrDataUrl, downloadQrCode } from '../../utils/qrGenerator';
 import { 
   X, Download, Copy, CheckCircle2, Share2, Printer, 
-  Smartphone, ExternalLink, Sparkles 
+  Smartphone, ExternalLink, Loader2 
 } from 'lucide-vue-next';
 
 interface Props {
@@ -202,7 +202,7 @@ const handleShareWhatsApp = () => {
     @click.self="emit('close')"
   >
     <div
-      class="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card shadow-2xl animate-in zoom-in-95 duration-200"
+      class="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
     >
       <!-- En-tête -->
       <div class="flex items-center justify-between border-b border-border bg-muted/30 px-5 py-4">
@@ -238,10 +238,9 @@ const handleShareWhatsApp = () => {
 
       <!-- Corps : Affichage du QR Code -->
       <div class="flex flex-col items-center p-6 text-center">
-        <!-- Cadre QR Code lumineux -->
-        <div class="relative group">
-          <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-brand to-emerald-400 opacity-20 blur-md group-hover:opacity-40 transition duration-300"></div>
-          <div class="relative flex h-64 w-64 items-center justify-center rounded-2xl border-2 border-brand-border bg-white p-3 shadow-lg">
+        <!-- Cadre QR Code -->
+        <div class="relative">
+          <div class="flex h-64 w-64 items-center justify-center rounded-2xl border border-border bg-white p-3">
             <img
               v-if="qrDataUrl"
               :src="qrDataUrl"
@@ -249,7 +248,7 @@ const handleShareWhatsApp = () => {
               class="h-full w-full object-contain rounded-lg select-none"
             />
             <div v-else class="flex flex-col items-center gap-2 text-muted-foreground">
-              <Sparkles class="h-6 w-6 animate-spin text-brand" />
+              <Loader2 class="h-6 w-6 animate-spin text-brand" />
               <span class="text-xs">Génération du QR Code...</span>
             </div>
           </div>

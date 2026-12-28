@@ -339,36 +339,36 @@ const envoyerWhatsApp = (s: SeanceConduite) => {
       <div class="space-y-1">
         <div class="flex items-center space-x-2">
           <div
-            class="w-8 h-8 rounded-[4px] bg-brand/10 border border-border text-brand flex items-center justify-center"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full sm:rounded-[4px] bg-brand/10 border border-border/60 sm:border-border text-brand flex items-center justify-center shrink-0"
           >
-            <Car class="w-4 h-4" />
+            <Car class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </div>
-          <h1 class="text-base sm:text-lg font-bold text-foreground">
+          <h1 class="text-[15px] sm:text-lg font-semibold sm:font-bold text-foreground tracking-tight">
             Planning & Supervision des Leçons de Conduite
           </h1>
         </div>
-        <p class="text-xs text-muted-foreground">
+        <p class="text-[11px] sm:text-xs text-muted-foreground/85">
           Visualisez la grille personnalisée des moniteurs, les jours de passage
           et planifiez les leçons par catégorie de permis.
         </p>
       </div>
 
       <div
-        class="flex items-center space-x-2 bg-card p-1.5 rounded-[6px] border border-border"
+        class="flex items-center justify-between sm:justify-start space-x-1.5 sm:space-x-2 bg-card p-1 sm:p-1.5 rounded-full sm:rounded-[6px] border border-border/70 sm:border-border"
       >
         <button
           type="button"
           @click="jumpDay(-1)"
-          class="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
+          class="p-1.5 rounded-full sm:rounded text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
           title="Jour précédent"
         >
-          <ChevronLeft class="w-4 h-4" />
+          <ChevronLeft class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </button>
 
         <button
           type="button"
           @click="goToToday"
-          class="px-2.5 py-1 text-xs rounded font-semibold transition cursor-pointer"
+          class="px-2.5 py-1 text-[11px] sm:text-xs rounded-full sm:rounded font-medium sm:font-semibold transition cursor-pointer"
           :class="
             isToday
               ? 'bg-brand text-white'
@@ -381,16 +381,16 @@ const envoyerWhatsApp = (s: SeanceConduite) => {
         <input
           type="date"
           v-model="selectedDate"
-          class="px-2 py-1 text-xs rounded bg-background border border-border focus:border-brand outline-none text-foreground font-medium"
+          class="px-2 py-1 text-[11px] sm:text-xs rounded-full sm:rounded bg-background border border-border/70 sm:border-border focus:border-brand outline-none text-foreground font-medium"
         />
 
         <button
           type="button"
           @click="jumpDay(1)"
-          class="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
+          class="p-1.5 rounded-full sm:rounded text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
           title="Jour suivant"
         >
-          <ChevronRight class="w-4 h-4" />
+          <ChevronRight class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </button>
 
         <button

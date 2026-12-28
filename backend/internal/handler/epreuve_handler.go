@@ -13,10 +13,15 @@ import (
 
 type EpreuveHandler struct {
 	epreuveService *service.EpreuveService
+	notifService   *service.NotificationService
 }
 
 func NewEpreuveHandler(epreuveService *service.EpreuveService) *EpreuveHandler {
 	return &EpreuveHandler{epreuveService: epreuveService}
+}
+
+func (h *EpreuveHandler) SetNotificationService(notifService *service.NotificationService) {
+	h.notifService = notifService
 }
 
 // HandleEpreuves gère GET, POST et DELETE sur /api/epreuves
@@ -58,6 +63,27 @@ func (h *EpreuveHandler) HandleEpreuves(w http.ResponseWriter, r *http.Request) 
 			return
 		}
 		realtime.Broadcast(claims.AutoEcoleID, "EPREUVES_UPDATED", ep)
+		if h.notifService != nil {
+			roleEleve := models.RoleEleve
+			var agPtr *string
+			if claims.AgenceID != nil && strings.TrimSpace(*claims.AgenceID) != "" {
+				ag := strings.TrimSpace(*claims.AgenceID)
+				agPtr = &ag
+			}
+			_, _ = h.notifService.NotifyAndBroadcast(r.Context(), &models.CreateNotificationInput{
+				AutoEcoleID: &claims.AutoEcoleID,
+				AgenceID:    agPtr,
+				RoleCible:   &roleEleve,
+				Titre:       "Nouvelle épreuve disponible",
+				Message:     "L'épreuve « " + ep.Titre + " » (Permis " + ep.CategoriePermis + ") a été ajoutée à votre espace.",
+				Type:        "info",
+				Module:      "epreuves",
+				Metadata: map[string]interface{}{
+					"epreuve_id": ep.ID,
+					"categorie":  ep.CategoriePermis,
+				},
+			})
+		}
 		Success(w, http.StatusCreated, ep)
 
 	case http.MethodDelete:

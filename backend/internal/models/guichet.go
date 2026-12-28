@@ -122,6 +122,7 @@ type CreerCandidatInput struct {
 	PhotoURL               *string `json:"photo_url,omitempty"`
 	VisiteMedicaleStatut   *string `json:"visite_medicale_statut,omitempty"`
 	ModeFormationTheorique *string `json:"mode_formation_theorique,omitempty"`
+	AgenceID               string  `json:"agence_id,omitempty"`
 }
 
 // ==============================================================================

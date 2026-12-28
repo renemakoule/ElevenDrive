@@ -465,10 +465,10 @@ const finishRegistrationAndEnter = () => {
                     class="h-1.5 w-1.5 rounded-full"
                     :class="[
                       serverStatus === 'online'
-                        ? 'bg-emerald-500 animate-pulse'
+                        ? 'bg-emerald-500'
                         : serverStatus === 'offline'
                           ? 'bg-rose-500'
-                          : 'bg-amber-500 animate-ping',
+                          : 'bg-amber-500',
                     ]"
                   ></span>
                   <span>{{ serverStatus === 'online' ? 'Cloud En Ligne' : serverStatus === 'offline' ? 'Cloud Injoignable' : 'Vérification...' }}</span>
@@ -527,7 +527,7 @@ const finishRegistrationAndEnter = () => {
       @click.self="isConfigServerModalOpen = false"
     >
       <div
-        class="bg-card border border-border rounded-[4px] max-w-md w-full p-5 space-y-4 shadow-xl text-foreground"
+        class="bg-card border border-border rounded-[4px] max-w-md w-full p-5 space-y-4 shadow-sm text-foreground"
       >
         <div class="flex items-center justify-between pb-3 border-b border-border">
           <div class="flex items-center gap-2">

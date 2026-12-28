@@ -46,7 +46,7 @@ const docTypeLabels: Record<TypeDocumentImportant, string> = {
       <button
         type="button"
         @click="emit('open-upload')"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-brand text-brand-dark font-semibold text-xs hover:bg-brand-dark hover:text-white transition"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-brand text-white font-semibold text-xs hover:bg-brand-dark transition"
       >
         <UploadCloud class="h-4 w-4" />
         Ajouter un Document
