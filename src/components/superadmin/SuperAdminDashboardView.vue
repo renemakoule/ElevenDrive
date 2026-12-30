@@ -2,8 +2,15 @@
 import { ref, onMounted, onUnmounted } from "vue";
 import { useAuthStore } from "../../stores/authStore";
 import { superAdminApi } from "../../services/superAdminService";
+import { useGuichetStore } from "../../stores/guichetStore";
+import { toUserFriendlyMessage } from "../../services/errorTelemetryService";
 import { nativeNotificationEngine } from "../../services/nativeNotificationService";
 import { authBackend } from "../../services/authBackendService";
+import {
+  technicalErrorsLog,
+  clearTechnicalErrors,
+} from "../../services/errorTelemetryService";
+import { AlertTriangle, Trash2 } from "lucide-vue-next";
 import type { SuperAdminStats, SchoolItemSummary } from "../../types";
 
 // Composants factorisés
@@ -12,26 +19,28 @@ import SuperAdminSidebar, { type SuperAdminTab } from "./SuperAdminSidebar.vue";
 import SuperAdminSchoolsView from "./views/SuperAdminSchoolsView.vue";
 import SuperAdminLicencesView from "./views/SuperAdminLicencesView.vue";
 import SuperAdminPermissionsView from "./views/SuperAdminPermissionsView.vue";
-import SuperAdminUsersView from "./views/SuperAdminUsersView.vue";
-import SuperAdminCandidatsView from "./views/SuperAdminCandidatsView.vue";
 import SuperAdminAuditView from "./views/SuperAdminAuditView.vue";
+import SuperAdminTelemetryView from "./views/SuperAdminTelemetryView.vue";
 import SuperAdminAlertsView from "./views/SuperAdminAlertsView.vue";
 import SuperAdminAnnouncementsView from "./views/SuperAdminAnnouncementsView.vue";
 import SuperAdminFeedbacksView from "./views/SuperAdminFeedbacksView.vue";
+import SuperAdminSupportTicketsView from "./views/SuperAdminSupportTicketsView.vue";
+import SuspendSchoolConfirmModal from "./modals/SuspendSchoolConfirmModal.vue";
 
 const authStore = useAuthStore();
+const guichetStore = useGuichetStore();
 
 // État de navigation
 const activeTab = ref<SuperAdminTab>("schools");
 const searchQuery = ref("");
 const isLoading = ref(true);
+const suspendTargetSchool = ref<SchoolItemSummary | null>(null);
+const isSuspendModalOpen = ref(false);
+const isTogglingStatus = ref(false);
 let unsubscribeWs: (() => void) | null = null;
 
-const usersViewRef = ref<InstanceType<typeof SuperAdminUsersView> | null>(null);
-const candidatsViewRef = ref<InstanceType<
-  typeof SuperAdminCandidatsView
-> | null>(null);
 const auditViewRef = ref<InstanceType<typeof SuperAdminAuditView> | null>(null);
+const ticketsViewRef = ref<InstanceType<typeof SuperAdminSupportTicketsView> | null>(null);
 
 // Statistiques d'infrastructure
 const stats = ref<SuperAdminStats>({
@@ -62,22 +71,46 @@ const loadData = async () => {
 
 const refreshCurrentView = async () => {
   await loadData();
-  if (activeTab.value === "users" && usersViewRef.value) {
-    usersViewRef.value.reload();
-  } else if (activeTab.value === "candidats" && candidatsViewRef.value) {
-    candidatsViewRef.value.reload();
-  } else if (activeTab.value === "audit" && auditViewRef.value) {
+  if (activeTab.value === "audit" && auditViewRef.value) {
     auditViewRef.value.reload();
+  }
+  if (activeTab.value === "tickets" && ticketsViewRef.value) {
+    ticketsViewRef.value.reload();
   }
 };
 
-const handleToggleStatus = async (school: SchoolItemSummary) => {
+const handleToggleStatus = (school: SchoolItemSummary) => {
+  suspendTargetSchool.value = school;
+  isSuspendModalOpen.value = true;
+};
+
+const confirmToggleStatus = async () => {
+  const school = suspendTargetSchool.value;
+  if (!school) return;
   const newStatus = !school.est_actif;
+  isTogglingStatus.value = true;
   try {
     await superAdminApi.toggleSchoolStatus(school.id, newStatus);
     school.est_actif = newStatus;
+    school.statut_licence = newStatus ? "ACTIVE" : "SUSPENDUE";
+    isSuspendModalOpen.value = false;
+    suspendTargetSchool.value = null;
+    guichetStore.showToast(
+      newStatus
+        ? `Établissement ${school.nom_commercial} réactivé en temps réel.`
+        : `Établissement ${school.nom_commercial} suspendu en temps réel.`,
+      newStatus ? "success" : "info",
+    );
   } catch (err: any) {
-    alert("Erreur lors de la modification du statut : " + err?.message);
+    guichetStore.showToast(
+      toUserFriendlyMessage(
+        err?.message || "Impossible de modifier le statut.",
+        "super-admin:status",
+      ),
+      "error",
+    );
+  } finally {
+    isTogglingStatus.value = false;
   }
 };
 
@@ -99,13 +132,21 @@ onMounted(() => {
   }
   loadData();
 
-  // Écoute temps réel des événements Super-Admin (ex: nouvelle auto-école inscrite, modification licence ou statut)
+  // Écoute temps réel des événements Super-Admin (ex: nouvelle auto-école inscrite, modification licence, statut ou ticket support)
   unsubscribeWs = nativeNotificationEngine.subscribe((event) => {
     if (
       event.type === "SCHOOL_REGISTERED" ||
       event.type === "SUPER_ADMIN_REFRESH"
     ) {
       loadData();
+    }
+    if (
+      event.type === "NOTIFICATION_NEW" &&
+      event.data?.module === "super_admin" &&
+      activeTab.value === "tickets" &&
+      ticketsViewRef.value
+    ) {
+      ticketsViewRef.value.reload();
     }
   });
 });
@@ -145,8 +186,39 @@ onUnmounted(() => {
       <!-- Contenu Principal des Vues Système -->
       <main class="flex-1 flex flex-col overflow-hidden bg-card px-4 pb-2 pt-2">
         <div
-          class="flex-1 border border-border rounded-[4px] overflow-y-auto bg-background p-4 sm:p-5"
+          class="flex-1 border border-border rounded-[4px] overflow-y-auto bg-background p-4 sm:p-5 space-y-4"
         >
+          <!-- Alerte discrète vers Logs & Télémétrie si erreurs techniques détectées -->
+          <div
+            v-if="technicalErrorsLog.length > 0 && activeTab !== 'telemetry'"
+            class="rounded-[4px] border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs flex items-center justify-between gap-2"
+          >
+            <div class="flex items-center gap-2 text-amber-700 dark:text-amber-300 min-w-0">
+              <AlertTriangle class="h-3.5 w-3.5 shrink-0" />
+              <span class="font-medium truncate">
+                {{ technicalErrorsLog.length }} erreur(s) technique(s) interceptée(s) ·
+                <span class="font-mono text-[11px]">{{ technicalErrorsLog[0]?.technicalMessage }}</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                @click="activeTab = 'telemetry'"
+                class="rounded-[3px] border border-border bg-card px-2 py-0.5 text-[11px] font-semibold text-foreground hover:bg-muted transition cursor-pointer"
+              >
+                Ouvrir Logs &amp; Télémétrie
+              </button>
+              <button
+                type="button"
+                @click="clearTechnicalErrors"
+                class="rounded-[3px] border border-border bg-card p-1 text-muted-foreground hover:text-foreground transition cursor-pointer"
+                title="Effacer"
+              >
+                <Trash2 class="h-3 w-3" />
+              </button>
+            </div>
+          </div>
+
           <!-- Onglet 1 : Auto-Écoles & Flotte (Édition, Suspension, Suppression) -->
           <SuperAdminSchoolsView
             v-if="activeTab === 'schools'"
@@ -172,24 +244,17 @@ onUnmounted(() => {
             @reload="loadData"
           />
 
-          <!-- Onglet 4 : Collaborateurs & Utilisateurs Globaux -->
-          <SuperAdminUsersView
-            v-else-if="activeTab === 'users'"
-            ref="usersViewRef"
-            :search-query="searchQuery"
-          />
-
-          <!-- Onglet 5 : Candidats Inscrits & Parcours Permis -->
-          <SuperAdminCandidatsView
-            v-else-if="activeTab === 'candidats'"
-            ref="candidatsViewRef"
-            :search-query="searchQuery"
-          />
-
-          <!-- Onglet 6 : Journal d'Audit & Sécurité Système -->
+          <!-- Onglet 4 : Journal d'Audit & Sécurité Système -->
           <SuperAdminAuditView
             v-else-if="activeTab === 'audit'"
             ref="auditViewRef"
+          />
+
+          <!-- Onglet 7 : Logs & Télémétrie APM -->
+          <SuperAdminTelemetryView
+            v-else-if="activeTab === 'telemetry'"
+            :stats="stats"
+            @open-audit="activeTab = 'audit'"
           />
 
           <!-- Onglet 7 : Diffusion d'Alertes Réseau -->
@@ -212,8 +277,23 @@ onUnmounted(() => {
             :schools="schools"
             :search-query="searchQuery"
           />
+
+          <!-- Onglet 10 : Tickets Support & Interventions -->
+          <SuperAdminSupportTicketsView
+            v-else-if="activeTab === 'tickets'"
+            ref="ticketsViewRef"
+            :search-query="searchQuery"
+          />
         </div>
       </main>
     </div>
+
+    <SuspendSchoolConfirmModal
+      :is-open="isSuspendModalOpen"
+      :school="suspendTargetSchool"
+      :is-loading="isTogglingStatus"
+      @close="isSuspendModalOpen = false"
+      @confirm="confirmToggleStatus"
+    />
   </div>
 </template>

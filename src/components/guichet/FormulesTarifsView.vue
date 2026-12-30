@@ -73,7 +73,10 @@ const handleSupprimerUneFormule = async (formule: FormulePermis) => {
   try {
     await guichetStore.supprimerFormule(formule.id);
   } catch (err: any) {
-    alert(err?.message || "Impossible de supprimer cette formule.");
+    guichetStore.showToast(
+      err?.message || "Impossible de supprimer cette formule.",
+      "error",
+    );
   }
 };
 
@@ -88,7 +91,10 @@ const handleViderCatalogue = async () => {
   try {
     await guichetStore.viderCatalogueFormules();
   } catch (err: any) {
-    alert(err?.message || "Erreur lors du vidage du catalogue.");
+    guichetStore.showToast(
+      err?.message || "Erreur lors du vidage du catalogue.",
+      "error",
+    );
   }
 };
 </script>

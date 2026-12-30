@@ -11,7 +11,6 @@ import {
   Volume2,
   Download,
   X,
-  Sparkles,
   BookOpen,
   CheckCircle2,
   Play,
@@ -296,7 +295,7 @@ onUnmounted(() => {
                 : 'text-muted-foreground hover:text-foreground'
             "
           >
-            <Sparkles class="w-3.5 h-3.5 text-brand" />
+            <Languages class="w-3.5 h-3.5 text-brand" />
             <span>
               {{ languageStore.currentLanguage === 'fr' ? 'Transcription & Audio' : `Traduction (${currentLangMeta.flag} ${currentLangMeta.code.toUpperCase()})` }}
             </span>

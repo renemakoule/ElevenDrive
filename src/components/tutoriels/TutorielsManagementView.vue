@@ -13,7 +13,6 @@ import {
   Trash2,
   Eye,
   Film,
-  Sparkles,
   ExternalLink,
   Tag,
   CheckCircle2,
@@ -129,7 +128,7 @@ const handleDelete = async (video: TutorielVideo) => {
 
       <div class="p-3.5 rounded-[5px] bg-card border border-border">
         <span class="text-[11px] text-sky-600 dark:text-sky-400 font-semibold"
-          >🚗 Permis B (Auto)</span
+          >Permis B (Auto)</span
         >
         <p class="text-xl font-bold tabular-nums text-foreground mt-1">
           {{ tutorielsStore.stats.permisB }}
@@ -139,7 +138,7 @@ const handleDelete = async (video: TutorielVideo) => {
       <div class="p-3.5 rounded-[5px] bg-card border border-border">
         <span
           class="text-[11px] text-amber-600 dark:text-amber-400 font-semibold"
-          >🏍️ Permis A (Moto)</span
+          >Permis A (Moto)</span
         >
         <p class="text-xl font-bold tabular-nums text-foreground mt-1">
           {{ tutorielsStore.stats.permisA }}
@@ -159,15 +158,15 @@ const handleDelete = async (video: TutorielVideo) => {
 
     <!-- Filtres & Recherche -->
     <div
-      class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-3"
+      class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 border-b border-border pb-3"
     >
-      <div class="flex items-center space-x-1.5 overflow-x-auto pb-1 sm:pb-0">
+      <div class="flex flex-wrap items-center gap-1.5">
         <button
           v-for="cat in CATEGORIES_FILTERS"
           :key="cat.id"
           type="button"
           @click="tutorielsStore.selectedCategorieFilter = cat.id"
-          class="px-3 py-1.5 rounded-[4px] text-xs font-semibold transition cursor-pointer border shrink-0"
+          class="px-2.5 py-1.5 rounded-[4px] text-xs font-semibold transition cursor-pointer border shrink-0"
           :class="
             tutorielsStore.selectedCategorieFilter === cat.id
               ? 'bg-foreground text-background border-foreground font-bold'
@@ -178,7 +177,7 @@ const handleDelete = async (video: TutorielVideo) => {
         </button>
       </div>
 
-      <div class="relative w-full sm:w-64">
+      <div class="relative w-full lg:w-60 shrink-0">
         <input
           v-model="tutorielsStore.searchQuery"
           type="text"
@@ -209,7 +208,7 @@ const handleDelete = async (video: TutorielVideo) => {
       <button
         type="button"
         @click="isUploadModalOpen = true"
-        class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-[4px] bg-brand-light text-brand-dark border border-brand-border text-xs font-semibold hover:bg-brand-light/80 transition cursor-pointer"
+        class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-xs font-semibold transition cursor-pointer"
       >
         <Plus class="w-3.5 h-3.5" />
         <span>Publier une première vidéo</span>

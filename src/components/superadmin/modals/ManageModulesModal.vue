@@ -53,7 +53,7 @@ const availableModules = [
     id: "archivage_cloud",
     nom: "Archivage Numérique Cloud R2",
     description:
-      "Stockage sécurisé Cloudflare R2 des CNI, photos et pièces d'examen",
+      "Stockage sécurisé des CNI, photos et pièces d'examen",
     icon: "Cloud",
   },
 ];

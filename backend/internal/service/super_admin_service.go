@@ -180,20 +180,20 @@ func (s *SuperAdminService) ToggleSchoolStatus(ctx context.Context, schoolID str
 			"est_actif": estActif,
 		})
 
-		// 2. Notification ciblée à la direction de l'auto-école
+		// 2. Notification push système immédiate à tous les utilisateurs de l'auto-école
 		if s.notifService != nil {
-			roleDirecteur := models.RoleDirecteur
-			titre := "✅ Établissement réactivé"
+			roleAll := "all"
+			titre := "Établissement réactivé"
 			msg := "Votre établissement a été réactivé par le Super-Administrateur. Tous vos postes et agences sont opérationnels."
 			notifType := "success"
 			if !estActif {
-				titre = "⛔ Établissement suspendu"
+				titre = "Établissement suspendu"
 				msg = "L'accès à votre établissement a été suspendu par le Super-Administrateur. Veuillez contacter le support ElevenDrive."
 				notifType = "critical"
 			}
 			_, _ = s.notifService.NotifyAndBroadcast(ctx, &models.CreateNotificationInput{
 				AutoEcoleID: &schoolID,
-				RoleCible:   &roleDirecteur,
+				RoleCible:   &roleAll,
 				Titre:       titre,
 				Message:     msg,
 				Type:        notifType,
@@ -227,10 +227,21 @@ func (s *SuperAdminService) UpdateSchoolAdmin(ctx context.Context, input *models
 	if err == nil {
 		_ = s.superAdminRepo.LogAudit(ctx, "UPDATE_SCHOOL", "auto_ecole", input.SchoolID, fmt.Sprintf("Modification globale auto-école %s (max_machines: %d)", input.NomCommercial, input.MaxMachines), clientIP)
 
-		// Récupérer et diffuser les informations mises à jour
+		// Récupérer et diffuser les informations mises à jour + notification push système
 		school, errFetch := s.schoolRepo.GetByID(ctx, input.SchoolID)
 		if errFetch == nil && school != nil {
 			realtime.Broadcast(input.SchoolID, "SCHOOL_UPDATED", school)
+			if s.notifService != nil {
+				roleAll := "all"
+				_, _ = s.notifService.NotifyAndBroadcast(ctx, &models.CreateNotificationInput{
+					AutoEcoleID: &school.ID,
+					RoleCible:   &roleAll,
+					Titre:       "Informations établissement mises à jour",
+					Message:     fmt.Sprintf("Les paramètres de l'auto-école %s (postes max : %d) ont été actualisés par l'administration centrale.", school.NomCommercial, school.MaxMachines),
+					Type:        "info",
+					Module:      "super_admin",
+				})
+			}
 			realtime.BroadcastToSuperAdmin("SUPER_ADMIN_REFRESH", map[string]interface{}{
 				"action":    "UPDATE_SCHOOL",
 				"school_id": school.ID,
@@ -276,7 +287,7 @@ func (s *SuperAdminService) UpdateSchoolLicence(ctx context.Context, input *mode
 				_, _ = s.notifService.NotifyAndBroadcast(ctx, &models.CreateNotificationInput{
 					AutoEcoleID: &school.ID,
 					RoleCible:   &roleDirecteur,
-					Titre:       "🎉 Formule & Licence actualisées",
+					Titre:       "Formule et licence actualisées",
 					Message:     fmt.Sprintf("Votre formule a été mise à jour par l'administration centrale : Plan %s, quota de %d poste(s) simultanés, valide jusqu'au %s.", school.TypeLicence, school.MaxMachines, expStr),
 					Type:        "success",
 					Module:      "abonnement",
@@ -320,6 +331,19 @@ func (s *SuperAdminService) UpdateSchoolModules(ctx context.Context, input *mode
 			"modules_actifs": input.ModulesActifs,
 		})
 
+		// 1b. Notification push système immédiate
+		if s.notifService != nil {
+			roleAll := "all"
+			_, _ = s.notifService.NotifyAndBroadcast(ctx, &models.CreateNotificationInput{
+				AutoEcoleID: &input.SchoolID,
+				RoleCible:   &roleAll,
+				Titre:       "Droits d'accès et modules mis à jour",
+				Message:     "Les modules autorisés pour votre établissement ont été mis à jour par l'administration centrale.",
+				Type:        "info",
+				Module:      "super_admin",
+			})
+		}
+
 		// 2. Synchronisation de la console Super-Admin
 		realtime.BroadcastToSuperAdmin("SUPER_ADMIN_REFRESH", map[string]interface{}{
 			"action":    "UPDATE_MODULES",
@@ -355,6 +379,19 @@ func (s *SuperAdminService) DeleteSchool(ctx context.Context, schoolID, confirmN
 
 	if strings.TrimSpace(confirmName) != target.NomCommercial && strings.TrimSpace(confirmName) != target.CodeUnique && confirmName != "CONFIRMER" {
 		return fmt.Errorf("confirmation incorrecte : veuillez saisir '%s' pour valider la suppression", target.NomCommercial)
+	}
+
+	// Notification push système avant suppression de l'établissement
+	if s.notifService != nil {
+		roleAll := "all"
+		_, _ = s.notifService.NotifyAndBroadcast(ctx, &models.CreateNotificationInput{
+			AutoEcoleID: &schoolID,
+			RoleCible:   &roleAll,
+			Titre:       "Établissement supprimé",
+			Message:     fmt.Sprintf("L'établissement %s a été supprimé par l'administration centrale.", target.NomCommercial),
+			Type:        "critical",
+			Module:      "super_admin",
+		})
 	}
 
 	err = s.superAdminRepo.DeleteSchool(ctx, schoolID)

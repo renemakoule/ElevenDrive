@@ -8,8 +8,6 @@ import {
   MessageSquare,
   BookOpen,
   Keyboard,
-  Bot,
-  Sparkles,
   ChevronRight,
   ShieldCheck,
   Zap,
@@ -98,7 +96,7 @@ onUnmounted(() => {
               </div>
               <div class="text-[10px] text-muted-foreground">
                 {{
-                  t("Support technique, guides, raccourcis et IA ElevenDrive")
+                  t("Support, guides d'utilisation et raccourcis ElevenDrive")
                 }}
               </div>
             </div>
@@ -114,32 +112,29 @@ onUnmounted(() => {
         </div>
 
         <!-- 4 Cartes d'Options Interactives -->
-        <div class="p-4 space-y-2.5 overflow-y-auto max-h-[70vh]">
-          <!-- Option 1 : Assistant ElevenDrive IA -->
+        <div class="p-4 space-y-2 overflow-y-auto max-h-[70vh]">
+          <!-- Option 1 : Assistant ElevenDrive -->
           <button
             type="button"
             @click="openOption('ai')"
-            class="w-full text-left p-3 rounded-[4px] border border-brand-500/40 bg-brand-500/5 hover:bg-brand-500/10 hover:border-brand-500/70 transition flex items-center space-x-3 group cursor-pointer"
+            class="w-full text-left p-3 rounded-[4px] border border-brand-500/35 bg-brand-500/5 hover:bg-brand-500/10 hover:border-brand-500/60 transition flex items-center space-x-3 group cursor-pointer"
           >
             <div
-              class="w-9 h-9 rounded-[4px] bg-brand text-white flex items-center justify-center shrink-0 relative"
+              class="w-9 h-9 rounded-[4px] bg-brand text-white flex items-center justify-center shrink-0"
             >
-              <Bot class="w-5 h-5" />
-              <Sparkles
-                class="w-2.5 h-2.5 text-amber-300 absolute -top-1 -right-1"
-              />
+              <MessageSquare class="w-4 h-4" />
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between">
                 <span
                   class="font-bold text-xs text-foreground group-hover:text-brand"
                 >
-                  {{ t("Assistant ElevenDrive IA") }}
+                  {{ t("Assistant ElevenDrive") }}
                 </span>
                 <span
                   class="text-[9px] px-1.5 py-0.2 rounded bg-brand text-white font-semibold"
                 >
-                  {{ t("IA") }}
+                  {{ t("Aide") }}
                 </span>
               </div>
               <p class="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">
@@ -182,7 +177,7 @@ onUnmounted(() => {
               <p class="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">
                 {{
                   t(
-                    "Accès ultra-rapide aux fonctions guichet, encaissement et caisse.",
+                    "Accès rapide aux fonctions guichet, encaissement et caisse.",
                   )
                 }}
               </p>

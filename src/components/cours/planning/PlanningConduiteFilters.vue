@@ -145,7 +145,7 @@ const emit = defineEmits<{
         >
           <option value="">Tous les moniteurs ({{ moniteurs.length }})</option>
           <option v-for="m in moniteurs" :key="m.id" :value="m.id">
-            👤 {{ m.nomComplet }}
+            {{ m.nomComplet }}
           </option>
         </select>
 
@@ -161,7 +161,7 @@ const emit = defineEmits<{
         >
           <option value="">Tous les véhicules ({{ vehicules.length }})</option>
           <option v-for="v in vehicules" :key="v.id" :value="v.id">
-            🚗 {{ v.immatriculation }} ({{ v.marque_modele }})
+            {{ v.immatriculation }} ({{ v.marque_modele }})
           </option>
         </select>
 

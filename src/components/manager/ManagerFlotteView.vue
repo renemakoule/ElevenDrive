@@ -308,16 +308,16 @@ const handleStatutChange = async (vehiculeId: string, event: Event) => {
       </div>
 
       <div class="hidden md:block overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-muted text-muted-foreground">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-muted text-muted-foreground whitespace-nowrap">
             <tr>
-              <th class="px-3 py-2 font-medium">Immatriculation</th>
-              <th class="px-3 py-2 font-medium">Marque & Modèle</th>
-              <th class="px-3 py-2 font-medium">Boîte</th>
-              <th class="px-3 py-2 text-right font-medium">Kilométrage</th>
-              <th class="px-3 py-2 font-medium">Visite technique</th>
-              <th class="px-3 py-2 font-medium">Assurance</th>
-              <th class="px-3 py-2 font-medium">Statut opérationnel</th>
+              <th class="px-3 py-2.5 font-medium">Immatriculation</th>
+              <th class="px-3 py-2.5 font-medium">Marque & Modèle</th>
+              <th class="px-3 py-2.5 font-medium">Boîte</th>
+              <th class="px-3 py-2.5 text-right font-medium">Kilométrage</th>
+              <th class="px-3 py-2.5 font-medium">Visite technique</th>
+              <th class="px-3 py-2.5 font-medium">Assurance</th>
+              <th class="px-3 py-2.5 font-medium">Statut opérationnel</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-border">

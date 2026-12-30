@@ -7,6 +7,7 @@ import {
   authBackend,
   buildSchoolAccessLinks,
 } from "../../services/authBackendService";
+import { useGuichetStore } from "../guichetStore";
 import { USER_PROFILES } from "./authGetters";
 
 export async function execLoadProfileByRole(store: any): Promise<void> {
@@ -68,6 +69,7 @@ export async function execUpdateUserProfile(
       prenoms: updates.prenom || store.currentUser.prenom,
       telephone: updates.telephone || store.currentUser.telephone || "",
       email: updates.email,
+      photo_url: updates.photo_url,
       mot_de_passe: updates.nouveau_mot_de_passe || undefined,
       code_pin_manager: store.rolePermissions.canConfigurePin
         ? updates.code_pin_manager
@@ -124,13 +126,13 @@ export async function execUpdateSchool(
     );
   }
 
-  try {
-    const updatedRemote = await authBackend.updateSchoolInfo(updates);
-    if (updatedRemote) {
-      updates = { ...updates, ...updatedRemote };
-    }
-  } catch (err) {
-    console.warn("Mise à jour auto-école en mode local:", err);
+  const updatedRemote = await authBackend.updateSchoolInfo(updates);
+  if (updatedRemote) {
+    updates = {
+      ...updates,
+      ...updatedRemote,
+      logo_url: updatedRemote.logo_url ?? updates.logo_url,
+    };
   }
 
   if (store.currentSchool) {
@@ -286,6 +288,8 @@ export function execHandleRealtimeSchoolEvent(
   );
 
   const updatedSchool = { ...store.currentSchool };
+  let toastNotice: { msg: string; type: "success" | "info" | "error" } | null =
+    null;
 
   if (event.type === "SCHOOL_LICENCE_UPDATED") {
     if (data.type_licence !== undefined)
@@ -298,8 +302,26 @@ export function execHandleRealtimeSchoolEvent(
       updatedSchool.date_expiration_licence = data.date_expiration_licence;
     }
     if (data.est_actif !== undefined) updatedSchool.est_actif = data.est_actif;
+    toastNotice = {
+      msg: "Votre licence et vos quotas de postes ont été mis à jour en temps réel.",
+      type: "success",
+    };
   } else if (event.type === "SCHOOL_STATUS_CHANGED") {
     if (data.est_actif !== undefined) updatedSchool.est_actif = data.est_actif;
+    if (data.est_actif === false) {
+      store.logout();
+      try {
+        useGuichetStore().showToast(
+          "L'accès à votre établissement a été suspendu par l'administration centrale.",
+          "error",
+        );
+      } catch {}
+      return;
+    }
+    toastNotice = {
+      msg: "Votre établissement vient d'être réactivé par l'administration centrale.",
+      type: "success",
+    };
   } else if (event.type === "SCHOOL_MODULES_UPDATED") {
     if (data.modules_actifs !== undefined) {
       updatedSchool.modules_actifs =
@@ -307,20 +329,50 @@ export function execHandleRealtimeSchoolEvent(
           ? data.modules_actifs
           : JSON.stringify(data.modules_actifs);
     }
+    toastNotice = {
+      msg: "Vos droits d'accès et modules actifs ont été mis à jour en temps réel.",
+      type: "info",
+    };
   } else if (event.type === "SCHOOL_UPDATED") {
     Object.assign(updatedSchool, data);
-  } else if (event.type === "SCHOOL_DELETED") {
-    store.logout();
-    if (typeof alert !== "undefined") {
-      alert(
-        data.message ||
-          "Cet établissement a été supprimé par l'administration centrale.",
+    if (updatedSchool.est_actif === false) {
+      store.logout();
+      try {
+        useGuichetStore().showToast(
+          "L'accès à votre établissement a été suspendu par l'administration centrale.",
+          "error",
+        );
+      } catch {}
+      return;
+    }
+    if (updatedSchool.code_unique) {
+      store.schoolAccessLinks = buildSchoolAccessLinks(
+        updatedSchool.code_unique,
       );
     }
+    toastNotice = {
+      msg: "Les informations de votre établissement ont été mises à jour.",
+      type: "info",
+    };
+  } else if (event.type === "SCHOOL_DELETED") {
+    store.logout();
+    try {
+      useGuichetStore().showToast(
+        data.message ||
+          "Cet établissement a été supprimé par l'administration centrale.",
+        "error",
+      );
+    } catch {}
     return;
   }
 
   store.currentSchool = updatedSchool;
+
+  if (toastNotice) {
+    try {
+      useGuichetStore().showToast(toastNotice.msg, toastNotice.type);
+    } catch {}
+  }
 
   if (
     store.activeSection !== "overview" &&

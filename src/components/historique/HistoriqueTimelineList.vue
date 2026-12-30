@@ -8,7 +8,7 @@ import {
   Brain,
   ShieldCheck,
   Users,
-  Sparkles,
+  Radio,
   Search,
 } from "lucide-vue-next";
 
@@ -162,7 +162,7 @@ const FILTER_TABS = [
                   v-if="item.isRealtimeLive"
                   class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500 text-white"
                 >
-                  <Sparkles class="h-2.5 w-2.5" />
+                  <Radio class="h-2.5 w-2.5" />
                   EN DIRECT
                 </span>
               </div>

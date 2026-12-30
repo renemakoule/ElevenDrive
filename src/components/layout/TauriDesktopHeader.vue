@@ -12,7 +12,7 @@ import {
   Monitor,
   Sliders,
   Palette,
-  Sparkles,
+  Layers,
   ChevronRight,
   Check,
   HelpCircle,
@@ -340,7 +340,7 @@ const closeWindow = async () => {
 
 <template>
   <header
-    class="relative h-9 w-full bg-background border-b border-border flex items-center justify-between select-none z-[40] shrink-0 text-foreground cursor-default"
+    class="relative h-9 w-full bg-background border-b border-border flex items-center justify-between select-none z-[90] shrink-0 text-foreground cursor-default"
   >
     <!-- Overlay invisible pour fermer le menu au clic extérieur -->
     <div
@@ -586,7 +586,7 @@ const closeWindow = async () => {
                   "
                 >
                   <div class="flex text-xs items-center gap-2">
-                    <Sparkles class="h-3.5 w-3.5 text-amber-500" />
+                    <Layers class="h-3.5 w-3.5 text-muted-foreground" />
                     <span>{{ languageStore.t("Background") }}</span>
                   </div>
                   <ChevronRight class="h-3.5 w-3.5 text-muted-foreground" />
@@ -1022,9 +1022,9 @@ const closeWindow = async () => {
         class="rounded-[4px] border border-border bg-muted/30 p-2.5 text-[10px] text-muted-foreground space-y-1"
       >
         <div>
-          Moteur : <strong>Tauri v2 + Vue 3 + SQLite / Neon PostgreSQL</strong>
+          Édition : <strong>ElevenDrive Desktop</strong>
         </div>
-        <div>Plateforme : <strong>Desktop Client (Windows)</strong></div>
+        <div>Plateforme : <strong>Windows</strong></div>
       </div>
 
       <button

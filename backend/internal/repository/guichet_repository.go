@@ -42,6 +42,9 @@ func (r *GuichetRepository) GetFormules(ctx context.Context, autoEcoleID string)
 }
 
 func (r *GuichetRepository) getFormulesOnce(ctx context.Context, autoEcoleID string) ([]models.FormulePermis, error) {
+	if autoEcoleID == "" {
+		return []models.FormulePermis{}, nil
+	}
 	query := `
 		SELECT id, auto_ecole_id, categorie_permis, intitule, description,
 		       heures_theoriques, heures_pratiques, prix_total, acompte_minimum,
@@ -56,7 +59,7 @@ func (r *GuichetRepository) getFormulesOnce(ctx context.Context, autoEcoleID str
 	}
 	defer rows.Close()
 
-	var formules []models.FormulePermis
+	formules := []models.FormulePermis{}
 	for rows.Next() {
 		var f models.FormulePermis
 		if err := rows.Scan(

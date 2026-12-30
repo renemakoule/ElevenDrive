@@ -3,7 +3,7 @@ import type { QuizFormulaire, QuizSoumissionEleve } from "../../../types";
 import {
   Brain,
   Radio,
-  Sparkles,
+  Play,
   CheckCircle2,
   FileCheck2,
   Clock,
@@ -74,7 +74,7 @@ const getMyBestSubmission = (
         @click="emit('open-simulator')"
         class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs font-bold text-foreground hover:bg-muted transition shrink-0 cursor-pointer"
       >
-        <Sparkles class="h-3.5 w-3.5 text-brand" />
+        <Play class="h-3.5 w-3.5 text-brand" />
         <span>Simulateur 40 questions aléatoires</span>
       </button>
     </div>
@@ -98,7 +98,7 @@ const getMyBestSubmission = (
         @click="emit('open-simulator')"
         class="inline-flex items-center gap-1.5 rounded-lg bg-brand-dark px-4 py-2 text-xs font-bold text-white hover:bg-brand transition cursor-pointer"
       >
-        <Sparkles class="h-4 w-4" />
+        <Play class="h-4 w-4" />
         <span>Lancer une série d'entraînement libre</span>
       </button>
     </div>

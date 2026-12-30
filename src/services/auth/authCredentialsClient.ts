@@ -8,6 +8,7 @@ import type {
   RegisterSchoolPayload,
   UserProfile,
 } from "../../types";
+import { toUserFriendlyMessage } from "../errorTelemetryService";
 import {
   API_BASE_URL,
   STORAGE_KEY_REFRESH_TOKEN,
@@ -66,14 +67,20 @@ export async function registerNewSchool(
     });
   } catch {
     throw new Error(
-      `Impossible de contacter le serveur d'authentification (${API_BASE_URL}). Vérifiez que le backend Go est démarré ou votre connexion réseau.`,
+      toUserFriendlyMessage(
+        `Impossible de contacter le serveur d'authentification (${API_BASE_URL}). Vérifiez que le backend Go est démarré ou votre connexion réseau.`,
+        "register-school",
+      ),
     );
   }
 
   const result = await response.json();
   if (!response.ok || !result.success) {
     throw new Error(
-      result.error || "Erreur lors de l'enregistrement de l'auto-école.",
+      toUserFriendlyMessage(
+        result.error || "Erreur lors de l'enregistrement de l'auto-école.",
+        "register-school",
+      ),
     );
   }
 
@@ -167,9 +174,11 @@ export async function loginWithCredentials(
     }
     if (networkFailed) {
       throw new Error(
-        `Impossible de contacter le serveur Cloud (${API_BASE_URL}). ` +
-        `Pour une première connexion sur ce poste, l'application doit joindre le serveur pour synchroniser votre compte. ` +
-        `Vérifiez votre connexion Internet et assurez-vous que le serveur est en ligne.`,
+        toUserFriendlyMessage(
+          `Impossible de contacter le serveur Cloud (${API_BASE_URL}). ` +
+            `Pour une première connexion sur ce poste, l'application doit joindre le serveur pour synchroniser votre compte.`,
+          "login",
+        ),
       );
     }
   }
@@ -189,11 +198,19 @@ export async function loginWithCredentials(
         return offlineSession;
       }
       throw new Error(
-        `Base cloud Neon temporairement injoignable (hors-ligne) et aucun profil local trouvé pour "${identifiant}".`,
+        toUserFriendlyMessage(
+          `Base cloud Neon temporairement injoignable (hors-ligne) et aucun profil local trouvé pour "${identifiant}".`,
+          "login",
+        ),
       );
     }
 
-    throw new Error(result.error || "Identifiant ou mot de passe incorrect.");
+    throw new Error(
+      toUserFriendlyMessage(
+        result.error || "Identifiant ou mot de passe incorrect.",
+        "login",
+      ),
+    );
   }
 
   const session = buildSessionFromAuthData(result.data, "Agence principale");

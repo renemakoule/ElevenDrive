@@ -7,6 +7,7 @@ import ManagerHomeView from "./ManagerHomeView.vue";
 import ManagerFinanceView from "./ManagerFinanceView.vue";
 import ManagerFlotteView from "./ManagerFlotteView.vue";
 import ManagerEquipeView from "./ManagerEquipeView.vue";
+import CandidatsInscritsView from "../guichet/CandidatsInscritsView.vue";
 import GerantDashboardView from "../guichet/GerantDashboardView.vue";
 import FormulesTarifsView from "../guichet/FormulesTarifsView.vue";
 import EpreuvesManagementView from "../epreuves/EpreuvesManagementView.vue";
@@ -65,6 +66,11 @@ onUnmounted(() => {
     <!-- 1. Vue d'ensemble (style MaryamE-logistic) -->
     <template v-if="authStore.activeSection === 'overview'">
       <ManagerHomeView />
+    </template>
+
+    <!-- 1-bis. Candidats inscrits -->
+    <template v-else-if="authStore.activeSection === 'candidats'">
+      <CandidatsInscritsView />
     </template>
 
     <!-- 1a0. Planning Conduite Pratique (Moniteurs & Flotte) -->

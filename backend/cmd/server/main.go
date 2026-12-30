@@ -158,9 +158,11 @@ func main() {
 	mux.Handle("/api/super-admin/feedbacks/reply", requireAuth(http.HandlerFunc(commHandler.ReplyFeedback)))
 	mux.Handle("/api/super-admin/feedbacks/status", requireAuth(http.HandlerFunc(commHandler.UpdateFeedbackStatus)))
 	mux.Handle("/api/super-admin/support-tickets", requireAuth(http.HandlerFunc(commHandler.GetSupportTickets)))
+	mux.Handle("/api/super-admin/support-tickets/respond", requireAuth(http.HandlerFunc(commHandler.RespondSupportTicket)))
 
 	// Routes Publiques / Auto-Écoles : Communication & Assistance
 	mux.HandleFunc("/api/support/ticket", commHandler.SubmitSupportTicket)
+	mux.Handle("/api/support/tickets", requireAuth(http.HandlerFunc(commHandler.GetClientSupportTickets)))
 	mux.Handle("/api/communication/alerts", requireAuth(http.HandlerFunc(commHandler.GetClientAlerts)))
 	mux.Handle("/api/communication/announcements", requireAuth(http.HandlerFunc(commHandler.GetClientAnnouncements)))
 	mux.Handle("/api/communication/feedbacks", requireAuth(http.HandlerFunc(commHandler.SubmitClientFeedback)))

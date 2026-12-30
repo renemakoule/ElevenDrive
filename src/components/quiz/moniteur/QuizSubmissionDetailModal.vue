@@ -144,7 +144,7 @@ const formatDuration = (sec: number) => {
               v-if="det.explication"
               class="text-[11px] italic text-muted-foreground pt-1"
             >
-              💡 {{ det.explication }}
+              {{ det.explication }}
             </p>
           </div>
         </div>

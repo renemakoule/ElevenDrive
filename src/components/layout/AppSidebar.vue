@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { ref, computed, watch } from "vue";
 import { useAuthStore } from "../../stores/authStore";
+import { useGuichetStore } from "../../stores/guichetStore";
 import { useLanguageStore } from "../../stores/languageStore";
 import { getRoleNavGroups, type NavGroup } from "./sidebarNavConfig";
 import SidebarFooterControls from "./SidebarFooterControls.vue";
 import { ChevronDown, ChevronRight, Lock } from "lucide-vue-next";
 
 const authStore = useAuthStore();
+const guichetStore = useGuichetStore();
 const languageStore = useLanguageStore();
 
 const collapsedGroups = ref<Record<string, boolean>>({});
@@ -43,8 +45,9 @@ watch(
 
 const selectNav = (id: string) => {
   if (!authStore.isModuleEnabled(id)) {
-    alert(
-      "🔒 Ce module a été verrouillé par le Super-Administrateur pour votre établissement.",
+    guichetStore.showToast(
+      "Ce module a été verrouillé par le Super-Administrateur pour votre établissement.",
+      "info",
     );
     return;
   }

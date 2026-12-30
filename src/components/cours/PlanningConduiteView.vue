@@ -297,7 +297,7 @@ const envoyerWhatsApp = (s: SeanceConduite) => {
           class="px-3 py-1.5 rounded-[4px] flex items-center gap-2 transition cursor-pointer text-muted-foreground hover:text-foreground"
         >
           <Video class="w-3.5 h-3.5 text-sky-600" />
-          <span>📚 Cours Théoriques (Code & Visio)</span>
+          <span>Cours Théoriques (Code & Visio)</span>
         </button>
 
         <button
@@ -306,7 +306,7 @@ const envoyerWhatsApp = (s: SeanceConduite) => {
           class="px-3 py-1.5 rounded-[4px] flex items-center gap-2 transition cursor-pointer bg-card text-foreground font-bold border border-border"
         >
           <Car class="w-3.5 h-3.5 text-brand" />
-          <span>🚗 Conduite Pratique (Moniteurs & Flotte)</span>
+          <span>Conduite Pratique (Moniteurs & Flotte)</span>
         </button>
       </div>
 
@@ -421,17 +421,21 @@ const envoyerWhatsApp = (s: SeanceConduite) => {
           Aujourd'hui
         </span>
         <span
-          class="text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1"
+          class="text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1.5"
           :class="
             configStore.isJourDePassage(selectedDate)
               ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/20'
               : 'bg-amber-500/10 text-amber-600 border border-amber-500/20'
           "
         >
+          <span
+            class="w-1.5 h-1.5 rounded-full"
+            :class="configStore.isJourDePassage(selectedDate) ? 'bg-emerald-500' : 'bg-amber-500'"
+          ></span>
           <span>{{
             configStore.isJourDePassage(selectedDate)
-              ? "✓ Jour de formation actif"
-              : "⚠️ Jour habituellement fermé"
+              ? "Jour de formation actif"
+              : "Jour habituellement fermé"
           }}</span>
         </span>
       </div>

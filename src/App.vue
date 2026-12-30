@@ -426,12 +426,13 @@ onUnmounted(() => {
     >
       <div
         v-if="guichetStore.toastMessage"
+        role="status"
         :class="[
-          'fixed bottom-20 md:bottom-5 right-3 md:right-5 left-3 sm:left-auto z-50 flex items-center gap-2.5 px-3.5 py-2.5 rounded-[3px] text-xs font-semibold border backdrop-blur-md',
+          'fixed bottom-20 md:bottom-5 right-3 md:right-5 left-3 sm:left-auto sm:max-w-md z-[110] flex items-center gap-2.5 px-3.5 py-2.5 rounded-[4px] text-xs font-medium border shadow-sm backdrop-blur-xs',
           guichetStore.toastType === 'success'
-            ? 'bg-brand-light text-brand-dark border-brand-border'
+            ? 'bg-emerald-50 text-emerald-900 border-emerald-300 dark:bg-emerald-950/90 dark:text-emerald-200 dark:border-emerald-800'
             : guichetStore.toastType === 'error'
-              ? 'bg-rose-50 text-rose-900 border-rose-300'
+              ? 'bg-rose-50 text-rose-900 border-rose-300 dark:bg-rose-950/90 dark:text-rose-200 dark:border-rose-800'
               : 'bg-card text-card-foreground border-border',
         ]"
       >

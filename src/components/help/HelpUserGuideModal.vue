@@ -12,7 +12,7 @@ import {
   FileText,
   Cloud,
   ChevronRight,
-  Sparkles,
+  Info,
 } from "lucide-vue-next";
 
 defineProps<{
@@ -68,7 +68,7 @@ const chapters: Chapter[] = [
   },
   {
     id: "encaissement",
-    title: "2. Encaissement & Tickets ESC/POS",
+    title: "2. Encaissement & Reçus de Caisse",
     icon: Receipt,
     summary:
       "Encaisser les acomptes et soldes restants avec traçabilité intégrale et impression instantanée.",
@@ -172,22 +172,22 @@ const chapters: Chapter[] = [
   },
   {
     id: "cloud",
-    title: "6. Synchronisation Neon Cloud & Offline",
+    title: "6. Synchronisation & Mode Hors-ligne",
     icon: Cloud,
     summary:
-      "Continuer de travailler même sans connexion Internet grâce au stockage local chiffré.",
+      "Continuer de travailler même sans connexion Internet grâce à la sauvegarde locale.",
     steps: [
       {
-        title: "Fonctionnement 100% Hors-Ligne",
+        title: "Fonctionnement Hors-Ligne",
         desc: "Si Internet est coupé, vous pouvez continuer d'inscrire des élèves et d'enregistrer des paiements.",
       },
       {
         title: "File d'attente locale sécurisée",
-        desc: "Toutes les opérations sont conservées localement dans IndexedDB avec horodatage strict.",
+        desc: "Toutes les opérations sont conservées localement jusqu'au retour de la connexion.",
       },
       {
         title: "Synchronisation automatique au retour réseau",
-        desc: "Dès que la connexion réapparaît, vos données fusionnent avec le serveur Neon Postgres sans doublon.",
+        desc: "Dès que la connexion réapparaît, vos données sont synchronisées avec le serveur sans doublon.",
       },
     ],
     proTip:
@@ -326,7 +326,7 @@ const selectedChapter = computed(() => {
           <div
             class="p-3.5 rounded-[4px] bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 flex items-start space-x-2.5"
           >
-            <Sparkles
+            <Info
               class="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5"
             />
             <div class="text-xs leading-relaxed">

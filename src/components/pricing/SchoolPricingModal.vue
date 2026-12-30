@@ -6,15 +6,10 @@ import {
   X,
   Check,
   CheckCircle2,
-  Sparkles,
   ArrowRight,
   ShieldCheck,
-  Zap,
   CreditCard,
-  Building2,
-  Phone,
   MessageSquare,
-  Clock,
   AlertTriangle,
 } from "lucide-vue-next";
 
@@ -28,6 +23,7 @@ const emit = defineEmits<{
 
 const authStore = useAuthStore();
 const guichetStore = useGuichetStore();
+void guichetStore;
 
 const isAnnual = ref(true);
 const selectedPlanId = ref<"eleven" | "customeleven">("eleven");
@@ -88,8 +84,8 @@ const plans = computed(() => [
   {
     id: "eleven" as const,
     name: "Eleven Pro",
-    badge: "Recommandé · Bon Plan",
-    desc: "La solution tout-en-un pour gérer votre auto-école, vos agences et moniteurs sans limitation.",
+    badge: "Recommandé",
+    desc: "Gestion complète de votre auto-école, agences et moniteurs sans limitation.",
     priceMonthly: 12000,
     priceAnnual: 10200, // -15% en annuel
     popular: true,
@@ -98,19 +94,19 @@ const plans = computed(() => [
     features: [
       "Jusqu'à 3 agences physiques incluses",
       "Candidats et dossiers illimités",
-      "Application PWA mobile pour moniteurs & élèves",
+      "Application mobile PWA (moniteurs & élèves)",
       "Livret d'apprentissage numérique interactif",
-      "Archivage Cloudflare R2 certifié (photos & CNI)",
-      "Gestion de la flotte automobile & alertes entretien",
+      "Archivage Cloud sécurisé (photos & CNI)",
+      "Flotte automobile & alertes d'entretien",
       "Paiements Mobile Money (Orange, MTN, Wave)",
-      "Support prioritaire WhatsApp & Téléphone 6j/7",
+      "Support WhatsApp & Téléphone 6j/7",
     ],
   },
   {
     id: "customeleven" as const,
     name: "Custom Eleven",
     badge: "Sur-Mesure",
-    desc: "Déploiement personnalisé pour réseaux d'auto-écoles et flottes multi-régionales.",
+    desc: "Déploiement dédié pour réseaux d'auto-écoles et flottes multi-régionales.",
     priceMonthly: null,
     priceAnnual: null,
     popular: false,
@@ -121,7 +117,7 @@ const plans = computed(() => [
       "Intégration bancaire directe & terminaux sur site",
       "Hébergement dédié et souveraineté locale",
       "Formation personnalisée de vos équipes",
-      "Directeur de compte dédié 24/7",
+      "Interlocuteur technique dédié 24/7",
     ],
   },
 ]);
@@ -149,52 +145,46 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
 <template>
   <div
     v-if="isOpen"
-    class="fixed inset-0 z-[110] flex items-end sm:items-center justify-center bg-black/75 sm:bg-black/80 backdrop-blur-xs p-0 sm:p-5 select-none"
+    class="fixed inset-0 z-[110] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-[2px] p-0 sm:p-4 select-none"
     @click.self="emit('close')"
   >
     <div
-      class="bg-card border-t sm:border border-border rounded-t-2xl sm:rounded-[3px] max-w-4xl w-full overflow-hidden flex flex-col max-h-[90vh] sm:max-h-[92vh] animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200 text-foreground pb-safe sm:pb-0"
+      class="bg-card border-t sm:border border-border rounded-t-xl sm:rounded-lg max-w-3xl w-full overflow-hidden flex flex-col max-h-[92vh] text-foreground pb-safe sm:pb-0 shadow-lg"
     >
       <!-- En-tête -->
       <div
-        class="p-4 bg-muted/40 border-b border-border flex items-center justify-between shrink-0"
+        class="px-5 py-3.5 bg-muted/30 border-b border-border flex items-center justify-between shrink-0"
       >
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-3">
           <div
-            class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center font-bold shadow-xs border border-amber-500/30"
+            class="w-8 h-8 rounded-[4px] bg-brand/10 text-brand flex items-center justify-center border border-brand/20 shrink-0"
           >
-            <Sparkles class="w-5 h-5 text-amber-500" />
+            <ShieldCheck class="w-4 h-4" />
           </div>
           <div>
-            <div
-              class="font-bold text-foreground text-sm flex items-center gap-2"
-            >
-              <span>Bons Plans & Abonnements ElevenDrive</span>
+            <div class="font-bold text-foreground text-sm flex items-center gap-2 flex-wrap">
+              <span>Abonnements & Formules</span>
               <span
                 v-if="!isLicenceExpired && school"
-                class="text-[9px] uppercase font-mono px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/30 flex items-center gap-1"
+                class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold border border-emerald-500/25 inline-flex items-center gap-1"
               >
-                <CheckCircle2 class="w-2.5 h-2.5" />
-                <span>{{ isTrial ? 'Essai 30j Actif' : 'Abonnement Actif' }}</span>
+                <CheckCircle2 class="w-3 h-3" />
+                <span>{{ isTrial ? 'Essai 30j' : 'Actif' }} · {{ daysRemainingLabel }}</span>
               </span>
               <span
                 v-else-if="isLicenceExpired && school"
-                class="text-[9px] uppercase font-mono px-1.5 py-0.2 rounded bg-rose-500/15 text-rose-600 dark:text-rose-400 font-semibold border border-rose-500/30 flex items-center gap-1"
+                class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-700 dark:text-rose-400 font-semibold border border-rose-500/25 inline-flex items-center gap-1"
               >
-                <AlertTriangle class="w-2.5 h-2.5" />
-                <span>Abonnement Expiré</span>
-              </span>
-              <span
-                v-else
-                class="text-[9px] uppercase font-mono px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/30"
-              >
-                Passez au plan supérieur
+                <AlertTriangle class="w-3 h-3" />
+                <span>Licence expirée</span>
               </span>
             </div>
-            <div class="text-[11px] text-muted-foreground">
-              Choisissez la formule idéale pour débloquer votre auto-école sans
-              interruption
-            </div>
+            <p class="text-[11px] text-muted-foreground">
+              Choisissez la formule adaptée à votre établissement
+              <span v-if="expirationDateFormatted && !isLicenceExpired" class="font-mono">
+                · Échéance : {{ expirationDateFormatted }}
+              </span>
+            </p>
           </div>
         </div>
 
@@ -202,83 +192,56 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
           type="button"
           @click="emit('close')"
           class="p-1.5 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
+          aria-label="Fermer"
         >
           <X class="w-4 h-4" />
         </button>
       </div>
 
       <!-- Corps -->
-      <div class="p-5 overflow-y-auto space-y-5 flex-1 text-xs">
-        <!-- Bandeau d'information spécifique au statut de licence de l'auto-école -->
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 text-xs">
+        <!-- Alerte uniquement si licence expirée -->
         <div
-          v-if="school && (isElevenProPlanActive || isCustomPlanActive)"
-          class="rounded-[4px] border border-emerald-500/30 bg-emerald-500/10 dark:bg-emerald-500/10 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+          v-if="school && isLicenceExpired"
+          class="rounded-[4px] border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 flex items-center gap-2.5 text-rose-700 dark:text-rose-400"
         >
-          <div class="flex items-center gap-2">
-            <ShieldCheck class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <div>
-              <span class="font-bold text-foreground">
-                {{ isTrial ? 'Période d\'essai gratuite (30 jours) en cours' : 'Votre abonnement est actuellement actif' }} :
-              </span>
-              <span class="text-muted-foreground ml-1">
-                Formule {{ rawTypeLicence }} sur votre auto-école {{ authStore.schoolName }}.
-              </span>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
-            <Clock class="w-3.5 h-3.5" />
-            <span>{{ daysRemainingLabel }}</span>
-            <span v-if="expirationDateFormatted" class="font-normal text-muted-foreground text-[10px]">
-              (Jusqu'au {{ expirationDateFormatted }})
-            </span>
-          </div>
-        </div>
-
-        <div
-          v-else-if="school && isLicenceExpired"
-          class="rounded-[4px] border border-rose-500/30 bg-rose-500/10 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
-        >
-          <div class="flex items-center gap-2 text-rose-700 dark:text-rose-400">
-            <AlertTriangle class="w-4 h-4 shrink-0" />
-            <div>
-              <span class="font-bold">Votre période d'abonnement / essai gratuit est arrivée à échéance.</span>
-              <div class="text-[11px] opacity-90 mt-0.5">
-                Le blocage a été levé sur les formules : vous pouvez souscrire ou renouveler immédiatement ci-dessous.
-              </div>
-            </div>
+          <AlertTriangle class="w-4 h-4 shrink-0" />
+          <div class="text-[11px]">
+            <span class="font-bold">Votre période d'utilisation est arrivée à échéance.</span>
+            <span class="ml-1 opacity-90">Renouvelez votre formule ci-dessous pour réactiver l'accès complet.</span>
           </div>
         </div>
 
         <!-- Basculeur Mensuel / Annuel -->
         <div class="flex items-center justify-center">
           <div
-            class="inline-flex items-center p-1 rounded-[3px] bg-muted border border-border text-xs font-semibold"
+            class="inline-flex items-center p-0.5 rounded-[4px] bg-muted border border-border text-[11px] font-semibold"
           >
             <button
               type="button"
               @click="isAnnual = false"
-              class="px-3.5 py-1.5 rounded-[3px] transition cursor-pointer"
+              class="px-3 py-1 rounded-[3px] transition cursor-pointer"
               :class="
                 !isAnnual
-                  ? 'bg-card text-foreground font-bold'
+                  ? 'bg-card text-foreground font-bold shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
               "
             >
-              Facturation Mensuelle
+              Facturation mensuelle
             </button>
             <button
               type="button"
               @click="isAnnual = true"
-              class="px-3.5 py-1.5 rounded-[3px] transition flex items-center gap-1.5 cursor-pointer"
+              class="px-3 py-1 rounded-[3px] transition flex items-center gap-1.5 cursor-pointer"
               :class="
                 isAnnual
-                  ? 'bg-brand text-white font-bold'
+                  ? 'bg-brand text-white font-bold shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
               "
             >
-              <span>Annuelle</span>
+              <span>Facturation annuelle</span>
               <span
-                class="px-1.5 py-0.2 rounded-full text-[9px] font-mono bg-white/20 text-white font-bold"
+                class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-white/20 text-white font-bold"
               >
                 -15%
               </span>
@@ -291,81 +254,55 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
           <div
             v-for="plan in plans"
             :key="plan.id"
-            class="relative rounded-[6px] border p-5 flex flex-col justify-between transition-all duration-200"
+            class="rounded-md border p-4 flex flex-col justify-between transition-colors"
             :class="[
               plan.isActive
-                ? 'border-border/80 bg-muted/20 opacity-85'
+                ? 'border-emerald-500/40 bg-muted/20'
                 : plan.popular
-                  ? 'border-brand bg-card ring-1 ring-brand/40'
-                  : 'border-border bg-card hover:border-border/80',
+                  ? 'border-brand/60 bg-card'
+                  : 'border-border bg-card',
             ]"
           >
-            <!-- Badge supérieur (Recommandé / Bon Plan ou Abonnement en cours) -->
-            <!-- 1. CAS OÙ LE PLAN EST ACTIF : Marqué grisé / actif avec la période restante -->
-            <div
-              v-if="plan.isActive"
-              class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-muted border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 text-[9px] font-extrabold uppercase tracking-wider shadow-xs flex items-center gap-1"
-            >
-              <CheckCircle2 class="w-3 h-3 text-emerald-500" />
-              <span>Abonnement Actif · {{ daysRemainingLabel }}</span>
-            </div>
-
-            <!-- 2. CAS OÙ LE PLAN EST EXPIRÉ : Alerte de renouvellement -->
-            <div
-              v-else-if="plan.isCurrentPlan && isLicenceExpired"
-              class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-extrabold uppercase tracking-wider flex items-center gap-1"
-            >
-              <AlertTriangle class="w-2.5 h-2.5" />
-              <span>Expiré · À renouveler</span>
-            </div>
-
-            <!-- 3. CAS STANDARD : Badge Bon Plan classique -->
-            <div
-              v-else-if="plan.popular"
-              class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-brand text-white text-[9px] font-extrabold uppercase tracking-wider shadow-sm flex items-center gap-1"
-            >
-              <Sparkles class="w-2.5 h-2.5" />
-              <span>{{ plan.badge }}</span>
-            </div>
-
-            <div class="space-y-4">
+            <div class="space-y-3">
+              <!-- Titre & badge -->
               <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-base font-extrabold text-foreground">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold text-foreground">
                     {{ plan.name }}
                   </h3>
                   <span
                     v-if="plan.isActive"
-                    class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/30"
+                    class="text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold border border-emerald-500/25 uppercase"
                   >
-                    PLAN EN COURS
+                    Plan actuel
+                  </span>
+                  <span
+                    v-else-if="plan.isCurrentPlan && isLicenceExpired"
+                    class="text-[9px] font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-700 dark:text-rose-400 font-semibold border border-rose-500/25 uppercase"
+                  >
+                    Expiré
+                  </span>
+                  <span
+                    v-else
+                    class="text-[9px] font-mono px-2 py-0.5 rounded font-semibold uppercase"
+                    :class="
+                      plan.popular
+                        ? 'bg-brand/10 text-brand border border-brand/25'
+                        : 'bg-muted text-muted-foreground border border-border'
+                    "
+                  >
+                    {{ plan.badge }}
                   </span>
                 </div>
-                <p
-                  class="text-[11px] text-muted-foreground mt-1 leading-relaxed"
-                >
+                <p class="text-[11px] text-muted-foreground mt-1 leading-relaxed min-h-[32px]">
                   {{ plan.desc }}
                 </p>
               </div>
 
-              <!-- Période restante mise en valeur si le plan est en cours d'utilisation -->
-              <div
-                v-if="plan.isActive"
-                class="p-2.5 rounded-[4px] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between text-xs"
-              >
-                <div class="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-semibold">
-                  <Clock class="w-3.5 h-3.5" />
-                  <span>Temps restant :</span>
-                </div>
-                <div class="font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                  {{ daysRemainingLabel }}
-                </div>
-              </div>
-
               <!-- Tarification -->
-              <div class="py-2 border-y border-border/60">
+              <div class="py-2.5 border-y border-border/60">
                 <div class="flex items-baseline gap-1">
-                  <span class="text-2xl font-black text-foreground">
+                  <span class="text-xl font-extrabold text-foreground tracking-tight">
                     {{
                       formatPrice(
                         isAnnual ? plan.priceAnnual : plan.priceMonthly,
@@ -385,10 +322,22 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
                 >
                   Facturé annuellement (économie de 21 600 FCFA/an)
                 </div>
+                <div
+                  v-else-if="plan.priceMonthly"
+                  class="text-[10px] text-muted-foreground mt-0.5"
+                >
+                  Sans engagement, renouvellement mensuel
+                </div>
+                <div
+                  v-else
+                  class="text-[10px] text-muted-foreground mt-0.5"
+                >
+                  Tarification adaptée au nombre d'agences
+                </div>
               </div>
 
               <!-- Fonctionnalités incluses -->
-              <div class="space-y-2">
+              <div class="space-y-1.5">
                 <div
                   class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider"
                 >
@@ -398,7 +347,7 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
                   <li
                     v-for="(feat, idx) in plan.features"
                     :key="idx"
-                    class="flex items-start gap-2 text-xs text-foreground/90"
+                    class="flex items-start gap-2 text-[11px] text-foreground/90"
                   >
                     <Check class="w-3.5 h-3.5 text-brand shrink-0 mt-0.5" />
                     <span>{{ feat }}</span>
@@ -408,42 +357,39 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
             </div>
 
             <!-- Bouton d'action -->
-            <div class="pt-5 mt-4 border-t border-border/40">
-              <!-- Si le plan est actif : bouton grisé et désactivé avec jours restants -->
+            <div class="pt-3.5 mt-3.5 border-t border-border/50">
               <button
                 v-if="plan.isActive"
                 type="button"
                 disabled
-                class="w-full py-2.5 rounded-[4px] font-bold text-xs transition flex items-center justify-center gap-1.5 bg-muted/60 text-muted-foreground border border-border cursor-not-allowed opacity-75 select-none"
+                class="w-full py-2 rounded-[4px] font-semibold text-xs flex items-center justify-center gap-1.5 bg-muted/60 text-muted-foreground border border-border cursor-not-allowed select-none"
               >
-                <CheckCircle2 class="w-3.5 h-3.5 text-emerald-500" />
-                <span>Abonnement en cours ({{ daysRemainingLabel }})</span>
+                <CheckCircle2 class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span>Abonnement actif ({{ daysRemainingLabel }})</span>
               </button>
 
-              <!-- Si le plan a expiré : bouton réactivé pour renouvellement immédiat -->
               <button
                 v-else-if="plan.isCurrentPlan && isLicenceExpired"
                 type="button"
                 @click="handleSelectPlan(plan.id, false)"
-                class="w-full py-2.5 rounded-[4px] font-extrabold text-xs transition cursor-pointer flex items-center justify-center gap-1.5 bg-brand hover:bg-brand-dark text-white"
+                class="w-full py-2 rounded-[4px] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5 bg-brand hover:bg-brand-dark text-white"
               >
-                <span>Renouveler ce Bon Plan</span>
+                <span>Renouveler la formule</span>
                 <ArrowRight class="w-3.5 h-3.5" />
               </button>
 
-              <!-- Cas standard pour souscription -->
               <button
                 v-else
                 type="button"
                 @click="handleSelectPlan(plan.id, false)"
-                class="w-full py-2.5 rounded-[4px] font-extrabold text-xs shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5"
+                class="w-full py-2 rounded-[4px] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5"
                 :class="
                   plan.popular
                     ? 'bg-brand hover:bg-brand-dark text-white'
-                    : 'bg-muted hover:bg-muted/80 text-foreground'
+                    : 'bg-muted hover:bg-muted/80 text-foreground border border-border'
                 "
               >
-                <span>Souscrire ce Bon Plan</span>
+                <span>{{ plan.priceMonthly ? 'Souscrire cette formule' : 'Demander un devis' }}</span>
                 <ArrowRight class="w-3.5 h-3.5" />
               </button>
             </div>
@@ -452,18 +398,15 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
 
         <!-- Section Contact Direct & Moyens de paiement -->
         <div
-          class="p-4 rounded-[6px] bg-muted/30 border border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
+          class="px-3.5 py-2.5 rounded-md bg-muted/30 border border-border flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs"
         >
           <div class="flex items-center gap-2.5">
-            <CreditCard class="w-5 h-5 text-brand shrink-0" />
+            <CreditCard class="w-4 h-4 text-brand shrink-0" />
             <div>
-              <div class="font-bold text-foreground">
-                Moyens de règlement acceptés
-              </div>
-              <div class="text-[11px] text-muted-foreground">
-                Mobile Money (Orange Money, MTN MoMo, Wave), Virement Bancaire &
-                Carte
-              </div>
+              <span class="font-semibold text-foreground">Règlements acceptés :</span>
+              <span class="text-[11px] text-muted-foreground ml-1">
+                Orange Money, MTN MoMo, Wave, Virement & Carte bancaire
+              </span>
             </div>
           </div>
 
@@ -471,33 +414,25 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
             href="https://wa.me/237651727932?text=Bonjour,%20je%20souhaite%20activer%20mon%20plan%20ElevenDrive"
             target="_blank"
             rel="noopener"
-            class="px-4 py-2 rounded-[4px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 transition shrink-0 cursor-pointer shadow-xs"
+            class="px-3 py-1.5 rounded-[4px] bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] flex items-center gap-1.5 transition shrink-0 cursor-pointer"
           >
             <MessageSquare class="w-3.5 h-3.5" />
-            <span>Assistance WhatsApp Directe</span>
+            <span>Contacter sur WhatsApp</span>
           </a>
         </div>
       </div>
 
       <!-- Pied de modal -->
       <div
-        class="p-3 bg-muted/40 border-t border-border flex items-center justify-between text-xs"
+        class="px-4 py-2.5 bg-muted/30 border-t border-border flex items-center justify-between text-xs"
       >
-        <div class="flex items-center gap-2">
-          <span class="text-[11px] text-muted-foreground">
-            Auto-École : <strong>{{ authStore.schoolName }}</strong>
-          </span>
-          <span
-            v-if="school"
-            class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-muted text-muted-foreground border border-border"
-          >
-            {{ rawTypeLicence }} · {{ daysRemainingLabel }}
-          </span>
-        </div>
+        <span class="text-[11px] text-muted-foreground">
+          Établissement : <strong class="text-foreground">{{ authStore.schoolName }}</strong>
+        </span>
         <button
           type="button"
           @click="emit('close')"
-          class="px-4 py-1.5 text-xs font-semibold rounded-[3px] bg-muted hover:bg-muted/80 text-foreground transition cursor-pointer"
+          class="px-3.5 py-1.5 text-xs font-semibold rounded-[4px] bg-muted hover:bg-muted/80 text-foreground border border-border transition cursor-pointer"
         >
           Fermer
         </button>

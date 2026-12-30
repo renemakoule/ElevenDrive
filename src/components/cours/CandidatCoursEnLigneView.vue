@@ -10,7 +10,6 @@ import {
   Clock,
   Calendar,
   CheckCircle2,
-  Sparkles,
   ExternalLink,
   BookOpen,
   AlertCircle,
@@ -171,7 +170,7 @@ const rejoindreSession = (s: SeanceCode) => {
       <div class="space-y-1.5 pt-1">
         <div class="flex items-center justify-between text-[11px]">
           <span class="text-muted-foreground flex items-center gap-1">
-            <Sparkles class="w-3.5 h-3.5 text-brand" /> +2h créditées
+            <CheckCircle2 class="w-3.5 h-3.5 text-brand" /> +2h créditées
             automatiquement par séance suivie
           </span>
           <span class="font-bold text-brand-dark tabular-nums"

@@ -67,6 +67,7 @@ func (r *SuperAdminRepository) GetAllSchools(ctx context.Context, search string)
 			(SELECT COUNT(*) FROM agences a WHERE a.auto_ecole_id = e.id) as agences_count,
 			(SELECT COUNT(*) FROM utilisateurs u WHERE u.auto_ecole_id = e.id) as users_count,
 			(SELECT COUNT(*) FROM candidats c WHERE c.auto_ecole_id = e.id) as candidats_count,
+			COALESCE((SELECT TRIM(CONCAT(u.prenoms, ' ', u.nom)) FROM utilisateurs u WHERE u.auto_ecole_id = e.id AND u.role = 'DIRECTEUR' ORDER BY u.created_at ASC LIMIT 1), 'Non assigné') as directeur_nom,
 			COALESCE((SELECT SUM(p.montant) FROM paiements p WHERE p.auto_ecole_id = e.id), 0) as total_volume
 		FROM auto_ecoles e
 	`
@@ -95,7 +96,7 @@ func (r *SuperAdminRepository) GetAllSchools(ctx context.Context, search string)
 					&s.MaxMachines, &s.MachinesActives,
 					&s.DateExpirationLicence, &s.TypeLicence, &s.ModulesActifs,
 					&s.CreatedAt, &s.UpdatedAt,
-					&s.AgencesCount, &s.UsersCount, &s.CandidatsCount, &s.TotalVolume,
+					&s.AgencesCount, &s.UsersCount, &s.CandidatsCount, &s.DirecteurNom, &s.TotalVolume,
 				); err != nil {
 					return err
 				}

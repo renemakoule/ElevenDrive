@@ -16,7 +16,6 @@ import {
   HardDrive,
   Wifi,
   WifiOff,
-  Sparkles,
   ArrowRight
 } from 'lucide-vue-next';
 

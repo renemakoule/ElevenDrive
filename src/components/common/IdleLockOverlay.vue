@@ -68,7 +68,20 @@ const unlock = async () => {
   errorMsg.value = "";
 
   try {
-    // 1. Vérifier si un PIN Manager local correspond
+    // 1. Si Super-Admin : vérifier directement via /api/super-admin/login
+    if (authStore.currentRole === "super_admin") {
+      const superIdent =
+        authStore.currentUser?.email ||
+        authStore.currentUser?.telephone ||
+        "super-admin";
+      await authBackend.loginSuperAdmin(superIdent, val);
+      isLocked.value = false;
+      secretInput.value = "";
+      resetTimer();
+      return;
+    }
+
+    // 2. Vérifier si un PIN Manager local correspond
     if (/^\d{4,8}$/.test(val)) {
       const ok = await api.verifierCodeManager(val).catch(() => false);
       if (ok) {
@@ -79,7 +92,7 @@ const unlock = async () => {
       }
     }
 
-    // 2. Sinon vérifier le mot de passe du compte actif via le backend
+    // 3. Sinon vérifier le mot de passe du compte actif via le backend
     const ident =
       authStore.currentUser?.telephone || authStore.currentUser?.email || "";
     const schoolCode = authStore.currentSchool?.code_unique || "";
@@ -144,7 +157,11 @@ const logoutNow = () => {
           v-model="secretInput"
           type="password"
           autofocus
-          placeholder="Mot de passe ou Code PIN..."
+          :placeholder="
+            authStore.currentRole === 'super_admin'
+              ? 'Mot de passe Super-Admin...'
+              : 'Mot de passe ou Code PIN...'
+          "
           class="h-9 w-full rounded-[4px] border border-border bg-background px-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
         />
 

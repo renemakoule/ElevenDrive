@@ -185,7 +185,7 @@ const fermerModalPreview = () => {
                   : 'bg-sky-500/10 text-sky-600 border-sky-500/20'
               "
             >
-              {{ s.type_support === "PDF" ? "📄 Document PDF" : "🔗 Lien Web" }}
+              {{ s.type_support === "PDF" ? "Document PDF" : "Lien Web" }}
             </span>
 
             <a

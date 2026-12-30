@@ -76,8 +76,8 @@ const emit = defineEmits<{
                       Permis {{ extraireCategorie(s.formule_nom) }}
                     </span>
                   </div>
-                  <span class="text-[10px] text-muted-foreground block"
-                    >📱 {{ s.telephone_whatsapp || "Non renseigné" }}</span
+                  <span class="text-[10px] text-muted-foreground block font-mono"
+                    >{{ s.telephone_whatsapp || "Non renseigné" }}</span
                   >
                 </div>
               </div>

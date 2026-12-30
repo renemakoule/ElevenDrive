@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import type { SchoolFeedbackItem } from "./types";
-import { Sparkles, Send } from "lucide-vue-next";
+import { MessageSquare, Send } from "lucide-vue-next";
 
 const props = defineProps<{
   isOpen: boolean;
@@ -35,11 +35,11 @@ const submit = () => {
 <template>
   <div
     v-if="isOpen && feedback"
-    class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 select-none animate-in fade-in"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 select-none"
     @click.self="emit('close')"
   >
     <div
-      class="bg-card border border-border rounded-[3px] max-w-lg w-full p-5 space-y-4 shadow-sm text-xs"
+      class="bg-card border border-border rounded-[4px] max-w-lg w-full p-5 space-y-4 shadow-sm text-xs"
     >
       <div
         class="flex items-center justify-between border-b border-border pb-3"
@@ -47,7 +47,7 @@ const submit = () => {
         <span
           class="font-bold text-sm text-foreground flex items-center gap-1.5"
         >
-          <Sparkles class="w-4 h-4 text-brand" />
+          <MessageSquare class="w-4 h-4 text-brand" />
           <span>Réponse Officielle ElevenDrive</span>
         </span>
         <button

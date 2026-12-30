@@ -5,7 +5,6 @@ import {
   Building2,
   MessageSquare,
   Trash2,
-  Sparkles,
   Clock,
 } from "lucide-vue-next";
 
@@ -140,7 +139,7 @@ const formatDate = (iso: string) => {
       class="p-2.5 rounded-[4px] bg-brand-500/5 border border-brand-500/20 text-xs space-y-1"
     >
       <div class="font-bold text-[11px] text-brand flex items-center gap-1">
-        <Sparkles class="w-3 h-3" />
+        <MessageSquare class="w-3 h-3" />
         <span>Réponse de l'équipe ElevenDrive Core :</span>
       </div>
       <p class="text-[11px] text-muted-foreground leading-relaxed">

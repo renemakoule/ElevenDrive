@@ -48,9 +48,9 @@ func (db *DB) EnsureRuntimeMigrations(ctx context.Context) {
 	_, _ = db.ExecContext(ctx, `
 		CREATE TABLE IF NOT EXISTS push_subscriptions (
 			id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-			auto_ecole_id UUID NOT NULL,
+			auto_ecole_id UUID,
 			agence_id UUID,
-			user_id UUID NOT NULL,
+			user_id UUID,
 			role VARCHAR(40) NOT NULL,
 			endpoint TEXT NOT NULL UNIQUE,
 			p256dh TEXT NOT NULL,
@@ -59,8 +59,15 @@ func (db *DB) EnsureRuntimeMigrations(ctx context.Context) {
 			updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 		)
 	`)
+	_, _ = db.ExecContext(ctx, `ALTER TABLE push_subscriptions ALTER COLUMN auto_ecole_id DROP NOT NULL`)
+	_, _ = db.ExecContext(ctx, `ALTER TABLE push_subscriptions ALTER COLUMN user_id DROP NOT NULL`)
 	_, _ = db.ExecContext(ctx, `ALTER TABLE push_subscriptions ADD COLUMN IF NOT EXISTS agence_id UUID`)
 	_, _ = db.ExecContext(ctx, `CREATE INDEX IF NOT EXISTS idx_push_subs_school ON push_subscriptions(auto_ecole_id)`)
+	_, _ = db.ExecContext(ctx, `ALTER TABLE auto_ecoles ALTER COLUMN logo_url TYPE TEXT`)
+	_, _ = db.ExecContext(ctx, `ALTER TABLE utilisateurs ADD COLUMN IF NOT EXISTS photo_url TEXT`)
+	_, _ = db.ExecContext(ctx, `ALTER TABLE reseau_support_tickets ADD COLUMN IF NOT EXISTS reponse_admin TEXT`)
+	_, _ = db.ExecContext(ctx, `ALTER TABLE reseau_support_tickets ADD COLUMN IF NOT EXISTS repondu_par VARCHAR(255)`)
+	_, _ = db.ExecContext(ctx, `ALTER TABLE reseau_support_tickets ADD COLUMN IF NOT EXISTS date_reponse TIMESTAMPTZ`)
 }
 
 // WithTenantTx exécute une fonction transactionnelle en injectant l'isolation Row-Level Security (RLS)

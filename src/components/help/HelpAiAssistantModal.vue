@@ -4,7 +4,6 @@ import { useLanguageStore } from "../../stores/languageStore";
 import { useAuthStore } from "../../stores/authStore";
 import {
   Bot,
-  Sparkles,
   Send,
   X,
   User,
@@ -42,7 +41,7 @@ const messages = ref<Message[]>([
     sender: "ai",
     text: `Bonjour ${
       authStore.currentUser?.prenom || authStore.currentUser?.nom || "Directeur"
-    } ! Je suis l'assistant intelligent ElevenDrive IA 🤖. Comment puis-je vous aider aujourd'hui dans l'exploitation de votre auto-école ?`,
+    }, je suis l'assistant ElevenDrive. Comment puis-je vous aider dans l'exploitation de votre auto-école ?`,
     time: "À l'instant",
   },
 ]);
@@ -116,17 +115,17 @@ const sendPrompt = (customText?: string) => {
 1. Rendez-vous dans **Guichet & Encaissement** ou **Historique des Opérations**.
 2. Recherchez l'élève par son nom ou son matricule (touche **F3**).
 3. Cliquez sur l'icône **Imprimante** à côté de la transaction concernée.
-4. Le ticket ESC/POS 80mm est réémis avec la mention sécurisée *'Duplicata certifié'*.`;
+4. Le reçu thermique 80mm est réémis avec la mention *'Duplicata certifié'*.`;
     } else if (
       lower.includes("internet") ||
       lower.includes("hors-ligne") ||
       lower.includes("connexion") ||
       lower.includes("offline")
     ) {
-      reponse = `ElevenDrive fonctionne en mode **100% Hors-Ligne (Offline First)** :
+      reponse = `ElevenDrive fonctionne également en mode **Hors-Ligne** :
 - Vous pouvez continuer à inscrire des élèves et encaisser les paiements sans interruption.
-- Les données sont sécurisées dans la base locale chiffrée de votre appareil.
-- Dès que le réseau réapparaît, la synchronisation avec le cloud **Neon Postgres** s'effectue automatiquement en arrière-plan sans perte de données.`;
+- Les données sont conservées localement sur votre appareil.
+- Dès que le réseau réapparaît, la synchronisation avec le serveur s'effectue automatiquement en arrière-plan sans perte de données.`;
     } else {
       reponse = `J'ai bien pris en compte votre question : "${text}".
 ElevenDrive automatise la gestion de votre auto-école :
@@ -152,7 +151,7 @@ const resetChat = () => {
     {
       id: "welcome",
       sender: "ai",
-      text: `Conversation réinitialisée. En quoi puis-je vous guider ? 💡`,
+      text: `Conversation réinitialisée. En quoi puis-je vous guider ?`,
       time: "À l'instant",
     },
   ];
@@ -187,12 +186,12 @@ const resetChat = () => {
             <div
               class="font-bold text-foreground text-sm flex items-center gap-2"
             >
-              <span>{{ t("Assistant ElevenDrive IA") }}</span>
+              <span>{{ t("Assistant ElevenDrive") }}</span>
               <span
-                class="text-[10px] px-1.5 py-0.2 rounded bg-brand text-white font-medium flex items-center gap-1 shadow-2xs"
+                class="text-[10px] px-1.5 py-0.2 rounded bg-brand text-white font-medium flex items-center gap-1"
               >
-                <Sparkles class="w-2.5 h-2.5" />
-                <span>{{ t("IA Intégrée") }}</span>
+                <Bot class="w-2.5 h-2.5" />
+                <span>{{ t("Assistant") }}</span>
               </span>
             </div>
             <div class="text-[11px] text-muted-foreground">
@@ -281,7 +280,7 @@ const resetChat = () => {
           class="flex items-center space-x-2 text-muted-foreground text-xs italic"
         >
           <Bot class="w-3.5 h-3.5 text-brand" />
-          <span>{{ t("ElevenDrive IA analyse votre demande...") }}</span>
+          <span>{{ t("Recherche de la réponse en cours...") }}</span>
         </div>
       </div>
 
@@ -316,7 +315,7 @@ const resetChat = () => {
           type="text"
           :placeholder="
             t(
-              'Posez une question à ElevenDrive IA (ex: règlement, impayés, matériel)...',
+              'Posez une question (ex: règlement, impayés, matériel)...',
             )
           "
           class="flex-1 px-3.5 py-2 text-xs rounded-[3px] border border-border bg-background focus:outline-hidden focus:ring-1 focus:ring-brand"

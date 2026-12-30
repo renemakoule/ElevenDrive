@@ -67,6 +67,7 @@ const handleInstallPwa = () => {
       :school-agrement="authStore.schoolAgrement"
       :school-address="authStore.schoolAddress"
       :school-initials="schoolInitials"
+      :school-logo="authStore.currentSchool?.logo_url || ''"
       @navigate-auth="handleNavigateAuth()"
     />
 

@@ -15,7 +15,7 @@ import {
   Lock,
   Eye,
   EyeOff,
-  Sparkles,
+  Loader2,
 } from "lucide-vue-next";
 
 const props = defineProps<{
@@ -438,7 +438,7 @@ const handleSubmit = () => {
             :disabled="isSubmitting"
             class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand px-5 text-xs font-semibold text-white hover:bg-brand-dark transition disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
           >
-            <Sparkles v-if="isSubmitting" class="h-4 w-4 animate-spin" />
+            <Loader2 v-if="isSubmitting" class="h-4 w-4 animate-spin" />
             <span>
               {{
                 isSubmitting

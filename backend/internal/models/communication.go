@@ -97,16 +97,19 @@ type UpdateFeedbackStatusInput struct {
 
 // SupportTicket représente une demande de support envoyée au Super-Admin.
 type SupportTicket struct {
-	ID           string    `json:"id"`
-	AutoEcoleID  *string   `json:"auto_ecole_id,omitempty"`
-	AutoEcoleNom string    `json:"auto_ecole_nom,omitempty"`
-	Nom          string    `json:"nom"`
-	Email        string    `json:"email"`
-	Sujet        string    `json:"sujet"`
-	Priorite     string    `json:"priorite"`
-	Message      string    `json:"message"`
-	Statut       string    `json:"statut"` // "ouvert" | "en_cours" | "resolu"
-	CreatedAt    time.Time `json:"created_at"`
+	ID           string     `json:"id"`
+	AutoEcoleID  *string    `json:"auto_ecole_id,omitempty"`
+	AutoEcoleNom string     `json:"auto_ecole_nom,omitempty"`
+	Nom          string     `json:"nom"`
+	Email        string     `json:"email"`
+	Sujet        string     `json:"sujet"`
+	Priorite     string     `json:"priorite"`
+	Message      string     `json:"message"`
+	Statut       string     `json:"statut"` // "ouvert" | "en_cours" | "resolu"
+	ReponseAdmin *string    `json:"reponse_admin,omitempty"`
+	ReponduPar   *string    `json:"repondu_par,omitempty"`
+	DateReponse  *time.Time `json:"date_reponse,omitempty"`
+	CreatedAt    time.Time  `json:"created_at"`
 }
 
 // CreateSupportTicketInput pour soumettre un ticket.
@@ -117,5 +120,20 @@ type CreateSupportTicketInput struct {
 	Sujet       string  `json:"sujet"`
 	Priorite    string  `json:"priorite"`
 	Message     string  `json:"message"`
+}
+
+// RespondSupportTicketInput pour la prise en charge, réponse ou clôture d'un ticket par le Super-Admin.
+type RespondSupportTicketInput struct {
+	TicketID     string `json:"ticket_id"`
+	Statut       string `json:"statut"` // "ouvert" | "en_cours" | "resolu"
+	ReponseAdmin string `json:"reponse_admin"`
+}
+
+// UpdateSupportTicketInput permet de modifier un ticket existant (sujet, priorité, message).
+type UpdateSupportTicketInput struct {
+	TicketID string `json:"ticket_id"`
+	Sujet    string `json:"sujet"`
+	Priorite string `json:"priorite"`
+	Message  string `json:"message"`
 }
 

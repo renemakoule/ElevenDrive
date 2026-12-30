@@ -264,7 +264,7 @@ const toggleCorrectOption = (optIdx: number) => {
           <input
             v-model="question.explication"
             type="text"
-            placeholder="💡 Explication pédagogique affichée à l'élève après correction (optionnel)..."
+            placeholder="Explication pédagogique affichée à l'élève après correction (optionnel)..."
             class="w-full rounded-md border border-dashed border-border bg-muted/15 px-3 py-1.5 text-xs text-muted-foreground focus:border-brand focus:text-foreground focus:outline-none"
           />
         </div>

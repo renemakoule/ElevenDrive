@@ -11,7 +11,6 @@ import {
   Clock,
   Search,
   Tag,
-  Sparkles,
   Eye,
   CheckCircle2,
   Lock,

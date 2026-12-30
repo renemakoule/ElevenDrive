@@ -348,7 +348,7 @@ const field =
           <h3 class="text-xs font-semibold text-foreground">
             Aperçu du ticket
           </h3>
-          <span class="text-[11px] text-muted-foreground">80 mm · ESC/POS</span>
+          <span class="text-[11px] text-muted-foreground">Format 80 mm</span>
         </div>
 
         <div

@@ -16,13 +16,13 @@ const emit = defineEmits<{
 }>();
 
 const CATEGORIES_PERMIS = [
-  { code: "ALL", label: "Toutes", icon: "🌐" },
-  { code: "B", label: "Permis B", icon: "🚗" },
-  { code: "A", label: "Permis A", icon: "🏍️" },
-  { code: "C", label: "Permis C", icon: "🚚" },
-  { code: "D", label: "Permis D", icon: "🚌" },
-  { code: "E", label: "Permis E", icon: "🚜" },
-  { code: "REC", label: "Recyclage", icon: "🔄" },
+  { code: "ALL", label: "Toutes", icon: "" },
+  { code: "B", label: "Permis B", icon: "" },
+  { code: "A", label: "Permis A", icon: "" },
+  { code: "C", label: "Permis C", icon: "" },
+  { code: "D", label: "Permis D", icon: "" },
+  { code: "E", label: "Permis E", icon: "" },
+  { code: "REC", label: "Recyclage", icon: "" },
 ];
 
 const selectedCategorie = ref("ALL");

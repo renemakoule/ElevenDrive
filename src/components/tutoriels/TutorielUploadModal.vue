@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { useTutorielsStore } from '../../stores/tutorielsStore';
-import { X, Play, Video, Link, Sparkles, AlertCircle } from 'lucide-vue-next';
+import { X, Play, Video, Link, CheckCircle2, AlertCircle } from 'lucide-vue-next';
 
 defineProps<{
   isOpen: boolean;
@@ -165,7 +165,7 @@ const handleSubmit = async () => {
           <img :src="autoThumbnail" alt="Aperçu" class="w-20 h-12 object-cover rounded border border-border" />
           <div>
             <span class="text-[11px] font-semibold text-foreground flex items-center gap-1">
-              <Sparkles class="w-3.5 h-3.5 text-brand" /> Miniature détectée
+              <CheckCircle2 class="w-3.5 h-3.5 text-brand" /> Miniature détectée
             </span>
             <p class="text-[10px] text-muted-foreground">La couverture sera automatiquement affichée sur la fiche vidéo.</p>
           </div>

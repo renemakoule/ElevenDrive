@@ -345,4 +345,65 @@ export const superAdminApi = {
     }
     return json.data || [];
   },
+
+  async respondSupportTicket(
+    ticketId: string,
+    statut: "ouvert" | "en_cours" | "resolu",
+    reponseAdmin: string,
+  ): Promise<SupportTicket> {
+    const url = `${API_BASE_URL}/super-admin/support-tickets/respond`;
+    const res = await fetch(url, {
+      method: "PATCH",
+      headers: getHeaders(),
+      body: JSON.stringify({
+        ticket_id: ticketId,
+        statut,
+        reponse_admin: reponseAdmin,
+      }),
+    });
+    const json = await res.json();
+    if (!res.ok || !json.success) {
+      throw new Error(
+        json.error || "Impossible de mettre à jour le ticket de support",
+      );
+    }
+    return json.data;
+  },
+
+  async updateSupportTicket(
+    ticketId: string,
+    payload: { sujet: string; priorite: string; message: string },
+  ): Promise<SupportTicket> {
+    const url = `${API_BASE_URL}/super-admin/support-tickets`;
+    const res = await fetch(url, {
+      method: "PATCH",
+      headers: getHeaders(),
+      body: JSON.stringify({
+        ticket_id: ticketId,
+        ...payload,
+      }),
+    });
+    const json = await res.json();
+    if (!res.ok || !json.success) {
+      throw new Error(
+        json.error || "Impossible de modifier le ticket de support",
+      );
+    }
+    return json.data;
+  },
+
+  async deleteSupportTicket(ticketId: string): Promise<boolean> {
+    const url = `${API_BASE_URL}/super-admin/support-tickets?id=${encodeURIComponent(ticketId)}`;
+    const res = await fetch(url, {
+      method: "DELETE",
+      headers: getHeaders(),
+    });
+    const json = await res.json();
+    if (!res.ok || !json.success) {
+      throw new Error(
+        json.error || "Impossible de supprimer le ticket de support",
+      );
+    }
+    return true;
+  },
 };

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted, onBeforeUnmount, computed } from "vue";
 import { useAuthStore } from "../../stores/authStore";
+import { BACKEND_ORIGIN } from "../../config/env";
 import {
   ShieldCheck,
   Lock,
@@ -43,6 +44,21 @@ const form = reactive({
 
 const isLoading = ref(false);
 const showPassword = ref(false);
+
+const isLocalBackend = computed(() => BACKEND_ORIGIN.includes("localhost"));
+
+const switchBackendOrigin = (target: "local" | "prod") => {
+  if (typeof localStorage === "undefined") return;
+  if (target === "local") {
+    localStorage.setItem("elevendrive_custom_api_url", "http://localhost:8080");
+  } else {
+    localStorage.setItem(
+      "elevendrive_custom_api_url",
+      "https://elevendrive.fly.dev",
+    );
+  }
+  window.location.reload();
+};
 const errorMessage = ref<string | null>(null);
 
 /* ───────── Vague de points mathématique (Canvas identique à LandingHero) ───────── */
@@ -386,15 +402,40 @@ const marqueeItems = computed(() => [
                 </button>
               </form>
 
-              <!-- Télémétrie en pied de formulaire -->
+              <!-- Télémétrie & Bascule Serveur en pied de formulaire -->
               <div
-                class="mt-3.5 pt-2.5 border-t border-border flex items-center justify-between text-[10px] text-muted-foreground font-mono"
+                class="mt-3.5 pt-2.5 border-t border-border flex items-center justify-between gap-2 text-[10px] text-muted-foreground font-mono"
               >
-                <div class="flex items-center gap-1.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-brand-500" />
-                  <span>PostgreSQL Cluster</span>
+                <div class="flex items-center gap-1.5 truncate">
+                  <span class="h-1.5 w-1.5 rounded-full bg-brand-500 shrink-0" />
+                  <span class="truncate">{{ BACKEND_ORIGIN }}</span>
                 </div>
-                <span>Télémétrie 24/7</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    @click="switchBackendOrigin('local')"
+                    class="px-1.5 py-0.5 rounded border transition cursor-pointer"
+                    :class="
+                      isLocalBackend
+                        ? 'border-brand bg-brand/10 text-brand font-semibold'
+                        : 'border-border hover:text-foreground'
+                    "
+                  >
+                    Local
+                  </button>
+                  <button
+                    type="button"
+                    @click="switchBackendOrigin('prod')"
+                    class="px-1.5 py-0.5 rounded border transition cursor-pointer"
+                    :class="
+                      !isLocalBackend
+                        ? 'border-brand bg-brand/10 text-brand font-semibold'
+                        : 'border-border hover:text-foreground'
+                    "
+                  >
+                    Prod
+                  </button>
+                </div>
               </div>
             </div>
           </div>

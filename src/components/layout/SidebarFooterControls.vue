@@ -4,7 +4,7 @@ import { useAuthStore } from "../../stores/authStore";
 import { useLanguageStore } from "../../stores/languageStore";
 import type { SupportedLanguage } from "../../services/deepLTranslationService";
 import {
-  Sparkles,
+  CreditCard,
   DownloadCloud,
   Settings,
   Sun,
@@ -20,6 +20,7 @@ const authStore = useAuthStore();
 const languageStore = useLanguageStore();
 
 const isLangMenuOpen = ref(false);
+const currentYear = new Date().getFullYear();
 
 const chooseLanguage = (lang: SupportedLanguage) => {
   languageStore.setLanguage(lang);
@@ -54,7 +55,7 @@ const closeLangMenu = () => {
       "
       :title="languageStore.t('Découvrir les offres & tarifs ElevenDrive')"
     >
-      <Sparkles
+      <CreditCard
         class="w-3.5 h-3.5 shrink-0 text-amber-600 dark:text-amber-400"
       />
       <span v-if="!authStore.isSidebarCollapsed" class="truncate">
@@ -176,6 +177,37 @@ const closeLangMenu = () => {
           />
         </button>
       </div>
+    </div>
+
+    <!-- Signature Footer -->
+    <div
+      class="pt-2 mt-1 border-t border-border/40 px-2 text-[10px] text-muted-foreground font-mono text-center"
+      :class="authStore.isSidebarCollapsed ? 'px-0' : ''"
+    >
+      <span
+        v-if="!authStore.isSidebarCollapsed"
+        class="inline-flex flex-wrap items-center justify-center gap-x-1"
+      >
+        © {{ currentYear }} ElevenDrive · Powered By
+        <a
+          href="https://github.com/renemakoule"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline underline-offset-2 text-foreground hover:text-brand transition-colors cursor-pointer"
+        >
+          GAS
+        </a>
+      </span>
+      <a
+        v-else
+        href="https://github.com/renemakoule"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline underline-offset-2 text-foreground hover:text-brand transition-colors cursor-pointer"
+        :title="`© ${currentYear} ElevenDrive · Powered By GAS`"
+      >
+        © {{ currentYear }}
+      </a>
     </div>
   </div>
 </template>

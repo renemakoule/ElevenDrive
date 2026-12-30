@@ -4,6 +4,7 @@ import { useAuthStore } from "../../stores/authStore";
 import { useGuichetStore } from "../../stores/guichetStore";
 import { realtimeSocket } from "../../services/realtimeSocketService";
 import SecretaireHomeView from "./SecretaireHomeView.vue";
+import CandidatsInscritsView from "../guichet/CandidatsInscritsView.vue";
 import SearchAndCandidatePanel from "../guichet/SearchAndCandidatePanel.vue";
 import QuickPaymentPanel from "../guichet/QuickPaymentPanel.vue";
 import CodeAttendanceView from "../guichet/CodeAttendanceView.vue";
@@ -315,6 +316,11 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
       <!-- 4f. Bibliothèque de Tutoriels & Guides Vidéo -->
       <template v-else-if="authStore.activeSection === 'tutoriels'">
         <TutorielsManagementView />
+      </template>
+
+      <!-- 4g. Candidats inscrits -->
+      <template v-else-if="authStore.activeSection === 'candidats'">
+        <CandidatsInscritsView />
       </template>
 
       <!-- 5. Point Caisse Z Dédié -->

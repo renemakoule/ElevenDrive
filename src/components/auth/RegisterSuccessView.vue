@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive, watch } from 'vue';
 import {
-  Sparkles, QrCode, Download, Copy, CheckCircle2, Share2, Maximize2, ArrowRight
+  Loader2, QrCode, Download, Copy, CheckCircle2, Share2, Maximize2, ArrowRight
 } from 'lucide-vue-next';
 import type { AuthSessionData } from '../../types';
 import { useGuichetStore } from '../../stores/guichetStore';
@@ -100,7 +100,7 @@ const shareOnWhatsApp = (url: string, title: string) => {
   <div class="animate-in fade-in zoom-in-95 duration-200">
     <div class="text-center">
       <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-brand-border bg-brand-light text-brand">
-        <Sparkles class="h-5 w-5" />
+        <CheckCircle2 class="h-5 w-5" />
       </div>
       <h1 class="text-2xl font-semibold tracking-tight text-foreground">
         Votre auto-école est prête
@@ -196,7 +196,7 @@ const shareOnWhatsApp = (url: string, title: string) => {
               @click="emit('open-qr', link)"
             />
             <div v-else class="flex h-36 w-36 items-center justify-center text-xs text-muted-foreground">
-              <Sparkles class="h-4 w-4 animate-spin text-brand" />
+              <Loader2 class="h-4 w-4 animate-spin text-brand" />
             </div>
           </div>
           <span class="mt-2 text-[10px] font-medium text-muted-foreground">

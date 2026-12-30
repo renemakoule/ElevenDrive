@@ -10,8 +10,7 @@ import {
   ExternalLink,
   BookOpen,
   WifiOff,
-  Wifi,
-  Sparkles
+  Wifi
 } from 'lucide-vue-next';
 
 const props = defineProps<{
@@ -137,7 +136,7 @@ const openExternal = (url?: string) => {
             </div>
 
             <div class="text-[11px] text-zinc-400 bg-zinc-900/80 p-3 rounded border border-zinc-800 flex items-start gap-2 text-left">
-              <Sparkles class="w-4 h-4 text-brand shrink-0 mt-0.5" />
+              <Wifi class="w-4 h-4 text-brand shrink-0 mt-0.5" />
               <span>
                 Ce tutoriel utilise le lecteur sécurisé en ligne. Ses métadonnées, notes et résumés sont disponibles 100% hors-ligne. Une connexion Internet est requise pour le streaming direct du flux YouTube.
               </span>

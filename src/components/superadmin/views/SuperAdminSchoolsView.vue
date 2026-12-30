@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref, computed } from "vue";
+import { ref, computed, watch } from "vue";
 import type {
   SchoolItemSummary,
   UpdateSchoolAdminPayload,
   UpdateSchoolLicencePayload,
 } from "../../../types";
 import { superAdminApi } from "../../../services/superAdminService";
+import { useGuichetStore } from "../../../stores/guichetStore";
+import { toUserFriendlyMessage } from "../../../services/errorTelemetryService";
 import SchoolInspectionPanel from "../panels/SchoolInspectionPanel.vue";
 import EditSchoolModal from "../modals/EditSchoolModal.vue";
 import ManageLicenceModal from "../modals/ManageLicenceModal.vue";
@@ -25,7 +27,18 @@ const emit = defineEmits<{
 }>();
 
 const selectedFilter = ref<"all" | "active" | "suspended">("all");
+const guichetStore = useGuichetStore();
 const selectedSchool = ref<SchoolItemSummary | null>(null);
+
+watch(
+  () => props.schools,
+  (nextList) => {
+    if (!selectedSchool.value) return;
+    const updated = nextList.find((s) => s.id === selectedSchool.value?.id);
+    selectedSchool.value = updated || null;
+  },
+  { deep: true },
+);
 
 // État des modales
 const isEditModalOpen = ref(false);
@@ -79,7 +92,10 @@ const handleSaveEdit = async (payload: UpdateSchoolAdminPayload) => {
     isEditModalOpen.value = false;
     emit("reload");
   } catch (err: any) {
-    alert("Erreur lors de la mise à jour : " + err?.message);
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur lors de la mise à jour.", "super-admin:school-update"),
+      "error",
+    );
   } finally {
     isActionLoading.value = false;
   }
@@ -90,9 +106,13 @@ const handleSaveLicence = async (payload: UpdateSchoolLicencePayload) => {
   try {
     await superAdminApi.updateLicence(payload);
     isLicenceModalOpen.value = false;
+    guichetStore.showToast("Licence mise à jour avec succès.", "success");
     emit("reload");
   } catch (err: any) {
-    alert("Erreur configuration licence : " + err?.message);
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur lors de la configuration de la licence.", "super-admin:licence"),
+      "error",
+    );
   } finally {
     isActionLoading.value = false;
   }
@@ -103,9 +123,13 @@ const handleSaveModules = async (schoolId: string, modules: string[]) => {
   try {
     await superAdminApi.updateModules(schoolId, modules);
     isModulesModalOpen.value = false;
+    guichetStore.showToast("Modules mis à jour avec succès.", "success");
     emit("reload");
   } catch (err: any) {
-    alert("Erreur configuration des modules : " + err?.message);
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur lors de la configuration des modules.", "super-admin:modules"),
+      "error",
+    );
   } finally {
     isActionLoading.value = false;
   }
@@ -119,9 +143,13 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
     if (selectedSchool.value?.id === schoolId) {
       selectedSchool.value = null;
     }
+    guichetStore.showToast("Auto-école supprimée.", "success");
     emit("reload");
   } catch (err: any) {
-    alert("Erreur lors de la suppression : " + err?.message);
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur lors de la suppression.", "super-admin:delete-school"),
+      "error",
+    );
   } finally {
     isActionLoading.value = false;
   }
@@ -201,7 +229,7 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
       <div v-else class="flex-1 overflow-auto">
         <table class="w-full text-left text-xs border-collapse">
           <thead
-            class="sticky top-0 bg-muted/80 backdrop-blur-xs border-b border-border text-[11px] text-muted-foreground font-mono uppercase tracking-wider select-none z-10"
+            class="sticky top-0 bg-muted/80 backdrop-blur-xs border-b border-border text-[11px] text-muted-foreground font-mono uppercase tracking-wider select-none z-10 whitespace-nowrap"
           >
             <tr>
               <th class="py-2.5 px-3">Statut</th>
@@ -211,7 +239,7 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
               <th class="py-2.5 px-3">Licence & Échéance</th>
               <th class="py-2.5 px-3">Téléphone</th>
               <th class="py-2.5 px-3 text-right">Agences</th>
-              <th class="py-2.5 px-3 text-right">Candidats</th>
+              <th class="py-2.5 px-3">Directeurs</th>
               <th class="py-2.5 px-3 text-right">Volume</th>
             </tr>
           </thead>
@@ -304,9 +332,9 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
                 {{ school.agences_count }}
               </td>
 
-              <!-- Candidats -->
-              <td class="py-2 px-3 text-right text-brand font-medium">
-                {{ school.candidats_count }}
+              <!-- Directeurs -->
+              <td class="py-2 px-3 font-sans text-foreground font-medium">
+                {{ school.directeur_nom || "Non assigné" }}
               </td>
 
               <!-- Volume -->

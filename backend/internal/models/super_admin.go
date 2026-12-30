@@ -35,6 +35,7 @@ type SchoolItemSummary struct {
 	AgencesCount          int        `json:"agences_count"`
 	UsersCount            int        `json:"users_count"`
 	CandidatsCount        int        `json:"candidats_count"`
+	DirecteurNom          string     `json:"directeur_nom"`
 	TotalVolume           float64    `json:"total_volume"`
 	Adresse               string     `json:"adresse,omitempty"`
 	Agences               []*Agence  `json:"agences,omitempty"`

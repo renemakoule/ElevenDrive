@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive, watch } from "vue";
-import { ArrowRight, ArrowLeft, Sparkles, CheckCircle2 } from "lucide-vue-next";
+import { ArrowRight, ArrowLeft, CheckCircle2 } from "lucide-vue-next";
 import type { RegisterSchoolPayload } from "../../types";
 import OAuthProviderButtons from "./OAuthProviderButtons.vue";
 import RegisterWizardDirectorStep from "./wizard/RegisterWizardDirectorStep.vue";
@@ -203,7 +203,7 @@ defineExpose({
         v-else
         class="rounded-[5px] border border-brand-border/80 bg-brand-light/50 p-3 text-xs text-brand-dark flex items-start gap-2.5 mb-2"
       >
-        <Sparkles class="h-4 w-4 text-brand shrink-0 mt-0.5" />
+        <CheckCircle2 class="h-4 w-4 text-brand shrink-0 mt-0.5" />
         <div>
           <span class="font-semibold text-xs"
             >Compte {{ connectedOAuthProvider.toUpperCase() }} connecté</span

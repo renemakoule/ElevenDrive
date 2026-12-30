@@ -126,11 +126,11 @@ const getRoleConfig = (role: string) =>
           </span>
         </div>
         <div
-          v-if="member.email"
-          class="flex items-center gap-1.5 text-muted-foreground truncate"
+          class="flex items-center gap-1.5 truncate min-h-[16px]"
+          :class="member.email ? 'text-muted-foreground' : 'text-muted-foreground/50'"
         >
           <Mail class="h-3 w-3 shrink-0" />
-          <span class="truncate">{{ member.email }}</span>
+          <span class="truncate">{{ member.email || "Aucun email renseigné" }}</span>
         </div>
       </div>
     </div>

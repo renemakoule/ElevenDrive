@@ -10,6 +10,7 @@ interface Props {
   schoolAgrement: string;
   schoolAddress: string;
   schoolInitials: string;
+  schoolLogo?: string;
 }
 
 defineProps<Props>();
@@ -46,8 +47,14 @@ const selectLanguage = (code: SupportedLanguage) => {
       <!-- Logo & Identité officielle de l'Auto-école -->
       <div class="flex items-center gap-3 min-w-0">
         <div class="relative shrink-0">
-          <div class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center font-bold text-sm tracking-wider border border-brand-border">
-            {{ schoolInitials }}
+          <div class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center font-bold text-sm tracking-wider border border-brand-border overflow-hidden">
+            <img
+              v-if="schoolLogo"
+              :src="schoolLogo"
+              :alt="schoolName"
+              class="w-full h-full object-contain bg-white p-0.5"
+            />
+            <span v-else>{{ schoolInitials }}</span>
           </div>
           <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-card" title="Établissement vérifié"></span>
         </div>

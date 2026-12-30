@@ -7,7 +7,7 @@ import {
   Send,
   CheckCircle2,
   Upload,
-  Sparkles,
+  Megaphone,
   Loader2,
   AlertCircle,
 } from "lucide-vue-next";
@@ -83,12 +83,12 @@ defineExpose({ resetFields });
       <span
         class="font-bold text-xs text-foreground uppercase tracking-wider flex items-center gap-1.5"
       >
-        <Sparkles class="w-4 h-4 text-brand" />
+        <Megaphone class="w-4 h-4 text-brand" />
         <span>Créer une Annonce</span>
       </span>
       <span
         v-if="isFormSuccess"
-        class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 animate-in fade-in"
+        class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1"
       >
         <CheckCircle2 class="w-3.5 h-3.5" />
         <span>Publiée avec succès !</span>

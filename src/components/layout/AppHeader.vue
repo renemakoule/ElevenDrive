@@ -147,8 +147,8 @@ const togglePlatform = () => {
       <!-- Logo AutoSchool. (style MaryamE-logistic) -->
       <div class="flex items-center space-x-2 md:space-x-2.5 mr-1 md:mr-2 min-w-0">
         <img
-          :src="appLogo"
-          alt="AutoSchool Logo"
+          :src="authStore.currentSchool?.logo_url || appLogo"
+          :alt="authStore.schoolName"
           class="h-5 w-5 md:h-6 md:w-6 object-contain rounded-[3px] shrink-0"
         />
         <span class="text-[15px] md:text-base font-semibold md:font-extrabold tracking-tight text-foreground truncate">
@@ -201,7 +201,7 @@ const togglePlatform = () => {
         <span class="hidden sm:inline">{{ languageStore.t("Accès Web") }}</span>
       </button>
 
-      <!-- Badge Synchronisation Cloud Neontech -->
+      <!-- Badge Synchronisation Cloud -->
       <button
         type="button"
         @click="isSyncModalOpen = true"
@@ -209,8 +209,8 @@ const togglePlatform = () => {
         :class="syncBadge.box"
         :title="
           syncBadge.isOffline
-            ? 'Mode 100% Hors-ligne : Connexion Internet coupée'
-            : 'État de la synchronisation Cloud Neontech'
+            ? 'Mode Hors-ligne : Connexion Internet coupée'
+            : 'État de la synchronisation Cloud'
         "
       >
         <WifiOff
@@ -296,11 +296,17 @@ const togglePlatform = () => {
             >
           </span>
 
-          <!-- Rond Avatar avec initiale et pastille de rôle -->
+          <!-- Rond Avatar avec photo ou initiale et pastille de rôle -->
           <div
-            class="w-6 h-6 rounded-full bg-brand-light text-brand-dark flex items-center justify-center font-bold text-xs uppercase shadow-xs group-hover:scale-105 transition-transform relative border border-brand-border"
+            class="w-6 h-6 rounded-full bg-brand-light text-brand-dark flex items-center justify-center font-bold text-xs uppercase relative border border-brand-border"
           >
-            {{ authStore.currentUser.initial }}
+            <img
+              v-if="authStore.currentUser.photo_url"
+              :src="authStore.currentUser.photo_url"
+              alt="Photo de profil"
+              class="w-full h-full object-cover rounded-full"
+            />
+            <span v-else>{{ authStore.currentUser.initial }}</span>
             <span
               class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full border border-card"
               :class="[

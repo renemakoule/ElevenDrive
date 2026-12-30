@@ -48,7 +48,7 @@ const plans = computed(() => [
       t("Candidats et dossiers illimités"),
       t("Application PWA mobile pour moniteurs & élèves"),
       t("Livret d'apprentissage numérique interactif"),
-      t("Archivage Cloudflare R2 certifié (photos & CNI)"),
+      t("Archivage Cloud sécurisé (photos & CNI)"),
       t("Gestion de la flotte automobile & alertes entretien"),
       t("Paiements Mobile Money (Orange, MTN, Wave)"),
       t("Support prioritaire WhatsApp & Téléphone 6j/7"),
@@ -112,7 +112,7 @@ const contacterWhatsApp = () => {
     .join("\n");
 
   window.open(
-    `https://wa.me/2250700000000?text=${encodeURIComponent(message)}`,
+    `https://wa.me/237651727932?text=${encodeURIComponent(message)}`,
     "_blank",
   );
 };
@@ -232,7 +232,6 @@ onMounted(() => {
                 plan.popular ? 'bg-brand-600' : 'bg-slate-700 dark:bg-slate-600'
               "
             >
-              <Sparkles class="h-2.5 w-2.5" />
               {{ plan.badge }}
             </span>
           </div>

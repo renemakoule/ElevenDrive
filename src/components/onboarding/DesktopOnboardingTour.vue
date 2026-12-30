@@ -5,7 +5,7 @@ import {
   WifiOff,
   Receipt,
   ShieldCheck,
-  Sparkles,
+  Compass,
   ArrowRight,
   ArrowLeft,
   X,
@@ -22,7 +22,7 @@ const totalSteps = 4;
 const steps = [
   {
     id: 1,
-    icon: Sparkles,
+    icon: Compass,
     title: "Bienvenue sur ElevenDrive",
     description:
       "Votre logiciel de gestion d'auto-école est prêt. Cette brève introduction vous présente l'essentiel pour bien démarrer.",
@@ -51,7 +51,7 @@ const steps = [
     description:
       "Éditez vos reçus immédiatement et sécurisez vos clôtures de caisse grâce aux outils guichet intégrés.",
     points: [
-      "Impression thermique ESC/POS directe (58 / 80 mm)",
+      "Impression thermique de reçus (58 / 80 mm)",
       "Clôture de caisse quotidienne (Rapport Z)",
       "Raccourcis clavier au guichet : F1 (Candidat), F2 (Versement), F3 (Recherche)",
     ],

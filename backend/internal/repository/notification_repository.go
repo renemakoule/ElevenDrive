@@ -9,6 +9,8 @@ import (
 
 	"autoschool/backend/internal/database"
 	"autoschool/backend/internal/models"
+
+	"github.com/google/uuid"
 )
 
 type NotificationRepository struct {
@@ -445,18 +447,29 @@ type PushSubscriptionItem struct {
 
 // UpsertPushSubscription enregistre ou met à jour un abonnement Web Push pour un utilisateur.
 func (r *NotificationRepository) UpsertPushSubscription(ctx context.Context, sub PushSubscriptionItem) error {
+	var autoEcolePtr, agencePtr, userPtr interface{}
+	if _, err := uuid.Parse(strings.TrimSpace(sub.AutoEcoleID)); err == nil {
+		autoEcolePtr = strings.TrimSpace(sub.AutoEcoleID)
+	}
+	if _, err := uuid.Parse(strings.TrimSpace(sub.AgenceID)); err == nil {
+		agencePtr = strings.TrimSpace(sub.AgenceID)
+	}
+	if _, err := uuid.Parse(strings.TrimSpace(sub.UserID)); err == nil {
+		userPtr = strings.TrimSpace(sub.UserID)
+	}
+
 	_, err := r.db.ExecContext(ctx, `
 		INSERT INTO push_subscriptions (auto_ecole_id, agence_id, user_id, role, endpoint, p256dh, auth, updated_at)
-		VALUES ($1, NULLIF($2, '')::uuid, $3, $4, $5, $6, $7, NOW())
+		VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
 		ON CONFLICT (endpoint) DO UPDATE SET
 			auto_ecole_id = EXCLUDED.auto_ecole_id,
-			agence_id = EXCLUDED.agence_id,
-			user_id = EXCLUDED.user_id,
-			role = EXCLUDED.role,
-			p256dh = EXCLUDED.p256dh,
-			auth = EXCLUDED.auth,
-			updated_at = NOW()
-	`, sub.AutoEcoleID, sub.AgenceID, sub.UserID, sub.Role, sub.Endpoint, sub.P256dh, sub.Auth)
+			agence_id     = EXCLUDED.agence_id,
+			user_id       = EXCLUDED.user_id,
+			role          = EXCLUDED.role,
+			p256dh        = EXCLUDED.p256dh,
+			auth          = EXCLUDED.auth,
+			updated_at    = NOW()
+	`, autoEcolePtr, agencePtr, userPtr, sub.Role, sub.Endpoint, sub.P256dh, sub.Auth)
 	return err
 }
 
@@ -464,7 +477,7 @@ func (r *NotificationRepository) UpsertPushSubscription(ctx context.Context, sub
 func (r *NotificationRepository) GetPushSubscriptions(ctx context.Context, autoEcoleID, agenceID, userID, roleCible string) ([]PushSubscriptionItem, error) {
 	roleNorm := strings.ToLower(models.NormalizeRole(roleCible))
 	rows, err := r.db.QueryContext(ctx, `
-		SELECT auto_ecole_id, COALESCE(agence_id::text, ''), user_id, role, endpoint, p256dh, auth
+		SELECT COALESCE(auto_ecole_id::text, ''), COALESCE(agence_id::text, ''), COALESCE(user_id::text, ''), role, endpoint, p256dh, auth
 		FROM push_subscriptions
 		WHERE ($1 = '' OR auto_ecole_id::text = $1)
 		  AND ($2 = '' OR agence_id IS NULL OR agence_id::text = $2 OR LOWER(role) IN ('manager','directeur','admin'))

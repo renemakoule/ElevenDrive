@@ -4,6 +4,7 @@ import type {
   SchoolItemSummary,
   UpdateSchoolAdminPayload,
 } from "../../../types";
+import { useGuichetStore } from "../../../stores/guichetStore";
 import { X, Building2, Save, Loader2 } from "lucide-vue-next";
 
 const props = defineProps<{
@@ -55,9 +56,14 @@ watch(
   { immediate: true },
 );
 
+const guichetStore = useGuichetStore();
+
 const handleSubmit = () => {
   if (!form.nom_commercial.trim() || !form.code_unique.trim()) {
-    alert("Le nom commercial et le slug unique sont obligatoires.");
+    guichetStore.showToast(
+      "Le nom commercial et le slug unique sont obligatoires.",
+      "error",
+    );
     return;
   }
   emit("save", { ...form });

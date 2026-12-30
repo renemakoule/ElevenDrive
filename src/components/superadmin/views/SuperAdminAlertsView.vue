@@ -6,6 +6,8 @@ export type { NetworkAlertItem } from "../alerts/types";
 import { ref, computed, onMounted } from "vue";
 import type { SchoolItemSummary } from "../../../types";
 import { superAdminApi } from "../../../services/superAdminService";
+import { useGuichetStore } from "../../../stores/guichetStore";
+import { toUserFriendlyMessage } from "../../../services/errorTelemetryService";
 import type { NetworkAlertItem } from "../alerts/types";
 import AlertCreateFormCard, {
   type CreateAlertPayload,
@@ -19,6 +21,7 @@ defineProps<{
 }>();
 
 const alerts = ref<NetworkAlertItem[]>([]);
+const guichetStore = useGuichetStore();
 const isFormSuccess = ref(false);
 const isLoading = ref(false);
 const isSubmitting = ref(false);
@@ -97,9 +100,9 @@ const toggleAlertStatus = async (alertId: string) => {
       target.estActive = newStatus;
     }
   } catch (err: any) {
-    alert(
-      "Erreur lors de la bascule de statut: " +
-        (err.message || "Erreur serveur"),
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur lors de la bascule de statut.", "super-admin:alerts"),
+      "error",
     );
   }
 };
@@ -111,8 +114,9 @@ const supprimerAlerte = async (alertId: string) => {
     await superAdminApi.deleteAlert(alertId);
     alerts.value = alerts.value.filter((a) => a.id !== alertId);
   } catch (err: any) {
-    alert(
-      "Erreur lors de la suppression: " + (err.message || "Erreur serveur"),
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur lors de la suppression.", "super-admin:alerts"),
+      "error",
     );
   }
 };

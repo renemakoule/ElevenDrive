@@ -44,14 +44,14 @@ func (r *UserRepository) Create(ctx context.Context, user *models.User) error {
 // GetByID recherche un utilisateur par son UUID.
 func (r *UserRepository) GetByID(ctx context.Context, id string) (*models.User, error) {
 	query := `
-		SELECT id, auto_ecole_id, agence_id, nom, prenoms, telephone, email,
+		SELECT id, auto_ecole_id, agence_id, nom, prenoms, telephone, email, photo_url,
 		       mot_de_passe_hash, code_pin_manager, role, statut, created_at, updated_at
 		FROM utilisateurs
 		WHERE id = $1
 	`
 	var u models.User
 	err := r.db.QueryRowContext(ctx, query, id).Scan(
-		&u.ID, &u.AutoEcoleID, &u.AgenceID, &u.Nom, &u.Prenoms, &u.Telephone, &u.Email,
+		&u.ID, &u.AutoEcoleID, &u.AgenceID, &u.Nom, &u.Prenoms, &u.Telephone, &u.Email, &u.PhotoURL,
 		&u.MotDePasseHash, &u.CodePinManager, &u.Role, &u.Statut, &u.CreatedAt, &u.UpdatedAt,
 	)
 	if err != nil {
@@ -66,7 +66,7 @@ func (r *UserRepository) GetByID(ctx context.Context, id string) (*models.User, 
 // GetByIdentifierInSchool recherche un utilisateur par téléphone OU email au sein d'une auto-école donnée.
 func (r *UserRepository) GetByIdentifierInSchool(ctx context.Context, schoolID string, identifier string) (*models.User, error) {
 	query := `
-		SELECT id, auto_ecole_id, agence_id, nom, prenoms, telephone, email,
+		SELECT id, auto_ecole_id, agence_id, nom, prenoms, telephone, email, photo_url,
 		       mot_de_passe_hash, code_pin_manager, role, statut, created_at, updated_at
 		FROM utilisateurs
 		WHERE auto_ecole_id = $1 
@@ -75,7 +75,7 @@ func (r *UserRepository) GetByIdentifierInSchool(ctx context.Context, schoolID s
 	`
 	var u models.User
 	err := r.db.QueryRowContext(ctx, query, schoolID, identifier).Scan(
-		&u.ID, &u.AutoEcoleID, &u.AgenceID, &u.Nom, &u.Prenoms, &u.Telephone, &u.Email,
+		&u.ID, &u.AutoEcoleID, &u.AgenceID, &u.Nom, &u.Prenoms, &u.Telephone, &u.Email, &u.PhotoURL,
 		&u.MotDePasseHash, &u.CodePinManager, &u.Role, &u.Statut, &u.CreatedAt, &u.UpdatedAt,
 	)
 	if err != nil {
@@ -91,7 +91,7 @@ func (r *UserRepository) GetByIdentifierInSchool(ctx context.Context, schoolID s
 // à travers l'ensemble des écoles pour résoudre le tenant lors du login sans slug fourni.
 func (r *UserRepository) GetByIdentifierGlobal(ctx context.Context, identifier string) ([]*models.User, error) {
 	query := `
-		SELECT id, auto_ecole_id, agence_id, nom, prenoms, telephone, email,
+		SELECT id, auto_ecole_id, agence_id, nom, prenoms, telephone, email, photo_url,
 		       mot_de_passe_hash, code_pin_manager, role, statut, created_at, updated_at
 		FROM utilisateurs
 		WHERE telephone = $1 OR LOWER(COALESCE(email, '')) = LOWER($1)
@@ -107,7 +107,7 @@ func (r *UserRepository) GetByIdentifierGlobal(ctx context.Context, identifier s
 	for rows.Next() {
 		var u models.User
 		if err := rows.Scan(
-			&u.ID, &u.AutoEcoleID, &u.AgenceID, &u.Nom, &u.Prenoms, &u.Telephone, &u.Email,
+			&u.ID, &u.AutoEcoleID, &u.AgenceID, &u.Nom, &u.Prenoms, &u.Telephone, &u.Email, &u.PhotoURL,
 			&u.MotDePasseHash, &u.CodePinManager, &u.Role, &u.Statut, &u.CreatedAt, &u.UpdatedAt,
 		); err != nil {
 			return nil, fmt.Errorf("erreur lecture ligne utilisateur: %w", err)
@@ -142,7 +142,7 @@ func (r *UserRepository) UpdatePasswordByID(ctx context.Context, userID string, 
 // VerifyManagerPin vérifie si un code PIN manager correspond à un gérant/directeur actif de l'auto-école.
 func (r *UserRepository) VerifyManagerPin(ctx context.Context, schoolID string, pin string) (*models.User, error) {
 	query := `
-		SELECT id, auto_ecole_id, agence_id, nom, prenoms, telephone, email,
+		SELECT id, auto_ecole_id, agence_id, nom, prenoms, telephone, email, photo_url,
 		       mot_de_passe_hash, code_pin_manager, role, statut, created_at, updated_at
 		FROM utilisateurs
 		WHERE auto_ecole_id = $1 
@@ -153,7 +153,7 @@ func (r *UserRepository) VerifyManagerPin(ctx context.Context, schoolID string, 
 	`
 	var u models.User
 	err := r.db.QueryRowContext(ctx, query, schoolID, pin).Scan(
-		&u.ID, &u.AutoEcoleID, &u.AgenceID, &u.Nom, &u.Prenoms, &u.Telephone, &u.Email,
+		&u.ID, &u.AutoEcoleID, &u.AgenceID, &u.Nom, &u.Prenoms, &u.Telephone, &u.Email, &u.PhotoURL,
 		&u.MotDePasseHash, &u.CodePinManager, &u.Role, &u.Statut, &u.CreatedAt, &u.UpdatedAt,
 	)
 	if err != nil {
@@ -213,12 +213,13 @@ func (r *UserRepository) Update(ctx context.Context, u *models.User) error {
 		SET nom = $1, prenoms = $2, telephone = $3, email = $4,
 		    role = $5, agence_id = $6, statut = $7,
 		    code_pin_manager = COALESCE($8, code_pin_manager),
+		    photo_url = COALESCE($9, photo_url),
 		    updated_at = NOW()
-		WHERE id = $9 AND auto_ecole_id = $10
+		WHERE id = $10 AND auto_ecole_id = $11
 	`
 	res, err := r.db.ExecContext(ctx, query,
 		u.Nom, u.Prenoms, u.Telephone, u.Email,
-		u.Role, u.AgenceID, u.Statut, u.CodePinManager,
+		u.Role, u.AgenceID, u.Statut, u.CodePinManager, u.PhotoURL,
 		u.ID, u.AutoEcoleID,
 	)
 	if err != nil {

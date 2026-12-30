@@ -427,10 +427,29 @@ class NativeNotificationService {
     } else if (msg.type === "SCHOOL_REGISTERED" && msg.data) {
       const school = msg.data;
       this.playChime("success");
-      this.showNotification("🏢 Nouvelle Auto-École Enregistrée !", {
-        body: `${school.nom_commercial} (${school.ville || "Actif"}, ${school.pays || "Réseau"}) • Directeur: ${school.directeur}`,
+      this.showNotification("Nouvelle auto-école enregistrée", {
+        body: `${school.nom_commercial} (${school.ville || "Actif"}, ${school.pays || "Réseau"}) · Directeur: ${school.directeur}`,
         type: "success",
         tag: `school-${school.id}`,
+      });
+    } else if (
+      msg.type === "SCHOOL_STATUS_CHANGED" &&
+      msg.data?.est_actif === false
+    ) {
+      this.playChime("critical");
+      this.showNotification("Établissement suspendu", {
+        body: "L'accès à votre établissement a été suspendu par l'administration centrale.",
+        type: "critical",
+        tag: `school-status-${msg.data.school_id || "current"}`,
+      });
+    } else if (msg.type === "SCHOOL_DELETED") {
+      this.playChime("critical");
+      this.showNotification("Établissement supprimé", {
+        body:
+          msg.data?.message ||
+          "Cet établissement a été supprimé par l'administration centrale.",
+        type: "critical",
+        tag: `school-deleted-${msg.data?.school_id || "current"}`,
       });
     }
 

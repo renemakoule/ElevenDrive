@@ -280,10 +280,54 @@ func (h *CommunicationHandler) UpdateFeedbackStatus(w http.ResponseWriter, r *ht
 	Success(w, http.StatusOK, map[string]interface{}{"success": true, "id": input.FeedbackID, "statut": input.Statut})
 }
 
-// GetSupportTickets liste les tickets de support (Super-Admin)
-// GET /api/super-admin/support-tickets
+// GetSupportTickets gère la liste, la modification et la suppression des tickets de support (Super-Admin)
+// GET / PATCH / DELETE /api/super-admin/support-tickets
 func (h *CommunicationHandler) GetSupportTickets(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
+	claims := middleware.GetClaims(r.Context())
+	if claims == nil || models.NormalizeRole(claims.Role) != models.RoleSuperAdmin {
+		Error(w, http.StatusForbidden, "Accès réservé au Super-Administrateur")
+		return
+	}
+
+	switch r.Method {
+	case http.MethodGet:
+		tickets, err := h.commService.GetAllSupportTickets(r.Context())
+		if err != nil {
+			Error(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		Success(w, http.StatusOK, tickets)
+
+	case http.MethodPatch, http.MethodPut:
+		var input models.UpdateSupportTicketInput
+		if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
+			Error(w, http.StatusBadRequest, "Corps de requête invalide: "+err.Error())
+			return
+		}
+		updated, err := h.commService.UpdateSupportTicket(r.Context(), &input, "", true)
+		if err != nil {
+			Error(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		Success(w, http.StatusOK, updated)
+
+	case http.MethodDelete:
+		id := r.URL.Query().Get("id")
+		if err := h.commService.DeleteSupportTicket(r.Context(), id, "", true); err != nil {
+			Error(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		Success(w, http.StatusOK, map[string]interface{}{"deleted": true, "id": id})
+
+	default:
+		Error(w, http.StatusMethodNotAllowed, "Méthode non autorisée")
+	}
+}
+
+// RespondSupportTicket permet au Super-Admin de prendre en charge, répondre ou clôturer un ticket
+// PATCH /api/super-admin/support-tickets/respond
+func (h *CommunicationHandler) RespondSupportTicket(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPatch && r.Method != http.MethodPost {
 		Error(w, http.StatusMethodNotAllowed, "Méthode non autorisée")
 		return
 	}
@@ -293,17 +337,68 @@ func (h *CommunicationHandler) GetSupportTickets(w http.ResponseWriter, r *http.
 		return
 	}
 
-	tickets, err := h.commService.GetAllSupportTickets(r.Context())
-	if err != nil {
-		Error(w, http.StatusInternalServerError, err.Error())
+	var input models.RespondSupportTicketInput
+	if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
+		Error(w, http.StatusBadRequest, "Corps de requête invalide: "+err.Error())
 		return
 	}
-	Success(w, http.StatusOK, tickets)
+
+	adminName := "Super-Admin ElevenDrive"
+	updated, err := h.commService.RespondSupportTicket(r.Context(), &input, adminName)
+	if err != nil {
+		Error(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	Success(w, http.StatusOK, updated)
 }
 
 // -------------------------------------------------------------
 // ENDPOINTS CLIENTS / AUTO-ÉCOLES / ASSISTANCE
 // -------------------------------------------------------------
+
+// GetClientSupportTickets gère la liste, la modification et la suppression des tickets de l'auto-école connectée
+// GET / PATCH / DELETE /api/support/tickets
+func (h *CommunicationHandler) GetClientSupportTickets(w http.ResponseWriter, r *http.Request) {
+	claims := middleware.GetClaims(r.Context())
+	if claims == nil || claims.AutoEcoleID == "" {
+		Error(w, http.StatusUnauthorized, "Contexte auto-école manquant")
+		return
+	}
+
+	switch r.Method {
+	case http.MethodGet:
+		tickets, err := h.commService.GetSchoolSupportTickets(r.Context(), claims.AutoEcoleID)
+		if err != nil {
+			Error(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		Success(w, http.StatusOK, tickets)
+
+	case http.MethodPatch, http.MethodPut:
+		var input models.UpdateSupportTicketInput
+		if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
+			Error(w, http.StatusBadRequest, "Corps de requête invalide: "+err.Error())
+			return
+		}
+		updated, err := h.commService.UpdateSupportTicket(r.Context(), &input, claims.AutoEcoleID, false)
+		if err != nil {
+			Error(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		Success(w, http.StatusOK, updated)
+
+	case http.MethodDelete:
+		id := r.URL.Query().Get("id")
+		if err := h.commService.DeleteSupportTicket(r.Context(), id, claims.AutoEcoleID, false); err != nil {
+			Error(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		Success(w, http.StatusOK, map[string]interface{}{"deleted": true, "id": id})
+
+	default:
+		Error(w, http.StatusMethodNotAllowed, "Méthode non autorisée")
+	}
+}
 
 // SubmitSupportTicket soumet un ticket de support depuis le bouton d'aide
 // POST /api/support/ticket

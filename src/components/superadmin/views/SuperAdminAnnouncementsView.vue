@@ -6,6 +6,8 @@ export type { NetworkAnnouncementItem } from "../announcements/types";
 import { ref, onMounted } from "vue";
 import type { SchoolItemSummary } from "../../../types";
 import { superAdminApi } from "../../../services/superAdminService";
+import { useGuichetStore } from "../../../stores/guichetStore";
+import { toUserFriendlyMessage } from "../../../services/errorTelemetryService";
 import type { NetworkAnnouncementItem } from "../announcements/types";
 import AnnouncementFormCard, {
   type CreateAnnouncementFormPayload,
@@ -19,6 +21,7 @@ defineProps<{
 }>();
 
 const announcements = ref<NetworkAnnouncementItem[]>([]);
+const guichetStore = useGuichetStore();
 const isFormSuccess = ref(false);
 const isLoading = ref(false);
 const isSubmitting = ref(false);
@@ -98,7 +101,10 @@ const supprimerAnnonce = async (id: string) => {
     await superAdminApi.deleteAnnouncement(id);
     announcements.value = announcements.value.filter((a) => a.id !== id);
   } catch (err: any) {
-    alert("Erreur suppression: " + (err.message || "Erreur serveur"));
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur lors de la suppression.", "super-admin:announcements"),
+      "error",
+    );
   }
 };
 </script>

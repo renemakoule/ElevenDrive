@@ -175,13 +175,15 @@ func (r *SchoolRepository) UpdateSchool(ctx context.Context, s *models.AutoEcole
 		    email = $5,
 		    devise = $6,
 		    pays = $7,
+		    ville = $8,
+		    logo_url = COALESCE($9, logo_url),
 		    updated_at = NOW()
-		WHERE id = $8
+		WHERE id = $10
 		RETURNING updated_at
 	`
 	err := r.db.QueryRowContext(ctx, query,
 		s.NomCommercial, s.CodeUnique, s.NumeroAgrement,
-		s.Telephone, s.Email, s.Devise, s.Pays, s.ID,
+		s.Telephone, s.Email, s.Devise, s.Pays, s.Ville, s.LogoURL, s.ID,
 	).Scan(&s.UpdatedAt)
 	if err != nil {
 		return fmt.Errorf("erreur mise à jour auto-école: %w", err)

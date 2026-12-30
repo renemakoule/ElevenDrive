@@ -19,6 +19,7 @@ import {
   History,
   Archive,
   DownloadCloud,
+  GraduationCap,
 } from "lucide-vue-next";
 
 export interface NavItem {
@@ -44,6 +45,11 @@ export function getRoleNavGroups(role: string | null | undefined): NavGroup[] {
           title: "Accueil & Guichet",
           items: [
             { id: "overview", label: "Vue d'ensemble", icon: LayoutGrid },
+            {
+              id: "candidats",
+              label: "Candidats inscrits",
+              icon: GraduationCap,
+            },
             {
               id: "guichet",
               label: "Guichet & Encaissement",
@@ -121,6 +127,11 @@ export function getRoleNavGroups(role: string | null | undefined): NavGroup[] {
           title: "Pilotage & Accueil",
           items: [
             { id: "overview", label: "Vue d'ensemble", icon: LayoutGrid },
+            {
+              id: "candidats",
+              label: "Candidats inscrits",
+              icon: GraduationCap,
+            },
           ],
         },
         {

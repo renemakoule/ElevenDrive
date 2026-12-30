@@ -31,6 +31,7 @@ type User struct {
 	Prenoms        string    `json:"prenoms"`
 	Telephone      string    `json:"telephone"`
 	Email          *string   `json:"email,omitempty"`
+	PhotoURL       *string   `json:"photo_url,omitempty"`
 	MotDePasseHash *string   `json:"-"`
 	CodePinManager *string   `json:"-"`
 	Role           string    `json:"role"`
@@ -48,6 +49,7 @@ type UserResponse struct {
 	Prenoms     string  `json:"prenoms"`
 	Telephone   string  `json:"telephone"`
 	Email       *string `json:"email,omitempty"`
+	PhotoURL    *string `json:"photo_url,omitempty"`
 	Role        string  `json:"role"`
 	Statut      string  `json:"statut"`
 }
@@ -62,6 +64,7 @@ type UserTeamMember struct {
 	Prenoms     string  `json:"prenoms"`
 	Telephone   string  `json:"telephone"`
 	Email       *string `json:"email,omitempty"`
+	PhotoURL    *string `json:"photo_url,omitempty"`
 	Role        string  `json:"role"`
 	Statut      string  `json:"statut"`
 	CreatedAt   string  `json:"created_at"`
@@ -77,6 +80,7 @@ func (u *User) ToResponse() *UserResponse {
 		Prenoms:     u.Prenoms,
 		Telephone:   u.Telephone,
 		Email:       u.Email,
+		PhotoURL:    u.PhotoURL,
 		Role:        u.Role,
 		Statut:      u.Statut,
 	}
@@ -131,6 +135,7 @@ type UpdateUserInput struct {
 	Statut         string  `json:"statut"`
 	MotDePasse     string  `json:"mot_de_passe,omitempty"`
 	CodePinManager *string `json:"code_pin_manager,omitempty"`
+	PhotoURL       *string `json:"photo_url,omitempty"`
 }
 
 // NormalizeRole normalise les alias de rôles (ex: "manager"/"gerant" -> "DIRECTEUR", "caissière" -> "CAISSIER").

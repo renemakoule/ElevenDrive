@@ -11,7 +11,7 @@ import {
   Clock,
   User,
   Link,
-  Sparkles,
+  RefreshCw,
 } from "lucide-vue-next";
 
 import type { SeanceCode } from "../../types";
@@ -439,7 +439,7 @@ const handleSubmit = async () => {
                 class="px-2.5 py-1.5 rounded-[4px] border border-border bg-card hover:bg-muted text-foreground text-xs font-semibold flex items-center gap-1 transition cursor-pointer shrink-0"
                 title="Générer un nouveau nom de salon"
               >
-                <Sparkles class="w-3.5 h-3.5 text-brand" />
+                <RefreshCw class="w-3.5 h-3.5 text-brand" />
                 <span>Régénérer</span>
               </button>
             </div>

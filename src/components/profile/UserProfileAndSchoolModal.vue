@@ -131,30 +131,35 @@ onMounted(async () => {
       <div
         class="sm:hidden mx-auto mt-2 h-1 w-9 rounded-full bg-border shrink-0"
       />
-      <!-- En-tête Modale adapté au Rôle -->
+      <!-- En-tête Modale minimaliste & professionnel -->
       <div
-        class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-border flex items-center justify-between bg-muted/30 shrink-0"
+        class="px-4 sm:px-5 py-3 border-b border-border flex items-center justify-between bg-card shrink-0"
       >
-        <div class="flex items-center space-x-3">
+        <div class="flex items-center gap-3 min-w-0">
           <div
-            class="w-10 h-10 rounded-[3px] bg-brand-light border border-brand-border text-brand-dark flex items-center justify-center font-black text-base"
+            class="w-9 h-9 rounded-[4px] border border-border bg-muted/40 text-foreground flex items-center justify-center font-semibold text-xs overflow-hidden shrink-0"
           >
-            {{ authStore.currentUser.initial }}
+            <img
+              v-if="authStore.currentUser.photo_url"
+              :src="authStore.currentUser.photo_url"
+              alt="Photo de profil"
+              class="w-full h-full object-cover"
+            />
+            <span v-else>{{ authStore.currentUser.initial }}</span>
           </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-base sm:text-sm font-bold text-foreground">
-                Profil {{ roleBadgeMeta.label }}
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-semibold text-foreground truncate">
+                {{ authStore.currentUser.prenom }} {{ authStore.currentUser.nom }}
               </h2>
               <span
-                class="text-[10px] font-bold px-2 py-0.5 rounded-full border uppercase tracking-wider"
-                :class="roleBadgeMeta.badgeClass"
+                class="text-[10.5px] font-medium px-2 py-0.5 rounded-[3px] border border-border bg-muted/50 text-muted-foreground shrink-0"
               >
                 {{ roleBadgeMeta.label }}
               </span>
             </div>
-            <p class="text-xs text-muted-foreground mt-0.5">
-              {{ authStore.schoolName }} · {{ roleBadgeMeta.description }}
+            <p class="text-[11px] text-muted-foreground truncate">
+              {{ authStore.schoolName }}
             </p>
           </div>
         </div>
@@ -162,10 +167,10 @@ onMounted(async () => {
         <button
           type="button"
           @click="emit('close')"
-          class="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition"
+          class="p-1.5 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
           title="Fermer (Échap)"
         >
-          <X class="w-5 h-5" />
+          <X class="w-4 h-4" />
         </button>
       </div>
 

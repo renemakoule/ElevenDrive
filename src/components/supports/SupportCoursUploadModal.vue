@@ -149,7 +149,7 @@ const handleSubmit = async () => {
                 : 'border-border bg-card text-muted-foreground hover:bg-muted'"
             >
               <FileText class="w-4 h-4 text-brand" />
-              <span>📄 Document PDF à télécharger</span>
+              <span>Document PDF à télécharger</span>
             </button>
 
             <button

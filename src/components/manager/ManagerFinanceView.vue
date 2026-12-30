@@ -327,17 +327,17 @@ const exporterCsv = () => {
       </div>
 
       <div class="hidden md:block overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-muted text-muted-foreground">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-muted text-muted-foreground whitespace-nowrap">
             <tr>
-              <th class="px-3 py-2 font-medium">Candidat</th>
-              <th class="px-3 py-2 font-medium">Dossier</th>
-              <th class="px-3 py-2 font-medium">Formule</th>
-              <th class="px-3 py-2 text-right font-medium">Forfait</th>
-              <th class="px-3 py-2 text-right font-medium">Versé</th>
-              <th class="px-3 py-2 text-right font-medium">Solde dû</th>
-              <th class="px-3 py-2 font-medium">Ancienneté</th>
-              <th class="px-3 py-2 text-right"></th>
+              <th class="px-3 py-2.5 font-medium">Candidat</th>
+              <th class="px-3 py-2.5 font-medium">Dossier</th>
+              <th class="px-3 py-2.5 font-medium">Formule</th>
+              <th class="px-3 py-2.5 text-right font-medium">Forfait</th>
+              <th class="px-3 py-2.5 text-right font-medium">Versé</th>
+              <th class="px-3 py-2.5 text-right font-medium">Solde dû</th>
+              <th class="px-3 py-2.5 font-medium">Ancienneté</th>
+              <th class="px-3 py-2.5 text-right"></th>
             </tr>
           </thead>
           <tbody class="divide-y divide-border">

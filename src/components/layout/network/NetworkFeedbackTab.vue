@@ -6,7 +6,6 @@ import { supportService } from "../../../services/supportService";
 import type { CreateFeedbackPayload } from "../../../types";
 import {
   Star,
-  Sparkles,
   Building2,
   User,
   Tag,
@@ -263,7 +262,7 @@ watch(
         <div
           class="font-bold text-foreground text-sm flex items-center gap-1.5"
         >
-          <Sparkles class="w-4 h-4 text-amber-500" />
+          <Star class="w-4 h-4 text-amber-500" />
           <span>Votre avis compte pour faire évoluer ElevenDrive</span>
         </div>
         <p class="text-[11px] text-muted-foreground">
@@ -284,7 +283,7 @@ watch(
             v-if="selectedStars > 0"
             class="text-[10px] text-amber-600 dark:text-amber-400 font-semibold normal-case flex items-center gap-1 bg-amber-500/10 px-1.5 py-0.5 rounded-[3px]"
           >
-            <Sparkles class="w-3 h-3" />
+            <CheckCircle2 class="w-3 h-3" />
             <span>Note mémorisée</span>
           </span>
         </label>

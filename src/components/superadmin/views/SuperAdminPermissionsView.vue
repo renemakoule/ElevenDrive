@@ -2,6 +2,8 @@
 import { ref, computed } from "vue";
 import type { SchoolItemSummary } from "../../../types";
 import { superAdminApi } from "../../../services/superAdminService";
+import { useGuichetStore } from "../../../stores/guichetStore";
+import { toUserFriendlyMessage } from "../../../services/errorTelemetryService";
 import { Check, Lock } from "lucide-vue-next";
 
 const props = defineProps<{
@@ -12,6 +14,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: "reload"): void;
 }>();
+
+const guichetStore = useGuichetStore();
 
 const modulesConfig = [
   { id: "guichet", label: "Guichet", icon: "FileText" },
@@ -69,7 +73,10 @@ const toggleSchoolModule = async (
     await superAdminApi.updateModules(school.id, activeList);
     school.modules_actifs = JSON.stringify(activeList);
   } catch (err: any) {
-    alert("Erreur lors de la mise à jour des modules : " + err?.message);
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur lors de la mise à jour des modules.", "super-admin:modules"),
+      "error",
+    );
   }
 };
 
@@ -86,7 +93,10 @@ const toggleAllForSchool = async (school: SchoolItemSummary) => {
     school.modules_actifs = JSON.stringify(nextList);
     emit("reload");
   } catch (err: any) {
-    alert("Erreur lors de la mise à jour : " + err?.message);
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur lors de la mise à jour.", "super-admin:modules"),
+      "error",
+    );
   }
 };
 </script>

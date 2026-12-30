@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import type { SchoolItemSummary } from "../../../types";
+import { useGuichetStore } from "../../../stores/guichetStore";
 import { AlertTriangle, Trash2, X, Loader2 } from "lucide-vue-next";
 
 const props = defineProps<{
@@ -15,6 +16,7 @@ const emit = defineEmits<{
 }>();
 
 const confirmInput = ref("");
+const guichetStore = useGuichetStore();
 
 const handleConfirm = () => {
   if (!props.school) return;
@@ -22,8 +24,9 @@ const handleConfirm = () => {
     confirmInput.value.trim() !== props.school.nom_commercial &&
     confirmInput.value.trim() !== props.school.code_unique
   ) {
-    alert(
+    guichetStore.showToast(
       `Veuillez saisir exactement "${props.school.nom_commercial}" pour confirmer.`,
+      "error",
     );
     return;
   }

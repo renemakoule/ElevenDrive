@@ -1,27 +1,28 @@
 <script setup lang="ts">
 import {
   Building2,
-  Users,
-  GraduationCap,
   ShieldCheck,
   Layers,
   History,
+  Activity,
   BellRing,
   Megaphone,
   Star,
+  LifeBuoy,
 } from "lucide-vue-next";
 import type { SuperAdminStats } from "../../types";
+import { technicalErrorsLog } from "../../services/errorTelemetryService";
 
 export type SuperAdminTab =
   | "schools"
   | "licences"
   | "permissions"
-  | "users"
-  | "candidats"
   | "audit"
+  | "telemetry"
   | "alerts"
   | "announcements"
-  | "feedbacks";
+  | "feedbacks"
+  | "tickets";
 
 defineProps<{
   activeTab: SuperAdminTab;
@@ -35,6 +36,8 @@ const emit = defineEmits<{
 const formatFCFA = (val: number) => {
   return (val || 0).toLocaleString("fr-FR");
 };
+
+const currentYear = new Date().getFullYear();
 </script>
 
 <template>
@@ -124,69 +127,7 @@ const formatFCFA = (val: number) => {
             <span>Contrôle d'Accès</span>
           </button>
 
-          <!-- 4. Menu Utilisateurs Globaux -->
-          <button
-            type="button"
-            @click="emit('select-tab', 'users')"
-            :class="[
-              'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer',
-              activeTab === 'users'
-                ? 'bg-muted text-foreground border border-border shadow-xs'
-                : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground border border-transparent',
-            ]"
-          >
-            <Users
-              class="w-4 h-4"
-              :class="
-                activeTab === 'users' ? 'text-brand' : 'text-muted-foreground'
-              "
-            />
-            <span>Collaborateurs</span>
-            <span
-              :class="[
-                'ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded-[3px]',
-                activeTab === 'users'
-                  ? 'bg-brand/10 text-brand font-semibold'
-                  : 'bg-muted text-muted-foreground',
-              ]"
-            >
-              {{ stats.total_users }}
-            </span>
-          </button>
-
-          <!-- 5. Menu Candidats Inscrits -->
-          <button
-            type="button"
-            @click="emit('select-tab', 'candidats')"
-            :class="[
-              'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer',
-              activeTab === 'candidats'
-                ? 'bg-muted text-foreground border border-border shadow-xs'
-                : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground border border-transparent',
-            ]"
-          >
-            <GraduationCap
-              class="w-4 h-4"
-              :class="
-                activeTab === 'candidats'
-                  ? 'text-brand'
-                  : 'text-muted-foreground'
-              "
-            />
-            <span>Candidats Inscrits</span>
-            <span
-              :class="[
-                'ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded-[3px]',
-                activeTab === 'candidats'
-                  ? 'bg-brand/10 text-brand font-semibold'
-                  : 'bg-muted text-muted-foreground',
-              ]"
-            >
-              {{ stats.total_candidats }}
-            </span>
-          </button>
-
-          <!-- 6. Menu Journal d'Audit Système -->
+          <!-- 4. Menu Journal d'Audit Système -->
           <button
             type="button"
             @click="emit('select-tab', 'audit')"
@@ -204,6 +145,36 @@ const formatFCFA = (val: number) => {
               "
             />
             <span>Journal d'Audit</span>
+          </button>
+
+          <!-- 7. Menu Logs & Télémétrie APM -->
+          <button
+            type="button"
+            @click="emit('select-tab', 'telemetry')"
+            :class="[
+              'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer',
+              activeTab === 'telemetry'
+                ? 'bg-muted text-foreground border border-border shadow-xs'
+                : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground border border-transparent',
+            ]"
+          >
+            <Activity
+              class="w-4 h-4"
+              :class="
+                activeTab === 'telemetry' ? 'text-brand' : 'text-muted-foreground'
+              "
+            />
+            <span>Logs &amp; Télémétrie</span>
+            <span
+              v-if="technicalErrorsLog.length > 0"
+              class="ml-auto rounded-[3px] bg-rose-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-rose-600 dark:text-rose-400"
+            >
+              {{ technicalErrorsLog.length }}
+            </span>
+            <span
+              v-else
+              class="ml-auto h-1.5 w-1.5 rounded-full bg-emerald-500"
+            />
           </button>
         </nav>
       </div>
@@ -231,24 +202,24 @@ const formatFCFA = (val: number) => {
             type="button"
             @click="emit('select-tab', 'alerts')"
             :class="[
-              'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer',
+              'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] text-xs font-medium text-left transition-colors cursor-pointer',
               activeTab === 'alerts'
                 ? 'bg-muted text-foreground border border-border shadow-xs font-semibold'
                 : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground border border-transparent',
             ]"
           >
             <BellRing
-              class="w-4 h-4"
+              class="w-4 h-4 shrink-0"
               :class="
                 activeTab === 'alerts'
                   ? 'text-amber-500'
                   : 'text-muted-foreground'
               "
             />
-            <span>Alerte</span>
+            <span class="truncate whitespace-nowrap">Alerte</span>
             <span
               :class="[
-                'ml-auto text-[9px] px-1.5 py-0.5 rounded-[3px] font-semibold',
+                'ml-auto shrink-0 text-[9px] px-1.5 py-0.5 rounded-[3px] font-semibold',
                 activeTab === 'alerts'
                   ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400'
                   : 'bg-muted text-muted-foreground',
@@ -263,24 +234,24 @@ const formatFCFA = (val: number) => {
             type="button"
             @click="emit('select-tab', 'announcements')"
             :class="[
-              'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer',
+              'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] text-xs font-medium text-left transition-colors cursor-pointer',
               activeTab === 'announcements'
                 ? 'bg-muted text-foreground border border-border shadow-xs font-semibold'
                 : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground border border-transparent',
             ]"
           >
             <Megaphone
-              class="w-4 h-4"
+              class="w-4 h-4 shrink-0"
               :class="
                 activeTab === 'announcements'
                   ? 'text-blue-500'
                   : 'text-muted-foreground'
               "
             />
-            <span>Annonce</span>
+            <span class="truncate whitespace-nowrap">Annonce</span>
             <span
               :class="[
-                'ml-auto text-[9px] px-1.5 py-0.5 rounded-[3px] font-semibold',
+                'ml-auto shrink-0 text-[9px] px-1.5 py-0.5 rounded-[3px] font-semibold',
                 activeTab === 'announcements'
                   ? 'bg-blue-500/20 text-blue-600 dark:text-blue-400'
                   : 'bg-muted text-muted-foreground',
@@ -295,30 +266,62 @@ const formatFCFA = (val: number) => {
             type="button"
             @click="emit('select-tab', 'feedbacks')"
             :class="[
-              'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer',
+              'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] text-xs font-medium text-left transition-colors cursor-pointer',
               activeTab === 'feedbacks'
                 ? 'bg-muted text-foreground border border-border shadow-xs font-semibold'
                 : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground border border-transparent',
             ]"
           >
             <Star
-              class="w-4 h-4"
+              class="w-4 h-4 shrink-0"
               :class="
                 activeTab === 'feedbacks'
                   ? 'text-amber-400 fill-amber-400'
                   : 'text-muted-foreground'
               "
             />
-            <span>Avis</span>
+            <span class="truncate whitespace-nowrap">Avis</span>
             <span
               :class="[
-                'ml-auto text-[9px] font-mono px-1.5 py-0.5 rounded-[3px] font-bold',
+                'ml-auto shrink-0 text-[9px] px-1.5 py-0.5 rounded-[3px] font-semibold',
                 activeTab === 'feedbacks'
                   ? 'bg-brand/10 text-brand'
                   : 'bg-muted text-muted-foreground',
               ]"
             >
-              4.8 ★
+              Notes
+            </span>
+          </button>
+
+          <!-- 4. Tickets Support -->
+          <button
+            type="button"
+            @click="emit('select-tab', 'tickets')"
+            :class="[
+              'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] text-xs font-medium text-left transition-colors cursor-pointer',
+              activeTab === 'tickets'
+                ? 'bg-muted text-foreground border border-border shadow-xs font-semibold'
+                : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground border border-transparent',
+            ]"
+          >
+            <LifeBuoy
+              class="w-4 h-4 shrink-0"
+              :class="
+                activeTab === 'tickets'
+                  ? 'text-brand'
+                  : 'text-muted-foreground'
+              "
+            />
+            <span class="truncate whitespace-nowrap">Tickets</span>
+            <span
+              :class="[
+                'ml-auto shrink-0 text-[9px] px-1.5 py-0.5 rounded-[3px] font-semibold',
+                activeTab === 'tickets'
+                  ? 'bg-brand/10 text-brand'
+                  : 'bg-muted text-muted-foreground',
+              ]"
+            >
+              SAV
             </span>
           </button>
         </nav>
@@ -350,9 +353,19 @@ const formatFCFA = (val: number) => {
 
     <!-- Footer Système toujours ancré en bas sans scroll -->
     <div
-      class="shrink-0 p-3 border-t border-border/40 text-[10px] text-muted-foreground font-mono bg-card"
+      class="shrink-0 p-3 border-t border-border/40 text-[10px] text-muted-foreground font-mono bg-card text-center"
     >
-      <span>ElevenDrive Core v1.2</span>
+      <span class="inline-flex flex-wrap items-center justify-center gap-x-1"
+        >© {{ currentYear }} ElevenDrive · Powered By
+        <a
+          href="https://github.com/renemakoule"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline underline-offset-2 text-foreground hover:text-brand transition-colors cursor-pointer"
+        >
+          GAS
+        </a>
+      </span>
     </div>
   </aside>
 </template>

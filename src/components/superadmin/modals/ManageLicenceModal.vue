@@ -4,6 +4,7 @@ import type {
   SchoolItemSummary,
   UpdateSchoolLicencePayload,
 } from "../../../types";
+import { useGuichetStore } from "../../../stores/guichetStore";
 import {
   X,
   ShieldCheck,
@@ -155,9 +156,14 @@ const projectedExpirationDate = computed(() => {
   });
 });
 
+const guichetStore = useGuichetStore();
+
 const handleSubmit = () => {
   if (form.max_machines < 1) {
-    alert("Le nombre de machines doit être au minimum de 1.");
+    guichetStore.showToast(
+      "Le nombre de machines doit être au minimum de 1.",
+      "error",
+    );
     return;
   }
   const payload: UpdateSchoolLicencePayload = {

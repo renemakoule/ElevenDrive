@@ -31,6 +31,7 @@ export interface SchoolItemSummary {
   agences_count: number;
   users_count: number;
   candidats_count: number;
+  directeur_nom?: string;
   total_volume: number;
   agences?: Agence[];
   created_at: string;
@@ -258,6 +259,9 @@ export interface SupportTicket {
   priorite: string;
   message: string;
   statut: string;
+  reponse_admin?: string;
+  repondu_par?: string;
+  date_reponse?: string;
   created_at: string;
 }
 

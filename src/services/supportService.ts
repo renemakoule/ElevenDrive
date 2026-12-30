@@ -41,6 +41,60 @@ export const supportService = {
   },
 
   /**
+   * Récupère les tickets de support soumis par l'auto-école connectée
+   */
+  async getSchoolTickets(): Promise<SupportTicket[]> {
+    const url = `${API_BASE_URL}/support/tickets`;
+    const res = await fetch(url, { headers: getHeaders() });
+    const json = await res.json();
+    if (!res.ok || !json.success) {
+      throw new Error(
+        json.error || "Impossible de récupérer le suivi de vos tickets",
+      );
+    }
+    return json.data || [];
+  },
+
+  /**
+   * Modifie un ticket de support non clôturé de l'auto-école connectée
+   */
+  async updateTicket(
+    ticketId: string,
+    payload: { sujet: string; priorite: string; message: string },
+  ): Promise<SupportTicket> {
+    const url = `${API_BASE_URL}/support/tickets`;
+    const res = await fetch(url, {
+      method: "PATCH",
+      headers: getHeaders(),
+      body: JSON.stringify({
+        ticket_id: ticketId,
+        ...payload,
+      }),
+    });
+    const json = await res.json();
+    if (!res.ok || !json.success) {
+      throw new Error(json.error || "Impossible de modifier ce ticket");
+    }
+    return json.data;
+  },
+
+  /**
+   * Supprime un ticket de support de l'auto-école connectée
+   */
+  async deleteTicket(ticketId: string): Promise<boolean> {
+    const url = `${API_BASE_URL}/support/tickets?id=${encodeURIComponent(ticketId)}`;
+    const res = await fetch(url, {
+      method: "DELETE",
+      headers: getHeaders(),
+    });
+    const json = await res.json();
+    if (!res.ok || !json.success) {
+      throw new Error(json.error || "Impossible de supprimer ce ticket");
+    }
+    return true;
+  },
+
+  /**
    * Récupère les alertes actives pour l'auto-école connectée
    */
   async getActiveAlerts(): Promise<NetworkAlert[]> {

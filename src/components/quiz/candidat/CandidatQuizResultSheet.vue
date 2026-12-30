@@ -107,7 +107,7 @@ const emit = defineEmits<{
           Bonne réponse : <strong>{{ det.bonne_reponse_label }}</strong>
         </div>
         <p v-if="det.explication" class="italic text-muted-foreground">
-          💡 {{ det.explication }}
+          {{ det.explication }}
         </p>
       </div>
     </div>

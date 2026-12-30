@@ -169,7 +169,7 @@ export const useAuthStore = defineStore("auth", {
         state.customUserProfile.role === state.currentRole
           ? state.customUserProfile
           : USER_PROFILES[state.currentRole];
-      return `Hi, ${user.prenom} 👋`;
+      return `Bonjour, ${user.prenom}`;
     },
 
     welcomeSubtitle(state): string {

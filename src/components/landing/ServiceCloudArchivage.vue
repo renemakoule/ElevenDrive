@@ -30,7 +30,7 @@ const archivePoints = computed(() => [
     desc: t("Dès que la connexion revient, les écritures SQLite locales sont fusionnées en toute sécurité."),
   },
   {
-    title: t("Coffre-fort Cloudflare R2 / S3 chiffré"),
+    title: t("Coffre-fort Cloud chiffré"),
     desc: t("Archivage sécurisé des pièces d'identité, photos d'identité officielles et certificats médicaux."),
   },
   {

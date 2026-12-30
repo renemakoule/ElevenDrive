@@ -9,7 +9,10 @@ import {
   Globe,
   Copy,
   Save,
+  Upload,
+  Trash2,
 } from "lucide-vue-next";
+import { compressImageFileToDataUrl } from "../../../utils/imageUpload";
 
 const authStore = useAuthStore();
 const guichetStore = useGuichetStore();
@@ -28,6 +31,7 @@ const schoolForm = reactive({
   devise: authStore.currentSchool?.devise || "XAF",
   telephone: authStore.currentSchool?.telephone || "",
   email: authStore.currentSchool?.email || "",
+  logo_url: authStore.currentSchool?.logo_url || "",
 });
 
 watch(
@@ -42,10 +46,36 @@ watch(
       schoolForm.devise = s.devise || "XAF";
       schoolForm.telephone = s.telephone || "";
       schoolForm.email = s.email || "";
+      schoolForm.logo_url = s.logo_url || "";
     }
   },
   { deep: true, immediate: true },
 );
+
+const handleLogoUpload = async (e: Event) => {
+  if (!perms.value.canManageSchool) return;
+  const file = (e.target as HTMLInputElement).files?.[0];
+  if (!file) return;
+  try {
+    schoolForm.logo_url = await compressImageFileToDataUrl(file, 256, 0.88);
+    await authStore.updateSchool({ logo_url: schoolForm.logo_url });
+    guichetStore.showToast("Logo de l'auto-école mis à jour.", "success");
+  } catch (err: any) {
+    guichetStore.showToast(
+      err?.message || "Impossible de charger le logo.",
+      "error",
+    );
+  }
+};
+
+const removeLogo = async () => {
+  if (!perms.value.canManageSchool) return;
+  schoolForm.logo_url = "";
+  try {
+    await authStore.updateSchool({ logo_url: "" });
+    guichetStore.showToast("Logo de l'auto-école supprimé.", "info");
+  } catch {}
+};
 
 const copyToClipboard = async (text: string, key: string) => {
   if (!text) return;
@@ -83,6 +113,7 @@ const saveSchool = async () => {
       devise: schoolForm.devise.trim(),
       telephone: schoolForm.telephone.trim(),
       email: schoolForm.email.trim() || undefined,
+      logo_url: schoolForm.logo_url || undefined,
     });
     guichetStore.showToast(
       "Les informations de l'établissement ont été mises à jour.",
@@ -100,42 +131,70 @@ const saveSchool = async () => {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-5">
     <div
-      class="p-4 rounded-[4px] bg-brand-light/30 border border-brand-border flex items-start justify-between"
+      class="p-3.5 rounded-[4px] bg-card border border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
     >
-      <div class="flex items-center space-x-3">
+      <div class="flex items-center gap-3.5 min-w-0">
         <div
-          class="w-12 h-12 rounded-[5px] bg-brand-light border border-brand-border text-brand-dark flex items-center justify-center font-black text-xl"
+          class="w-14 h-14 rounded-[4px] border border-border bg-background flex items-center justify-center overflow-hidden shrink-0"
         >
-          <Building2 class="w-6 h-6" />
+          <img
+            v-if="schoolForm.logo_url"
+            :src="schoolForm.logo_url"
+            alt="Logo auto-école"
+            class="w-full h-full object-contain p-1"
+          />
+          <Building2 v-else class="w-6 h-6 text-brand" />
         </div>
-        <div>
-          <h3 class="text-sm font-bold text-foreground">
+        <div class="min-w-0">
+          <h3 class="text-sm font-semibold text-foreground truncate">
             {{ schoolForm.nom_commercial }}
           </h3>
-          <p class="text-xs text-muted-foreground">
-            Agrément officiel :
-            <strong class="text-foreground">{{ schoolForm.numero_agrement }}</strong>
+          <p class="text-[11px] text-muted-foreground mt-0.5">
+            Agrément :
+            <span class="font-medium text-foreground">{{
+              schoolForm.numero_agrement
+            }}</span>
           </p>
-          <p class="text-[11px] text-brand-dark dark:text-brand font-mono mt-0.5">
-            Identifiant : {{ schoolForm.code_unique }}
+          <p class="text-[11px] text-brand font-mono">
+            /{{ schoolForm.code_unique }}
           </p>
         </div>
       </div>
 
-      <span
-        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold"
-        :class="
-          perms.canManageSchool
-            ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/20'
-            : 'bg-muted text-muted-foreground border border-border'
-        "
-      >
-        <CheckCircle2 v-if="perms.canManageSchool" class="w-3.5 h-3.5" />
-        <Eye v-else class="w-3.5 h-3.5" />
-        {{ perms.canManageSchool ? "Mode Édition Directeur" : "Lecture Seule" }}
-      </span>
+      <div class="flex items-center gap-2 shrink-0 flex-wrap">
+        <template v-if="perms.canManageSchool">
+          <label
+            class="inline-flex h-7 items-center gap-1.5 rounded-[4px] border border-border bg-background px-2.5 text-[11px] font-medium text-foreground hover:bg-muted transition cursor-pointer"
+          >
+            <Upload class="w-3 h-3 text-brand" />
+            <span>{{ schoolForm.logo_url ? "Changer le logo" : "Importer un logo" }}</span>
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              class="hidden"
+              @change="handleLogoUpload"
+            />
+          </label>
+          <button
+            v-if="schoolForm.logo_url"
+            type="button"
+            @click="removeLogo"
+            class="inline-flex h-7 items-center justify-center rounded-[4px] border border-border bg-background px-2 text-muted-foreground hover:text-destructive transition cursor-pointer"
+            title="Supprimer le logo"
+          >
+            <Trash2 class="w-3 h-3" />
+          </button>
+        </template>
+        <span
+          v-else
+          class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] text-[11px] font-medium bg-muted text-muted-foreground border border-border"
+        >
+          <Eye class="w-3 h-3" />
+          Lecture seule
+        </span>
+      </div>
     </div>
 
     <form @submit.prevent="saveSchool" class="space-y-4">
@@ -290,13 +349,13 @@ const saveSchool = async () => {
       </div>
 
       <!-- Bouton Sauvegarder uniquement si Directeur -->
-      <div v-if="perms.canManageSchool" class="flex justify-end pt-3">
+      <div v-if="perms.canManageSchool" class="flex justify-end pt-2">
         <button
           type="submit"
           :disabled="isSaving"
-          class="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition disabled:opacity-50"
+          class="inline-flex h-9 items-center gap-2 px-4 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-semibold text-xs transition disabled:opacity-50 cursor-pointer"
         >
-          <Save class="w-4 h-4" />
+          <Save class="w-3.5 h-3.5" />
           <span>
             {{ isSaving ? "Enregistrement..." : "Enregistrer l'établissement" }}
           </span>

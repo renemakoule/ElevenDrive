@@ -8,7 +8,6 @@ import {
   Search,
   CheckCircle2,
   Sliders,
-  Sparkles,
 } from "lucide-vue-next";
 
 defineProps<{
@@ -142,9 +141,9 @@ const filteredShortcuts = computed(() => {
             >
               <span>{{ t("Raccourcis Clavier Rapides") }}</span>
               <span
-                class="text-[10px] px-1.5 py-0.2 rounded bg-brand-light text-brand-dark font-medium"
+                class="text-[10px] px-1.5 py-0.2 rounded bg-brand/10 text-brand font-medium border border-brand/20"
               >
-                {{ t("Ergonomie Guichet") }}
+                {{ t("Navigation") }}
               </span>
             </div>
             <div class="text-[11px] text-muted-foreground">
@@ -257,7 +256,7 @@ const filteredShortcuts = computed(() => {
         class="p-3 bg-muted/40 border-t border-border flex items-center justify-between text-xs text-muted-foreground shrink-0"
       >
         <span class="flex items-center gap-1.5 text-[11px]">
-          <Sparkles class="w-3.5 h-3.5 text-amber-500" />
+          <Keyboard class="w-3.5 h-3.5 text-amber-500" />
           <span>{{
             t(
               "Astuce : Les touches F1 à F9 sont actives sur le clavier physique.",

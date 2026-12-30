@@ -126,6 +126,14 @@ func (s *AuthService) UpdateMyProfile(ctx context.Context, claims *models.JWTCla
 			user.Email = &cleanEmail
 		}
 	}
+	if input.PhotoURL != nil {
+		cleanPhoto := strings.TrimSpace(*input.PhotoURL)
+		if cleanPhoto == "" {
+			user.PhotoURL = nil
+		} else {
+			user.PhotoURL = &cleanPhoto
+		}
+	}
 
 	userRole := models.NormalizeRole(user.Role)
 	if input.CodePinManager != nil && strings.TrimSpace(*input.CodePinManager) != "" {
@@ -197,6 +205,17 @@ func (s *AuthService) UpdateSchoolInfo(ctx context.Context, claims *models.JWTCl
 	}
 	if strings.TrimSpace(input.Pays) != "" {
 		school.Pays = strings.TrimSpace(input.Pays)
+	}
+	if strings.TrimSpace(input.Ville) != "" {
+		school.Ville = strings.TrimSpace(input.Ville)
+	}
+	if input.LogoURL != nil {
+		cleanLogo := strings.TrimSpace(*input.LogoURL)
+		if cleanLogo == "" {
+			school.LogoURL = nil
+		} else {
+			school.LogoURL = &cleanLogo
+		}
 	}
 
 	if err := s.schoolRepo.UpdateSchool(ctx, school); err != nil {

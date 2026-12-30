@@ -22,7 +22,6 @@ import {
   Eye,
   Link,
   BookOpen,
-  Sparkles,
   ExternalLink,
   Tag,
   CheckCircle2,
@@ -133,7 +132,7 @@ const handleDelete = async (support: SupportCours) => {
             {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
           </span>
           <span
-            class="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-brand-light text-brand-dark border border-brand-border"
+            class="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-brand/10 text-brand border border-brand/25"
           >
             Pédagogie Code
           </span>
@@ -148,7 +147,7 @@ const handleDelete = async (support: SupportCours) => {
         <button
           type="button"
           @click="isUploadModalOpen = true"
-          class="flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-primary font-bold text-xs uppercase tracking-wider transition cursor-pointer"
+          class="flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Ajouter un support de cours</span>
@@ -170,7 +169,7 @@ const handleDelete = async (support: SupportCours) => {
       <div class="p-3.5 rounded-[5px] bg-card border border-border">
         <span
           class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold"
-          >📄 Manuels PDF</span
+          >Manuels PDF</span
         >
         <p class="text-xl font-bold tabular-nums text-foreground mt-1">
           {{ supportsStore.stats.pdfCount }}
@@ -179,7 +178,7 @@ const handleDelete = async (support: SupportCours) => {
 
       <div class="p-3.5 rounded-[5px] bg-card border border-border">
         <span class="text-[11px] text-sky-600 dark:text-sky-400 font-semibold"
-          >🔗 Liens Web de cours</span
+          >Liens Web de cours</span
         >
         <p class="text-xl font-bold tabular-nums text-foreground mt-1">
           {{ supportsStore.stats.lienCount }}
@@ -199,15 +198,15 @@ const handleDelete = async (support: SupportCours) => {
 
     <!-- Filtres & Recherche -->
     <div
-      class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-3"
+      class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 border-b border-border pb-3"
     >
-      <div class="flex items-center space-x-1.5 overflow-x-auto pb-1 sm:pb-0">
+      <div class="flex flex-wrap items-center gap-1.5">
         <button
           v-for="cat in CATEGORIES_FILTERS"
           :key="cat.id"
           type="button"
           @click="supportsStore.selectedCategorieFilter = cat.id"
-          class="px-3 py-1.5 rounded-[4px] text-xs font-semibold transition cursor-pointer border shrink-0"
+          class="px-2.5 py-1.5 rounded-[4px] text-xs font-semibold transition cursor-pointer border shrink-0"
           :class="
             supportsStore.selectedCategorieFilter === cat.id
               ? 'bg-foreground text-background border-foreground font-bold'
@@ -218,15 +217,15 @@ const handleDelete = async (support: SupportCours) => {
         </button>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <!-- Commutateur Type PDF / Lien -->
         <select
           v-model="supportsStore.selectedTypeFilter"
           class="h-8 px-2 rounded-[4px] border border-border bg-card text-foreground text-xs focus:outline-none focus:border-brand-dark"
         >
           <option value="ALL">Tous les formats</option>
-          <option value="PDF">📄 PDF uniquement</option>
-          <option value="LIEN_WEB">🔗 Liens web uniquement</option>
+          <option value="PDF">PDF uniquement</option>
+          <option value="LIEN_WEB">Liens web uniquement</option>
         </select>
 
         <div class="relative w-full sm:w-56">
@@ -261,7 +260,7 @@ const handleDelete = async (support: SupportCours) => {
       <button
         type="button"
         @click="isUploadModalOpen = true"
-        class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-[4px] bg-brand-light text-primary border border-brand-border text-xs font-semibold hover:bg-brand-light/80 transition cursor-pointer"
+        class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-xs font-semibold transition cursor-pointer"
       >
         <Plus class="w-3.5 h-3.5" />
         <span>Téléverser un premier cours</span>
@@ -284,7 +283,7 @@ const handleDelete = async (support: SupportCours) => {
                   : 'bg-sky-500/10 text-sky-600 border-sky-500/20'
               "
             >
-              {{ s.type_support === "PDF" ? "📄 Document PDF" : "🔗 Lien Web" }}
+              {{ s.type_support === "PDF" ? "Document PDF" : "Lien Web" }}
             </span>
 
             <span

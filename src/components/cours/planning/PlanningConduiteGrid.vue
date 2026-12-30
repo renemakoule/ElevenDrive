@@ -2,7 +2,6 @@
 import type { SeanceConduite } from "../../../types";
 import {
   extraireCategorie,
-  getCreneauIcon,
   getDureeCreneauLabel,
   getStatutBadge,
   getProgressPercent,
@@ -43,9 +42,9 @@ const emit = defineEmits<{
         class="px-4 py-2.5 bg-muted/30 border-b border-border flex items-center justify-between"
       >
         <div class="flex items-center space-x-2.5">
-          <span class="text-sm">{{
-            creneau.icon || getCreneauIcon(creneau.debut)
-          }}</span>
+          <div class="w-6 h-6 rounded-[4px] bg-brand/10 text-brand flex items-center justify-center shrink-0">
+            <Clock class="w-3.5 h-3.5" />
+          </div>
           <div>
             <span class="text-xs font-bold text-foreground">{{
               creneau.label
@@ -165,7 +164,7 @@ const emit = defineEmits<{
               >
                 <div class="truncate">
                   <span class="font-medium text-foreground block"
-                    >👤 Moniteur :</span
+                    >Moniteur :</span
                   >
                   <span class="truncate">{{
                     s.moniteur_nom || "Non assigné"
@@ -173,7 +172,7 @@ const emit = defineEmits<{
                 </div>
                 <div class="truncate">
                   <span class="font-medium text-foreground block"
-                    >🚗 Véhicule :</span
+                    >Véhicule :</span
                   >
                   <span
                     class="font-mono truncate font-semibold text-foreground"

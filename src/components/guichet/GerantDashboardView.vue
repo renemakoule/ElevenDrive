@@ -94,7 +94,7 @@ const CHECKLIST = [
     title: "Ergonomie et rigueur comptable",
     items: [
       "Saisie 100 % clavier, raccourcis F1 à F5 en moins de 20 secondes",
-      "Ticket thermique 80 mm ESC/POS et reçu A5 administratif",
+      "Ticket thermique 80 mm et reçu A5 administratif",
       "Montant en toutes lettres conforme aux règles OHADA",
       "Détection des réimpressions (marquage DUPLICATA officiel)",
     ],

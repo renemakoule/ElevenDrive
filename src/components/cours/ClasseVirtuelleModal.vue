@@ -14,7 +14,6 @@ import {
   ChevronRight,
   ChevronDown,
   Loader2,
-  Sparkles,
 } from "lucide-vue-next";
 import { useGuichetStore } from "../../stores/guichetStore";
 import { useAuthStore } from "../../stores/authStore";

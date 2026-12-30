@@ -1,5 +1,9 @@
 import { authBackend } from "../services/authBackendService";
 import { API_BASE_URL, BACKEND_ORIGIN } from "../config/env";
+import {
+  toUserFriendlyMessage,
+  recordApiCallMetric,
+} from "../services/errorTelemetryService";
 
 export { API_BASE_URL };
 
@@ -38,6 +42,7 @@ export async function apiFetch<T>(
     ...(options.headers as Record<string, string> | undefined),
   };
 
+  const startedAt = typeof performance !== "undefined" ? performance.now() : Date.now();
   try {
     let response = await fetch(url, { ...options, headers });
 
@@ -53,15 +58,32 @@ export async function apiFetch<T>(
       }
     }
 
+    const duration =
+      (typeof performance !== "undefined" ? performance.now() : Date.now()) -
+      startedAt;
     const result = await response.json();
     if (!response.ok || !result.success) {
-      throw new Error(result.error || `Erreur API (${response.status})`);
+      recordApiCallMetric(endpoint, duration, false, response.status);
+      throw new Error(
+        toUserFriendlyMessage(
+          result.error || `Erreur API (${response.status})`,
+          `http:${endpoint}`,
+        ),
+      );
     }
+    recordApiCallMetric(endpoint, duration, true, response.status);
     return result.data as T;
   } catch (err: any) {
     if (err instanceof TypeError && err.message.includes("fetch")) {
+      const duration =
+        (typeof performance !== "undefined" ? performance.now() : Date.now()) -
+        startedAt;
+      recordApiCallMetric(endpoint, duration, false, 0);
       throw new Error(
-        `Impossible de contacter le serveur API (${BACKEND_ORIGIN || url}). Vérifiez que le backend est démarré et joignable.`,
+        toUserFriendlyMessage(
+          `Impossible de contacter le serveur API (${BACKEND_ORIGIN || url}). Vérifiez que le backend est démarré et joignable.`,
+          `http:${endpoint}`,
+        ),
       );
     }
     throw err;

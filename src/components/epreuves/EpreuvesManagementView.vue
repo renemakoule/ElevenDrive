@@ -62,15 +62,15 @@ const handleDelete = async (ep: EpreuvePdf) => {
       <div class="space-y-1">
         <div class="flex items-center space-x-2">
           <div
-            class="w-8 h-8 rounded-[4px] bg-brand-light border border-border text-accent-foreground flex items-center justify-center"
+            class="w-8 h-8 rounded-[4px] bg-brand/10 border border-brand/20 text-brand flex items-center justify-center shrink-0"
           >
-            <BookOpen class="w-4 h-4 text-accent-foreground" />
+            <BookOpen class="w-4 h-4" />
           </div>
           <h1 class="text-base sm:text-lg font-bold text-foreground">
             Banque d'Épreuves & Annales PDF
           </h1>
           <span
-            class="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-brand-light text-accent-foreground border border-brand-border"
+            class="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-brand/10 text-brand border border-brand/25"
           >
             Pédagogie & Révision
           </span>
@@ -121,7 +121,7 @@ const handleDelete = async (ep: EpreuvePdf) => {
       <button
         type="button"
         @click="isAddModalOpen = true"
-        class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-[4px] bg-brand-light text-accent-foreground border border-border text-xs font-semibold hover:bg-brand-light/80 transition cursor-pointer"
+        class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-xs font-semibold transition cursor-pointer"
       >
         <Plus class="w-3.5 h-3.5" />
         <span>Ajouter une épreuve</span>

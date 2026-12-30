@@ -68,7 +68,7 @@ defineExpose({ resetFields });
       </span>
       <span
         v-if="isFormSuccess"
-        class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 animate-in fade-in"
+        class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1"
       >
         <CheckCircle2 class="w-3.5 h-3.5" />
         <span>Diffusée avec succès !</span>
@@ -112,7 +112,7 @@ defineExpose({ resetFields });
           v-if="form.cibleType === 'single'"
           v-model="form.cibleSchoolId"
           required
-          class="w-full p-2 text-xs rounded-[4px] border border-border bg-background focus:outline-hidden focus:ring-1 focus:ring-brand animate-in fade-in"
+          class="w-full p-2 text-xs rounded-[4px] border border-border bg-background focus:outline-hidden focus:ring-1 focus:ring-brand"
         >
           <option value="" disabled>Sélectionner un établissement...</option>
           <option

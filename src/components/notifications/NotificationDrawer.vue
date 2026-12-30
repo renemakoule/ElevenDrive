@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from "vue";
 import { useNotificationStore } from "../../stores/notificationStore";
-import type { SystemNotificationItem } from "../../types";
 import {
   Bell,
   X,
@@ -9,16 +8,10 @@ import {
   CheckCheck,
   Volume2,
   VolumeX,
-  AlertTriangle,
-  Info,
-  ShieldAlert,
   CheckCircle2,
-  Clock,
-  Sparkles,
-  ExternalLink,
   Loader2,
-  Layers,
   Megaphone,
+  Star,
 } from "lucide-vue-next";
 
 defineProps<{
@@ -29,6 +22,16 @@ const emit = defineEmits<{
   (e: "close"): void;
   (e: "openNetworkModal"): void;
 }>();
+
+const isDesktopTauri =
+  typeof window !== "undefined" &&
+  ("__TAURI_INTERNALS__" in window || "__TAURI__" in window);
+
+const cleanNotifText = (text?: string | null): string =>
+  (text || "")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
 
 const notifStore = useNotificationStore();
 const activeFilter = ref<"all" | "unread" | "alert">("all");
@@ -79,42 +82,42 @@ const formatDate = (iso: string) => {
 <template>
   <div
     v-if="isOpen"
-    class="fixed inset-0 z-40 flex items-center justify-end bg-black/40 backdrop-blur-xs select-none animate-in fade-in duration-150"
+    class="fixed inset-x-0 bottom-0 z-[70] flex items-center justify-end bg-black/40 backdrop-blur-xs select-none"
+    :class="isDesktopTauri ? 'top-9' : 'top-0'"
     @click.self="emit('close')"
   >
-    <div
-      class="bg-background sm:bg-card border-l border-border/60 sm:border-border h-full w-full max-w-md flex flex-col animate-in slide-in-from-right duration-200"
+    <aside
+      class="bg-card border-l border-border h-full w-full max-w-md flex flex-col text-foreground"
     >
-      <!-- En-tête -->
-      <div
-        class="px-4 py-3 border-b border-border/60 bg-background/95 backdrop-blur-md flex items-center justify-between shrink-0"
+      <!-- En-tête compact -->
+      <header
+        class="px-4 py-3 border-b border-border bg-card flex items-center justify-between shrink-0"
       >
-        <div class="flex items-center space-x-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
           <div
-            class="w-8 h-8 rounded-full sm:rounded-[4px] bg-brand/12 sm:bg-brand-light text-brand-dark flex items-center justify-center font-bold"
+            class="w-8 h-8 rounded-[4px] border border-border bg-muted/40 text-brand flex items-center justify-center shrink-0"
           >
-            <Bell class="w-4 h-4 text-brand" />
+            <Bell class="w-4 h-4" />
           </div>
-          <div>
-            <div
-              class="font-semibold text-foreground text-[13.5px] sm:text-sm flex items-center gap-2"
-            >
-              <span>Centre de Notifications</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 class="font-semibold text-foreground text-sm truncate">
+                Centre de Notifications
+              </h3>
               <span
                 v-if="notifStore.unreadCount > 0"
-                class="text-[10px] px-1.5 py-0.2 rounded-full bg-rose-600 text-white font-bold"
+                class="text-[10px] px-1.5 py-0.5 rounded-[3px] bg-rose-600 text-white font-semibold tabular-nums"
               >
                 {{ notifStore.unreadCount }}
               </span>
             </div>
-            <div class="text-[11px] text-muted-foreground">
+            <p class="text-[11px] text-muted-foreground truncate">
               Flux d'événements et alertes temps réel
-            </div>
+            </p>
           </div>
         </div>
 
-        <div class="flex items-center gap-1">
-          <!-- Toggle Son -->
+        <div class="flex items-center gap-1 shrink-0">
           <button
             type="button"
             @click="notifStore.toggleSound"
@@ -132,83 +135,80 @@ const formatDate = (iso: string) => {
             <VolumeX v-else class="w-4 h-4 text-muted-foreground" />
           </button>
 
-          <!-- Fermer -->
           <button
             type="button"
             @click="emit('close')"
             class="p-1.5 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
+            aria-label="Fermer"
           >
             <X class="w-4 h-4" />
           </button>
         </div>
-      </div>
+      </header>
 
-      <!-- Bandeau d'accès direct aux Panneaux Ads et Notation Réseau -->
+      <!-- Accès direct Annonces & Avis Réseau -->
       <div
-        class="px-4 py-2 bg-muted/30 border-b border-border flex items-center justify-between text-xs"
+        class="px-4 py-2 bg-muted/20 border-b border-border flex items-center justify-between text-xs shrink-0"
       >
         <button
           type="button"
           @click="emit('openNetworkModal')"
-          class="flex items-center gap-1.5 text-brand font-bold text-[11px] hover:underline cursor-pointer"
+          class="flex items-center gap-1.5 text-brand font-semibold text-[11px] hover:underline cursor-pointer"
         >
           <Megaphone class="w-3.5 h-3.5" />
-          <span>Panneaux Ads Réseau & Noter le système</span>
+          <span>Annonces réseau &amp; Noter le système</span>
         </button>
         <span
-          class="text-[9px] uppercase font-mono px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1"
+          class="inline-flex items-center gap-1 text-[10px] font-medium px-1.5 py-0.5 rounded-[3px] border border-border bg-card text-muted-foreground"
         >
+          <Star class="w-2.5 h-2.5 text-amber-500 fill-amber-500" />
           <span>Avis</span>
-          <span>★</span>
         </span>
       </div>
 
-      <!-- Bannière d'autorisation des push OS si pas encore accordée -->
+      <!-- Bannière d'autorisation push OS -->
       <div
         v-if="!notifStore.isPermissionGranted"
-        class="p-3 bg-brand-light border-b border-brand-border/60 text-xs flex items-center justify-between gap-2 transition-all"
+        class="px-4 py-2.5 bg-muted/40 border-b border-border text-xs flex items-center justify-between gap-2 shrink-0"
       >
-        <div class="text-[11px] text-brand-dark font-medium leading-tight">
-          Recevez les alertes sur votre bureau même lorsque l'application est
-          réduite.
-        </div>
+        <span class="text-[11px] text-foreground leading-tight">
+          Activez les notifications bureau pour recevoir les alertes même app fermée.
+        </span>
         <button
           type="button"
           :disabled="isActivatingPush"
           @click="handleActivatePush"
-          class="shrink-0 px-2.5 py-1 rounded-[3px] bg-brand text-white font-bold text-[10px] shadow-xs hover:bg-brand-dark transition cursor-pointer flex items-center gap-1.5"
+          class="shrink-0 h-7 px-2.5 rounded-[4px] bg-brand text-white font-semibold text-[10.5px] hover:bg-brand-dark transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
         >
           <Loader2 v-if="isActivatingPush" class="w-3 h-3 animate-spin" />
-          <span>{{
-            isActivatingPush ? "Activation..." : "Activer le push"
-          }}</span>
+          <span>{{ isActivatingPush ? "Activation..." : "Activer" }}</span>
         </button>
       </div>
 
-      <!-- Confirmation immédiate de succès -->
+      <!-- Confirmation activation push -->
       <div
         v-else-if="pushActivatedSuccess"
-        class="p-2.5 bg-emerald-500/10 border-b border-emerald-500/30 text-xs flex items-center gap-2 text-emerald-700 dark:text-emerald-300 animate-in fade-in"
+        class="px-4 py-2 bg-emerald-500/10 border-b border-emerald-500/30 text-xs flex items-center gap-2 text-emerald-700 dark:text-emerald-300 shrink-0"
       >
-        <CheckCircle2 class="w-4 h-4 shrink-0 text-emerald-600" />
-        <span class="text-[11px] font-semibold"
-          >Notifications bureau activées avec succès !</span
-        >
+        <CheckCircle2 class="w-3.5 h-3.5 shrink-0 text-emerald-600" />
+        <span class="text-[11px] font-medium">
+          Notifications bureau activées avec succès.
+        </span>
       </div>
 
-      <!-- Barre d'outils & Onglets -->
+      <!-- Onglets filtres & Tout lire -->
       <div
-        class="px-4 py-2 border-b border-border bg-muted/10 flex items-center justify-between shrink-0 text-xs"
+        class="px-4 py-2 border-b border-border bg-card flex items-center justify-between gap-2 shrink-0 text-xs"
       >
-        <div class="flex items-center gap-1">
+        <div class="inline-flex items-center gap-0.5 rounded-[4px] border border-border bg-muted/40 p-0.5">
           <button
             type="button"
             @click="activeFilter = 'all'"
-            class="px-2 py-1 rounded-[3px] text-[11px] font-semibold transition cursor-pointer"
+            class="px-2 py-0.5 rounded-[3px] text-[11px] font-medium transition cursor-pointer"
             :class="
               activeFilter === 'all'
-                ? 'bg-brand text-white'
-                : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                ? 'bg-card text-foreground border border-border font-semibold'
+                : 'text-muted-foreground hover:text-foreground border border-transparent'
             "
           >
             Toutes ({{ notifStore.notifications.length }})
@@ -216,11 +216,11 @@ const formatDate = (iso: string) => {
           <button
             type="button"
             @click="activeFilter = 'unread'"
-            class="px-2 py-1 rounded-[3px] text-[11px] font-semibold transition cursor-pointer"
+            class="px-2 py-0.5 rounded-[3px] text-[11px] font-medium transition cursor-pointer"
             :class="
               activeFilter === 'unread'
-                ? 'bg-brand text-white'
-                : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                ? 'bg-card text-foreground border border-border font-semibold'
+                : 'text-muted-foreground hover:text-foreground border border-transparent'
             "
           >
             Non lues ({{ notifStore.unreadCount }})
@@ -228,11 +228,11 @@ const formatDate = (iso: string) => {
           <button
             type="button"
             @click="activeFilter = 'alert'"
-            class="px-2 py-1 rounded-[3px] text-[11px] font-semibold transition cursor-pointer"
+            class="px-2 py-0.5 rounded-[3px] text-[11px] font-medium transition cursor-pointer"
             :class="
               activeFilter === 'alert'
-                ? 'bg-brand text-white'
-                : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                ? 'bg-card text-foreground border border-border font-semibold'
+                : 'text-muted-foreground hover:text-foreground border border-transparent'
             "
           >
             Urgences
@@ -243,83 +243,83 @@ const formatDate = (iso: string) => {
           v-if="notifStore.unreadCount > 0"
           type="button"
           @click="notifStore.markAllAsRead"
-          class="text-[11px] font-medium text-brand hover:underline flex items-center gap-1 cursor-pointer"
+          class="text-[11px] font-medium text-brand hover:underline flex items-center gap-1 cursor-pointer shrink-0"
         >
           <CheckCheck class="w-3.5 h-3.5" />
           <span>Tout lire</span>
         </button>
       </div>
 
-      <!-- Liste défilable des notifications -->
-      <div class="flex-1 overflow-y-auto p-3 space-y-2 text-xs">
+      <!-- Liste compacte et épurée -->
+      <div class="flex-1 overflow-y-auto divide-y divide-border text-xs">
         <div
           v-if="notifStore.isLoading && notifStore.notifications.length === 0"
           class="py-16 text-center text-muted-foreground flex flex-col items-center justify-center gap-2"
         >
-          <Loader2 class="w-6 h-6 animate-spin text-brand" />
-          <span>Chargement des notifications en direct...</span>
+          <Loader2 class="w-5 h-5 animate-spin text-brand" />
+          <span>Chargement des notifications...</span>
         </div>
 
         <div
           v-else-if="filteredNotifications.length === 0"
-          class="py-16 text-center text-muted-foreground space-y-2"
+          class="py-16 text-center text-muted-foreground space-y-1.5"
         >
-          <CheckCircle2 class="w-10 h-10 text-emerald-500 mx-auto opacity-70" />
-          <div class="font-bold text-foreground">Aucune notification</div>
-          <p class="text-[11px]">Vous êtes complètement à jour.</p>
+          <CheckCircle2 class="w-8 h-8 text-emerald-500 mx-auto opacity-75" />
+          <div class="font-semibold text-foreground">Aucune notification</div>
+          <p class="text-[11px]">Vous êtes à jour.</p>
         </div>
 
         <div
           v-for="n in filteredNotifications"
           :key="n.id"
           @click="notifStore.markAsRead(n.id)"
-          class="p-3 rounded-[3px] border transition cursor-pointer space-y-1 relative group"
-          :class="[
+          class="px-4 py-3 transition cursor-pointer space-y-1.5 group"
+          :class="
             n.est_lu
-              ? 'border-border/60 bg-card text-muted-foreground opacity-80 hover:opacity-100'
-              : 'border-border bg-card shadow-xs ring-1 ring-brand/10',
-            n.type === 'critical' ? 'border-l-4 border-l-rose-500' : '',
-            n.type === 'warning' ? 'border-l-4 border-l-amber-500' : '',
-            n.type === 'success' ? 'border-l-4 border-l-emerald-500' : '',
-            n.type === 'info' ? 'border-l-4 border-l-blue-500' : '',
-          ]"
+              ? 'bg-card text-muted-foreground hover:bg-muted/30'
+              : 'bg-brand/[0.03] hover:bg-muted/40'
+          "
         >
-          <!-- Pastille non lu -->
-          <div
-            v-if="!n.est_lu"
-            class="absolute top-3 right-3 w-2 h-2 rounded-full bg-brand"
-          ></div>
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span
+                class="w-1.5 h-1.5 rounded-full shrink-0"
+                :class="
+                  n.type === 'critical'
+                    ? 'bg-rose-500'
+                    : n.type === 'warning'
+                      ? 'bg-amber-500'
+                      : n.type === 'success'
+                        ? 'bg-emerald-500'
+                        : 'bg-brand'
+                "
+              />
+              <span class="text-xs font-semibold text-foreground truncate">
+                {{ cleanNotifText(n.titre) }}
+              </span>
+            </div>
 
-          <div class="flex items-center gap-2 flex-wrap pr-4">
-            <!-- Badge Module -->
-            <span
-              class="text-[9px] uppercase font-bold px-1.5 py-0.2 rounded bg-muted text-foreground border border-border/60"
-            >
-              {{ n.module }}
-            </span>
-
-            <span class="text-[11px] font-bold text-foreground">
-              {{ n.titre }}
+            <span class="shrink-0 font-mono text-[10px] text-muted-foreground">
+              {{ formatDate(n.created_at) }}
             </span>
           </div>
 
-          <p class="text-xs text-foreground/90 leading-relaxed">
-            {{ n.message }}
+          <p class="text-[11.5px] text-muted-foreground leading-snug pl-3.5">
+            {{ cleanNotifText(n.message) }}
           </p>
 
-          <div
-            class="flex items-center justify-between pt-1 border-t border-border/40 text-[10px] text-muted-foreground"
-          >
-            <span class="flex items-center gap-1">
-              <Clock class="w-3 h-3" />
-              <span>{{ formatDate(n.created_at) }}</span>
+          <div class="flex items-center justify-between pl-3.5 pt-0.5">
+            <span
+              class="text-[9.5px] uppercase font-mono font-medium px-1.5 py-0.2 rounded-[3px] bg-muted text-muted-foreground border border-border"
+            >
+              {{ n.module }}
             </span>
 
             <button
               v-if="!n.est_lu"
               type="button"
               @click.stop="notifStore.markAsRead(n.id)"
-              class="opacity-0 group-hover:opacity-100 hover:text-brand flex items-center gap-0.5 transition"
+              class="opacity-0 group-hover:opacity-100 text-[10.5px] font-medium text-brand hover:underline flex items-center gap-0.5 transition cursor-pointer"
               title="Marquer comme lu"
             >
               <Check class="w-3 h-3" />
@@ -330,13 +330,11 @@ const formatDate = (iso: string) => {
       </div>
 
       <!-- Pied de tiroir -->
-      <div
-        class="p-3 border-t border-border bg-muted/30 flex items-center justify-between text-[11px] text-muted-foreground shrink-0"
+      <footer
+        class="px-4 py-2.5 border-t border-border bg-muted/20 flex items-center justify-between text-[11px] text-muted-foreground shrink-0"
       >
         <div class="flex items-center gap-1.5">
-          <span
-            class="w-2 h-2 rounded-full bg-emerald-500"
-          ></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           <span>Connecté</span>
         </div>
         <button
@@ -346,7 +344,7 @@ const formatDate = (iso: string) => {
         >
           Fermer
         </button>
-      </div>
-    </div>
+      </footer>
+    </aside>
   </div>
 </template>

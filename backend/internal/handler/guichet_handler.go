@@ -114,6 +114,10 @@ func (h *GuichetHandler) GetFormules(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
+	if claims.AutoEcoleID == "" {
+		Success(w, http.StatusOK, []models.FormulePermis{})
+		return
+	}
 
 	formules, err := h.guichetService.GetFormules(r.Context(), claims.AutoEcoleID)
 	if err != nil {

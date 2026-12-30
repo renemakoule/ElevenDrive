@@ -101,7 +101,7 @@ const stats = computed(() => {
           class="px-3 py-1.5 rounded-[4px] flex items-center gap-2 transition cursor-pointer bg-card text-foreground shadow-xs font-bold border border-border/80"
         >
           <Video class="w-3.5 h-3.5 text-brand" />
-          <span>📚 Cours Théoriques (Code & Visio)</span>
+          <span>Cours Théoriques (Code & Visio)</span>
         </button>
 
         <button
@@ -110,7 +110,7 @@ const stats = computed(() => {
           class="px-3 py-1.5 rounded-[4px] flex items-center gap-2 transition cursor-pointer text-muted-foreground hover:text-foreground"
         >
           <Car class="w-3.5 h-3.5 text-brand" />
-          <span>🚗 Conduite Pratique (Moniteurs & Flotte)</span>
+          <span>Conduite Pratique (Moniteurs & Flotte)</span>
         </button>
       </div>
 
@@ -118,7 +118,7 @@ const stats = computed(() => {
         <button
           type="button"
           @click="isPlanningModalOpen = true"
-          class="flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-primary font-bold text-xs uppercase tracking-wider transition shadow-xs cursor-pointer"
+          class="flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition shadow-xs cursor-pointer"
         >
           <Plus class="w-4 h-4" />
           <span>Planifier un cours de code</span>
@@ -133,15 +133,15 @@ const stats = computed(() => {
       <div class="space-y-1">
         <div class="flex items-center space-x-2">
           <div
-            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full sm:rounded-[4px] bg-brand-light border border-brand-border text-brand-dark flex items-center justify-center shrink-0"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full sm:rounded-[4px] bg-brand/10 border border-brand/20 text-brand flex items-center justify-center shrink-0"
           >
-            <Video class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand" />
+            <Video class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </div>
           <h1 class="text-[15px] sm:text-lg font-semibold sm:font-bold text-foreground tracking-tight">
             Planning des Cours Théoriques & Visioconférences
           </h1>
           <span
-            class="hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-brand-light text-brand-dark border border-brand-border"
+            class="hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-brand/10 text-brand border border-brand/25"
           >
             Pédagogie Code
           </span>

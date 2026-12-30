@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {
   ArrowLeft,
-  Sparkles,
+  CheckCircle2,
   Building2,
   MapPin,
   User,
@@ -220,7 +220,7 @@ const emit = defineEmits<{
         <span v-if="isLoading">Création de l'établissement...</span>
         <template v-else>
           <span>Confirmer et créer l'auto-école</span>
-          <Sparkles class="h-4 w-4" />
+          <CheckCircle2 class="h-4 w-4" />
         </template>
       </button>
     </div>

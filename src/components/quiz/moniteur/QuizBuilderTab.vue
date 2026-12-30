@@ -5,7 +5,7 @@ import { useGuichetStore } from "../../../stores/guichetStore";
 import { useQuizFormsStore } from "../../../stores/quizFormsStore";
 import type { QuizQuestionItem } from "../../../types";
 import QuizQuestionEditorCard from "./QuizQuestionEditorCard.vue";
-import { Sparkles, Plus, Send } from "lucide-vue-next";
+import { FileCheck2, Plus, Send } from "lucide-vue-next";
 
 const emit = defineEmits<{
   (e: "published"): void;
@@ -253,7 +253,7 @@ const publierQuiz = async () => {
           <span
             class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-dark"
           >
-            <Sparkles class="h-3.5 w-3.5 text-brand" />
+            <FileCheck2 class="h-3.5 w-3.5 text-brand" />
             Constructeur de Quiz Interactif · Diffusion Temps Réel
           </span>
           <button
@@ -261,7 +261,7 @@ const publierQuiz = async () => {
             @click="loadTemplateQuiz"
             class="inline-flex items-center gap-1.5 rounded-md border border-brand-border bg-brand-light/50 px-2.5 py-1 text-[11px] font-semibold text-brand-dark hover:bg-brand-light transition cursor-pointer"
           >
-            <Sparkles class="h-3 w-3 text-brand" />
+            <Plus class="h-3 w-3 text-brand" />
             Pré-remplir avec un modèle Code de la Route
           </button>
         </div>

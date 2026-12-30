@@ -269,7 +269,7 @@ func (s *CommunicationService) CreateSupportTicket(ctx context.Context, input *m
 		roleSuperAdmin := "super_admin"
 		_, _ = s.notifService.NotifyAndBroadcast(ctx, &models.CreateNotificationInput{
 			RoleCible: &roleSuperAdmin,
-			Titre:     "🎫 Nouveau ticket support technique",
+			Titre:     "Nouveau ticket support technique",
 			Message:   fmt.Sprintf("Demande de %s (%s) : %s", ticket.Nom, ticket.Email, ticket.Sujet),
 			Type:      "warning",
 			Module:    "super_admin",
@@ -282,4 +282,92 @@ func (s *CommunicationService) CreateSupportTicket(ctx context.Context, input *m
 
 func (s *CommunicationService) GetAllSupportTickets(ctx context.Context) ([]models.SupportTicket, error) {
 	return s.repo.GetAllSupportTickets(ctx)
+}
+
+func (s *CommunicationService) GetSchoolSupportTickets(ctx context.Context, autoEcoleID string) ([]models.SupportTicket, error) {
+	if strings.TrimSpace(autoEcoleID) == "" {
+		return []models.SupportTicket{}, nil
+	}
+	return s.repo.GetSupportTicketsBySchool(ctx, autoEcoleID)
+}
+
+func (s *CommunicationService) RespondSupportTicket(ctx context.Context, input *models.RespondSupportTicketInput, adminName string) (*models.SupportTicket, error) {
+	input.TicketID = strings.TrimSpace(input.TicketID)
+	input.Statut = strings.ToLower(strings.TrimSpace(input.Statut))
+	input.ReponseAdmin = strings.TrimSpace(input.ReponseAdmin)
+
+	if input.TicketID == "" {
+		return nil, errors.New("identifiant du ticket requis")
+	}
+	if input.Statut != "ouvert" && input.Statut != "en_cours" && input.Statut != "resolu" {
+		return nil, errors.New("statut invalide (attendu : ouvert, en_cours ou resolu)")
+	}
+	if adminName == "" {
+		adminName = "Support ElevenDrive"
+	}
+
+	ticket, err := s.repo.RespondSupportTicket(ctx, input.TicketID, input.Statut, input.ReponseAdmin, adminName)
+	if err != nil {
+		return nil, err
+	}
+
+	if s.notifService != nil && ticket != nil && ticket.AutoEcoleID != nil && *ticket.AutoEcoleID != "" {
+		roleAll := "all"
+		notifType := "info"
+		titre := "Mise à jour de votre ticket support"
+		switch ticket.Statut {
+		case "en_cours":
+			titre = "Ticket support pris en charge"
+		case "resolu":
+			titre = "Ticket support résolu"
+			notifType = "success"
+		}
+
+		msg := fmt.Sprintf("Votre ticket (%s) est désormais : %s.", ticket.Sujet, strings.ReplaceAll(ticket.Statut, "_", " "))
+		if input.ReponseAdmin != "" {
+			msg = fmt.Sprintf("Réponse du support (%s) : %s", ticket.Sujet, input.ReponseAdmin)
+		}
+
+		_, _ = s.notifService.NotifyAndBroadcast(ctx, &models.CreateNotificationInput{
+			AutoEcoleID: ticket.AutoEcoleID,
+			RoleCible:   &roleAll,
+			Titre:       titre,
+			Message:     msg,
+			Type:        notifType,
+			Module:      "support",
+			ActionURL:   &ticket.ID,
+		})
+	}
+
+	return ticket, nil
+}
+
+func (s *CommunicationService) UpdateSupportTicket(ctx context.Context, input *models.UpdateSupportTicketInput, autoEcoleID string, isSuperAdmin bool) (*models.SupportTicket, error) {
+	input.TicketID = strings.TrimSpace(input.TicketID)
+	input.Sujet = strings.TrimSpace(input.Sujet)
+	input.Priorite = strings.TrimSpace(input.Priorite)
+	input.Message = strings.TrimSpace(input.Message)
+
+	if input.TicketID == "" {
+		return nil, errors.New("identifiant du ticket requis")
+	}
+	if input.Sujet == "" {
+		return nil, errors.New("le sujet est requis")
+	}
+	if input.Priorite == "" {
+		input.Priorite = "normale"
+	}
+	if input.Message == "" {
+		return nil, errors.New("la description est requise")
+	}
+
+	return s.repo.UpdateSupportTicket(ctx, input.TicketID, autoEcoleID, input.Sujet, input.Priorite, input.Message, isSuperAdmin)
+}
+
+func (s *CommunicationService) DeleteSupportTicket(ctx context.Context, ticketID, autoEcoleID string, isSuperAdmin bool) error {
+	ticketID = strings.TrimSpace(ticketID)
+	if ticketID == "" {
+		return errors.New("identifiant du ticket requis")
+	}
+	return s.repo.DeleteSupportTicket(ctx, ticketID, autoEcoleID, isSuperAdmin)
 }

@@ -356,6 +356,7 @@ export async function updateMyUserProfile(payload: {
   prenoms: string;
   telephone: string;
   email?: string;
+  photo_url?: string;
   mot_de_passe?: string;
   code_pin_manager?: string;
 }): Promise<any> {

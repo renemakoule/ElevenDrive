@@ -10,7 +10,7 @@ import {
   X,
   ArrowLeft,
   Terminal,
-  Sparkles,
+  Compass,
   Server,
   Wifi,
   WifiOff,
@@ -18,6 +18,7 @@ import {
   Settings2,
 } from "lucide-vue-next";
 import { BACKEND_ORIGIN, API_BASE_URL } from "../../config/env";
+import { toUserFriendlyMessage } from "../../services/errorTelemetryService";
 
 import AuthBrandingAside from "./AuthBrandingAside.vue";
 import AuthLoginForm from "./AuthLoginForm.vue";
@@ -203,12 +204,8 @@ const handleRegister = async (payload: RegisterSchoolPayload) => {
       "Auto-École enregistrée. Lancement du traitement et déploiement...",
       "info",
     );
-  } catch (err: any) {
-    const errorMsg =
-      authStore.authError ||
-      err?.message ||
-      "Erreur lors de l'enregistrement de l'auto-école.";
-    guichetStore.showToast(errorMsg, "error");
+  } catch {
+    // L'erreur est déjà affichée dans l'alerte unique de DesktopAuthPortal (authStore.authError)
   }
 };
 
@@ -273,7 +270,7 @@ const finishRegistrationAndEnter = () => {
 
 <template>
   <div
-    class="fixed inset-x-0 bottom-0 z-50 grid overflow-hidden bg-background lg:grid-cols-2"
+    class="fixed inset-x-0 bottom-0 z-30 grid overflow-hidden bg-background lg:grid-cols-2"
     :class="isDesktopTauri ? 'top-9' : 'top-0'"
   >
     <AuthBrandingAside />
@@ -297,7 +294,7 @@ const finishRegistrationAndEnter = () => {
         title="Revoir la visite guidée d'accueil"
         @click="emit('reopen-tour')"
       >
-        <Sparkles class="h-3.5 w-3.5 text-emerald-500" />
+        <Compass class="h-3.5 w-3.5 text-emerald-500" />
         <span>Visite guidée</span>
       </button>
 
@@ -392,7 +389,9 @@ const finishRegistrationAndEnter = () => {
               <AlertTriangle class="mt-0.5 h-4 w-4 shrink-0" />
               <div class="flex-1">
                 <span class="font-semibold">Erreur d'authentification</span>
-                <p class="mt-0.5">{{ authStore.authError }}</p>
+                <p class="mt-0.5">
+                  {{ toUserFriendlyMessage(authStore.authError, "auth-portal") }}
+                </p>
               </div>
               <button
                 type="button"
@@ -416,7 +415,7 @@ const finishRegistrationAndEnter = () => {
               v-else
               ref="registerWizardRef"
               :is-loading="authStore.isAuthLoading"
-              :error-message="authStore.authError"
+              error-message=""
               @submit="handleRegister"
               @oauth="triggerOAuthFlow"
               @clear-error="clearError"

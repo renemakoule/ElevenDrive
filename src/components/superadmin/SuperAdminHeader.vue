@@ -40,12 +40,10 @@ const getPlaceholder = (tab: SuperAdminTab) => {
       return "Filtrer les licences, quotas de machines...";
     case "permissions":
       return "Rechercher un établissement pour les modules...";
-    case "users":
-      return "Rechercher un utilisateur, email, téléphone...";
-    case "candidats":
-      return "Rechercher un candidat, dossier, contact...";
     case "audit":
       return "Rechercher dans le journal d'audit...";
+    case "telemetry":
+      return "Filtrer les logs et métriques APM...";
     case "alerts":
       return "Filtrer les alertes réseau diffusées...";
     case "announcements":
@@ -73,21 +71,6 @@ const getPlaceholder = (tab: SuperAdminTab) => {
         <span class="font-bold text-sm tracking-tight text-foreground"
           >ElevenDrive</span
         >
-        <span
-          class="text-[10px] px-1.5 py-0.5 rounded-[4px] bg-muted text-muted-foreground border border-border font-mono font-medium"
-        >
-          CONSOLE
-        </span>
-      </div>
-
-      <span class="text-muted-foreground/40 mx-1">/</span>
-
-      <!-- Badge Environnement -->
-      <div
-        class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-medium"
-      >
-        <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
-        <span>production</span>
       </div>
     </div>
 
@@ -119,15 +102,6 @@ const getPlaceholder = (tab: SuperAdminTab) => {
 
     <!-- Télémétrie, Bascule Thème & Actions Profil -->
     <div class="flex items-center gap-2">
-      <!-- Badge Télémétrie Neontech -->
-      <div
-        class="flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-muted border border-border text-xs font-mono text-foreground"
-      >
-        <span class="text-brand font-semibold">Neontech</span>
-        <span class="text-muted-foreground">·</span>
-        <span class="text-muted-foreground">{{ latencyMs }}ms</span>
-      </div>
-
       <!-- Bascule Thème Clair / Sombre -->
       <button
         type="button"
@@ -163,7 +137,7 @@ const getPlaceholder = (tab: SuperAdminTab) => {
           v-if="notifStore.unreadCount > 0"
           class="absolute -top-1 -right-1 min-w-[15px] h-3.5 px-0.5 rounded-full bg-rose-600 text-white font-bold text-[8px] flex items-center justify-center"
         >
-          {{ notifStore.unreadCount > 9 ? '9+' : notifStore.unreadCount }}
+          {{ notifStore.unreadCount > 9 ? "9+" : notifStore.unreadCount }}
         </span>
       </button>
 
@@ -189,8 +163,5 @@ const getPlaceholder = (tab: SuperAdminTab) => {
   </header>
 
   <!-- Tiroir de Notifications Système Super-Admin -->
-  <NotificationDrawer
-    :is-open="isDrawerOpen"
-    @close="isDrawerOpen = false"
-  />
+  <NotificationDrawer :is-open="isDrawerOpen" @close="isDrawerOpen = false" />
 </template>

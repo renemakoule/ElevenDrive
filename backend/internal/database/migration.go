@@ -16,6 +16,7 @@ func (db *DB) AutoMigrateSuperAdminSchema(ctx context.Context) error {
 		`ALTER TABLE auto_ecoles ADD COLUMN IF NOT EXISTS type_licence VARCHAR(50) DEFAULT 'ANNUEL';`,
 		`ALTER TABLE auto_ecoles ADD COLUMN IF NOT EXISTS modules_actifs TEXT DEFAULT '["guichet","caisse","conduite","examens","flotte","archivage_cloud"]';`,
 		`ALTER TABLE auto_ecoles ADD COLUMN IF NOT EXISTS ville VARCHAR(100) DEFAULT 'Douala';`,
+		`ALTER TABLE utilisateurs ADD COLUMN IF NOT EXISTS photo_url TEXT;`,
 
 		// 2. Table pour tracer les machines / postes enregistrés par auto-école
 		`CREATE TABLE IF NOT EXISTS machines_auto_ecoles (
@@ -103,8 +104,14 @@ func (db *DB) AutoMigrateSuperAdminSchema(ctx context.Context) error {
 			priorite VARCHAR(20) NOT NULL DEFAULT 'normale',
 			message TEXT NOT NULL,
 			statut VARCHAR(20) NOT NULL DEFAULT 'ouvert',
+			reponse_admin TEXT,
+			repondu_par VARCHAR(255),
+			date_reponse TIMESTAMPTZ,
 			created_at TIMESTAMPTZ DEFAULT NOW()
 		);`,
+		`ALTER TABLE reseau_support_tickets ADD COLUMN IF NOT EXISTS reponse_admin TEXT;`,
+		`ALTER TABLE reseau_support_tickets ADD COLUMN IF NOT EXISTS repondu_par VARCHAR(255);`,
+		`ALTER TABLE reseau_support_tickets ADD COLUMN IF NOT EXISTS date_reponse TIMESTAMPTZ;`,
 
 		// 8. Notifications multi-tenant persistantes pour tous les intervenants
 		`CREATE TABLE IF NOT EXISTS notifications_systeme (

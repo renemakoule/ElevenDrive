@@ -6,13 +6,15 @@ export type { SchoolFeedbackItem } from "../feedbacks/types";
 import { ref, computed, onMounted } from "vue";
 import type { SchoolItemSummary } from "../../../types";
 import { superAdminApi } from "../../../services/superAdminService";
+import { useGuichetStore } from "../../../stores/guichetStore";
+import { toUserFriendlyMessage } from "../../../services/errorTelemetryService";
 import type { SchoolFeedbackItem } from "../feedbacks/types";
 import FeedbackSummaryKpi from "../feedbacks/FeedbackSummaryKpi.vue";
 import FeedbackCardItem from "../feedbacks/FeedbackCardItem.vue";
 import FeedbackRequestModal from "../feedbacks/FeedbackRequestModal.vue";
 import FeedbackTestModal from "../feedbacks/FeedbackTestModal.vue";
 import FeedbackReplyModal from "../feedbacks/FeedbackReplyModal.vue";
-import { Star, Send, Sparkles, Loader2 } from "lucide-vue-next";
+import { Star, Send, Plus, Loader2 } from "lucide-vue-next";
 
 const props = defineProps<{
   schools: SchoolItemSummary[];
@@ -20,6 +22,7 @@ const props = defineProps<{
 }>();
 
 const feedbacks = ref<SchoolFeedbackItem[]>([]);
+const guichetStore = useGuichetStore();
 const selectedFilterStars = ref<number | "all">("all");
 const isRequestModalOpen = ref(false);
 const isAddTestModalOpen = ref(false);
@@ -184,9 +187,9 @@ const envoyerReponseAdmin = async (reponseText: string) => {
     }
     isReplyModalOpen.value = false;
   } catch (err: any) {
-    alert(
-      "Erreur lors de l'enregistrement de la réponse: " +
-        (err.message || "Erreur serveur"),
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur lors de l'enregistrement de la réponse.", "super-admin:feedbacks"),
+      "error",
     );
   } finally {
     isSubmitting.value = false;
@@ -204,7 +207,10 @@ const changerStatut = async (
       target.statut = nouveauStatut;
     }
   } catch (err: any) {
-    alert("Erreur modification statut: " + (err.message || "Erreur serveur"));
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur modification statut.", "super-admin:feedbacks"),
+      "error",
+    );
   }
 };
 
@@ -215,7 +221,10 @@ const supprimerAvis = async (fbId: string) => {
     await superAdminApi.deleteFeedback(fbId);
     feedbacks.value = feedbacks.value.filter((f) => f.id !== fbId);
   } catch (err: any) {
-    alert("Erreur suppression: " + (err.message || "Erreur serveur"));
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur suppression.", "super-admin:feedbacks"),
+      "error",
+    );
   }
 };
 </script>
@@ -241,14 +250,14 @@ const supprimerAvis = async (fbId: string) => {
           @click="isAddTestModalOpen = true"
           class="px-3 py-1.5 rounded-[4px] border border-border bg-card hover:bg-muted text-foreground text-xs font-medium transition cursor-pointer flex items-center gap-1.5"
         >
-          <Sparkles class="w-3.5 h-3.5 text-brand" />
+          <Plus class="w-3.5 h-3.5 text-brand" />
           <span>Simuler un avis</span>
         </button>
 
         <button
           type="button"
           @click="isRequestModalOpen = true"
-          class="px-3 py-1.5 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-xs font-semibold shadow-2xs transition cursor-pointer flex items-center gap-1.5"
+          class="px-3 py-1.5 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-xs font-semibold transition cursor-pointer flex items-center gap-1.5"
         >
           <Send class="w-3.5 h-3.5" />
           <span>Solliciter les avis réseau</span>

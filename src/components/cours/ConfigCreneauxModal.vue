@@ -10,7 +10,6 @@ import {
   RotateCcw,
   CheckCircle2,
   Sliders,
-  Sparkles,
   Info
 } from 'lucide-vue-next';
 

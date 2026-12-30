@@ -34,12 +34,12 @@ export const extraireCategorie = (nom?: string): string => {
 };
 
 export const getCreneauIcon = (debut?: string): string => {
-  if (!debut) return "🚗";
+  if (!debut) return "Créneau";
   const h = parseInt(debut.slice(0, 2), 10);
-  if (h < 10) return "🌅";
-  if (h < 13) return "☀️";
-  if (h < 16) return "🚗";
-  return "🌆";
+  if (h < 10) return "Matin";
+  if (h < 13) return "Midi";
+  if (h < 16) return "Après-midi";
+  return "Soir";
 };
 
 export const getDureeCreneauLabel = (debut: string, fin: string): string => {

@@ -13,7 +13,7 @@ import {
   Moon,
   LogOut,
   Globe,
-  Sparkles,
+  CreditCard,
 } from "lucide-vue-next";
 
 defineProps<{
@@ -209,7 +209,7 @@ const handleLogout = () => {
                 @click="handlePickSection('bon-plan')"
                 class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-[11.5px] font-semibold text-amber-700 dark:text-amber-300 active:opacity-80 transition"
               >
-                <Sparkles class="w-3.5 h-3.5 shrink-0" />
+                <CreditCard class="w-3.5 h-3.5 shrink-0" />
                 <span class="truncate">{{ t("Bon Plan Licence") }}</span>
               </button>
 

@@ -7,12 +7,14 @@ import {
   Mail,
   MapPin,
   ShieldCheck,
-  CheckCircle2,
   Award,
   Car,
   Lock,
   Save,
+  Camera,
+  Trash2,
 } from "lucide-vue-next";
+import { compressImageFileToDataUrl } from "../../../utils/imageUpload";
 
 export interface RoleBadgeMeta {
   label: string;
@@ -43,6 +45,7 @@ const userForm = reactive({
     authStore.currentUser.agence ||
     "Agence Principale",
   dossier: authStore.currentUser.dossier || "",
+  photo_url: authStore.currentUser.photo_url || "",
   code_pin_manager: authStore.currentUser.code_pin_manager || "",
   nouveau_mot_de_passe: "",
   confirmer_mot_de_passe: "",
@@ -61,7 +64,31 @@ const syncFromStore = () => {
     eleveDossier.value?.dossier?.numero_dossier ||
     authStore.currentUser.dossier ||
     "";
+  userForm.photo_url = authStore.currentUser.photo_url || "";
   userForm.code_pin_manager = authStore.currentUser.code_pin_manager || "";
+};
+
+const handlePhotoUpload = async (e: Event) => {
+  const file = (e.target as HTMLInputElement).files?.[0];
+  if (!file) return;
+  try {
+    userForm.photo_url = await compressImageFileToDataUrl(file, 256, 0.85);
+    await authStore.updateUserProfile({ photo_url: userForm.photo_url });
+    guichetStore.showToast("Photo de profil mise à jour.", "success");
+  } catch (err: any) {
+    guichetStore.showToast(
+      err?.message || "Impossible de charger la photo.",
+      "error",
+    );
+  }
+};
+
+const removePhoto = async () => {
+  userForm.photo_url = "";
+  try {
+    await authStore.updateUserProfile({ photo_url: "" });
+    guichetStore.showToast("Photo de profil supprimée.", "info");
+  } catch {}
 };
 
 watch(
@@ -105,6 +132,7 @@ const saveUserProfile = async () => {
       prenom: userForm.prenom.trim(),
       telephone: userForm.telephone.trim(),
       email: userForm.email.trim() || undefined,
+      photo_url: userForm.photo_url || undefined,
       code_pin_manager: perms.value.canConfigurePin
         ? userForm.code_pin_manager.trim() || undefined
         : undefined,
@@ -130,73 +158,88 @@ const saveUserProfile = async () => {
 </script>
 
 <template>
-  <div class="space-y-6">
-    <!-- Carte d'identité visuelle & Permissions du Rôle -->
+  <div class="space-y-5">
+    <!-- Carte d'identité & upload photo de profil -->
     <div
-      class="p-4 rounded-[3px] bg-muted/40 border border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+      class="p-3.5 rounded-[4px] bg-card border border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
     >
-      <div class="flex items-center space-x-4">
-        <!-- <div
-          class="w-14 h-14 rounded-[5px] bg-brand-light text-brand-dark flex items-center justify-center font-black text-xl uppercase border border-brand-border"
-        >
-          {{ userForm.prenom?.[0] || "U" }}
-        </div> -->
-        <div>
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="relative shrink-0">
           <div
-            class="font-bold text-base text-foreground flex items-center gap-2"
+            class="w-14 h-14 rounded-[4px] border border-border bg-muted/40 text-foreground flex items-center justify-center font-semibold text-base uppercase overflow-hidden"
           >
-            <span>{{ userForm.prenom }} {{ userForm.nom }}</span>
+            <img
+              v-if="userForm.photo_url"
+              :src="userForm.photo_url"
+              alt="Photo de profil"
+              class="w-full h-full object-cover"
+            />
+            <span v-else>{{ userForm.prenom?.[0] || "U" }}</span>
+          </div>
+          <label
+            class="absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-[4px] border border-border bg-card text-foreground hover:bg-muted transition cursor-pointer"
+            title="Changer la photo de profil"
+          >
+            <Camera class="h-3 w-3" />
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              class="hidden"
+              @change="handlePhotoUpload"
+            />
+          </label>
+        </div>
+
+        <div class="min-w-0">
+          <div class="font-semibold text-sm text-foreground flex items-center gap-2 flex-wrap">
+            <span class="truncate">{{ userForm.prenom }} {{ userForm.nom }}</span>
             <span
-              class="text-[10px] font-bold px-2 py-0.5 rounded-full border uppercase"
-              :class="roleBadgeMeta.badgeClass"
+              class="text-[10px] font-medium px-2 py-0.5 rounded-[3px] border border-border bg-muted/50 text-muted-foreground"
             >
               {{ roleBadgeMeta.label }}
             </span>
           </div>
           <div
-            class="text-xs text-muted-foreground mt-1 flex flex-wrap gap-x-4 gap-y-1"
+            class="text-[11px] text-muted-foreground mt-1 flex flex-wrap gap-x-3 gap-y-0.5"
           >
             <span v-if="userForm.telephone" class="flex items-center gap-1">
-              <Phone class="w-3.5 h-3.5 text-muted-foreground" />
+              <Phone class="w-3 h-3" />
               {{ userForm.telephone }}
             </span>
             <span v-if="userForm.email" class="flex items-center gap-1">
-              <Mail class="w-3.5 h-3.5 text-muted-foreground" />
+              <Mail class="w-3 h-3" />
               {{ userForm.email }}
             </span>
             <span v-if="userForm.agence" class="flex items-center gap-1">
-              <MapPin class="w-3.5 h-3.5 text-brand" />
+              <MapPin class="w-3 h-3 text-brand" />
               {{ userForm.agence }}
             </span>
           </div>
         </div>
       </div>
 
-      <div class="text-right">
-        <div class="text-[11px] text-muted-foreground">Habilitation Rôle</div>
-        <div class="text-xs font-mono font-bold text-emerald-500">
-          {{ authStore.currentRole.toUpperCase() }} · ACTIF
-        </div>
-      </div>
-    </div>
-
-    <!-- Encart Permissions du Rôle -->
-    <div class="p-3.5 rounded-[4px] bg-card border border-border">
-      <div
-        class="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-2 flex items-center gap-1.5"
-      >
-        <ShieldCheck class="w-3.5 h-3.5 text-brand" />
-        Permissions accordées à votre profil ({{ roleBadgeMeta.label }})
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <span
-          v-for="perm in roleBadgeMeta.permissionsList"
-          :key="perm"
-          class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full bg-muted text-foreground border border-border"
+      <div class="flex items-center gap-2 shrink-0">
+        <label
+          class="inline-flex h-7 items-center gap-1.5 rounded-[4px] border border-border bg-background px-2.5 text-[11px] font-medium text-foreground hover:bg-muted transition cursor-pointer"
         >
-          <CheckCircle2 class="w-3 h-3 text-emerald-500 shrink-0" />
-          {{ perm }}
-        </span>
+          <Camera class="h-3 w-3 text-brand" />
+          <span>Importer photo</span>
+          <input
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            class="hidden"
+            @change="handlePhotoUpload"
+          />
+        </label>
+        <button
+          v-if="userForm.photo_url"
+          type="button"
+          @click="removePhoto"
+          class="inline-flex h-7 items-center justify-center rounded-[4px] border border-border bg-background px-2 text-muted-foreground hover:text-destructive transition cursor-pointer"
+          title="Supprimer la photo"
+        >
+          <Trash2 class="h-3 w-3" />
+        </button>
       </div>
     </div>
 
@@ -444,19 +487,15 @@ const saveUserProfile = async () => {
         </div>
       </div>
 
-      <div class="flex justify-end pt-3">
+      <div class="flex justify-end pt-2">
         <button
           type="submit"
           :disabled="isSaving"
-          class="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition disabled:opacity-50"
+          class="inline-flex h-9 items-center gap-2 px-4 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-semibold text-xs transition disabled:opacity-50 cursor-pointer"
         >
-          <Save class="w-4 h-4" />
+          <Save class="w-3.5 h-3.5" />
           <span>
-            {{
-              isSaving
-                ? "Enregistrement..."
-                : `Enregistrer mon profil ${roleBadgeMeta.label}`
-            }}
+            {{ isSaving ? "Enregistrement..." : "Enregistrer mon profil" }}
           </span>
         </button>
       </div>

@@ -179,17 +179,17 @@ export function computeWelcomeSubtitle(
   const nom = schoolName || "elevendrive";
   switch (role) {
     case "secretaire":
-      return `${nom} · Guichet 🌿`;
+      return `${nom} · Guichet`;
     case "manager":
-      return `${nom} · Direction & Pilotage 🌿`;
+      return `${nom} · Direction & Pilotage`;
     case "moniteur":
-      return `${nom} · Livret mobile de conduite 🌿`;
+      return `${nom} · Livret mobile de conduite`;
     case "eleve":
-      return `${nom} · Apprenant permis 🌿`;
+      return `${nom} · Apprenant permis`;
     case "super_admin":
-      return "Console Centrale d'Administration Root ⚡";
+      return "Console Centrale d'Administration";
     default:
-      return `${nom} · Espace Pro 🌿`;
+      return `${nom} · Espace Pro`;
   }
 }
 

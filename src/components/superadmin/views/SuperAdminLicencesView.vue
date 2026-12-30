@@ -5,6 +5,8 @@ import type {
   UpdateSchoolLicencePayload,
 } from "../../../types";
 import { superAdminApi } from "../../../services/superAdminService";
+import { useGuichetStore } from "../../../stores/guichetStore";
+import { toUserFriendlyMessage } from "../../../services/errorTelemetryService";
 import ManageLicenceModal from "../modals/ManageLicenceModal.vue";
 import Skeleton from "../../common/skeleton/Skeleton.vue";
 import { ShieldCheck, Monitor, Calendar } from "lucide-vue-next";
@@ -19,6 +21,7 @@ const emit = defineEmits<{
 }>();
 
 const selectedSchool = ref<SchoolItemSummary | null>(null);
+const guichetStore = useGuichetStore();
 const isLicenceModalOpen = ref(false);
 const isActionLoading = ref(false);
 const filterStatus = ref<"ALL" | "ACTIVE" | "EXPIREE" | "EXPIRING_SOON">("ALL");
@@ -45,7 +48,10 @@ const handleSaveLicence = async (payload: UpdateSchoolLicencePayload) => {
     isLicenceModalOpen.value = false;
     emit("reload");
   } catch (err: any) {
-    alert("Erreur mise à jour licence : " + err?.message);
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur mise à jour licence.", "super-admin:licence"),
+      "error",
+    );
   } finally {
     isActionLoading.value = false;
   }
@@ -69,9 +75,13 @@ const quickExtend = async (
       duree_unite: "JOURS",
       mode: "EXTEND",
     });
+    guichetStore.showToast(`Licence prolongée de ${label}.`, "success");
     emit("reload");
   } catch (err: any) {
-    alert("Erreur prolongation : " + err?.message);
+    guichetStore.showToast(
+      toUserFriendlyMessage(err?.message || "Erreur lors de la prolongation.", "super-admin:licence-extend"),
+      "error",
+    );
   }
 };
 </script>
