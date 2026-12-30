@@ -3,6 +3,7 @@ import { api } from "../db/api";
 import { neonSyncEngine } from "../services/neonSyncService";
 import { realtimeSocket } from "../services/realtimeSocketService";
 import { useAuthStore } from "./authStore";
+import { toUserFriendlyMessage } from "../services/errorTelemetryService";
 import {
   execCloturerCaisse,
   execEnregistrerSeanceCode,
@@ -93,7 +94,12 @@ export const useGuichetStore = defineStore("guichet", {
   actions: {
     async init() {
       const authStore = useAuthStore();
-      if (!authStore.isAuthenticated || this.loading) {
+      if (
+        !authStore.isAuthenticated ||
+        authStore.currentRole === "super_admin" ||
+        authStore.currentUser?.auto_ecole_id === "system-platform-root" ||
+        this.loading
+      ) {
         return;
       }
       this.loading = true;
@@ -137,7 +143,10 @@ export const useGuichetStore = defineStore("guichet", {
         });
       } catch (err: any) {
         this.showToast(
-          "Erreur initialisation guichet: " + err.message,
+          toUserFriendlyMessage(
+            err?.message || "Erreur lors du chargement des données du guichet.",
+            "guichet:init",
+          ),
           "error",
         );
       } finally {

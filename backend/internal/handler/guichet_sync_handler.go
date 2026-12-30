@@ -2,6 +2,9 @@ package handler
 
 import (
 	"net/http"
+	"strings"
+
+	"github.com/google/uuid"
 
 	"autoschool/backend/internal/realtime"
 )
@@ -15,6 +18,10 @@ func (h *GuichetHandler) PullSyncSnapshot(w http.ResponseWriter, r *http.Request
 
 	claims, _, ok := requireClaimsWithAgence(w, r)
 	if !ok {
+		return
+	}
+	if _, err := uuid.Parse(strings.TrimSpace(claims.AutoEcoleID)); err != nil {
+		Success(w, http.StatusOK, map[string]interface{}{"skipped": true})
 		return
 	}
 

@@ -31,6 +31,9 @@ export const syncApi = {
     const snapshot = await apiFetch<Record<string, unknown>>("/sync/pull", {
       method: "GET",
     });
+    if (!snapshot || (snapshot as any).skipped) {
+      return { pulled: false };
+    }
     const stats = await invokeTauri<SyncPullStats>("appliquer_snapshot_cloud", {
       snapshot,
     });

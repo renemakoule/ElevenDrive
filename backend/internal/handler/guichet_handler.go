@@ -11,6 +11,8 @@ import (
 	"autoschool/backend/internal/models"
 	"autoschool/backend/internal/realtime"
 	"autoschool/backend/internal/service"
+
+	"github.com/google/uuid"
 )
 
 type GuichetHandler struct {
@@ -99,6 +101,10 @@ func (h *GuichetHandler) GetStats(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
+	if _, err := uuid.Parse(strings.TrimSpace(claims.AutoEcoleID)); err != nil {
+		Error(w, http.StatusForbidden, "Opération guichet réservée aux auto-écoles")
+		return
+	}
 
 	stats, err := h.guichetService.GetGuichetStats(r.Context(), claims.AutoEcoleID, agenceID)
 	if err != nil {
@@ -114,7 +120,7 @@ func (h *GuichetHandler) GetFormules(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	if claims.AutoEcoleID == "" {
+	if _, err := uuid.Parse(strings.TrimSpace(claims.AutoEcoleID)); err != nil {
 		Success(w, http.StatusOK, []models.FormulePermis{})
 		return
 	}
@@ -231,6 +237,10 @@ func (h *GuichetHandler) CreerCandidat(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
+	if _, err := uuid.Parse(strings.TrimSpace(claims.AutoEcoleID)); err != nil {
+		Error(w, http.StatusForbidden, "Opération guichet réservée aux auto-écoles")
+		return
+	}
 
 	var input models.CreerCandidatInput
 	if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
@@ -320,6 +330,10 @@ func (h *GuichetHandler) EnregistrerPaiement(w http.ResponseWriter, r *http.Requ
 	if !ok {
 		return
 	}
+	if _, err := uuid.Parse(strings.TrimSpace(claims.AutoEcoleID)); err != nil {
+		Error(w, http.StatusForbidden, "Opération guichet réservée aux auto-écoles")
+		return
+	}
 
 	var input models.EnregistrerPaiementInput
 	if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
@@ -381,6 +395,10 @@ func (h *GuichetHandler) GetSessionCaisse(w http.ResponseWriter, r *http.Request
 	if !ok {
 		return
 	}
+	if _, err := uuid.Parse(strings.TrimSpace(claims.AutoEcoleID)); err != nil {
+		Error(w, http.StatusForbidden, "Opération guichet réservée aux auto-écoles")
+		return
+	}
 
 	detail, err := h.guichetService.GetSessionCaisseDetail(r.Context(), claims.AutoEcoleID, agenceID)
 	if err != nil {
@@ -400,6 +418,10 @@ func (h *GuichetHandler) CloturerSessionCaisse(w http.ResponseWriter, r *http.Re
 
 	claims, agenceID, ok := requireClaimsWithAgence(w, r)
 	if !ok {
+		return
+	}
+	if _, err := uuid.Parse(strings.TrimSpace(claims.AutoEcoleID)); err != nil {
+		Error(w, http.StatusForbidden, "Opération guichet réservée aux auto-écoles")
 		return
 	}
 
@@ -483,6 +505,10 @@ func (h *GuichetHandler) SynchroniserLotEvenements(w http.ResponseWriter, r *htt
 
 	claims, agenceID, ok := requireClaimsWithAgence(w, r)
 	if !ok {
+		return
+	}
+	if _, err := uuid.Parse(strings.TrimSpace(claims.AutoEcoleID)); err != nil {
+		Error(w, http.StatusForbidden, "Opération guichet réservée aux auto-écoles")
 		return
 	}
 

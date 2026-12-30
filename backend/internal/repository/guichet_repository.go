@@ -10,6 +10,8 @@ import (
 
 	"autoschool/backend/internal/database"
 	"autoschool/backend/internal/models"
+
+	"github.com/google/uuid"
 )
 
 type GuichetRepository struct {
@@ -42,7 +44,7 @@ func (r *GuichetRepository) GetFormules(ctx context.Context, autoEcoleID string)
 }
 
 func (r *GuichetRepository) getFormulesOnce(ctx context.Context, autoEcoleID string) ([]models.FormulePermis, error) {
-	if autoEcoleID == "" {
+	if _, err := uuid.Parse(autoEcoleID); err != nil {
 		return []models.FormulePermis{}, nil
 	}
 	query := `

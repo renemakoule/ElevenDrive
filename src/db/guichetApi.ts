@@ -402,9 +402,12 @@ export const guichetApi = {
           body: JSON.stringify({ events: formattedEvents }),
         });
 
-        await invokeTauri("marquer_evenements_synchronises", {
-          eventIds: pendingEvents.map((e) => e.id),
-        });
+        // Ne marquer comme synchronisés que si le lot n'a pas d'erreurs critiques
+        if ((cloudResp?.erreurs ?? 0) === 0) {
+          await invokeTauri("marquer_evenements_synchronises", {
+            eventIds: pendingEvents.map((e) => e.id),
+          });
+        }
 
         return cloudResp;
       } catch (err) {

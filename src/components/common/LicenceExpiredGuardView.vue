@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import { useAuthStore } from "../../stores/authStore";
+import { authBackend } from "../../services/authBackendService";
+import { useGuichetStore } from "../../stores/guichetStore";
 import {
   Lock,
   ShieldAlert,
@@ -18,6 +20,7 @@ const emit = defineEmits<{
 }>();
 
 const authStore = useAuthStore();
+const guichetStore = useGuichetStore();
 const isChecking = ref(false);
 
 const isDirecteur = computed(() => authStore.currentRole === "manager");
@@ -32,7 +35,23 @@ const isTrial = computed(() => {
 const checkStatusNow = async () => {
   isChecking.value = true;
   try {
+    const profile = await authBackend.getMyProfile();
+    if (!profile) {
+      guichetStore.showToast(
+        "Impossible de joindre le serveur ou session expirée. Reconnectez-vous.",
+        "error",
+      );
+      return;
+    }
     await authStore.loadProfileByRole();
+    if (!authStore.isLicenceExpired) {
+      guichetStore.showToast("Licence actualisée et active.", "success");
+    } else {
+      guichetStore.showToast(
+        "La licence est toujours expirée sur ce serveur.",
+        "info",
+      );
+    }
   } finally {
     isChecking.value = false;
   }

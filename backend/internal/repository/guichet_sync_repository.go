@@ -116,7 +116,7 @@ func (r *GuichetRepository) GetSyncPullSnapshot(ctx context.Context, autoEcoleID
 	}
 
 	if uRows, err := r.db.QueryContext(ctx, `
-		SELECT id, auto_ecole_id, agence_id, nom, prenoms, telephone, role, code_pin_manager, statut
+		SELECT id, auto_ecole_id, COALESCE(agence_id::text, ''), nom, prenoms, telephone, role, code_pin_manager, statut
 		FROM utilisateurs WHERE auto_ecole_id = $1
 	`, autoEcoleID); err == nil {
 		for uRows.Next() {
@@ -133,10 +133,10 @@ func (r *GuichetRepository) GetSyncPullSnapshot(ctx context.Context, autoEcoleID
 	}
 
 	if cRows, err := r.db.QueryContext(ctx, `
-		SELECT id, auto_ecole_id, agence_id, nom, prenoms, genre,
-		       to_char(date_naissance, 'YYYY-MM-DD'), COALESCE(lieu_naissance, ''),
-		       COALESCE(nationalite, 'Ivoirienne'), telephone_whatsapp, photo_url,
-		       type_piece_id, numero_piece_id, visite_medicale_statut, created_at
+		SELECT id, auto_ecole_id, COALESCE(agence_id::text, ''), nom, prenoms, genre,
+		       COALESCE(to_char(date_naissance, 'YYYY-MM-DD'), ''), COALESCE(lieu_naissance, ''),
+		       COALESCE(nationalite, 'Ivoirienne'), COALESCE(telephone_whatsapp, ''), photo_url,
+		       COALESCE(type_piece_id, 'CNI'), COALESCE(numero_piece_id, ''), COALESCE(visite_medicale_statut, 'EN_ATTENTE'), created_at
 		FROM candidats WHERE auto_ecole_id = $1
 		ORDER BY created_at DESC LIMIT 1000
 	`, autoEcoleID); err == nil {
