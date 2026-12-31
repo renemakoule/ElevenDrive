@@ -24,7 +24,7 @@ const authStore = useAuthStore();
       <div class="flex flex-wrap items-center gap-3">
         <div class="flex items-center gap-1.5">
           <ShieldCheck class="w-4 h-4 text-emerald-500" />
-          <span class="text-muted-foreground">Formule :</span>
+          <span class="text-muted-foreground">{{ $t("Formule :") }}</span>
           <span class="font-mono font-bold text-foreground">
             {{ authStore.currentSchool.type_licence || "TRIAL" }}
           </span>
@@ -34,7 +34,7 @@ const authStore = useAuthStore();
 
         <div class="flex items-center gap-1.5">
           <Calendar class="w-3.5 h-3.5 text-sky-500" />
-          <span class="text-muted-foreground">Validité :</span>
+          <span class="text-muted-foreground">{{ $t("Validité :") }}</span>
           <span
             class="font-mono font-bold"
             :class="
@@ -43,13 +43,13 @@ const authStore = useAuthStore();
                 : 'text-emerald-600 dark:text-emerald-400'
             "
           >
-            {{ authStore.trialDaysRemaining }}j restants
+            {{ authStore.trialDaysRemaining }}{{ $t("j restants") }}
           </span>
           <span
             v-if="authStore.currentSchool.date_expiration_licence"
             class="text-[11px] font-mono text-muted-foreground"
           >
-            (Fin :
+            ({{ $t("Fin :") }}
             {{
               new Date(
                 authStore.currentSchool.date_expiration_licence,
@@ -62,7 +62,7 @@ const authStore = useAuthStore();
       <div class="flex items-center gap-3 min-w-[210px]">
         <div class="flex items-center gap-1.5 shrink-0">
           <Monitor class="w-3.5 h-3.5 text-brand" />
-          <span class="text-muted-foreground">Postes :</span>
+          <span class="text-muted-foreground">{{ $t("Postes :") }}</span>
           <span class="font-mono font-bold text-foreground">
             {{ authStore.currentSchool.machines_actives || 0 }} /
             {{ authStore.currentSchool.max_machines || 3 }}
@@ -97,7 +97,7 @@ const authStore = useAuthStore();
           class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300"
         >
           <Radio class="h-3 w-3" />
-          Leçon en direct
+          {{ $t("Leçon en direct") }}
         </span>
         <span class="font-semibold text-foreground">{{
           liveLivretActivity.candidatNom
@@ -106,11 +106,11 @@ const authStore = useAuthStore();
           v-if="liveLivretActivity.commentaire"
           class="text-muted-foreground italic"
         >
-          — « {{ liveLivretActivity.commentaire }} »
+          — « {{ $td(liveLivretActivity.commentaire) }} »
         </span>
       </div>
       <span class="font-mono text-[11px] text-muted-foreground">
-        +{{ liveLivretActivity.kmParcourus }} km · Sync
+        +{{ liveLivretActivity.kmParcourus }} km · {{ $t("Sync") }}
         {{ liveLivretActivity.updatedAt }}
       </span>
     </div>

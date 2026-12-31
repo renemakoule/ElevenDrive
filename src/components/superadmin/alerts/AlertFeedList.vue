@@ -28,7 +28,7 @@ const formatDate = (iso: string) => {
       <span
         class="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-2"
       >
-        <span>Alertes en cours & Historique ({{ alerts.length }})</span>
+        <span>{{ $t("Alertes en cours & Historique") }} ({{ alerts.length }})</span>
         <Loader2 v-if="isLoading" class="w-3.5 h-3.5 animate-spin text-brand" />
       </span>
     </div>
@@ -38,14 +38,14 @@ const formatDate = (iso: string) => {
       class="p-8 text-center text-xs text-muted-foreground border border-border rounded-[3px] bg-card flex flex-col items-center justify-center gap-2"
     >
       <Loader2 class="w-5 h-5 animate-spin text-brand" />
-      <span>Chargement des alertes depuis la base de données...</span>
+      <span>{{ $t("Chargement des alertes depuis la base de données...") }}</span>
     </div>
 
     <div
       v-else-if="alerts.length === 0"
       class="p-8 text-center text-xs text-muted-foreground border border-border rounded-[3px] bg-card"
     >
-      Aucune alerte n'a été émise pour l'instant.
+      {{ $t("Aucune alerte n'a été émise pour l'instant.") }}
     </div>
 
     <div
@@ -76,10 +76,10 @@ const formatDate = (iso: string) => {
           >
             {{
               a.severite === "critical"
-                ? "Critique"
+                ? $t("Critique")
                 : a.severite === "warning"
-                  ? "Avertissement"
-                  : "Info"
+                  ? $t("Avertissement")
+                  : $t("Info")
             }}
           </span>
 
@@ -98,14 +98,14 @@ const formatDate = (iso: string) => {
                 : 'text-muted-foreground bg-muted'
             "
           >
-            {{ a.estActive ? "Active" : "Révoquée" }}
+            {{ a.estActive ? $t("Active") : $t("Révoquée") }}
           </span>
 
           <span
             v-if="a.bloquante"
             class="text-[10px] text-rose-600 bg-rose-500/10 px-1.5 py-0.5 rounded font-medium"
           >
-            Bloquante
+            {{ $t("Bloquante") }}
           </span>
         </div>
 
@@ -115,16 +115,16 @@ const formatDate = (iso: string) => {
             @click="emit('toggle', a.id)"
             class="px-2 py-1 rounded text-[11px] font-medium border border-border hover:bg-muted transition"
             :title="
-              a.estActive ? 'Désactiver cette alerte' : 'Réactiver cette alerte'
+              a.estActive ? $t('Désactiver cette alerte') : $t('Réactiver cette alerte')
             "
           >
-            {{ a.estActive ? "Révoquer" : "Réactiver" }}
+            {{ a.estActive ? $t("Révoquer") : $t("Réactiver") }}
           </button>
           <button
             type="button"
             @click="emit('delete', a.id)"
             class="p-1 rounded text-muted-foreground hover:text-rose-600 hover:bg-rose-500/10 transition"
-            title="Supprimer"
+            :title="$t('Supprimer')"
           >
             <Trash2 class="w-3.5 h-3.5" />
           </button>
@@ -132,9 +132,9 @@ const formatDate = (iso: string) => {
       </div>
 
       <div>
-        <h4 class="text-xs font-bold text-foreground">{{ a.titre }}</h4>
+        <h4 class="text-xs font-bold text-foreground">{{ $td(a.titre) }}</h4>
         <p class="text-xs text-muted-foreground mt-1 leading-relaxed">
-          {{ a.message }}
+          {{ $td(a.message) }}
         </p>
       </div>
 
@@ -142,7 +142,7 @@ const formatDate = (iso: string) => {
         class="text-[10px] text-muted-foreground/80 flex items-center gap-1 pt-1 border-t border-border"
       >
         <Clock class="w-3 h-3" />
-        <span>Émise le {{ formatDate(a.dateEnvoi) }}</span>
+        <span>{{ $t("Émise le") }} {{ formatDate(a.dateEnvoi) }}</span>
       </div>
     </div>
   </div>

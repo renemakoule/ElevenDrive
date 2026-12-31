@@ -48,7 +48,7 @@ const submit = () => {
           class="font-bold text-sm text-foreground flex items-center gap-1.5"
         >
           <MessageSquare class="w-4 h-4 text-brand" />
-          <span>Réponse Officielle ElevenDrive</span>
+          <span>{{ $t("Réponse Officielle ElevenDrive") }}</span>
         </span>
         <button
           type="button"
@@ -64,20 +64,20 @@ const submit = () => {
           {{ feedback.autoEcoleNom }} • {{ feedback.auteur }}
         </div>
         <p class="text-xs text-muted-foreground italic">
-          « {{ feedback.commentaire }} »
+          « {{ $td(feedback.commentaire) }} »
         </p>
       </div>
 
       <form @submit.prevent="submit" class="space-y-3">
         <div>
           <label class="block font-semibold text-muted-foreground mb-1">
-            Votre réponse officielle (visible par l'auto-école)
+            {{ $t("Votre réponse officielle (visible par l'auto-école)") }}
           </label>
           <textarea
             v-model="reponse"
             rows="4"
             required
-            placeholder="Ex: Merci pour votre retour ! Cette fonctionnalité est prise en compte..."
+            :placeholder="$t('Ex: Merci pour votre retour ! Cette fonctionnalité est prise en compte...')"
             class="w-full p-2.5 rounded border border-border bg-background focus:ring-1 focus:ring-brand"
           ></textarea>
         </div>
@@ -88,7 +88,7 @@ const submit = () => {
             @click="emit('close')"
             class="px-3 py-1.5 rounded border border-border hover:bg-muted"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
@@ -96,7 +96,7 @@ const submit = () => {
             class="px-4 py-1.5 rounded bg-brand hover:bg-brand-dark text-white font-semibold cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
           >
             <Send class="w-3.5 h-3.5" />
-            <span>{{ isSubmitting ? "Envoi..." : "Publier la réponse" }}</span>
+            <span>{{ isSubmitting ? $t("Envoi...") : $t("Publier la réponse") }}</span>
           </button>
         </div>
       </form>

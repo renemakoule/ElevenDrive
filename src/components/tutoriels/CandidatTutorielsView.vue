@@ -181,13 +181,13 @@ const openVideo = (v: TutorielVideo) => {
             <h3
               class="text-xs sm:text-sm font-bold text-foreground leading-snug line-clamp-2"
             >
-              {{ v.titre }}
+              {{ $td(v.titre) }}
             </h3>
             <p
               v-if="v.description"
               class="text-[11px] text-muted-foreground line-clamp-2 mt-1"
             >
-              {{ v.description }}
+              {{ $td(v.description) }}
             </p>
           </div>
 

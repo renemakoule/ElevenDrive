@@ -428,3 +428,160 @@ pub fn forcer_candidat_examen(
     }))
 }
 
+#[tauri::command]
+pub fn get_session_examen_active(db: State<Database>) -> Result<serde_json::Value, String> {
+    let conn = db.conn.lock().map_err(|e| e.to_string())?;
+
+    let session_opt: Option<serde_json::Value> = conn
+        .query_row(
+            "SELECT id, auto_ecole_id, agence_id, code_session, date_examen,
+                    centre_examen, categorie_permis, statut_session, inspecteur_nom
+             FROM sessions_examen
+             WHERE statut_session IN ('EN_PREPARATION', 'BORDEREAU_DEPOSE', 'RESULTATS_PUBLIES')
+             ORDER BY date_examen DESC
+             LIMIT 1",
+            [],
+            |row| {
+                Ok(serde_json::json!({
+                    "id": row.get::<_, String>(0)?,
+                    "auto_ecole_id": row.get::<_, String>(1)?,
+                    "agence_id": row.get::<_, String>(2)?,
+                    "code_session": row.get::<_, String>(3)?,
+                    "date_examen": row.get::<_, String>(4)?,
+                    "centre_examen": row.get::<_, String>(5)?,
+                    "categorie_permis": row.get::<_, String>(6)?,
+                    "statut_session": row.get::<_, String>(7)?,
+                    "inspecteur_nom": row.get::<_, Option<String>>(8)?,
+                }))
+            },
+        )
+        .ok();
+
+    let sess_id = session_opt
+        .as_ref()
+        .and_then(|s| s.get("id").and_then(|v| v.as_str()))
+        .unwrap_or("")
+        .to_string();
+
+    let mut stmt = conn
+        .prepare(
+            "SELECT d.id, d.numero_dossier, d.solde_restant,
+                    d.heures_code_effectuees, d.heures_conduite_effectuees,
+                    COALESCE(d.derogation_conduite_accordee, 0),
+                    f.heures_theoriques, f.heures_pratiques, f.categorie_permis,
+                    c.id, c.nom, c.prenoms, c.genre,
+                    c.date_naissance, c.lieu_naissance,
+                    c.telephone_whatsapp, c.type_piece_id, c.numero_piece_id,
+                    c.photo_url, c.visite_medicale_statut,
+                    ce.id, COALESCE(ce.numero_table, ''),
+                    COALESCE(ce.resultat_code, 'EN_ATTENTE'),
+                    COALESCE(ce.resultat_conduite, 'EN_ATTENTE'),
+                    COALESCE(ce.resultat_final, 'EN_ATTENTE')
+             FROM dossiers_inscription d
+             JOIN candidats c ON c.id = d.candidat_id
+             JOIN formules_permis f ON f.id = d.formule_id
+             LEFT JOIN candidats_examen ce ON ce.dossier_id = d.id AND ce.session_examen_id = ?1
+             WHERE COALESCE(d.statut_dossier, '') <> 'ADMIS' OR ce.id IS NOT NULL
+             ORDER BY d.date_inscription ASC",
+        )
+        .map_err(|e| e.to_string())?;
+
+    let mut eligibles = Vec::new();
+    let mut ineligibles = Vec::new();
+    let mut table_idx = 1;
+
+    let rows = stmt
+        .query_map(params![&sess_id], |row| {
+            let dossier_id: String = row.get(0)?;
+            let numero_dossier: String = row.get(1)?;
+            let solde_restant: f64 = row.get(2)?;
+            let h_code: i32 = row.get(3)?;
+            let h_cond: i32 = row.get(4)?;
+            let derog: i32 = row.get(5)?;
+            let h_code_req: i32 = row.get(6)?;
+            let h_cond_req: i32 = row.get(7)?;
+            let cat_permis: String = row.get(8)?;
+            let cand_id: String = row.get(9)?;
+            let nom: String = row.get(10)?;
+            let prenoms: String = row.get(11)?;
+            let genre: String = row.get(12)?;
+            let date_nais: String = row.get(13)?;
+            let lieu_nais: String = row.get(14)?;
+            let tel: String = row.get(15)?;
+            let type_piece: String = row.get(16)?;
+            let num_piece: String = row.get(17)?;
+            let photo_url: Option<String> = row.get(18)?;
+            let visite_stat: String = row.get(19)?;
+            let ce_id: Option<String> = row.get(20)?;
+            let ce_table: String = row.get(21)?;
+            let res_code: String = row.get(22)?;
+            let res_cond: String = row.get(23)?;
+            let res_final: String = row.get(24)?;
+
+            let solde_ok = solde_restant <= 0.0;
+            let heures_ok = (h_code >= h_code_req && h_cond >= h_cond_req) || derog == 1;
+            let eligible = ce_id.is_some() || (solde_ok && heures_ok);
+
+            Ok((
+                eligible,
+                serde_json::json!({
+                    "candidat_examen_id": ce_id.clone().unwrap_or_default(),
+                    "dossier_id": dossier_id,
+                    "candidat_id": cand_id,
+                    "numero_dossier": numero_dossier,
+                    "nom": nom,
+                    "prenoms": prenoms,
+                    "genre": genre,
+                    "date_naissance": date_nais,
+                    "lieu_naissance": lieu_nais,
+                    "telephone_whatsapp": tel,
+                    "type_piece_id": type_piece,
+                    "numero_piece_id": num_piece,
+                    "photo_url": photo_url,
+                    "visite_medicale_statut": visite_stat,
+                    "categorie_permis": cat_permis,
+                    "solde_restant": solde_restant,
+                    "heures_code_effectuees": h_code,
+                    "heures_conduite_effectuees": h_cond,
+                    "numero_table": ce_table,
+                    "resultat_code": res_code,
+                    "resultat_conduite": res_cond,
+                    "resultat_final": res_final,
+                    "est_derogation": ce_id.is_some() && !solde_ok,
+                }),
+                serde_json::json!({
+                    "dossier_id": dossier_id,
+                    "numero_dossier": numero_dossier,
+                    "candidat_nom": format!("{} {}", nom, prenoms),
+                    "telephone_whatsapp": tel,
+                    "categorie_permis": cat_permis,
+                    "solde_restant": solde_restant,
+                    "heures_code": h_code,
+                    "heures_code_requises": h_code_req,
+                    "heures_conduite": h_cond,
+                    "heures_conduite_requises": h_cond_req,
+                }),
+            ))
+        })
+        .map_err(|e| e.to_string())?;
+
+    for item in rows.flatten() {
+        if item.0 {
+            let mut obj = item.1;
+            if obj["numero_table"].as_str().unwrap_or("").is_empty() {
+                obj["numero_table"] = serde_json::json!(format!("TABLE-{:03}", table_idx));
+                table_idx += 1;
+            }
+            eligibles.push(obj);
+        } else {
+            ineligibles.push(item.2);
+        }
+    }
+
+    Ok(serde_json::json!({
+        "session": session_opt,
+        "candidats": eligibles,
+        "ineligibles": ineligibles,
+    }))
+}
+

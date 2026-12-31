@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import type { SchoolItemSummary } from "../../../types";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import { AlertTriangle, Trash2, X, Loader2 } from "lucide-vue-next";
 
 const props = defineProps<{
@@ -17,6 +18,7 @@ const emit = defineEmits<{
 
 const confirmInput = ref("");
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 
 const handleConfirm = () => {
   if (!props.school) return;
@@ -25,7 +27,7 @@ const handleConfirm = () => {
     confirmInput.value.trim() !== props.school.code_unique
   ) {
     guichetStore.showToast(
-      `Veuillez saisir exactement "${props.school.nom_commercial}" pour confirmer.`,
+      `${languageStore.t("Veuillez saisir exactement")} "${props.school.nom_commercial}"`,
       "error",
     );
     return;
@@ -50,7 +52,7 @@ const handleConfirm = () => {
           class="flex items-center gap-2 text-destructive font-semibold text-sm"
         >
           <AlertTriangle class="w-4 h-4 text-destructive" />
-          <span>Zone Dangereuse · Suppression Définitive</span>
+          <span>{{ $t("Zone Dangereuse · Suppression Définitive") }}</span>
         </div>
         <button
           type="button"
@@ -67,20 +69,20 @@ const handleConfirm = () => {
           class="p-3 rounded-[6px] bg-destructive/10 border border-destructive/20 text-destructive leading-relaxed"
         >
           <p class="font-bold mb-1">
-            Attention : cette action est irréversible !
+            {{ $t("Attention : cette action est irréversible !") }}
           </p>
           <p>
-            Vous êtes sur le point de supprimer l'auto-école
+            {{ $t("Vous êtes sur le point de supprimer l'auto-école") }}
             <strong class="text-foreground font-semibold">{{ school.nom_commercial }}</strong>
-            ({{ school.agences_count }} agences,
-            {{ school.users_count }} utilisateurs,
-            {{ school.candidats_count }} candidats).
+            ({{ school.agences_count }} {{ $t("agences") }},
+            {{ school.users_count }} {{ $t("utilisateurs") }},
+            {{ school.candidats_count }} {{ $t("candidats") }}).
           </p>
         </div>
 
         <div>
           <label class="block text-foreground mb-1.5 font-medium">
-            Pour confirmer, veuillez saisir le nom exact :
+            {{ $t("Pour confirmer, veuillez saisir le nom exact :") }}
             <span class="text-destructive font-mono font-bold">{{
               school.nom_commercial
             }}</span>
@@ -88,7 +90,7 @@ const handleConfirm = () => {
           <input
             v-model="confirmInput"
             type="text"
-            placeholder="Tapez le nom de l'auto-école..."
+            :placeholder="$t('Tapez le nom de l\'auto-école...')"
             class="w-full h-9 px-3 rounded-[4px] bg-background border border-destructive/40 text-foreground font-mono text-xs focus:outline-none focus:ring-1 focus:ring-destructive focus:border-destructive"
           />
         </div>
@@ -102,7 +104,7 @@ const handleConfirm = () => {
             @click="emit('close')"
             class="px-3 py-1.5 rounded-[4px] bg-muted hover:bg-muted/80 text-foreground border border-border font-medium transition cursor-pointer"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="button"
@@ -119,7 +121,7 @@ const handleConfirm = () => {
               class="w-3.5 h-3.5 animate-spin text-white"
             />
             <Trash2 v-else class="w-3.5 h-3.5" />
-            <span>Supprimer définitivement</span>
+            <span>{{ $t("Supprimer définitivement") }}</span>
           </button>
         </div>
       </div>

@@ -235,15 +235,14 @@ watch(
 
       <div class="space-y-1">
         <h3 class="font-bold text-foreground text-base">
-          Merci pour votre avis précieux !
+          {{ $t("Merci pour votre avis précieux !") }}
         </h3>
         <p class="text-xs text-muted-foreground max-w-md mx-auto">
-          Votre note de
+          {{ $t("Votre note de") }}
           <span class="font-bold text-amber-500"
-            >{{ selectedStars }} / 5 étoiles</span
+            >{{ selectedStars }} / 5 {{ $t("étoiles") }}</span
           >
-          et vos commentaires ont été transmis directement au
-          Super-Administrateur pour continuer d'améliorer la plateforme.
+          {{ $t("et vos commentaires ont été transmis directement au Super-Administrateur pour continuer d'améliorer la plateforme.") }}
         </p>
       </div>
 
@@ -252,7 +251,7 @@ watch(
         @click="resetFeedbackForm"
         class="px-4 py-2 rounded-[3px] bg-brand text-white font-bold text-xs hover:bg-brand-dark transition cursor-pointer"
       >
-        Envoyer un autre avis
+        {{ $t("Envoyer un autre avis") }}
       </button>
     </div>
 
@@ -263,11 +262,10 @@ watch(
           class="font-bold text-foreground text-sm flex items-center gap-1.5"
         >
           <Star class="w-4 h-4 text-amber-500" />
-          <span>Votre avis compte pour faire évoluer ElevenDrive</span>
+          <span>{{ $t("Votre avis compte pour faire évoluer ElevenDrive") }}</span>
         </div>
         <p class="text-[11px] text-muted-foreground">
-          Partagez votre expérience sur la rapidité, l'ergonomie, les
-          fonctionnalités guichet et vos suggestions de perfectionnement.
+          {{ $t("Partagez votre expérience sur la rapidité, l'ergonomie, les fonctionnalités guichet et vos suggestions de perfectionnement.") }}
         </p>
       </div>
 
@@ -278,13 +276,13 @@ watch(
         <label
           class="block text-[11px] font-bold text-foreground uppercase tracking-wide flex items-center justify-between"
         >
-          <span>Votre note globale :</span>
+          <span>{{ $t("Votre note globale :") }}</span>
           <span
             v-if="selectedStars > 0"
             class="text-[10px] text-amber-600 dark:text-amber-400 font-semibold normal-case flex items-center gap-1 bg-amber-500/10 px-1.5 py-0.5 rounded-[3px]"
           >
             <CheckCircle2 class="w-3 h-3" />
-            <span>Note mémorisée</span>
+            <span>{{ $t("Note mémorisée") }}</span>
           </span>
         </label>
 
@@ -297,7 +295,7 @@ watch(
               @mouseenter="hoverStars = star"
               @click="setRating(star)"
               class="p-1 transition-transform hover:scale-125 focus:outline-none cursor-pointer"
-              :title="getStarLabel(star)"
+              :title="$t(getStarLabel(star))"
             >
               <Star
                 class="w-6 h-6 transition-colors duration-150"
@@ -327,7 +325,7 @@ watch(
               : 'text-muted-foreground italic'
           "
         >
-          {{ getStarLabel(hoverStars || selectedStars) }}
+          {{ $t(getStarLabel(hoverStars || selectedStars)) }}
         </div>
       </div>
 
@@ -340,20 +338,20 @@ watch(
           >
             <span class="flex items-center gap-1">
               <Building2 class="w-3.5 h-3.5 text-brand" />
-              <span>Établissement</span>
+              <span>{{ $t("Établissement") }}</span>
             </span>
             <span
               class="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-0.5"
             >
               <CheckCircle2 class="w-2.5 h-2.5" />
-              <span>Actif</span>
+              <span>{{ $t("Actif") }}</span>
             </span>
           </label>
           <input
             v-model="feedbackSchoolName"
             type="text"
             required
-            placeholder="Nom de votre auto-école"
+            :placeholder="$t('Nom de votre auto-école')"
             class="w-full px-2.5 py-1.5 rounded-[3px] border border-border bg-muted/40 font-semibold text-foreground text-xs focus:ring-1 focus:ring-brand outline-none"
           />
         </div>
@@ -365,19 +363,19 @@ watch(
           >
             <span class="flex items-center gap-1">
               <User class="w-3.5 h-3.5 text-muted-foreground" />
-              <span>Auteur connecté</span>
+              <span>{{ $t("Auteur connecté") }}</span>
             </span>
             <span
               class="text-[9px] px-1 py-0.2 rounded bg-muted text-muted-foreground font-mono font-medium"
             >
-              {{ feedbackRole }}
+              {{ $t(feedbackRole) }}
             </span>
           </label>
           <input
             v-model="feedbackAuthor"
             type="text"
             required
-            placeholder="Nom & Prénom de l'auteur"
+            :placeholder="$t('Nom & Prénom de l\'auteur')"
             class="w-full px-2.5 py-1.5 rounded-[3px] border border-border bg-background text-foreground text-xs focus:ring-1 focus:ring-brand outline-none"
           />
         </div>
@@ -388,18 +386,18 @@ watch(
             class="block text-[11px] font-bold text-foreground flex items-center gap-1"
           >
             <Tag class="w-3.5 h-3.5 text-muted-foreground" />
-            <span>Module concerné</span>
+            <span>{{ $t("Module concerné") }}</span>
           </label>
           <select
             v-model="feedbackCategory"
             class="w-full px-2 py-1.5 rounded-[3px] border border-border bg-background text-foreground text-xs focus:ring-1 focus:ring-brand outline-none"
           >
-            <option value="general">Général & Expérience globale</option>
-            <option value="guichet">Guichet & Encaissement Caisse</option>
-            <option value="ergonomie">Design & Ergonomie Desktop</option>
-            <option value="examens">Examens & Progression Candidats</option>
-            <option value="pwa_mobile">Application Mobile / PWA</option>
-            <option value="support">Assistance & Support Client</option>
+            <option value="general">{{ $t("Général & Expérience globale") }}</option>
+            <option value="guichet">{{ $t("Guichet & Encaissement Caisse") }}</option>
+            <option value="ergonomie">{{ $t("Design & Ergonomie Desktop") }}</option>
+            <option value="examens">{{ $t("Examens & Progression Candidats") }}</option>
+            <option value="pwa_mobile">{{ $t("Application Mobile / PWA") }}</option>
+            <option value="support">{{ $t("Assistance & Support Client") }}</option>
           </select>
         </div>
       </div>
@@ -407,13 +405,13 @@ watch(
       <!-- Champ Commentaire -->
       <div class="space-y-1">
         <label class="block text-[11px] font-bold text-foreground">
-          Votre retour détaillé & suggestions d'amélioration
+          {{ $t("Votre retour détaillé & suggestions d'amélioration") }}
         </label>
         <textarea
           v-model="feedbackComment"
           rows="4"
           required
-          placeholder="Ex : Le nouveau module de reçu thermique est très rapide. Pourrions-nous ajouter un filtre supplémentaire par date sur le guichet ?..."
+          :placeholder="$t('Ex : Le nouveau module de reçu thermique est très rapide. Pourrions-nous ajouter un filtre supplémentaire par date sur le guichet ?...')"
           class="w-full px-3 py-2 rounded-[3px] border border-border bg-background text-foreground text-xs focus:ring-1 focus:ring-brand outline-none resize-none leading-relaxed"
         ></textarea>
       </div>
@@ -424,13 +422,13 @@ watch(
         class="p-2.5 rounded-[3px] bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-[11px] flex items-center gap-2"
       >
         <AlertTriangle class="w-4 h-4 shrink-0" />
-        <span>{{ feedbackError }}</span>
+        <span>{{ $t(feedbackError) }}</span>
       </div>
 
       <!-- Bouton d'envoi -->
       <div class="flex items-center justify-between pt-2">
         <span class="text-[10px] text-muted-foreground">
-          Vos retours sont analysés en temps réel par l'administration.
+          {{ $t("Vos retours sont analysés en temps réel par l'administration.") }}
         </span>
 
         <button
@@ -444,7 +442,7 @@ watch(
           />
           <Send v-else class="w-3.5 h-3.5" />
           <span>{{
-            isSubmittingFeedback ? "Transmission..." : "Transmettre mon avis"
+            isSubmittingFeedback ? $t("Transmission...") : $t("Transmettre mon avis")
           }}</span>
         </button>
       </div>

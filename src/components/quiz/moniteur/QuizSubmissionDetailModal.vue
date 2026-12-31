@@ -47,16 +47,16 @@ const formatDuration = (sec: number) => {
             <span
               class="rounded bg-brand-light px-2 py-0.5 text-[10px] font-bold text-brand-dark"
             >
-              Copie individuelle élève
+              {{ $t("Copie individuelle élève") }}
             </span>
             <span class="font-mono text-xs text-muted-foreground">
-              {{ submission.numero_dossier }} · Permis
+              {{ submission.numero_dossier }} · {{ $t("Permis") }}
               {{ submission.categorie_permis }}
             </span>
           </div>
           <h3 class="text-base font-bold text-foreground mt-1">
             {{ submission.candidat_nom }} —
-            <span class="text-brand-dark">{{ submission.quiz_titre }}</span>
+            <span class="text-brand-dark">{{ $td(submission.quiz_titre) }}</span>
           </h3>
         </div>
 
@@ -72,8 +72,8 @@ const formatDuration = (sec: number) => {
             >
               {{
                 submission.est_reussi
-                  ? "Objectif atteint"
-                  : "Sous le seuil de réussite"
+                  ? $t("Objectif atteint")
+                  : $t("Sous le seuil de réussite")
               }}
             </div>
           </div>
@@ -100,7 +100,7 @@ const formatDuration = (sec: number) => {
         >
           <div class="flex items-start justify-between gap-2">
             <div class="text-xs sm:text-sm font-bold text-foreground">
-              {{ idx + 1 }}. {{ det.intitule_question }}
+              {{ idx + 1 }}. {{ $td(det.intitule_question) }}
             </div>
             <span
               class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold"
@@ -116,7 +116,7 @@ const formatDuration = (sec: number) => {
 
           <div class="text-xs space-y-1">
             <div class="flex items-center gap-1.5">
-              <span class="text-muted-foreground">Réponse de l'élève :</span>
+              <span class="text-muted-foreground">{{ $t("Réponse de l'élève :") }}</span>
               <strong
                 :class="
                   det.est_correcte
@@ -126,8 +126,10 @@ const formatDuration = (sec: number) => {
               >
                 {{
                   det.choix_labels && det.choix_labels.length > 0
-                    ? det.choix_labels.join(" · ")
-                    : det.texte_reponse || "Aucune réponse"
+                    ? $td(det.choix_labels.join(" · "))
+                    : det.texte_reponse
+                      ? $td(det.texte_reponse)
+                      : $t("Aucune réponse")
                 }}
               </strong>
             </div>
@@ -136,15 +138,15 @@ const formatDuration = (sec: number) => {
               v-if="!det.est_correcte && det.bonne_reponse_label"
               class="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300"
             >
-              <span>Bonne réponse attendue :</span>
-              <strong>{{ det.bonne_reponse_label }}</strong>
+              <span>{{ $t("Bonne réponse attendue :") }}</span>
+              <strong>{{ $td(det.bonne_reponse_label) }}</strong>
             </div>
 
             <p
               v-if="det.explication"
               class="text-[11px] italic text-muted-foreground pt-1"
             >
-              {{ det.explication }}
+              {{ $td(det.explication) }}
             </p>
           </div>
         </div>
@@ -154,7 +156,7 @@ const formatDuration = (sec: number) => {
         class="border-t border-border bg-muted/30 px-5 py-3 flex items-center justify-between text-xs"
       >
         <span class="text-muted-foreground">
-          Soumis le {{ formatDateHeure(submission.submitted_at) }} · Durée :
+          {{ $t("Soumis le") }} {{ formatDateHeure(submission.submitted_at) }} · {{ $t("Durée :") }}
           {{ formatDuration(submission.duree_secondes) }}
         </span>
         <button
@@ -162,7 +164,7 @@ const formatDuration = (sec: number) => {
           @click="emit('close')"
           class="rounded-md bg-brand-dark px-4 py-1.5 font-bold text-white hover:bg-brand transition cursor-pointer"
         >
-          Fermer la copie
+          {{ $t("Fermer la copie") }}
         </button>
       </div>
     </div>

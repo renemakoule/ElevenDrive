@@ -2,6 +2,7 @@
 import { ref, onMounted } from "vue";
 import { Search, RefreshCw, Power, Sun, Moon, Bell } from "lucide-vue-next";
 import { useAuthStore } from "../../stores/authStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import { useNotificationStore } from "../../stores/notificationStore";
 import { authBackend } from "../../services/authBackendService";
 import NotificationDrawer from "../notifications/NotificationDrawer.vue";
@@ -21,6 +22,7 @@ const emit = defineEmits<{
 }>();
 
 const authStore = useAuthStore();
+const languageStore = useLanguageStore();
 const notifStore = useNotificationStore();
 const isDrawerOpen = ref(false);
 
@@ -35,23 +37,23 @@ onMounted(() => {
 const getPlaceholder = (tab: SuperAdminTab) => {
   switch (tab) {
     case "schools":
-      return "Rechercher une auto-école, code, agrément...";
+      return languageStore.t("Rechercher une auto-école, code, agrément...");
     case "licences":
-      return "Filtrer les licences, quotas de machines...";
+      return languageStore.t("Filtrer les licences, quotas de machines...");
     case "permissions":
-      return "Rechercher un établissement pour les modules...";
+      return languageStore.t("Rechercher un établissement pour les modules...");
     case "audit":
-      return "Rechercher dans le journal d'audit...";
+      return languageStore.t("Rechercher dans le journal d'audit...");
     case "telemetry":
-      return "Filtrer les logs et métriques APM...";
+      return languageStore.t("Filtrer les logs et métriques APM...");
     case "alerts":
-      return "Filtrer les alertes réseau diffusées...";
+      return languageStore.t("Filtrer les alertes réseau diffusées...");
     case "announcements":
-      return "Rechercher une annonce ou un événement...";
+      return languageStore.t("Rechercher une annonce ou un événement...");
     case "feedbacks":
-      return "Rechercher un avis, auto-école, note...";
+      return languageStore.t("Rechercher un avis, auto-école, note...");
     default:
-      return "Rechercher dans la console Super-Admin...";
+      return languageStore.t("Rechercher dans la console Super-Admin...");
   }
 };
 </script>
@@ -108,7 +110,7 @@ const getPlaceholder = (tab: SuperAdminTab) => {
         @click="authStore.toggleDarkMode"
         class="p-1.5 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
         :title="
-          authStore.isDark ? 'Passer en mode clair' : 'Passer en mode sombre'
+          authStore.isDark ? $t('Passer en mode clair') : $t('Passer en mode sombre')
         "
       >
         <Sun v-if="authStore.isDark" class="w-4 h-4 text-amber-400" />
@@ -119,7 +121,7 @@ const getPlaceholder = (tab: SuperAdminTab) => {
       <button
         type="button"
         @click="emit('refresh')"
-        title="Actualiser les données"
+        :title="$t('Actualiser les données')"
         class="p-1.5 rounded-[4px] hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
       >
         <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': isLoading }" />
@@ -129,7 +131,7 @@ const getPlaceholder = (tab: SuperAdminTab) => {
       <button
         type="button"
         @click="isDrawerOpen = true"
-        title="Centre de notifications et alertes"
+        :title="$t('Centre de notifications et alertes')"
         class="relative p-1.5 rounded-[4px] hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
       >
         <Bell class="w-3.5 h-3.5" />
@@ -153,7 +155,7 @@ const getPlaceholder = (tab: SuperAdminTab) => {
         <button
           type="button"
           @click="emit('logout')"
-          title="Se déconnecter de la console"
+          :title="$t('Se déconnecter de la console')"
           class="p-1.5 rounded-[4px] hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors cursor-pointer"
         >
           <Power class="w-3.5 h-3.5" />

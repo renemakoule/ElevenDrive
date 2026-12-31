@@ -2,6 +2,7 @@
 import { computed, ref, watch } from "vue";
 import { useGuichetStore } from "../../stores/guichetStore";
 import { useAuthStore } from "../../stores/authStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import {
   downloadCandidatesTemplate,
   inspectExcelFile,
@@ -21,6 +22,8 @@ import { Download, FileSpreadsheet, Upload, X } from "lucide-vue-next";
 
 const store = useGuichetStore();
 const authStore = useAuthStore();
+const languageStore = useLanguageStore();
+const t = (txt: string) => languageStore.t(txt);
 
 const agenceId = ref(
   authStore.currentAgence?.id || authStore.agencesList[0]?.id || "",
@@ -150,7 +153,7 @@ const processFile = async (file: File) => {
     refreshFormulaLabels();
   } catch (err: any) {
     rawRows.value = [];
-    parseError.value = err.message || "Impossible de lire ce fichier Excel.";
+    parseError.value = err.message || t("Impossible de lire ce fichier Excel.");
   } finally {
     parsing.value = false;
   }
@@ -215,10 +218,10 @@ const submitImport = async () => {
               id="import-excel-title"
               class="text-sm font-semibold text-foreground"
             >
-              Importer des élèves depuis Excel
+              {{ $t("Importer des élèves depuis Excel") }}
             </h2>
             <p class="text-[11px] text-muted-foreground">
-              Téléversez n'importe quel fichier .xlsx, .xls ou .csv et associez vos colonnes ou formules si besoin.
+              {{ $t("Téléversez n'importe quel fichier .xlsx, .xls ou .csv et associez vos colonnes ou formules si besoin.") }}
             </p>
           </div>
         </div>
@@ -226,7 +229,7 @@ const submitImport = async () => {
           type="button"
           @click="close"
           class="flex h-7 w-7 items-center justify-center rounded-[4px] text-muted-foreground transition hover:bg-muted hover:text-foreground"
-          aria-label="Fermer"
+          :aria-label="$t('Fermer')"
         >
           <X class="h-4 w-4" />
         </button>
@@ -237,9 +240,9 @@ const submitImport = async () => {
           class="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-border bg-muted/40 p-3"
         >
           <div class="text-xs text-foreground">
-            <p class="font-medium">Besoin du format attendu ?</p>
+            <p class="font-medium">{{ $t("Besoin du format attendu ?") }}</p>
             <p class="text-[11px] text-muted-foreground">
-              Le modèle inclut les colonnes requises et la liste de vos formules actuelles.
+              {{ $t("Le modèle inclut les colonnes requises et la liste de vos formules actuelles.") }}
             </p>
           </div>
           <button
@@ -248,7 +251,7 @@ const submitImport = async () => {
             class="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-border bg-card px-3 text-xs font-medium text-foreground transition hover:bg-muted"
           >
             <Download class="h-3.5 w-3.5 text-brand" />
-            Télécharger le modèle (.xlsx)
+            {{ $t("Télécharger le modèle (.xlsx)") }}
           </button>
         </div>
 
@@ -266,10 +269,10 @@ const submitImport = async () => {
                 for="import-cand-agence"
                 class="block text-xs font-semibold text-foreground"
               >
-                Agence d'affectation des candidats importés
+                {{ $t("Agence d'affectation des candidats importés") }}
               </label>
               <p class="text-[11px] text-muted-foreground">
-                Tous les dossiers créés par cet import Excel seront rattachés à cette agence.
+                {{ $t("Tous les dossiers créés par cet import Excel seront rattachés à cette agence.") }}
               </p>
             </div>
             <select
@@ -282,7 +285,7 @@ const submitImport = async () => {
                 :key="ag.id"
                 :value="ag.id"
               >
-                {{ ag.nom }} ({{ ag.ville || "Agence" }})
+                {{ $td(ag.nom) }} ({{ ag.ville || $t("Agence") }})
               </option>
             </select>
           </div>
@@ -290,14 +293,14 @@ const submitImport = async () => {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
               <label class="mb-1 block text-[11px] font-medium text-muted-foreground">
-                Formule par défaut (si colonne vide)
+                {{ $t("Formule par défaut (si colonne vide)") }}
               </label>
               <select
                 v-model="defaultFormuleId"
                 class="h-8 w-full rounded-[4px] border border-border bg-background px-2 text-xs text-foreground"
               >
                 <option v-for="f in store.formules" :key="f.id" :value="f.id">
-                  {{ f.intitule }} ({{ f.categorie_permis }})
+                  {{ $td(f.intitule) }} ({{ f.categorie_permis }})
                 </option>
               </select>
             </div>
@@ -309,7 +312,7 @@ const submitImport = async () => {
                   type="checkbox"
                   class="rounded border-border"
                 />
-                Ignorer les élèves déjà inscrits (même N° pièce)
+                {{ $t("Ignorer les élèves déjà inscrits (même N° pièce)") }}
               </label>
               <label class="flex items-center gap-2 text-[11px] text-foreground cursor-pointer">
                 <input
@@ -317,7 +320,7 @@ const submitImport = async () => {
                   type="checkbox"
                   class="rounded border-border"
                 />
-                Comptabiliser les acomptes dans la caisse du jour
+                {{ $t("Comptabiliser les acomptes dans la caisse du jour") }}
               </label>
             </div>
           </div>
@@ -340,11 +343,11 @@ const submitImport = async () => {
               {{
                 selectedFile
                   ? selectedFile.name
-                  : "Cliquez ou glissez-déposez votre fichier Excel ici"
+                  : $t("Cliquez ou glissez-déposez votre fichier Excel ici")
               }}
             </p>
             <p class="mt-0.5 text-[11px] text-muted-foreground">
-              Formats supportés : .xlsx, .xls, .csv (max 1000 lignes)
+              {{ $t("Formats supportés : .xlsx, .xls, .csv (max 1000 lignes)") }}
             </p>
           </div>
 
@@ -356,7 +359,7 @@ const submitImport = async () => {
           </div>
 
           <div v-if="parsing" class="py-4 text-center text-xs text-muted-foreground">
-            Analyse du fichier Excel en cours...
+            {{ $t("Analyse du fichier Excel en cours...") }}
           </div>
 
           <template v-else-if="rawRows.length > 0">
@@ -390,7 +393,7 @@ const submitImport = async () => {
           @click="importResult ? resetState() : close()"
           class="inline-flex h-8 items-center rounded-[4px] border border-border bg-card px-3 text-xs font-medium text-foreground transition hover:bg-muted"
         >
-          {{ importResult ? "Importer un autre fichier" : "Fermer" }}
+          {{ importResult ? $t("Importer un autre fichier") : $t("Fermer") }}
         </button>
 
         <button
@@ -402,8 +405,8 @@ const submitImport = async () => {
         >
           {{
             store.loading
-              ? "Importation..."
-              : `Inscrire ${validRows.length} élève(s) valide(s)`
+              ? $t("Importation...")
+              : `${$t("Inscrire")} ${validRows.length} ${$t("élève(s) valide(s)")}`
           }}
         </button>
         <button
@@ -412,7 +415,7 @@ const submitImport = async () => {
           @click="close"
           class="inline-flex h-8 items-center rounded-[4px] bg-brand-dark px-3 text-xs font-medium text-white transition hover:bg-brand"
         >
-          Terminer
+          {{ $t("Terminer") }}
         </button>
       </footer>
     </div>

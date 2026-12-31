@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from "vue";
 import { useNotificationStore } from "../../stores/notificationStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import {
   Bell,
   X,
@@ -34,6 +35,7 @@ const cleanNotifText = (text?: string | null): string =>
     .trim();
 
 const notifStore = useNotificationStore();
+const languageStore = useLanguageStore();
 const activeFilter = ref<"all" | "unread" | "alert">("all");
 const isActivatingPush = ref(false);
 const pushActivatedSuccess = ref(false);
@@ -295,7 +297,7 @@ const formatDate = (iso: string) => {
                 "
               />
               <span class="text-xs font-semibold text-foreground truncate">
-                {{ cleanNotifText(n.titre) }}
+                {{ languageStore.translateDynamic(cleanNotifText(n.titre)) }}
               </span>
             </div>
 
@@ -305,7 +307,7 @@ const formatDate = (iso: string) => {
           </div>
 
           <p class="text-[11.5px] text-muted-foreground leading-snug pl-3.5">
-            {{ cleanNotifText(n.message) }}
+            {{ languageStore.translateDynamic(cleanNotifText(n.message)) }}
           </p>
 
           <div class="flex items-center justify-between pl-3.5 pt-0.5">

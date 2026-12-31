@@ -65,7 +65,7 @@ const iconForKey = (key: string) => {
         :value="searchQuery || ''"
         @input="emit('update:searchQuery', ($event.target as HTMLInputElement).value)"
         type="text"
-        placeholder="Rechercher un élève, un horaire ou une formule..."
+        :placeholder="$t('Rechercher un élève, un horaire ou une formule...')"
         class="h-9 w-full rounded-xl sm:rounded-[4px] border border-border/70 bg-muted/40 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:bg-card focus:outline-none transition"
       />
     </div>
@@ -165,7 +165,7 @@ const iconForKey = (key: string) => {
             "
           >
             <LayoutList class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-            <span>Journée</span>
+            <span>{{ $t("Journée") }}</span>
           </button>
           <button
             type="button"
@@ -178,7 +178,7 @@ const iconForKey = (key: string) => {
             "
           >
             <CalendarRange class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-            <span>Semaine</span>
+            <span>{{ $t("Semaine") }}</span>
           </button>
         </div>
 
@@ -187,7 +187,7 @@ const iconForKey = (key: string) => {
           <button
             type="button"
             @click="emit('prevDay')"
-            title="Jour précédent"
+            :title="$t('Jour précédent')"
             class="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full sm:rounded-[4px] border border-border/70 sm:border-border bg-background text-foreground hover:bg-muted transition"
           >
             <ChevronLeft class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -199,7 +199,7 @@ const iconForKey = (key: string) => {
             @click="emit('resetToday')"
             class="inline-flex h-8 items-center gap-1 rounded-[4px] border border-brand-border bg-brand-light px-2.5 text-xs font-semibold text-brand-dark hover:bg-brand-light/80 transition"
           >
-            Aujourd'hui
+            {{ $t("Aujourd'hui") }}
           </button>
 
           <!-- Input Date natif déguisé pour choisir n'importe quel jour -->
@@ -221,7 +221,7 @@ const iconForKey = (key: string) => {
           <button
             type="button"
             @click="emit('nextDay')"
-            title="Jour suivant"
+            :title="$t('Jour suivant')"
             class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-border bg-background text-foreground hover:bg-muted transition"
           >
             <ChevronRight class="h-4 w-4" />
@@ -248,7 +248,7 @@ const iconForKey = (key: string) => {
             v-if="d.isToday && !d.isSelected"
             class="absolute -top-1 rounded-full bg-brand px-1 text-[8px] font-bold text-white uppercase"
           >
-            Auj.
+            {{ $t("Auj.") }}
           </span>
 
           <span

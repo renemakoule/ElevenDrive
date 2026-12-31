@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted, onBeforeUnmount, computed } from "vue";
 import { useAuthStore } from "../../stores/authStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import { BACKEND_ORIGIN } from "../../config/env";
 import {
   ShieldCheck,
@@ -36,6 +37,7 @@ const emit = defineEmits<{
 }>();
 
 const authStore = useAuthStore();
+const languageStore = useLanguageStore();
 
 const form = reactive({
   identifiant: "",
@@ -197,7 +199,7 @@ onBeforeUnmount(() => {
 const handleSubmit = async () => {
   errorMessage.value = null;
   if (!form.identifiant.trim() || !form.motDePasse) {
-    errorMessage.value = "Identifiant et clé secrète requis.";
+    errorMessage.value = languageStore.t("Identifiant et clé secrète requis.");
     return;
   }
 
@@ -210,7 +212,7 @@ const handleSubmit = async () => {
     emit("login-success");
   } catch (err: any) {
     errorMessage.value =
-      err?.message || "Échec d'authentification Super-Admin.";
+      err?.message || languageStore.t("Échec d'authentification Super-Admin.");
   } finally {
     isLoading.value = false;
   }
@@ -229,18 +231,18 @@ const handleBack = () => {
 
 // Marquee des services système & capacités de la plateforme (12 items comme LandingHero)
 const marqueeItems = computed(() => [
-  { icon: Building2, label: "Flotte Auto-Écoles" },
-  { icon: Monitor, label: "Quotas Postes Desktop" },
-  { icon: CalendarCheck, label: "Licences & Expirations" },
-  { icon: KeyRound, label: "Matrice des Permissions" },
-  { icon: Database, label: "Cluster Neon PostgreSQL" },
-  { icon: Layers, label: "Isolation RLS Multi-Tenant" },
-  { icon: ScrollText, label: "Journal d'Audit Système" },
-  { icon: Activity, label: "Télémétrie & Latence Live" },
-  { icon: ShieldCheck, label: "Sécurité & Chiffrement" },
-  { icon: WifiOff, label: "Mode Résilience Hors Ligne" },
-  { icon: Car, label: "Parc Véhicules & Moniteurs" },
-  { icon: BarChart3, label: "Supervision des Flux" },
+  { icon: Building2, label: languageStore.t("Flotte Auto-Écoles") },
+  { icon: Monitor, label: languageStore.t("Quotas Postes Desktop") },
+  { icon: CalendarCheck, label: languageStore.t("Licences & Expirations") },
+  { icon: KeyRound, label: languageStore.t("Matrice des Permissions") },
+  { icon: Database, label: languageStore.t("Cluster Neon PostgreSQL") },
+  { icon: Layers, label: languageStore.t("Isolation RLS Multi-Tenant") },
+  { icon: ScrollText, label: languageStore.t("Journal d'Audit Système") },
+  { icon: Activity, label: languageStore.t("Télémétrie & Latence Live") },
+  { icon: ShieldCheck, label: languageStore.t("Sécurité & Chiffrement") },
+  { icon: WifiOff, label: languageStore.t("Mode Résilience Hors Ligne") },
+  { icon: Car, label: languageStore.t("Parc Véhicules & Moniteurs") },
+  { icon: BarChart3, label: languageStore.t("Supervision des Flux") },
 ]);
 </script>
 
@@ -264,7 +266,7 @@ const marqueeItems = computed(() => [
             class="inline-flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground transition hover:text-foreground cursor-pointer"
           >
             <ArrowLeft class="w-3.5 h-3.5" />
-            <span>Portail Auto-École</span>
+            <span>{{ $t("Portail Auto-École") }}</span>
           </button>
 
           <div class="flex items-center gap-2">
@@ -272,7 +274,7 @@ const marqueeItems = computed(() => [
               type="button"
               @click="authStore.toggleDarkMode"
               class="inline-flex items-center justify-center h-8 w-8 rounded-[4px] border border-border bg-card text-muted-foreground transition hover:text-foreground hover:bg-muted cursor-pointer"
-              :title="authStore.isDark ? 'Mode clair' : 'Mode sombre'"
+              :title="authStore.isDark ? $t('Mode clair') : $t('Mode sombre')"
             >
               <Sun v-if="authStore.isDark" class="w-4 h-4 text-amber-400" />
               <Moon v-else class="w-4 h-4 text-slate-600" />
@@ -310,8 +312,7 @@ const marqueeItems = computed(() => [
             </h1>
 
             <p class="text-[12px] sm:text-[13px] leading-relaxed text-muted-foreground mb-4">
-              Accès sécurisé réservé à l'administration centrale du système et de
-              la flotte.
+              {{ $t("Accès sécurisé réservé à l'administration centrale du système et de la flotte.") }}
             </p>
 
             <!-- Carte de Connexion épurée et moderne -->
@@ -335,7 +336,7 @@ const marqueeItems = computed(() => [
                   <label
                     class="block text-[12px] font-medium text-foreground mb-1"
                   >
-                    Identifiant Super-Administrateur
+                    {{ $t("Identifiant Super-Administrateur") }}
                   </label>
                   <div class="relative">
                     <User
@@ -346,7 +347,7 @@ const marqueeItems = computed(() => [
                       type="text"
                       required
                       autocomplete="username"
-                      placeholder="admin@elevendrive.com ou superadmin"
+                      :placeholder="$t('admin@elevendrive.com ou superadmin')"
                       class="w-full h-9 pl-9 pr-3 rounded-[4px] bg-background border border-input text-[13px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring focus:border-ring transition-colors font-mono"
                     />
                   </div>
@@ -356,10 +357,10 @@ const marqueeItems = computed(() => [
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <label class="block text-[12px] font-medium text-foreground">
-                      Clé secrète maître / Mot de passe
+                      {{ $t("Clé secrète maître / Mot de passe") }}
                     </label>
                     <span class="text-[10px] font-mono text-muted-foreground">
-                      Protocole SHA-256
+                      {{ $t("Protocole SHA-256") }}
                     </span>
                   </div>
                   <div class="relative">
@@ -396,7 +397,7 @@ const marqueeItems = computed(() => [
                     class="w-4 h-4 animate-spin text-white"
                   />
                   <template v-else>
-                    <span>Accéder à la console</span>
+                    <span>{{ $t("Accéder à la console") }}</span>
                     <ArrowRight class="w-3.5 h-3.5" />
                   </template>
                 </button>
@@ -448,7 +449,7 @@ const marqueeItems = computed(() => [
       <div class="mx-auto max-w-6xl border-x border-border">
         <div
           class="marquee relative overflow-hidden py-3 sm:py-3.5"
-          aria-label="Services système et capacités de la plateforme"
+          :aria-label="$t('Services système et capacités de la plateforme')"
         >
           <div class="marquee-track flex w-max">
             <!-- Deux groupes identiques : le second est masqué aux lecteurs d'écran -->

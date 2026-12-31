@@ -34,10 +34,10 @@ const features = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-8">
         <h3 class="text-lg sm:text-xl font-bold text-foreground">
-          L'excellence pédagogique au service de votre réussite
+          {{ $t("L'excellence pédagogique au service de votre réussite") }}
         </h3>
         <p class="text-xs sm:text-sm text-muted-foreground mt-1">
-          Tous les outils nécessaires pour obtenir votre permis du premier coup.
+          {{ $t("Tous les outils nécessaires pour obtenir votre permis du premier coup.") }}
         </p>
       </div>
 
@@ -53,9 +53,9 @@ const features = [
           >
             <component :is="item.icon" class="w-5 h-5" />
           </div>
-          <h5 class="text-sm font-semibold text-foreground">{{ item.title }}</h5>
+          <h5 class="text-sm font-semibold text-foreground">{{ $t(item.title) }}</h5>
           <p class="text-xs text-muted-foreground leading-relaxed">
-            {{ item.description }}
+            {{ $t(item.description) }}
           </p>
         </div>
       </div>

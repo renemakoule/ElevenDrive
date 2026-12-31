@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import type { Agence, RegisterUserPayload, UserTeamMember } from "../../../types";
+import { useLanguageStore } from "../../../stores/languageStore";
 import {
   UserPlus,
   Pencil,
@@ -38,6 +39,8 @@ const emit = defineEmits<{
 const showPassword = ref(false);
 const localError = ref<string | null>(null);
 const editStatut = ref<"ACTIF" | "SUSPENDU">("ACTIF");
+const languageStore = useLanguageStore();
+const t = (txt: string) => languageStore.t(txt);
 
 const form = ref<RegisterUserPayload>({
   nom: "",
@@ -99,18 +102,18 @@ const handleSubmit = () => {
   localError.value = null;
 
   if (!form.value.nom.trim() || !form.value.prenoms.trim()) {
-    localError.value = "Le nom et prénom sont obligatoires.";
+    localError.value = t("Le nom et prénom sont obligatoires.");
     return;
   }
   if (!form.value.telephone.trim()) {
-    localError.value = "Le numéro de téléphone est obligatoire.";
+    localError.value = t("Le numéro de téléphone est obligatoire.");
     return;
   }
   if (
     props.mode === "ADD" &&
     (!form.value.mot_de_passe || form.value.mot_de_passe.length < 6)
   ) {
-    localError.value = "Le mot de passe doit comporter au moins 6 caractères.";
+    localError.value = t("Le mot de passe doit comporter au moins 6 caractères.");
     return;
   }
   if (
@@ -118,8 +121,9 @@ const handleSubmit = () => {
     form.value.mot_de_passe &&
     form.value.mot_de_passe.length < 6
   ) {
-    localError.value =
-      "Le nouveau mot de passe doit comporter au moins 6 caractères.";
+    localError.value = t(
+      "Le nouveau mot de passe doit comporter au moins 6 caractères.",
+    );
     return;
   }
 
@@ -150,15 +154,15 @@ const handleSubmit = () => {
             <h3 class="text-sm font-semibold text-foreground">
               {{
                 mode === "ADD"
-                  ? "Créer un nouveau collaborateur"
-                  : "Modifier le collaborateur"
+                  ? $t("Créer un nouveau collaborateur")
+                  : $t("Modifier le collaborateur")
               }}
             </h3>
             <p class="text-xs text-muted-foreground">
               {{
                 mode === "ADD"
-                  ? "Affectation à une agence et génération des accès"
-                  : "Mise à jour des coordonnées et agence d'affectation"
+                  ? $t("Affectation à une agence et génération des accès")
+                  : $t("Mise à jour des coordonnées et agence d'affectation")
               }}
             </p>
           </div>
@@ -191,7 +195,7 @@ const handleSubmit = () => {
           <!-- Rôle -->
           <div>
             <label class="mb-1.5 block text-xs font-medium text-foreground">
-              Rôle et habilitation *
+              {{ $t("Rôle et habilitation *") }}
             </label>
             <div class="grid grid-cols-2 gap-2">
               <button
@@ -206,10 +210,10 @@ const handleSubmit = () => {
               >
                 <div class="flex items-center gap-1.5 font-semibold text-xs">
                   <Smartphone class="h-3.5 w-3.5 text-sky-600" />
-                  <span>Moniteur</span>
+                  <span>{{ $t("Moniteur") }}</span>
                 </div>
                 <span class="mt-1 text-[11px] text-muted-foreground leading-tight">
-                  Livret tactile mobile PWA, conduite & signature
+                  {{ $t("Livret tactile mobile PWA, conduite & signature") }}
                 </span>
               </button>
 
@@ -225,10 +229,10 @@ const handleSubmit = () => {
               >
                 <div class="flex items-center gap-1.5 font-semibold text-xs">
                   <Monitor class="h-3.5 w-3.5 text-emerald-600" />
-                  <span>Secrétaire</span>
+                  <span>{{ $t("Secrétaire") }}</span>
                 </div>
                 <span class="mt-1 text-[11px] text-muted-foreground leading-tight">
-                  Guichet d'agence, inscriptions, caisse & reçus
+                  {{ $t("Guichet d'agence, inscriptions, caisse & reçus") }}
                 </span>
               </button>
 
@@ -244,10 +248,10 @@ const handleSubmit = () => {
               >
                 <div class="flex items-center gap-1.5 font-semibold text-xs">
                   <Shield class="h-3.5 w-3.5 text-indigo-600" />
-                  <span>Directeur Adjoint</span>
+                  <span>{{ $t("Directeur Adjoint") }}</span>
                 </div>
                 <span class="mt-1 text-[11px] text-muted-foreground leading-tight">
-                  Supervision globale, finances & dérogations
+                  {{ $t("Supervision globale, finances & dérogations") }}
                 </span>
               </button>
             </div>
@@ -256,7 +260,7 @@ const handleSubmit = () => {
           <!-- Agence d'affectation -->
           <div>
             <label class="mb-1.5 block text-xs font-medium text-foreground">
-              Agence d'affectation *
+              {{ $t("Agence d'affectation *") }}
             </label>
             <div class="relative">
               <Building2
@@ -268,14 +272,14 @@ const handleSubmit = () => {
                 class="h-10 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-xs text-foreground focus:border-brand focus:outline-none"
               >
                 <option v-for="ag in agences" :key="ag.id" :value="ag.id">
-                  {{ ag.nom }} ({{
+                  {{ $td(ag.nom) }} ({{
                     ag.est_siege
-                      ? "Siège Principal"
-                      : ag.commune || ag.ville || "Succursale"
+                      ? $t("Siège Principal")
+                      : ag.commune || ag.ville || $t("Succursale")
                   }})
                 </option>
                 <option v-if="agences.length === 0" value="">
-                  Agence Principale (Siège)
+                  {{ $t("Agence Principale (Siège)") }}
                 </option>
               </select>
             </div>
@@ -284,25 +288,25 @@ const handleSubmit = () => {
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="mb-1.5 block text-xs font-medium text-foreground">
-                Nom de famille *
+                {{ $t("Nom de famille *") }}
               </label>
               <input
                 v-model="form.nom"
                 type="text"
                 required
-                placeholder="Ex: Makoule"
+                :placeholder="$t('Ex: Makoule')"
                 class="h-10 w-full rounded-lg border border-border bg-background px-3 text-xs text-foreground uppercase placeholder:text-muted-foreground/60 focus:border-brand focus:outline-none"
               />
             </div>
             <div>
               <label class="mb-1.5 block text-xs font-medium text-foreground">
-                Prénoms *
+                {{ $t("Prénoms *") }}
               </label>
               <input
                 v-model="form.prenoms"
                 type="text"
                 required
-                placeholder="Ex: Rene Boris"
+                :placeholder="$t('Ex: Rene Boris')"
                 class="h-10 w-full rounded-lg border border-border bg-background px-3 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-brand focus:outline-none"
               />
             </div>
@@ -311,7 +315,7 @@ const handleSubmit = () => {
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="mb-1.5 block text-xs font-medium text-foreground">
-                Téléphone (Identifiant) *
+                {{ $t("Téléphone (Identifiant) *") }}
               </label>
               <div class="relative">
                 <Phone
@@ -328,7 +332,7 @@ const handleSubmit = () => {
             </div>
             <div>
               <label class="mb-1.5 block text-xs font-medium text-foreground">
-                Adresse Email (Optionnel)
+                {{ $t("Adresse Email (Optionnel)") }}
               </label>
               <div class="relative">
                 <Mail
@@ -346,14 +350,14 @@ const handleSubmit = () => {
 
           <div v-if="mode === 'EDIT'">
             <label class="mb-1.5 block text-xs font-medium text-foreground">
-              Statut du compte *
+              {{ $t("Statut du compte *") }}
             </label>
             <select
               v-model="editStatut"
               class="h-10 w-full rounded-lg border border-border bg-background px-3 text-xs text-foreground focus:border-brand focus:outline-none"
             >
-              <option value="ACTIF">Actif (Accès autorisé)</option>
-              <option value="SUSPENDU">Suspendu (Accès bloqué)</option>
+              <option value="ACTIF">{{ $t("Actif (Accès autorisé)") }}</option>
+              <option value="SUSPENDU">{{ $t("Suspendu (Accès bloqué)") }}</option>
             </select>
           </div>
 
@@ -362,8 +366,8 @@ const handleSubmit = () => {
               <label class="text-xs font-medium text-foreground">
                 {{
                   mode === "ADD"
-                    ? "Mot de passe initial *"
-                    : "Nouveau mot de passe (optionnel)"
+                    ? $t("Mot de passe initial *")
+                    : $t("Nouveau mot de passe (optionnel)")
                 }}
               </label>
               <button
@@ -371,7 +375,7 @@ const handleSubmit = () => {
                 @click="generatePassword"
                 class="text-[11px] text-brand hover:underline"
               >
-                Générer un mot de passe
+                {{ $t("Générer un mot de passe") }}
               </button>
             </div>
             <div class="relative flex items-center">
@@ -385,8 +389,8 @@ const handleSubmit = () => {
                 :minlength="form.mot_de_passe ? 6 : undefined"
                 :placeholder="
                   mode === 'ADD'
-                    ? 'Au moins 6 caractères'
-                    : 'Laisser vide pour conserver le mot de passe actuel'
+                    ? $t('Au moins 6 caractères')
+                    : $t('Laisser vide pour conserver le mot de passe actuel')
                 "
                 class="h-10 w-full rounded-lg border border-border bg-background pl-9 pr-10 text-xs font-mono text-foreground focus:border-brand focus:outline-none"
               />
@@ -403,7 +407,7 @@ const handleSubmit = () => {
 
           <div v-if="form.role === 'DIRECTEUR'">
             <label class="mb-1.5 block text-xs font-medium text-foreground">
-              Code PIN Dérogations (4 chiffres)
+              {{ $t("Code PIN Dérogations (4 chiffres)") }}
             </label>
             <input
               v-model="form.code_pin_manager"
@@ -419,7 +423,7 @@ const handleSubmit = () => {
           v-if="isSubmitting"
           class="rounded-[5px] bg-brand/5 border border-brand/20 p-2.5 text-center text-[11px] text-brand"
         >
-          Enregistrement sécurisé en cours sur le serveur cloud...
+          {{ $t("Enregistrement sécurisé en cours sur le serveur cloud...") }}
         </div>
 
         <div
@@ -431,7 +435,7 @@ const handleSubmit = () => {
             @click="emit('close')"
             class="h-10 rounded-lg border border-border px-4 text-xs font-medium text-foreground hover:bg-muted transition disabled:opacity-50"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
@@ -442,10 +446,10 @@ const handleSubmit = () => {
             <span>
               {{
                 isSubmitting
-                  ? "Enregistrement en cours..."
+                  ? $t("Enregistrement en cours...")
                   : mode === "ADD"
-                    ? "Enregistrer le collaborateur"
-                    : "Mettre à jour le collaborateur"
+                    ? $t("Enregistrer le collaborateur")
+                    : $t("Mettre à jour le collaborateur")
               }}
             </span>
           </button>

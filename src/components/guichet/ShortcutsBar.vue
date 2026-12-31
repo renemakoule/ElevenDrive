@@ -91,7 +91,7 @@ const isActive = (s: (typeof shortcuts)[number]) =>
 <template>
   <nav
     class="flex items-center justify-between gap-4 border-b border-border bg-card px-4 py-1.5"
-    aria-label="Raccourcis"
+    :aria-label="$t('Raccourcis')"
   >
     <ul class="flex min-w-0 items-center gap-1 overflow-x-auto">
       <template v-for="(s, i) in shortcuts" :key="s.key">
@@ -123,7 +123,7 @@ const isActive = (s: (typeof shortcuts)[number]) =>
             >
               {{ s.key }}
             </kbd>
-            {{ s.label }}
+            {{ $t(s.label) }}
           </button>
         </li>
       </template>
@@ -137,21 +137,21 @@ const isActive = (s: (typeof shortcuts)[number]) =>
           class="rounded bg-muted px-1 font-mono text-[10px] text-muted-foreground"
           >Tab</kbd
         >
-        champs</span
+        {{ $t("champs") }}</span
       >
       <span
         ><kbd
           class="rounded bg-muted px-1 font-mono text-[10px] text-muted-foreground"
-          >Entrée</kbd
+          >{{ $t("Entrée") }}</kbd
         >
-        valider</span
+        {{ $t("valider") }}</span
       >
       <span
         ><kbd
           class="rounded bg-muted px-1 font-mono text-[10px] text-muted-foreground"
-          >Échap</kbd
+          >{{ $t("Échap") }}</kbd
         >
-        annuler</span
+        {{ $t("annuler") }}</span
       >
     </div>
   </nav>

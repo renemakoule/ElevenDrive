@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { useGuichetStore } from "../../stores/guichetStore";
 import { useAuthStore } from "../../stores/authStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import { realtimeSocket } from "../../services/realtimeSocketService";
 import type { FormulePermis } from "../../types";
 import { Tag, ShieldCheck, Lock, PlusCircle, Trash2 } from "lucide-vue-next";
@@ -11,6 +12,9 @@ import FormuleEditPriceModal from "./tarifs/FormuleEditPriceModal.vue";
 
 const guichetStore = useGuichetStore();
 const authStore = useAuthStore();
+const languageStore = useLanguageStore();
+const t = (txt: string) => languageStore.t(txt);
+const td = (txt: string) => languageStore.translateDynamic(txt);
 let unsubscribeWs: (() => void) | null = null;
 
 const filtreCategorie = ref<string>("TOUTES");
@@ -65,7 +69,7 @@ const openEditPriceModal = (formule: FormulePermis) => {
 const handleSupprimerUneFormule = async (formule: FormulePermis) => {
   if (
     !confirm(
-      `Êtes-vous sûr de vouloir supprimer la formule "${formule.intitule}" du catalogue ?`,
+      `${t("Êtes-vous sûr de vouloir supprimer la formule")} "${td(formule.intitule)}" ${t("du catalogue ?")}`,
     )
   ) {
     return;
@@ -74,7 +78,7 @@ const handleSupprimerUneFormule = async (formule: FormulePermis) => {
     await guichetStore.supprimerFormule(formule.id);
   } catch (err: any) {
     guichetStore.showToast(
-      err?.message || "Impossible de supprimer cette formule.",
+      err?.message || t("Impossible de supprimer cette formule."),
       "error",
     );
   }
@@ -83,7 +87,7 @@ const handleSupprimerUneFormule = async (formule: FormulePermis) => {
 const handleViderCatalogue = async () => {
   if (
     !confirm(
-      "Êtes-vous sûr de vouloir vider l'ensemble du catalogue ? Les formules par défaut seront supprimées pour vous permettre de définir vos propres tarifs dès l'ouverture.",
+      t("Êtes-vous sûr de vouloir vider l'ensemble du catalogue ? Les formules par défaut seront supprimées pour vous permettre de définir vos propres tarifs dès l'ouverture."),
     )
   ) {
     return;
@@ -92,7 +96,7 @@ const handleViderCatalogue = async () => {
     await guichetStore.viderCatalogueFormules();
   } catch (err: any) {
     guichetStore.showToast(
-      err?.message || "Erreur lors du vidage du catalogue.",
+      err?.message || t("Erreur lors du vidage du catalogue."),
       "error",
     );
   }
@@ -109,19 +113,18 @@ const handleViderCatalogue = async () => {
         <div class="flex items-center space-x-2">
           <Tag class="w-5 h-5 text-brand" />
           <h1 class="text-xl font-bold tracking-tight text-foreground">
-            Catalogue & Tarifs des Permis
+            {{ $t("Catalogue & Tarifs des Permis") }}
           </h1>
           <span
             class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-light text-brand border border-brand/20"
           >
-            {{ guichetStore.formules.length }} formule{{
-              guichetStore.formules.length > 1 ? "s" : ""
+            {{ guichetStore.formules.length }} {{
+              guichetStore.formules.length > 1 ? $t("formules") : $t("formule")
             }}
           </span>
         </div>
         <p class="text-xs text-muted-foreground mt-1">
-          Barème tarifaire officiel en vigueur avec échéanciers personnalisables
-          par formule.
+          {{ $t("Barème tarifaire officiel en vigueur avec échéanciers personnalisables par formule.") }}
         </p>
       </div>
 
@@ -131,10 +134,10 @@ const handleViderCatalogue = async () => {
           @click="handleViderCatalogue"
           type="button"
           class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-[4px] border border-rose-300 dark:border-rose-900/50 text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-xs font-semibold transition active:scale-95 shadow-xs cursor-pointer"
-          title="Supprimer toutes les formules pour démarrer avec un catalogue totalement vierge"
+          :title="$t('Supprimer toutes les formules pour démarrer avec un catalogue totalement vierge')"
         >
           <Trash2 class="w-3.5 h-3.5" />
-          <span>Vider le Catalogue</span>
+          <span>{{ $t("Vider le Catalogue") }}</span>
         </button>
         <button
           v-if="canCreate"
@@ -143,7 +146,7 @@ const handleViderCatalogue = async () => {
           class="inline-flex items-center space-x-2 px-3.5 py-2 rounded-[4px] bg-brand text-white text-xs font-semibold hover:bg-brand/90 transition active:scale-95 shadow-xs cursor-pointer"
         >
           <PlusCircle class="w-4 h-4" />
-          <span>Nouvelle Formule (Fixer Tarif)</span>
+          <span>{{ $t("Nouvelle Formule (Fixer Tarif)") }}</span>
         </button>
       </div>
     </div>
@@ -156,38 +159,35 @@ const handleViderCatalogue = async () => {
         <ShieldCheck class="w-5 h-5 text-brand shrink-0 mt-0.5" />
         <div class="space-y-1">
           <h4 class="font-semibold text-brand-dark">
-            Règle de Gouvernance Tarifaire & Échéanciers :
+            {{ $t("Règle de Gouvernance Tarifaire & Échéanciers :") }}
           </h4>
           <p class="text-muted-foreground leading-relaxed">
-            La fixation initiale d'une formule, de son tarif officiel et de ses
-            tranches de paiement peut être effectuée par le
-            <strong>Directeur</strong> ou la <strong>Secrétaire</strong> lors de
-            la création d'une offre. Toutefois,
-            <strong>seul le Directeur</strong> détient l'habilitation exclusive
-            pour modifier un tarif fixé ou son plan d'échelonnement.
+            {{ $t("La fixation initiale d'une formule, de son tarif officiel et de ses tranches de paiement peut être effectuée par le") }}
+            <strong>{{ $t("Directeur") }}</strong> {{ $t("ou la") }} <strong>{{ $t("Secrétaire") }}</strong> {{ $t("lors de la création d'une offre. Toutefois,") }}
+            <strong>{{ $t("seul le Directeur") }}</strong> {{ $t("détient l'habilitation exclusive pour modifier un tarif fixé ou son plan d'échelonnement.") }}
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-2 font-medium">
             <span
               class="inline-flex items-center px-2 py-0.5 rounded text-[11px] bg-background border border-border"
             >
-              Votre rôle actuel :
+              {{ $t("Votre rôle actuel :") }}
               <strong class="ml-1 text-foreground uppercase">{{
                 authStore.currentRole === "manager"
-                  ? "Directeur / Gérant"
-                  : "Secrétaire de Guichet"
+                  ? $t("Directeur / Gérant")
+                  : $t("Secrétaire de Guichet")
               }}</strong>
             </span>
             <span
               v-if="canModify"
               class="inline-flex items-center text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold"
             >
-              ✓ Habilité à modifier les tarifs et les tranches
+              ✓ {{ $t("Habilité à modifier les tarifs et les tranches") }}
             </span>
             <span
               v-else
               class="inline-flex items-center text-amber-600 dark:text-amber-400 text-[11px] font-medium"
             >
-              🔒 Modification des tarifs réservée au Directeur
+              🔒 {{ $t("Modification des tarifs réservée au Directeur") }}
             </span>
           </div>
         </div>
@@ -197,7 +197,7 @@ const handleViderCatalogue = async () => {
     <!-- Filtres -->
     <div class="flex items-center justify-between gap-2 overflow-x-auto pb-1">
       <div class="flex items-center gap-1.5 text-xs font-medium">
-        <span class="text-muted-foreground mr-1 text-[11px]">Catégorie :</span>
+        <span class="text-muted-foreground mr-1 text-[11px]">{{ $t("Catégorie :") }}</span>
         <button
           v-for="cat in ['TOUTES', 'A', 'A1', 'B', 'C', 'D', 'E', 'REC']"
           :key="cat"
@@ -212,18 +212,17 @@ const handleViderCatalogue = async () => {
         >
           {{
             cat === "TOUTES"
-              ? "Toutes les catégories"
+              ? $t("Toutes les catégories")
               : cat === "REC"
-                ? "Recyclage / Performance"
-                : `Permis ${cat}`
+                ? $t("Recyclage / Performance")
+                : `${$t("Permis")} ${cat}`
           }}
         </button>
       </div>
       <span class="text-[11px] text-muted-foreground shrink-0">
-        {{ formulesFiltrees.length }} formule{{
-          formulesFiltrees.length > 1 ? "s" : ""
+        {{ formulesFiltrees.length }} {{
+          formulesFiltrees.length > 1 ? $t("formules affichées") : $t("formule affichée")
         }}
-        affichée{{ formulesFiltrees.length > 1 ? "s" : "" }}
       </span>
     </div>
 
@@ -249,11 +248,10 @@ const handleViderCatalogue = async () => {
     >
       <Tag class="w-10 h-10 text-muted-foreground mx-auto stroke-[1.5]" />
       <h3 class="text-sm font-bold text-foreground">
-        Aucune formule trouvée pour cette sélection
+        {{ $t("Aucune formule trouvée pour cette sélection") }}
       </h3>
       <p class="text-xs text-muted-foreground max-w-sm mx-auto">
-        Aucun tarif n'a encore été défini pour cette catégorie. Créez votre
-        première formule pour ouvrir les inscriptions au guichet.
+        {{ $t("Aucun tarif n'a encore été défini pour cette catégorie. Créez votre première formule pour ouvrir les inscriptions au guichet.") }}
       </p>
       <button
         v-if="canCreate"
@@ -262,7 +260,7 @@ const handleViderCatalogue = async () => {
         class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-[4px] bg-brand text-white text-xs font-semibold hover:bg-brand/90 transition"
       >
         <PlusCircle class="w-4 h-4" />
-        <span>Créer une Formule</span>
+        <span>{{ $t("Créer une Formule") }}</span>
       </button>
     </div>
 
@@ -294,14 +292,11 @@ const handleViderCatalogue = async () => {
           <Lock class="w-5 h-5" />
         </div>
         <h3 class="text-sm font-bold text-foreground">
-          Modification Réservée au Directeur
+          {{ $t("Modification Réservée au Directeur") }}
         </h3>
         <p class="text-xs text-muted-foreground leading-relaxed">
-          Le prix et l'échéancier de la formule
-          <strong>{{ noticeFormuleName }}</strong> ont été fixés. En tant que
-          Secrétaire, vous pouvez fixer le tarif lors de la création d'une
-          formule, mais <strong>seul le Directeur</strong> a l'autorité légale
-          pour modifier un tarif ou des tranches déjà fixés.
+          {{ $t("Le prix et l'échéancier de la formule") }}
+          <strong>{{ $td(noticeFormuleName) }}</strong> {{ $t("ont été fixés. En tant que Secrétaire, vous pouvez fixer le tarif lors de la création d'une formule, mais") }} <strong>{{ $t("seul le Directeur") }}</strong> {{ $t("a l'autorité légale pour modifier un tarif ou des tranches déjà fixés.") }}
         </p>
         <div class="pt-2">
           <button
@@ -309,7 +304,7 @@ const handleViderCatalogue = async () => {
             @click="isSecretaireNoticeOpen = false"
             class="w-full py-2 rounded-[4px] bg-muted hover:bg-muted/80 text-foreground text-xs font-semibold border border-border transition"
           >
-            J'ai compris
+            {{ $t("J'ai compris") }}
           </button>
         </div>
       </div>

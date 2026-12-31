@@ -70,7 +70,16 @@ func (r *UserRepository) GetByIdentifierInSchool(ctx context.Context, schoolID s
 		       mot_de_passe_hash, code_pin_manager, role, statut, created_at, updated_at
 		FROM utilisateurs
 		WHERE auto_ecole_id = $1 
-		  AND (telephone = $2 OR LOWER(COALESCE(email, '')) = LOWER($2))
+		  AND (
+		    telephone = $2
+		    OR LOWER(COALESCE(email, '')) = LOWER($2)
+		    OR id IN (
+		      SELECT u.id FROM utilisateurs u
+		      JOIN candidats c ON c.auto_ecole_id = u.auto_ecole_id AND c.telephone_whatsapp = u.telephone
+		      JOIN dossiers_inscription d ON d.candidat_id = c.id
+		      WHERE u.auto_ecole_id = $1 AND d.auto_ecole_id = $1 AND LOWER(d.numero_dossier) = LOWER($2)
+		    )
+		  )
 		LIMIT 1
 	`
 	var u models.User

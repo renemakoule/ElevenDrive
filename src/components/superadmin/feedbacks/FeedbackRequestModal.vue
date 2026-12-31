@@ -47,7 +47,7 @@ const requestForm = ref({
           class="font-bold text-sm text-foreground flex items-center gap-1.5"
         >
           <Send class="w-4 h-4 text-brand" />
-          <span>Campagne de Collecte d'Avis Réseau</span>
+          <span>{{ $t("Campagne de Collecte d'Avis Réseau") }}</span>
         </span>
         <button
           type="button"
@@ -61,11 +61,10 @@ const requestForm = ref({
       <div v-if="isSuccess" class="py-6 text-center space-y-2">
         <CheckCircle2 class="w-10 h-10 text-emerald-500 mx-auto" />
         <div class="font-bold text-sm text-foreground">
-          Campagne transmise avec succès !
+          {{ $t("Campagne transmise avec succès !") }}
         </div>
         <p class="text-xs text-muted-foreground">
-          L'invitation de notation en étoiles a été envoyée aux établissements
-          ciblés.
+          {{ $t("L'invitation de notation en étoiles a été envoyée aux établissements ciblés.") }}
         </p>
       </div>
 
@@ -76,7 +75,7 @@ const requestForm = ref({
       >
         <div>
           <label class="block font-semibold text-muted-foreground mb-1"
-            >Destinataires</label
+            >{{ $t("Destinataires") }}</label
           >
           <div class="grid grid-cols-2 gap-2 mb-2">
             <button
@@ -89,7 +88,7 @@ const requestForm = ref({
                   : 'bg-muted text-muted-foreground'
               "
             >
-              Toutes les auto-écoles
+              {{ $t("Toutes les auto-écoles") }}
             </button>
             <button
               type="button"
@@ -101,7 +100,7 @@ const requestForm = ref({
                   : 'bg-muted text-muted-foreground'
               "
             >
-              Auto-école spécifique
+              {{ $t("Auto-école spécifique") }}
             </button>
           </div>
           <select
@@ -110,10 +109,10 @@ const requestForm = ref({
             required
             class="w-full p-2 rounded border border-border bg-background"
           >
-            <option value="" disabled>Sélectionner l'établissement...</option>
+            <option value="" disabled>{{ $t("Sélectionner l'établissement...") }}</option>
             <option v-for="s in schools" :key="s.id" :value="s.id">
               {{ s.nom_commercial || (s as any).nom }} ({{
-                s.ville || "Actif"
+                s.ville || $t("Actif")
               }})
             </option>
           </select>
@@ -121,7 +120,7 @@ const requestForm = ref({
 
         <div>
           <label class="block font-semibold text-muted-foreground mb-1"
-            >Objet de la notification</label
+            >{{ $t("Objet de la notification") }}</label
           >
           <input
             v-model="requestForm.objet"
@@ -133,7 +132,7 @@ const requestForm = ref({
 
         <div>
           <label class="block font-semibold text-muted-foreground mb-1"
-            >Message d'invitation</label
+            >{{ $t("Message d'invitation") }}</label
           >
           <textarea
             v-model="requestForm.message"
@@ -149,14 +148,14 @@ const requestForm = ref({
             @click="emit('close')"
             class="px-3 py-1.5 rounded border border-border hover:bg-muted"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
             class="px-4 py-1.5 rounded bg-brand hover:bg-brand-dark text-white font-semibold flex items-center gap-1.5 cursor-pointer"
           >
             <Send class="w-3.5 h-3.5" />
-            <span>Diffuser l'invitation</span>
+            <span>{{ $t("Diffuser l'invitation") }}</span>
           </button>
         </div>
       </form>

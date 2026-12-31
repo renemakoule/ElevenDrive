@@ -125,6 +125,7 @@ impl Database {
                 date_expiration_piece TEXT,
                 visite_medicale_statut TEXT DEFAULT 'EN_ATTENTE',
                 date_visite_medicale TEXT,
+                code_acces_web TEXT,
                 created_at TEXT DEFAULT (datetime('now'))
             );
 
@@ -310,6 +311,34 @@ impl Database {
             CREATE INDEX IF NOT EXISTS idx_sqlite_epreuves_cat ON epreuves_pdf(categorie_permis);
             CREATE INDEX IF NOT EXISTS idx_sqlite_tutoriels_cat ON tutoriels_video(categorie_permis);
             CREATE INDEX IF NOT EXISTS idx_sqlite_supports_cat ON supports_cours(categorie_permis);
+
+            CREATE TABLE IF NOT EXISTS seances_conduite (
+                id TEXT PRIMARY KEY,
+                auto_ecole_id TEXT NOT NULL,
+                agence_id TEXT NOT NULL,
+                dossier_id TEXT NOT NULL,
+                candidat_id TEXT,
+                candidat_nom TEXT,
+                telephone_whatsapp TEXT,
+                photo_url TEXT,
+                formule_nom TEXT,
+                moniteur_id TEXT,
+                moniteur_nom TEXT,
+                vehicule_id TEXT,
+                vehicule_immatriculation TEXT,
+                vehicule_modele TEXT,
+                vehicule_km INTEGER DEFAULT 0,
+                date_seance TEXT NOT NULL,
+                heure_debut TEXT NOT NULL,
+                heure_fin TEXT NOT NULL,
+                duree_minutes INTEGER DEFAULT 60,
+                statut TEXT DEFAULT 'PLANIFIEE',
+                heures_deja_effectuees INTEGER DEFAULT 0,
+                heures_forfait_total INTEGER DEFAULT 20,
+                competences_travaillees TEXT DEFAULT '[]',
+                commentaire_moniteur TEXT,
+                signature_eleve_url TEXT
+            );
             "
         )?;
 
@@ -325,6 +354,7 @@ impl Database {
         let _ = conn.execute("ALTER TABLE seances_code ADD COLUMN mot_de_passe_visio TEXT;", []);
         let _ = conn.execute("ALTER TABLE seances_code ADD COLUMN statut_seance TEXT DEFAULT 'PLANIFIEE';", []);
         let _ = conn.execute("ALTER TABLE seances_code ADD COLUMN moniteur_id TEXT;", []);
+        let _ = conn.execute("ALTER TABLE candidats ADD COLUMN code_acces_web TEXT;", []);
 
         Ok(())
     }

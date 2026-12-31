@@ -33,8 +33,8 @@ const imprimer = () => window.print();
       <header class="flex items-center justify-between border-b border-border px-4 py-3">
         <div class="flex items-center gap-2 text-foreground">
           <FileText class="h-4 w-4 text-brand-dark" />
-          <span class="text-xs font-semibold">Bordereau de présentation à l'examen</span>
-          <span class="rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">Format A4</span>
+          <span class="text-xs font-semibold">{{ $t("Bordereau de présentation à l'examen") }}</span>
+          <span class="rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">{{ $t("Format A4") }}</span>
         </div>
         <div class="flex items-center gap-2">
           <button
@@ -43,12 +43,12 @@ const imprimer = () => window.print();
             class="inline-flex items-center gap-1.5 rounded-lg bg-brand-dark px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand transition"
           >
             <Printer class="h-3.5 w-3.5" />
-            Imprimer
+            {{ $t("Imprimer") }}
           </button>
           <button
             @click="emit('close')"
             class="rounded-lg p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition"
-            aria-label="Fermer"
+            :aria-label="$t('Fermer')"
           >
             <X class="h-4 w-4" />
           </button>
@@ -64,22 +64,22 @@ const imprimer = () => window.print();
           <!-- Cartouche -->
           <div class="flex items-start justify-between border-b border-black pb-2">
             <div class="w-1/3">
-              <div class="text-[9px] font-bold leading-tight">RÉPUBLIQUE DE CÔTE D'IVOIRE</div>
-              <div class="text-[8px] italic text-gray-600">Union – Discipline – Travail</div>
-              <div class="mt-1 text-[8px] font-semibold text-gray-800">Ministère des Transports</div>
-              <div class="text-[7px] text-gray-600">Direction générale des transports terrestres et de la circulation</div>
+              <div class="text-[9px] font-bold leading-tight">{{ $t("RÉPUBLIQUE DE CÔTE D'IVOIRE") }}</div>
+              <div class="text-[8px] italic text-gray-600">{{ $t("Union – Discipline – Travail") }}</div>
+              <div class="mt-1 text-[8px] font-semibold text-gray-800">{{ $t("Ministère des Transports") }}</div>
+              <div class="text-[7px] text-gray-600">{{ $t("Direction générale des transports terrestres et de la circulation") }}</div>
             </div>
 
             <div class="w-1/3 text-center">
-              <div class="text-[10px] font-bold">Bordereau d'examen</div>
+              <div class="text-[10px] font-bold">{{ $t("Bordereau d'examen") }}</div>
               <div class="text-[8px] text-gray-700">
-                Session <span class="font-mono">{{ session.code_session }}</span>
+                {{ $t("Session") }} <span class="font-mono">{{ session.code_session }}</span>
               </div>
             </div>
 
             <div class="w-1/3 text-right">
               <div class="text-[10px] font-bold">{{ authStore.schoolName.toUpperCase() }}</div>
-              <div class="text-[8px] text-gray-700">Agrément {{ authStore.schoolAgrement }}</div>
+              <div class="text-[8px] text-gray-700">{{ $t("Agrément") }} {{ authStore.schoolAgrement }}</div>
               <div class="text-[7px] text-gray-600">{{ authStore.schoolAddress }}</div>
             </div>
           </div>
@@ -87,19 +87,19 @@ const imprimer = () => window.print();
           <!-- Session -->
           <div class="grid grid-cols-4 gap-2 rounded border border-gray-300 bg-gray-50 p-2 text-[8px]">
             <div>
-              <span class="block text-gray-500">Date de l'épreuve</span>
+              <span class="block text-gray-500">{{ $t("Date de l'épreuve") }}</span>
               <strong class="font-mono text-gray-900">{{ dateCourte(session.date_examen) }}</strong>
             </div>
             <div>
-              <span class="block text-gray-500">Centre d'examen</span>
+              <span class="block text-gray-500">{{ $t("Centre d'examen") }}</span>
               <strong class="text-gray-900">{{ session.centre_examen }}</strong>
             </div>
             <div>
-              <span class="block text-gray-500">Catégorie de permis</span>
+              <span class="block text-gray-500">{{ $t("Catégorie de permis") }}</span>
               <strong class="text-gray-900">{{ session.categorie_permis }}</strong>
             </div>
             <div>
-              <span class="block text-gray-500">Candidats présentés</span>
+              <span class="block text-gray-500">{{ $t("Candidats présentés") }}</span>
               <strong class="font-mono text-gray-900">{{ candidats.length }}</strong>
             </div>
           </div>
@@ -109,15 +109,15 @@ const imprimer = () => window.print();
             <table class="w-full border-collapse text-left text-[8px]">
               <thead>
                 <tr class="border-b border-black bg-gray-100 font-semibold text-gray-900">
-                  <th class="w-6 border-r border-black p-1 text-center">N°</th>
-                  <th class="w-10 border-r border-black p-1 text-center">Photo</th>
-                  <th class="border-r border-black p-1">Nom et prénoms</th>
-                  <th class="border-r border-black p-1">Né(e) le, à</th>
-                  <th class="border-r border-black p-1">Pièce d'identité</th>
-                  <th class="border-r border-black p-1 text-center">Dossier</th>
-                  <th class="w-14 border-r border-black p-1 text-center">Table</th>
-                  <th class="w-14 border-r border-black p-1 text-center">Code</th>
-                  <th class="w-14 p-1 text-center">Conduite</th>
+                  <th class="w-6 border-r border-black p-1 text-center">{{ $t("N°") }}</th>
+                  <th class="w-10 border-r border-black p-1 text-center">{{ $t("Photo") }}</th>
+                  <th class="border-r border-black p-1">{{ $t("Nom et prénoms") }}</th>
+                  <th class="border-r border-black p-1">{{ $t("Né(e) le, à") }}</th>
+                  <th class="border-r border-black p-1">{{ $t("Pièce d'identité") }}</th>
+                  <th class="border-r border-black p-1 text-center">{{ $t("Dossier") }}</th>
+                  <th class="w-14 border-r border-black p-1 text-center">{{ $t("Table") }}</th>
+                  <th class="w-14 border-r border-black p-1 text-center">{{ $t("Code") }}</th>
+                  <th class="w-14 p-1 text-center">{{ $t("Conduite") }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -126,7 +126,7 @@ const imprimer = () => window.print();
                   <td class="border-r border-black p-1 text-center">
                     <div class="mx-auto flex h-9 w-7 items-center justify-center overflow-hidden border border-gray-400 bg-gray-100 text-[6px] text-gray-500">
                       <img v-if="cand.photo_url" :src="cand.photo_url" class="h-full w-full object-cover" alt="" />
-                      <span v-else>Photo</span>
+                      <span v-else>{{ $t("Photo") }}</span>
                     </div>
                   </td>
                   <td class="border-r border-black p-1">
@@ -135,7 +135,7 @@ const imprimer = () => window.print();
                   </td>
                   <td class="border-r border-black p-1">
                     {{ dateCourte(cand.date_naissance) }}<br />
-                    <span class="text-gray-600">à {{ cand.lieu_naissance }}</span>
+                    <span class="text-gray-600">{{ $t("à") }} {{ cand.lieu_naissance }}</span>
                   </td>
                   <td class="border-r border-black p-1 font-mono">
                     {{ cand.type_piece_id }}<br />
@@ -152,25 +152,25 @@ const imprimer = () => window.print();
 
           <!-- Attestation -->
           <p class="text-[8px] italic leading-snug text-gray-700">
-            Je soussigné, directeur de l'établissement d'enseignement de la conduite désigné ci-dessus, atteste sur l'honneur que les candidats inscrits sur ce bordereau ont suivi les volumes horaires théoriques et pratiques obligatoires, sont médicalement aptes et sont à jour de leurs obligations financières.
+            {{ $t("Je soussigné, directeur de l'établissement d'enseignement de la conduite désigné ci-dessus, atteste sur l'honneur que les candidats inscrits sur ce bordereau ont suivi les volumes horaires théoriques et pratiques obligatoires, sont médicalement aptes et sont à jour de leurs obligations financières.") }}
           </p>
 
           <!-- Signatures -->
           <div class="grid grid-cols-2 gap-6 pt-1">
             <div class="flex h-24 flex-col justify-between border border-black p-2 text-center">
               <div class="text-[8px] font-semibold">
-                Pour l'auto-école {{ authStore.schoolName }}<br />
-                <span class="font-normal text-gray-600">Le directeur pédagogique (cachet et signature)</span>
+                {{ $t("Pour l'auto-école") }} {{ authStore.schoolName }}<br />
+                <span class="font-normal text-gray-600">{{ $t("Le directeur pédagogique (cachet et signature)") }}</span>
               </div>
-              <div class="text-[7px] text-gray-500">Fait à {{ authStore.currentUser.agence || 'Abidjan' }}, le {{ aujourdhui }}</div>
+              <div class="text-[7px] text-gray-500">{{ $t("Fait à") }} {{ authStore.currentUser.agence || 'Abidjan' }}, {{ $t("le") }} {{ aujourdhui }}</div>
             </div>
 
             <div class="flex h-24 flex-col justify-between border border-black p-2 text-center">
               <div class="text-[8px] font-semibold">
-                Pour le Ministère des Transports<br />
-                <span class="font-normal text-gray-600">L'inspecteur, président du centre d'examen (visa)</span>
+                {{ $t("Pour le Ministère des Transports") }}<br />
+                <span class="font-normal text-gray-600">{{ $t("L'inspecteur, président du centre d'examen (visa)") }}</span>
               </div>
-              <div class="text-[7px] text-gray-500">Date et signature</div>
+              <div class="text-[7px] text-gray-500">{{ $t("Date et signature") }}</div>
             </div>
           </div>
         </div>

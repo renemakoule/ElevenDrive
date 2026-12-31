@@ -51,7 +51,7 @@ const submit = () => {
         <div class="flex items-center gap-2 text-amber-900 dark:text-amber-200">
           <ShieldAlert class="h-4 w-4 text-amber-600 dark:text-amber-400" />
           <h3 class="text-xs font-semibold uppercase tracking-wide">
-            Dérogation Direction · Forçage au bordereau
+            {{ $t("Dérogation Direction · Forçage au bordereau") }}
           </h3>
         </div>
         <button
@@ -68,54 +68,51 @@ const submit = () => {
           class="rounded-lg border border-amber-300/80 bg-amber-50/70 p-3 text-[11px] text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200"
         >
           <p class="font-semibold text-amber-950 dark:text-amber-100 mb-1">
-            Responsabilité officielle du Directeur
+            {{ $t("Responsabilité officielle du Directeur") }}
           </p>
           <p>
-            Cet élève ne remplit pas actuellement tous les critères
-            automatiques (solde non soldé, heures incomplètes ou visite
-            médicale). Le forçage manuel l'inscrit directement sur le bordereau
-            officiel A4 ainsi que sur le procès-verbal d'examen.
+            {{ $t("Cet élève ne remplit pas actuellement tous les critères automatiques (solde non soldé, heures incomplètes ou visite médicale). Le forçage manuel l'inscrit directement sur le bordereau officiel A4 ainsi que sur le procès-verbal d'examen.") }}
           </p>
         </div>
 
         <div class="rounded-md border border-border bg-muted/40 p-2.5">
           <div class="text-[10px] text-muted-foreground uppercase font-semibold">
-            Candidat à inscrire
+            {{ $t("Candidat à inscrire") }}
           </div>
           <div class="font-bold text-foreground text-sm mt-0.5">
             {{ dossier.nom }}
           </div>
           <div class="font-mono text-[10px] text-muted-foreground">
-            Dossier N° {{ dossier.numero_dossier }}
+            {{ $t("Dossier N°") }} {{ dossier.numero_dossier }}
           </div>
 
           <div class="mt-2 text-[10px]">
             <span class="font-medium text-foreground"
-              >Motifs d'inéligibilité :</span
+              >{{ $t("Motifs d'inéligibilité :") }}</span
             >
             <ul
               class="list-disc list-inside mt-0.5 text-amber-700 dark:text-amber-400 space-y-0.5"
             >
-              <li v-for="(m, i) in dossier.motifs" :key="i">{{ m }}</li>
+              <li v-for="(m, i) in dossier.motifs" :key="i">{{ $td(m) }}</li>
             </ul>
           </div>
         </div>
 
         <div>
           <label class="block text-[10px] font-semibold text-foreground mb-1">
-            Motif de la dérogation
+            {{ $t("Motif de la dérogation") }}
           </label>
           <input
             type="text"
             v-model="motifForcage"
-            placeholder="Ex : Accord exceptionnel de la Direction, solde échelonné"
+            :placeholder="$t('Ex : Accord exceptionnel de la Direction, solde échelonné')"
             class="w-full h-8 px-2.5 rounded-md border border-border bg-background text-foreground text-xs focus:outline-none focus:ring-1 focus:ring-brand"
           />
         </div>
 
         <div>
           <label class="block text-[10px] font-semibold text-foreground mb-1">
-            Code PIN Directeur requis (4 chiffres)
+            {{ $t("Code PIN Directeur requis (4 chiffres)") }}
           </label>
           <div class="relative">
             <KeyRound
@@ -149,7 +146,7 @@ const submit = () => {
           :disabled="isSubmitting"
           class="rounded-md border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition disabled:opacity-50"
         >
-          Annuler
+          {{ $t("Annuler") }}
         </button>
         <button
           type="button"
@@ -160,8 +157,8 @@ const submit = () => {
           <ShieldAlert class="h-3.5 w-3.5" />
           <span>{{
             isSubmitting
-              ? "Validation en cours..."
-              : "Valider la dérogation et inscrire"
+              ? $t("Validation en cours...")
+              : $t("Valider la dérogation et inscrire")
           }}</span>
         </button>
       </div>

@@ -56,7 +56,7 @@ const selectLanguage = (code: SupportedLanguage) => {
             />
             <span v-else>{{ schoolInitials }}</span>
           </div>
-          <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-card" title="Établissement vérifié"></span>
+          <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-card" :title="$t('Établissement vérifié')"></span>
         </div>
 
         <div class="min-w-0">
@@ -66,7 +66,7 @@ const selectLanguage = (code: SupportedLanguage) => {
             </h1>
             <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
               <CheckCircle2 class="w-3 h-3" />
-              <span>Agréée</span>
+              <span>{{ $t("Agréée") }}</span>
             </span>
           </div>
         </div>
@@ -80,7 +80,7 @@ const selectLanguage = (code: SupportedLanguage) => {
             type="button"
             @click="isLangMenuOpen = !isLangMenuOpen"
             class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] border border-border bg-background text-xs font-medium text-foreground hover:bg-muted transition"
-            title="Changer la langue"
+            :title="$t('Changer la langue')"
           >
             <Globe class="w-3.5 h-3.5 text-muted-foreground" />
             <span class="text-[11px] font-mono uppercase">{{ languageStore.currentLanguage }}</span>
@@ -110,7 +110,7 @@ const selectLanguage = (code: SupportedLanguage) => {
           type="button"
           @click="authStore.toggleDarkMode()"
           class="p-2 rounded-[4px] border border-border bg-background text-foreground hover:bg-muted transition"
-          :title="authStore.isDark ? 'Mode clair' : 'Mode sombre'"
+          :title="authStore.isDark ? $t('Mode clair') : $t('Mode sombre')"
         >
           <Sun v-if="authStore.isDark" class="w-4 h-4 text-amber-400" />
           <Moon v-else class="w-4 h-4 text-slate-600" />
@@ -122,7 +122,7 @@ const selectLanguage = (code: SupportedLanguage) => {
           @click="emit('navigate-auth')"
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] bg-brand text-xs font-semibold text-white hover:bg-brand-dark transition shadow-xs"
         >
-          <span>Connexion</span>
+          <span>{{ $t("Connexion") }}</span>
           <ArrowRight class="w-3.5 h-3.5" />
         </button>
       </div>

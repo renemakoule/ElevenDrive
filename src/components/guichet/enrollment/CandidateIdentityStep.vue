@@ -32,7 +32,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
 <template>
   <section class="space-y-3 px-4 py-4">
     <div class="flex items-center justify-between gap-3">
-      <h3 class="text-xs font-semibold text-foreground">Identité</h3>
+      <h3 class="text-xs font-semibold text-foreground">{{ $t("Identité") }}</h3>
       <span
         class="flex items-center gap-1.5 text-[11px] font-medium tabular-nums"
         :class="isAgeLegal ? 'text-brand-dark' : 'text-rose-700'"
@@ -42,11 +42,11 @@ const label = "mb-1 block text-xs text-muted-foreground";
           class="h-1.5 w-1.5 rounded-full"
           :class="isAgeLegal ? 'bg-brand' : 'bg-rose-500'"
         />
-        {{ ageCalcule }} ans ·
+        {{ ageCalcule }} {{ $t("ans") }} ·
         {{
           isAgeLegal
-            ? `éligible au permis ${categoriePermis ?? ""}`
-            : `minimum ${ageMinimum} ans`
+            ? `${$t("éligible au permis")} ${categoriePermis ?? ""}`
+            : `${$t("minimum")} ${ageMinimum} ${$t("ans")}`
         }}
       </span>
     </div>
@@ -59,7 +59,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
           <img
             v-if="photoUrl"
             :src="photoUrl"
-            alt="Photo du candidat"
+            :alt="$t('Photo du candidat')"
             class="h-full w-full object-cover"
           />
           <span
@@ -67,7 +67,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
             class="flex flex-col items-center gap-1 text-muted-foreground"
           >
             <User class="h-6 w-6" />
-            <span class="text-[10px]">Photo 4x4</span>
+            <span class="text-[10px]">{{ $t("Photo 4x4") }}</span>
           </span>
         </div>
         <button
@@ -76,7 +76,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
           class="mt-2 inline-flex h-7 w-full items-center justify-center gap-1 rounded-[4px] border border-border bg-card text-[11px] font-medium text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
         >
           <Camera class="h-3.5 w-3.5 text-muted-foreground" />
-          {{ photoUrl ? "Reprendre" : "Webcam" }}
+          {{ photoUrl ? $t("Reprendre") : $t("Webcam") }}
         </button>
         <button
           v-if="photoUrl"
@@ -84,7 +84,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
           @click="emit('remove-photo')"
           class="mt-1 w-full text-center text-[11px] text-muted-foreground transition hover:text-destructive"
         >
-          Retirer
+          {{ $t("Retirer") }}
         </button>
       </div>
 
@@ -92,7 +92,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="nom" :class="label"
-              >Nom <span class="text-rose-500">*</span></label
+              >{{ $t("Nom") }} <span class="text-rose-500">*</span></label
             >
             <input
               id="nom"
@@ -106,7 +106,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
           </div>
           <div>
             <label for="prenoms" :class="label"
-              >Prénoms <span class="text-rose-500">*</span></label
+              >{{ $t("Prénoms") }} <span class="text-rose-500">*</span></label
             >
             <input
               id="prenoms"
@@ -124,7 +124,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
 
         <div class="grid grid-cols-3 gap-3">
           <div>
-            <label for="genre" :class="label">Genre</label>
+            <label for="genre" :class="label">{{ $t("Genre") }}</label>
             <select
               id="genre"
               :value="genre"
@@ -136,12 +136,12 @@ const label = "mb-1 block text-xs text-muted-foreground";
               "
               :class="field"
             >
-              <option value="M">Masculin</option>
-              <option value="F">Féminin</option>
+              <option value="M">{{ $t("Masculin") }}</option>
+              <option value="F">{{ $t("Féminin") }}</option>
             </select>
           </div>
           <div>
-            <label for="naissance" :class="label">Né(e) le</label>
+            <label for="naissance" :class="label">{{ $t("Né(e) le") }}</label>
             <input
               id="naissance"
               type="date"
@@ -157,7 +157,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
             />
           </div>
           <div>
-            <label for="lieu" :class="label">Lieu de naissance</label>
+            <label for="lieu" :class="label">{{ $t("Lieu de naissance") }}</label>
             <input
               id="lieu"
               type="text"

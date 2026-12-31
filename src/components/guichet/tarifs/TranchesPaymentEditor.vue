@@ -7,6 +7,10 @@ import {
   type TranchesMode,
 } from "./tranchesUtils";
 import { Coins, Trash2, Plus, RefreshCw, AlertTriangle } from "lucide-vue-next";
+import { useLanguageStore } from "../../../stores/languageStore";
+
+const languageStore = useLanguageStore();
+const t = (txt: string) => languageStore.t(txt);
 
 const props = withDefaults(
   defineProps<{
@@ -57,15 +61,15 @@ const applyMode = (mode: TranchesMode) => {
     const next: TranchePaiementConfig[] = [
       {
         numero: 1,
-        intitule: "1ère Tranche (Acompte)",
+        intitule: t("1ère Tranche (Acompte)"),
         montant: Math.round(prix * 0.5),
-        echeance: "À l'inscription",
+        echeance: t("À l'inscription"),
       },
       {
         numero: 2,
-        intitule: "2ème Tranche (Solde)",
+        intitule: t("2ème Tranche (Solde)"),
         montant: Math.round(prix * 0.5),
-        echeance: "Avant examen",
+        echeance: t("Avant examen"),
       },
     ];
     emit("update:modelValue", next);
@@ -96,9 +100,9 @@ const ajouterTranche = () => {
     ...props.modelValue,
     {
       numero: num,
-      intitule: `${num}e Tranche`,
+      intitule: `${num}${t("e Tranche")}`,
       montant: soldeRestant > 0 ? soldeRestant : 0,
-      echeance: `Échéance ${num}`,
+      echeance: `${t("Échéance")} ${num}`,
     },
   ];
   emit("update:modelValue", next);
@@ -171,10 +175,10 @@ const modeOptions: Array<{
       <div>
         <h4 class="font-bold text-foreground flex items-center gap-1.5 text-xs">
           <Coins class="w-3.5 h-3.5 text-brand" />
-          <span>{{ title }}</span>
+          <span>{{ $t(title) }}</span>
         </h4>
         <p class="text-[10px] text-muted-foreground">
-          {{ subtitle }}
+          {{ $t(subtitle) }}
         </p>
       </div>
 
@@ -191,7 +195,7 @@ const modeOptions: Array<{
               : 'text-muted-foreground hover:text-foreground',
           ]"
         >
-          {{ compactButtons ? opt.compact : opt.label }}
+          {{ compactButtons ? $t(opt.compact) : $t(opt.label) }}
         </button>
       </div>
     </div>
@@ -201,8 +205,7 @@ const modeOptions: Array<{
         v-if="showEmptyPrompt && modelValue.length === 0"
         class="text-center py-4 text-muted-foreground text-[11px]"
       >
-        Saisissez d'abord le Prix Total ci-dessus pour générer les tranches de
-        paiement.
+        {{ $t("Saisissez d'abord le Prix Total ci-dessus pour générer les tranches de paiement.") }}
       </div>
 
       <div
@@ -227,7 +230,7 @@ const modeOptions: Array<{
                 ($event.target as HTMLInputElement).value,
               )
             "
-            placeholder="Libellé de la tranche"
+            :placeholder="$t('Libellé de la tranche')"
             class="w-full h-7 px-2 rounded border border-border bg-background text-foreground text-[11px]"
           />
         </div>
@@ -238,7 +241,7 @@ const modeOptions: Array<{
             :value="tranche.montant"
             min="0"
             step="any"
-            placeholder="Montant FCFA"
+            :placeholder="$t('Montant FCFA')"
             @input="
               handleMontantInput(idx, ($event.target as HTMLInputElement).value)
             "
@@ -257,7 +260,7 @@ const modeOptions: Array<{
                 ($event.target as HTMLInputElement).value,
               )
             "
-            placeholder="Échéance"
+            :placeholder="$t('Échéance')"
             class="w-full h-7 px-2 rounded border border-border bg-background text-muted-foreground text-[10px]"
           />
         </div>
@@ -266,7 +269,7 @@ const modeOptions: Array<{
           type="button"
           @click="supprimerTranche(idx)"
           class="text-muted-foreground hover:text-rose-500 p-1"
-          title="Supprimer cette tranche"
+          :title="$t('Supprimer cette tranche')"
         >
           <Trash2 class="w-3.5 h-3.5" />
         </button>
@@ -283,7 +286,7 @@ const modeOptions: Array<{
             class="inline-flex items-center gap-1 text-brand hover:underline font-semibold text-[11px]"
           >
             <Plus class="w-3 h-3" />
-            <span>Ajouter une tranche</span>
+            <span>{{ $t("Ajouter une tranche") }}</span>
           </button>
           <span class="text-muted-foreground">·</span>
           <button
@@ -292,12 +295,12 @@ const modeOptions: Array<{
             class="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground text-[11px]"
           >
             <RefreshCw class="w-3 h-3" />
-            <span>Répartir équitablement</span>
+            <span>{{ $t("Répartir équitablement") }}</span>
           </button>
         </div>
 
         <div class="flex items-center gap-2 font-semibold">
-          <span>Total tranches :</span>
+          <span>{{ $t("Total tranches :") }}</span>
           <span
             :class="[
               'tabular-nums text-xs font-bold',
@@ -320,8 +323,8 @@ const modeOptions: Array<{
           <span>
             {{
               tranchesEcart < 0
-                ? `Reste à répartir sur les tranches : ${formatFcfa(-tranchesEcart)}`
-                : `Dépassement du prix total : +${formatFcfa(tranchesEcart)}`
+                ? `${$t("Reste à répartir sur les tranches :")} ${formatFcfa(-tranchesEcart)}`
+                : `${$t("Dépassement du prix total :")} +${formatFcfa(tranchesEcart)}`
             }}
           </span>
         </div>
@@ -330,7 +333,7 @@ const modeOptions: Array<{
           @click="equilibrerTranches"
           class="font-bold underline text-[10px]"
         >
-          Ajuster automatiquement
+          {{ $t("Ajuster automatiquement") }}
         </button>
       </div>
     </div>

@@ -116,7 +116,7 @@ const handleSubmit = () => {
         >
           <Layers class="w-4 h-4 text-brand" />
           <span
-            >Droits d'Accès & Modules Système ·
+            >{{ $t("Droits d'Accès & Modules Système") }} ·
             {{ school.nom_commercial }}</span
           >
         </div>
@@ -136,8 +136,7 @@ const handleSubmit = () => {
       >
         <div class="flex items-center justify-between text-muted-foreground">
           <span
-            >Activez ou restreignez les fonctionnalités selon l'offre souscrite
-            :</span
+            >{{ $t("Activez ou restreignez les fonctionnalités selon l'offre souscrite :") }}</span
           >
           <div class="flex items-center gap-2">
             <button
@@ -145,7 +144,7 @@ const handleSubmit = () => {
               @click="selectAll"
               class="text-brand hover:underline font-medium cursor-pointer"
             >
-              Tout cocher
+              {{ $t("Tout cocher") }}
             </button>
             <span>·</span>
             <button
@@ -153,7 +152,7 @@ const handleSubmit = () => {
               @click="deselectAll"
               class="text-muted-foreground hover:underline font-medium cursor-pointer"
             >
-              Tout décocher
+              {{ $t("Tout décocher") }}
             </button>
           </div>
         </div>
@@ -182,7 +181,7 @@ const handleSubmit = () => {
               <div
                 class="font-semibold text-foreground flex items-center justify-between"
               >
-                <span>{{ mod.nom }}</span>
+                <span>{{ $t(mod.nom) }}</span>
                 <span
                   class="text-[10px] font-mono px-1.5 py-0.5 rounded-[3px] font-semibold"
                   :class="
@@ -192,14 +191,14 @@ const handleSubmit = () => {
                   "
                 >
                   {{
-                    selectedModules.includes(mod.id) ? "ACTIVÉ" : "VERROUILLÉ"
+                    selectedModules.includes(mod.id) ? $t("ACTIVÉ") : $t("VERROUILLÉ")
                   }}
                 </span>
               </div>
               <p
                 class="text-[11px] text-muted-foreground mt-0.5 leading-relaxed"
               >
-                {{ mod.description }}
+                {{ $t(mod.description) }}
               </p>
             </div>
           </div>
@@ -214,7 +213,7 @@ const handleSubmit = () => {
             @click="emit('close')"
             class="px-3 py-1.5 rounded-[4px] bg-muted hover:bg-muted/80 text-foreground border border-border font-medium transition cursor-pointer"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
@@ -226,7 +225,7 @@ const handleSubmit = () => {
               class="w-3.5 h-3.5 animate-spin text-white"
             />
             <Save v-else class="w-3.5 h-3.5" />
-            <span>Appliquer les Droits</span>
+            <span>{{ $t("Appliquer les Droits") }}</span>
           </button>
         </div>
       </form>

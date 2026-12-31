@@ -217,14 +217,14 @@ const handleShareWhatsApp = () => {
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h3 class="text-xs sm:text-sm font-semibold text-foreground truncate">
-                Accès Web &amp; QR Code
+                {{ $t("Accès Web & QR Code") }}
               </h3>
               <span class="rounded-[3px] border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
                 /{{ displaySchoolSlug }}
               </span>
             </div>
             <p class="text-[11px] text-muted-foreground truncate">
-              {{ authStore.schoolName }} · Portail unique élèves, moniteurs et personnel
+              {{ authStore.schoolName }} · {{ $t("Portail unique élèves, moniteurs et personnel") }}
             </p>
           </div>
         </div>
@@ -256,7 +256,7 @@ const handleShareWhatsApp = () => {
             </div>
           </div>
           <span class="mt-2 text-[10.5px] text-muted-foreground text-center">
-            Scanner avec l'appareil photo mobile
+            {{ $t("Scanner avec l'appareil photo mobile") }}
           </span>
         </div>
 
@@ -266,7 +266,7 @@ const handleShareWhatsApp = () => {
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-medium text-muted-foreground flex items-center gap-1.5">
               <Globe class="h-3.5 w-3.5 text-brand" />
-              <span>Lien d'accès unique</span>
+              <span>{{ $t("Lien d'accès unique") }}</span>
             </span>
           </div>
 
@@ -285,12 +285,12 @@ const handleShareWhatsApp = () => {
             >
               <CheckCircle2 v-if="isCopied" class="h-3.5 w-3.5 text-brand" />
               <Copy v-else class="h-3.5 w-3.5 text-muted-foreground" />
-              <span>{{ isCopied ? 'Copié' : 'Copier' }}</span>
+              <span>{{ isCopied ? $t('Copié') : $t('Copier') }}</span>
             </button>
           </div>
 
           <p class="text-[11px] text-muted-foreground leading-relaxed">
-            Partagez ce lien ou ce QR Code aux élèves, moniteurs et secrétaires pour accéder directement à l'espace de votre auto-école.
+            {{ $t("Partagez ce lien ou ce QR Code aux élèves, moniteurs et secrétaires pour accéder directement à l'espace de votre auto-école.") }}
           </p>
 
           <!-- Barre d'actions compacte -->
@@ -310,7 +310,7 @@ const handleShareWhatsApp = () => {
               class="inline-flex h-8 items-center justify-center gap-1.5 rounded-[4px] border border-border bg-background px-2 text-[11px] font-medium text-foreground transition hover:bg-muted cursor-pointer"
             >
               <Printer class="h-3.5 w-3.5 text-muted-foreground" />
-              <span>Imprimer</span>
+              <span>{{ $t("Imprimer") }}</span>
             </button>
 
             <button

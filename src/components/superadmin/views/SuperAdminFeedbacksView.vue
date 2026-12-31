@@ -7,6 +7,7 @@ import { ref, computed, onMounted } from "vue";
 import type { SchoolItemSummary } from "../../../types";
 import { superAdminApi } from "../../../services/superAdminService";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import { toUserFriendlyMessage } from "../../../services/errorTelemetryService";
 import type { SchoolFeedbackItem } from "../feedbacks/types";
 import FeedbackSummaryKpi from "../feedbacks/FeedbackSummaryKpi.vue";
@@ -23,6 +24,7 @@ const props = defineProps<{
 
 const feedbacks = ref<SchoolFeedbackItem[]>([]);
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 const selectedFilterStars = ref<number | "all">("all");
 const isRequestModalOpen = ref(false);
 const isAddTestModalOpen = ref(false);
@@ -215,7 +217,7 @@ const changerStatut = async (
 };
 
 const supprimerAvis = async (fbId: string) => {
-  if (!confirm("Supprimer définitivement cet avis de la base de données ?"))
+  if (!confirm(languageStore.t("Supprimer définitivement cet avis de la base de données ?")))
     return;
   try {
     await superAdminApi.deleteFeedback(fbId);
@@ -236,11 +238,10 @@ const supprimerAvis = async (fbId: string) => {
       <div>
         <h2 class="text-base font-bold text-foreground flex items-center gap-2">
           <Star class="w-5 h-5 text-amber-400 fill-amber-400" />
-          <span>Avis & Satisfaction des Auto-Écoles</span>
+          <span>{{ $t("Avis & Satisfaction des Auto-Écoles") }}</span>
         </h2>
         <p class="text-xs text-muted-foreground mt-0.5">
-          Collectez, analysez et suivez les retours d'expérience et notations en
-          étoiles de vos établissements partenaires.
+          {{ $t("Collectez, analysez et suivez les retours d'expérience et notations en étoiles de vos établissements partenaires.") }}
         </p>
       </div>
 
@@ -251,7 +252,7 @@ const supprimerAvis = async (fbId: string) => {
           class="px-3 py-1.5 rounded-[4px] border border-border bg-card hover:bg-muted text-foreground text-xs font-medium transition cursor-pointer flex items-center gap-1.5"
         >
           <Plus class="w-3.5 h-3.5 text-brand" />
-          <span>Simuler un avis</span>
+          <span>{{ $t("Simuler un avis") }}</span>
         </button>
 
         <button
@@ -260,7 +261,7 @@ const supprimerAvis = async (fbId: string) => {
           class="px-3 py-1.5 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-xs font-semibold transition cursor-pointer flex items-center gap-1.5"
         >
           <Send class="w-3.5 h-3.5" />
-          <span>Solliciter les avis réseau</span>
+          <span>{{ $t("Solliciter les avis réseau") }}</span>
         </button>
       </div>
     </div>
@@ -282,7 +283,7 @@ const supprimerAvis = async (fbId: string) => {
       >
         <Loader2 class="w-5 h-5 animate-spin text-brand" />
         <span
-          >Chargement des avis et notations depuis la base de données...</span
+          >{{ $t("Chargement des avis et notations depuis la base de données...") }}</span
         >
       </div>
 
@@ -290,7 +291,7 @@ const supprimerAvis = async (fbId: string) => {
         v-else-if="filteredFeedbacks.length === 0"
         class="p-8 text-center text-xs text-muted-foreground border border-border rounded-[3px] bg-card"
       >
-        Aucun avis ne correspond à ce filtre.
+        {{ $t("Aucun avis ne correspond à ce filtre.") }}
       </div>
 
       <FeedbackCardItem

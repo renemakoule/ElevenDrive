@@ -6,6 +6,7 @@ import type {
 } from "../../../types";
 import { superAdminApi } from "../../../services/superAdminService";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import { toUserFriendlyMessage } from "../../../services/errorTelemetryService";
 import ManageLicenceModal from "../modals/ManageLicenceModal.vue";
 import Skeleton from "../../common/skeleton/Skeleton.vue";
@@ -22,6 +23,7 @@ const emit = defineEmits<{
 
 const selectedSchool = ref<SchoolItemSummary | null>(null);
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 const isLicenceModalOpen = ref(false);
 const isActionLoading = ref(false);
 const filterStatus = ref<"ALL" | "ACTIVE" | "EXPIREE" | "EXPIRING_SOON">("ALL");
@@ -63,7 +65,7 @@ const quickExtend = async (
   label: string,
 ) => {
   if (
-    !confirm(`Prolonger la licence de ${school.nom_commercial} de ${label} ?`)
+    !confirm(`${languageStore.t("Prolonger la licence de")} ${school.nom_commercial} (${label}) ?`)
   )
     return;
   try {
@@ -75,7 +77,7 @@ const quickExtend = async (
       duree_unite: "JOURS",
       mode: "EXTEND",
     });
-    guichetStore.showToast(`Licence prolongée de ${label}.`, "success");
+    guichetStore.showToast(`${languageStore.t("Licence prolongée")} (${label}).`, "success");
     emit("reload");
   } catch (err: any) {
     guichetStore.showToast(
@@ -94,7 +96,7 @@ const quickExtend = async (
     >
       <div class="flex items-center gap-2 text-xs">
         <span class="font-semibold text-foreground"
-          >Postes & Abonnements Établissements</span
+          >{{ $t("Postes & Abonnements Établissements") }}</span
         >
         <span class="text-muted-foreground font-mono"
           >({{ filteredList.length }})</span
@@ -115,7 +117,7 @@ const quickExtend = async (
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Toutes
+            {{ $t("Toutes") }}
           </button>
           <button
             type="button"
@@ -127,7 +129,7 @@ const quickExtend = async (
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Actives
+            {{ $t("Actives") }}
           </button>
           <button
             type="button"
@@ -139,7 +141,7 @@ const quickExtend = async (
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Expire bientôt (&lt;15j)
+            {{ $t("Expire bientôt") }} (&lt;15j)
           </button>
           <button
             type="button"
@@ -151,15 +153,15 @@ const quickExtend = async (
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Expirées / Suspendues
+            {{ $t("Expirées / Suspendues") }}
           </button>
         </div>
       </div>
 
       <div class="text-[11px] font-mono text-muted-foreground">
-        Règle:
+        {{ $t("Règle:") }}
         <span class="text-brand font-medium"
-          >Enforcement Quotas & Expiration</span
+          >{{ $t("Enforcement Quotas & Expiration") }}</span
         >
       </div>
     </div>
@@ -229,7 +231,7 @@ const quickExtend = async (
               <div class="flex items-center justify-between text-xs">
                 <span class="text-muted-foreground flex items-center gap-1.5">
                   <Calendar class="w-3.5 h-3.5 text-sky-500" />
-                  <span>Durée restante :</span>
+                  <span>{{ $t("Durée restante :") }}</span>
                 </span>
                 <span
                   class="font-mono font-bold"
@@ -243,8 +245,8 @@ const quickExtend = async (
                 >
                   {{
                     (school.jours_restants ?? 365) <= 0
-                      ? "Expirée"
-                      : `${school.jours_restants ?? 365} jours`
+                      ? $t("Expirée")
+                      : `${school.jours_restants ?? 365} ${$t("jours")}`
                   }}
                 </span>
               </div>
@@ -252,9 +254,9 @@ const quickExtend = async (
               <div
                 class="text-[10px] text-muted-foreground font-mono flex items-center justify-between"
               >
-                <span>Formule: {{ school.type_licence || "ANNUEL" }}</span>
+                <span>{{ $t("Formule:") }} {{ school.type_licence || "ANNUEL" }}</span>
                 <span
-                  >Fin:
+                  >{{ $t("Fin:") }}
                   {{
                     school.date_expiration_licence
                       ? new Date(
@@ -273,7 +275,7 @@ const quickExtend = async (
               <div class="flex items-center justify-between text-xs">
                 <span class="text-muted-foreground flex items-center gap-1.5">
                   <Monitor class="w-3.5 h-3.5 text-brand" />
-                  <span>Postes installés :</span>
+                  <span>{{ $t("Postes installés :") }}</span>
                 </span>
                 <span class="font-mono font-bold text-foreground">
                   {{ school.machines_actives || 0 }} /
@@ -306,21 +308,21 @@ const quickExtend = async (
                 @click="quickExtend(school, 30, 'MENSUEL (+30j)')"
                 class="py-1 rounded-[3px] bg-muted hover:bg-muted/80 text-foreground text-center border border-border transition cursor-pointer"
               >
-                +30 Jours
+                {{ $t("+30 Jours") }}
               </button>
               <button
                 type="button"
                 @click="quickExtend(school, 90, 'TRIMESTRIEL (+90j)')"
                 class="py-1 rounded-[3px] bg-muted hover:bg-muted/80 text-foreground text-center border border-border transition cursor-pointer"
               >
-                +3 Mois
+                {{ $t("+3 Mois") }}
               </button>
               <button
                 type="button"
                 @click="quickExtend(school, 365, 'ANNUEL (+1 an)')"
                 class="py-1 rounded-[3px] bg-muted hover:bg-muted/80 text-brand font-semibold text-center border border-border transition cursor-pointer"
               >
-                +1 An
+                {{ $t("+1 An") }}
               </button>
             </div>
 
@@ -330,7 +332,7 @@ const quickExtend = async (
               class="w-full py-1.5 px-3 rounded-[4px] text-xs font-semibold bg-brand/10 hover:bg-brand/20 text-brand border border-brand/30 flex items-center justify-center gap-1.5 transition cursor-pointer"
             >
               <ShieldCheck class="w-3.5 h-3.5" />
-              <span>Configurer Postes & Durée Précise</span>
+              <span>{{ $t("Configurer Postes & Durée Précise") }}</span>
             </button>
           </div>
         </div>

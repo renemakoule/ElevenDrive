@@ -63,7 +63,7 @@ const submit = () => {
           class="font-bold text-sm text-foreground flex items-center gap-1.5"
         >
           <Star class="w-4 h-4 text-amber-400 fill-amber-400" />
-          <span>Simulateur d'Avis Auto-École</span>
+          <span>{{ $t("Simulateur d'Avis Auto-École") }}</span>
         </span>
         <button
           type="button"
@@ -77,16 +77,16 @@ const submit = () => {
       <form @submit.prevent="submit" class="space-y-3">
         <div>
           <label class="block font-semibold text-muted-foreground mb-1"
-            >Auto-école émettrice</label
+            >{{ $t("Auto-école émettrice") }}</label
           >
           <select
             v-model="form.autoEcoleId"
             class="w-full p-2 rounded border border-border bg-background"
           >
-            <option value="">Auto-École de test</option>
+            <option value="">{{ $t("Auto-École de test") }}</option>
             <option v-for="s in schools" :key="s.id" :value="s.id">
               {{ s.nom_commercial || (s as any).nom }} ({{
-                s.ville || "Actif"
+                s.ville || $t("Actif")
               }})
             </option>
           </select>
@@ -95,7 +95,7 @@ const submit = () => {
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block font-semibold text-muted-foreground mb-1"
-              >Auteur</label
+              >{{ $t("Auteur") }}</label
             >
             <input
               v-model="form.auteur"
@@ -106,22 +106,22 @@ const submit = () => {
           </div>
           <div>
             <label class="block font-semibold text-muted-foreground mb-1"
-              >Rôle</label
+              >{{ $t("Rôle") }}</label
             >
             <select
               v-model="form.role"
               class="w-full p-2 rounded border border-border bg-background"
             >
-              <option value="Directeur">Directeur</option>
-              <option value="Secrétaire">Secrétaire</option>
-              <option value="Moniteur">Moniteur</option>
+              <option value="Directeur">{{ $t("Directeur") }}</option>
+              <option value="Secrétaire">{{ $t("Secrétaire") }}</option>
+              <option value="Moniteur">{{ $t("Moniteur") }}</option>
             </select>
           </div>
         </div>
 
         <div>
           <label class="block font-semibold text-muted-foreground mb-1"
-            >Note en étoiles (1 à 5)</label
+            >{{ $t("Note en étoiles (1 à 5)") }}</label
           >
           <div
             class="flex items-center gap-2 p-2 bg-muted/30 rounded border border-border"
@@ -143,37 +143,37 @@ const submit = () => {
               />
             </button>
             <span class="ml-2 font-bold text-sm text-foreground"
-              >{{ form.etoiles }} / 5 étoiles</span
+              >{{ form.etoiles }} / 5 {{ $t("étoiles") }}</span
             >
           </div>
         </div>
 
         <div>
           <label class="block font-semibold text-muted-foreground mb-1"
-            >Catégorie</label
+            >{{ $t("Catégorie") }}</label
           >
           <select
             v-model="form.categorie"
             class="w-full p-2 rounded border border-border bg-background"
           >
-            <option value="ergonomie">Ergonomie & Design</option>
-            <option value="guichet">Guichet & Reçus Thermiques</option>
-            <option value="pwa_mobile">Application PWA Moniteurs/Élèves</option>
-            <option value="examens">Examens & Listes d'Attente</option>
-            <option value="support">Qualité du Support Client</option>
-            <option value="general">Général</option>
+            <option value="ergonomie">{{ $t("Ergonomie & Design") }}</option>
+            <option value="guichet">{{ $t("Guichet & Reçus Thermiques") }}</option>
+            <option value="pwa_mobile">{{ $t("Application PWA Moniteurs/Élèves") }}</option>
+            <option value="examens">{{ $t("Examens & Listes d'Attente") }}</option>
+            <option value="support">{{ $t("Qualité du Support Client") }}</option>
+            <option value="general">{{ $t("Général") }}</option>
           </select>
         </div>
 
         <div>
           <label class="block font-semibold text-muted-foreground mb-1"
-            >Commentaire / Suggestion</label
+            >{{ $t("Commentaire / Suggestion") }}</label
           >
           <textarea
             v-model="form.commentaire"
             rows="3"
             required
-            placeholder="Donnez votre avis sur l'application ElevenDrive..."
+            :placeholder="$t('Donnez votre avis sur l\'application ElevenDrive...')"
             class="w-full p-2 rounded border border-border bg-background"
           ></textarea>
         </div>
@@ -184,14 +184,14 @@ const submit = () => {
             @click="emit('close')"
             class="px-3 py-1.5 rounded border border-border hover:bg-muted"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
             :disabled="isSubmitting"
             class="px-4 py-1.5 rounded bg-brand hover:bg-brand-dark text-white font-semibold cursor-pointer disabled:opacity-50"
           >
-            {{ isSubmitting ? "Enregistrement..." : "Enregistrer l'avis" }}
+            {{ isSubmitting ? $t("Enregistrement...") : $t("Enregistrer l'avis") }}
           </button>
         </div>
       </form>

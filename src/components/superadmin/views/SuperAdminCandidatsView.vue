@@ -72,7 +72,7 @@ defineExpose({
       class="h-11 border-b border-border bg-card px-4 flex items-center justify-between shrink-0"
     >
       <div class="flex items-center gap-2 text-xs">
-        <span class="font-semibold text-foreground">Candidats Inscrits</span>
+        <span class="font-semibold text-foreground">{{ $t("Candidats Inscrits") }}</span>
         <span class="text-muted-foreground font-mono"
           >({{ filteredCandidats.length }})</span
         >
@@ -92,7 +92,7 @@ defineExpose({
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Tous
+            {{ $t("Tous") }}
           </button>
           <button
             type="button"
@@ -104,7 +104,7 @@ defineExpose({
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            En formation
+            {{ $t("En formation") }}
           </button>
           <button
             type="button"
@@ -116,7 +116,7 @@ defineExpose({
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Prêt examen
+            {{ $t("Prêt examen") }}
           </button>
           <button
             type="button"
@@ -128,7 +128,7 @@ defineExpose({
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Admis
+            {{ $t("Admis") }}
           </button>
           <button
             type="button"
@@ -140,14 +140,14 @@ defineExpose({
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Ajournés
+            {{ $t("Ajournés") }}
           </button>
         </div>
       </div>
 
       <div class="text-[11px] font-mono text-muted-foreground">
-        Supervision:
-        <span class="text-brand font-medium">Parcours & Apprenants Permis</span>
+        {{ $t("Supervision:") }}
+        <span class="text-brand font-medium">{{ $t("Parcours & Apprenants Permis") }}</span>
       </div>
     </div>
 
@@ -158,14 +158,14 @@ defineExpose({
           class="sticky top-0 bg-muted/80 backdrop-blur-sm border-b border-border text-[11px] text-muted-foreground font-mono uppercase tracking-wider select-none z-10"
         >
           <tr>
-            <th class="py-2.5 px-3">Candidat</th>
-            <th class="py-2.5 px-3">N° Dossier</th>
-            <th class="py-2.5 px-3">Auto-École</th>
-            <th class="py-2.5 px-3">WhatsApp / Téléphone</th>
-            <th class="py-2.5 px-3">Statut Dossier</th>
-            <th class="py-2.5 px-3 text-right">Forfait</th>
-            <th class="py-2.5 px-3 text-right">Solde Restant</th>
-            <th class="py-2.5 px-3 text-right">Date Inscription</th>
+            <th class="py-2.5 px-3">{{ $t("Candidat") }}</th>
+            <th class="py-2.5 px-3">{{ $t("N° Dossier") }}</th>
+            <th class="py-2.5 px-3">{{ $t("Auto-École") }}</th>
+            <th class="py-2.5 px-3">{{ $t("WhatsApp / Téléphone") }}</th>
+            <th class="py-2.5 px-3">{{ $t("Statut Dossier") }}</th>
+            <th class="py-2.5 px-3 text-right">{{ $t("Forfait") }}</th>
+            <th class="py-2.5 px-3 text-right">{{ $t("Solde Restant") }}</th>
+            <th class="py-2.5 px-3 text-right">{{ $t("Date Inscription") }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-border font-mono text-foreground">
@@ -202,7 +202,7 @@ defineExpose({
 
             <!-- Dossier -->
             <td class="py-2.5 px-3 font-mono text-muted-foreground">
-              {{ candidat.numero_dossier || "EN ATTENTE" }}
+              {{ candidat.numero_dossier || $t("EN ATTENTE") }}
             </td>
 
             <!-- Auto-école -->
@@ -261,7 +261,7 @@ defineExpose({
               colspan="8"
               class="text-center py-12 text-muted-foreground font-sans"
             >
-              Aucun candidat trouvé pour cette sélection.
+              {{ $t("Aucun candidat trouvé pour cette sélection.") }}
             </td>
           </tr>
           <tr v-if="isLoading && filteredCandidats.length === 0">
@@ -269,7 +269,7 @@ defineExpose({
               colspan="8"
               class="text-center py-12 text-muted-foreground font-sans font-mono"
             >
-              Chargement des candidats...
+              {{ $t("Chargement des candidats...") }}
             </td>
           </tr>
         </tbody>

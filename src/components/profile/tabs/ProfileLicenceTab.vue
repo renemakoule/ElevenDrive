@@ -44,7 +44,7 @@ const modulesList = [
     <div class="flex items-center justify-between text-xs">
       <div class="flex items-center gap-2 text-muted-foreground">
         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>Synchronisé en temps réel avec la console Super-Admin & PostgreSQL</span>
+        <span>{{ $t("Synchronisé en temps réel avec la console Super-Admin & PostgreSQL") }}</span>
       </div>
       <button
         type="button"
@@ -56,7 +56,7 @@ const modulesList = [
           class="w-3 h-3"
           :class="isRefreshing ? 'animate-spin text-brand' : ''"
         />
-        <span>{{ isRefreshing ? "Actualisation..." : "Actualiser" }}</span>
+        <span>{{ isRefreshing ? $t("Actualisation...") : $t("Actualiser") }}</span>
       </button>
     </div>
 
@@ -85,9 +85,9 @@ const modulesList = [
         <div>
           <div class="flex items-center gap-2">
             <h3 class="text-sm font-bold text-foreground">
-              Formule Active :
+              {{ $t("Formule Active :") }}
               <span class="font-mono text-brand">{{
-                authStore.currentSchool?.type_licence || "TRIAL (30j gratuit)"
+                authStore.currentSchool?.type_licence || $t("TRIAL (30j gratuit)")
               }}</span>
             </h3>
             <span
@@ -98,7 +98,7 @@ const modulesList = [
                   : 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30'
               "
             >
-              {{ authStore.isLicenceExpired ? "Expirée" : "Active" }}
+              {{ authStore.isLicenceExpired ? $t("Expirée") : $t("Active") }}
             </span>
           </div>
           <p class="text-xs text-muted-foreground mt-0.5">
@@ -109,8 +109,8 @@ const modulesList = [
               (authStore.currentSchool?.type_licence || "")
                 .toUpperCase()
                 .includes("ESSAI")
-                ? "Période d'essai offerte de 1 mois (30 jours complets) accordée à l'inscription."
-                : "Abonnement professionnel ElevenDrive géré par le Super-Administrateur."
+                ? $t("Période d'essai offerte de 1 mois (30 jours complets) accordée à l'inscription.")
+                : $t("Abonnement professionnel ElevenDrive géré par le Super-Administrateur.")
             }}
           </p>
         </div>
@@ -122,7 +122,7 @@ const modulesList = [
           class="text-[11px] text-muted-foreground flex items-center gap-1.5 sm:justify-end"
         >
           <Calendar class="w-3.5 h-3.5 text-sky-500" />
-          <span>Durée restante :</span>
+          <span>{{ $t("Durée restante :") }}</span>
         </div>
         <div
           class="font-mono font-extrabold text-base"
@@ -136,12 +136,12 @@ const modulesList = [
         >
           {{
             authStore.isLicenceExpired
-              ? "Licence Échue"
-              : `${authStore.trialDaysRemaining} jours restants`
+              ? $t("Licence Échue")
+              : `${authStore.trialDaysRemaining} ${$t("jours restants")}`
           }}
         </div>
         <div class="text-[10px] text-muted-foreground font-mono mt-0.5">
-          Échéance :
+          {{ $t("Échéance :") }}
           {{
             authStore.currentSchool?.date_expiration_licence
               ? new Date(
@@ -151,7 +151,7 @@ const modulesList = [
                   month: "long",
                   year: "numeric",
                 })
-              : "Non définie"
+              : $t("Non définie")
           }}
         </div>
       </div>
@@ -163,12 +163,12 @@ const modulesList = [
         <div class="flex items-center gap-2">
           <Monitor class="w-4 h-4 text-brand" />
           <h4 class="font-bold text-xs text-foreground">
-            Postes de Travail Desktop Autorisés
+            {{ $t("Postes de Travail Desktop Autorisés") }}
           </h4>
         </div>
         <span class="font-mono font-bold text-xs text-foreground">
           {{ authStore.currentSchool?.machines_actives || 0 }} /
-          {{ authStore.currentSchool?.max_machines || 3 }} max autorisés
+          {{ authStore.currentSchool?.max_machines || 3 }} {{ $t("max autorisés") }}
         </span>
       </div>
 
@@ -190,8 +190,7 @@ const modulesList = [
       </div>
 
       <p class="text-[11px] text-muted-foreground leading-relaxed">
-        Définit le nombre d'ordinateurs PC/Mac exécutant l'application ElevenDrive
-        connectés simultanément à cet établissement.
+        {{ $t("Définit le nombre d'ordinateurs PC/Mac exécutant l'application ElevenDrive connectés simultanément à cet établissement.") }}
       </p>
     </div>
 
@@ -201,11 +200,11 @@ const modulesList = [
         <div class="flex items-center gap-2">
           <Lock class="w-4 h-4 text-brand" />
           <h4 class="font-bold text-xs text-foreground">
-            Modules Système & Droits d'Accès Débloqués
+            {{ $t("Modules Système & Droits d'Accès Débloqués") }}
           </h4>
         </div>
         <span class="text-[10px] font-mono text-muted-foreground">
-          Super-Admin Control
+          {{ $t("Super-Admin Control") }}
         </span>
       </div>
 
@@ -220,20 +219,20 @@ const modulesList = [
               : 'bg-muted/60 border-border text-muted-foreground opacity-70'
           "
         >
-          <span class="font-medium text-[11px]">{{ mod.label }}</span>
+          <span class="font-medium text-[11px]">{{ $t(mod.label) }}</span>
           <span
             v-if="authStore.isModuleEnabled(mod.key)"
             class="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1"
           >
             <CheckCircle2 class="w-3.5 h-3.5" />
-            Actif
+            {{ $t("Actif") }}
           </span>
           <span
             v-else
             class="text-[10px] font-mono text-muted-foreground flex items-center gap-1"
           >
             <Lock class="w-3.5 h-3.5" />
-            Verrouillé
+            {{ $t("Verrouillé") }}
           </span>
         </div>
       </div>
@@ -248,12 +247,11 @@ const modulesList = [
         <div class="flex items-center gap-2">
           <Crown class="w-4 h-4 text-amber-500" />
           <h4 class="font-bold text-xs text-foreground">
-            Gérer la Formule ou Ajouter des Postes
+            {{ $t("Gérer la Formule ou Ajouter des Postes") }}
           </h4>
         </div>
         <p class="text-[11px] text-muted-foreground mt-0.5">
-          Passez au plan supérieur, renouvelez votre licence ou débloquez plus de
-          postes de travail.
+          {{ $t("Passez au plan supérieur, renouvelez votre licence ou débloquez plus de postes de travail.") }}
         </p>
       </div>
 
@@ -263,7 +261,7 @@ const modulesList = [
         class="px-4 py-2 rounded-[4px] bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shrink-0"
       >
         <Crown class="w-3.5 h-3.5" />
-        <span>Voir les Bons Plans & Tarifs</span>
+        <span>{{ $t("Voir les Bons Plans & Tarifs") }}</span>
       </button>
     </div>
   </div>

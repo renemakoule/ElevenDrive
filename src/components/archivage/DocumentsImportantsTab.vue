@@ -36,10 +36,10 @@ const docTypeLabels: Record<TypeDocumentImportant, string> = {
     >
       <div>
         <h3 class="text-xs sm:text-sm font-semibold text-foreground">
-          Stockage des Documents Importants & Pièces Justificatives
+          {{ $t("Stockage des Documents Importants & Pièces Justificatives") }}
         </h3>
         <p class="text-xs text-muted-foreground">
-          Numérisation des CNI, certificats médicaux et pièces requises pour l'examen.
+          {{ $t("Numérisation des CNI, certificats médicaux et pièces requises pour l'examen.") }}
         </p>
       </div>
 
@@ -49,7 +49,7 @@ const docTypeLabels: Record<TypeDocumentImportant, string> = {
         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-brand text-white font-semibold text-xs hover:bg-brand-dark transition"
       >
         <UploadCloud class="h-4 w-4" />
-        Ajouter un Document
+        {{ $t("Ajouter un Document") }}
       </button>
     </div>
 
@@ -60,11 +60,10 @@ const docTypeLabels: Record<TypeDocumentImportant, string> = {
       >
         <FileText class="h-10 w-10 text-muted-foreground/40 mx-auto mb-3" />
         <p class="text-sm font-medium text-foreground">
-          Aucun document téléversé actuellement
+          {{ $t("Aucun document téléversé actuellement") }}
         </p>
         <p class="text-xs text-muted-foreground mt-1">
-          Cliquez sur « Ajouter un Document » pour téléverser une pièce
-          d'identité ou un certificat médical.
+          {{ $t("Cliquez sur « Ajouter un Document » pour téléverser une pièce d'identité ou un certificat médical.") }}
         </p>
       </div>
 
@@ -86,27 +85,27 @@ const docTypeLabels: Record<TypeDocumentImportant, string> = {
                 <h4
                   class="text-xs sm:text-sm font-semibold text-foreground truncate"
                 >
-                  {{ doc.titre }}
+                  {{ $td(doc.titre) }}
                 </h4>
                 <span
                   class="text-[10px] px-2 py-0.5 rounded-full border border-border font-medium bg-muted text-muted-foreground"
                 >
-                  {{ docTypeLabels[doc.type_document] || doc.type_document }}
+                  {{ $t(docTypeLabels[doc.type_document] || doc.type_document) }}
                 </span>
                 <span
                   v-if="doc.est_archive"
                   class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 font-semibold"
                 >
-                  Scellé dans l'Archive
+                  {{ $t("Scellé dans l'Archive") }}
                 </span>
               </div>
 
               <p class="text-xs text-muted-foreground">
-                Fichier :
+                {{ $t("Fichier :") }}
                 <strong class="text-foreground">{{ doc.nom_fichier }}</strong>
-                • Téléversé le
+                • {{ $t("Téléversé le") }}
                 {{ new Date(doc.date_televersement).toLocaleDateString("fr-FR") }}
-                par {{ doc.televerse_par_nom }}
+                {{ $t("par") }} {{ doc.televerse_par_nom }}
               </p>
             </div>
           </div>
@@ -118,10 +117,10 @@ const docTypeLabels: Record<TypeDocumentImportant, string> = {
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] border border-border bg-card text-xs font-medium text-sky-600 hover:bg-sky-500/10 transition"
-              title="Consulter directement sur Cloudflare R2"
+              :title="$t('Consulter directement sur Cloudflare R2')"
             >
               <ExternalLink class="h-3.5 w-3.5" />
-              Voir sur R2
+              {{ $t("Voir sur R2") }}
             </a>
 
             <a
@@ -129,10 +128,10 @@ const docTypeLabels: Record<TypeDocumentImportant, string> = {
               :href="doc.fichier_url_ou_base64"
               :download="doc.nom_fichier"
               class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] border border-border bg-card text-xs font-medium text-foreground hover:bg-muted transition"
-              title="Télécharger le fichier"
+              :title="$t('Télécharger le fichier')"
             >
               <Download class="h-3.5 w-3.5" />
-              Télécharger
+              {{ $t("Télécharger") }}
             </a>
           </div>
         </div>

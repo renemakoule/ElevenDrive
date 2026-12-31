@@ -30,21 +30,21 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
           class="inline-flex items-center gap-1 rounded-[3px] border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700"
         >
           <CheckCircle2 class="h-3.5 w-3.5" />
-          {{ validCount }} valide(s)
+          {{ validCount }} {{ $t("valide(s)") }}
         </span>
         <span
           v-if="errorCount > 0"
           class="inline-flex items-center gap-1 rounded-[3px] border border-rose-200 bg-rose-50 px-2 py-0.5 font-semibold text-rose-700"
         >
           <AlertTriangle class="h-3.5 w-3.5" />
-          {{ errorCount }} en erreur
+          {{ errorCount }} {{ $t("en erreur") }}
         </span>
         <span
           v-if="excludedCount && excludedCount > 0"
           class="inline-flex items-center gap-1 rounded-[3px] border border-border bg-muted px-2 py-0.5 font-medium text-muted-foreground"
         >
           <Filter class="h-3 w-3" />
-          {{ excludedCount }} exclue(s) par filtre
+          {{ excludedCount }} {{ $t("exclue(s) par filtre") }}
         </span>
       </div>
 
@@ -59,7 +59,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
               : 'border-border bg-card text-muted-foreground hover:bg-muted',
           ]"
         >
-          Retenues ({{ rows.length }})
+          {{ $t("Retenues") }} ({{ rows.length }})
         </button>
         <button
           v-if="errorCount > 0"
@@ -72,7 +72,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
               : 'border-border bg-card text-muted-foreground hover:bg-muted',
           ]"
         >
-          Erreurs ({{ errorCount }})
+          {{ $t("Erreurs") }} ({{ errorCount }})
         </button>
       </div>
     </div>
@@ -85,19 +85,19 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
           class="sticky top-0 z-10 border-b border-border bg-muted text-[10px] uppercase text-muted-foreground"
         >
           <tr>
-            <th class="px-2.5 py-2 bg-muted">Ligne</th>
-            <th class="px-2.5 py-2 bg-muted">Élève</th>
+            <th class="px-2.5 py-2 bg-muted">{{ $t("Ligne") }}</th>
+            <th class="px-2.5 py-2 bg-muted">{{ $t("Élève") }}</th>
             <th class="px-2.5 py-2 bg-muted">WhatsApp</th>
-            <th class="px-2.5 py-2 bg-muted">Pièce</th>
-            <th class="px-2.5 py-2 bg-muted">Formule</th>
-            <th class="px-2.5 py-2 bg-muted text-right">Acompte</th>
-            <th class="px-2.5 py-2 bg-muted">État</th>
+            <th class="px-2.5 py-2 bg-muted">{{ $t("Pièce") }}</th>
+            <th class="px-2.5 py-2 bg-muted">{{ $t("Formule") }}</th>
+            <th class="px-2.5 py-2 bg-muted text-right">{{ $t("Acompte") }}</th>
+            <th class="px-2.5 py-2 bg-muted">{{ $t("État") }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-border bg-card">
           <tr v-if="displayedRows.length === 0">
             <td colspan="7" class="px-3 py-6 text-center text-muted-foreground">
-              Aucune ligne ne correspond aux formules sélectionnées.
+              {{ $t("Aucune ligne ne correspond aux formules sélectionnées.") }}
             </td>
           </tr>
           <tr
@@ -123,7 +123,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
                 row.payload.numero_piece_id || "—"
               }}</span>
             </td>
-            <td class="px-2.5 py-1.5">{{ row.formuleLabel }}</td>
+            <td class="px-2.5 py-1.5">{{ $td(row.formuleLabel) }}</td>
             <td class="px-2.5 py-1.5 text-right font-mono">
               {{ fcfa(row.payload.acompte_initial) }} F
             </td>
@@ -132,7 +132,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
                 v-if="row.isValid"
                 class="inline-flex items-center gap-1 text-emerald-700 font-medium"
               >
-                <CheckCircle2 class="h-3 w-3" /> Prêt
+                <CheckCircle2 class="h-3 w-3" /> {{ $t("Prêt") }}
               </span>
               <span v-else class="text-rose-700 font-medium">
                 {{ row.errors.join(" · ") }}

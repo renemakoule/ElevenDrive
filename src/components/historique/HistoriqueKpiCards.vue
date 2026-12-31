@@ -18,7 +18,7 @@ defineProps<{
       class="rounded-[4px] border border-border bg-card p-4 flex flex-col justify-between"
     >
       <div class="flex items-center justify-between text-muted-foreground">
-        <span class="text-xs font-medium">Total Événements</span>
+        <span class="text-xs font-medium">{{ $t("Total Événements") }}</span>
         <History class="h-4 w-4 text-brand" />
       </div>
       <div class="mt-2">
@@ -26,7 +26,7 @@ defineProps<{
           {{ kpiTotalActions }}
         </span>
         <p class="text-[11px] text-muted-foreground mt-0.5">
-          Historique complet synchronisé
+          {{ $t("Historique complet synchronisé") }}
         </p>
       </div>
     </div>
@@ -40,7 +40,7 @@ defineProps<{
       class="rounded-[4px] border border-border bg-card p-4 flex flex-col justify-between"
     >
       <div class="flex items-center justify-between text-muted-foreground">
-        <span class="text-xs font-medium">Paiements Validés</span>
+        <span class="text-xs font-medium">{{ $t("Paiements Validés") }}</span>
         <Receipt class="h-4 w-4 text-emerald-500" />
       </div>
       <div class="mt-2">
@@ -48,7 +48,7 @@ defineProps<{
           {{ fcfa(kpiTotalMontant) }} FCFA
         </span>
         <p class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">
-          Total transactions enregistrées
+          {{ $t("Total transactions enregistrées") }}
         </p>
       </div>
     </div>
@@ -57,7 +57,7 @@ defineProps<{
       class="rounded-[4px] border border-border bg-card p-4 flex flex-col justify-between"
     >
       <div class="flex items-center justify-between text-muted-foreground">
-        <span class="text-xs font-medium">Séries Quiz Effectuées</span>
+        <span class="text-xs font-medium">{{ $t("Séries Quiz Effectuées") }}</span>
         <Brain class="h-4 w-4 text-purple-500" />
       </div>
       <div class="mt-2">
@@ -65,7 +65,7 @@ defineProps<{
           {{ quizCount }}
         </span>
         <p class="text-[11px] text-purple-600 dark:text-purple-400 mt-0.5">
-          Évaluations et entraînements
+          {{ $t("Évaluations et entraînements") }}
         </p>
       </div>
     </div>
@@ -74,7 +74,7 @@ defineProps<{
       class="rounded-[4px] border border-border bg-card p-4 flex flex-col justify-between"
     >
       <div class="flex items-center justify-between text-muted-foreground">
-        <span class="text-xs font-medium">Leçons Pratiques</span>
+        <span class="text-xs font-medium">{{ $t("Leçons Pratiques") }}</span>
         <Car class="h-4 w-4 text-blue-500" />
       </div>
       <div class="mt-2">
@@ -82,7 +82,7 @@ defineProps<{
           {{ kpiTotalConduite }}
         </span>
         <p class="text-[11px] text-blue-600 dark:text-blue-400 mt-0.5">
-          Séances sur piste & circulation
+          {{ $t("Séances sur piste & circulation") }}
         </p>
       </div>
     </div>
@@ -91,7 +91,7 @@ defineProps<{
       class="rounded-[4px] border border-border bg-card p-4 flex flex-col justify-between"
     >
       <div class="flex items-center justify-between text-muted-foreground">
-        <span class="text-xs font-medium">Séances Code & Visio</span>
+        <span class="text-xs font-medium">{{ $t("Séances Code & Visio") }}</span>
         <Video class="h-4 w-4 text-indigo-500" />
       </div>
       <div class="mt-2">
@@ -99,7 +99,7 @@ defineProps<{
           {{ kpiTotalCode }}
         </span>
         <p class="text-[11px] text-indigo-600 dark:text-indigo-400 mt-0.5">
-          Présentiel & classes virtuelles
+          {{ $t("Présentiel & classes virtuelles") }}
         </p>
       </div>
     </div>

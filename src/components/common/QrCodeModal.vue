@@ -212,17 +212,17 @@ const handleShareWhatsApp = () => {
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h3 class="text-sm font-semibold text-foreground">{{ title }}</h3>
+              <h3 class="text-sm font-semibold text-foreground">{{ $t(title) }}</h3>
               <span
                 v-if="badgeText"
                 class="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2 py-0.5 text-[10px] font-medium text-foreground"
               >
                 <span class="h-1.5 w-1.5 rounded-full" :class="badgeDot"></span>
-                {{ badgeText }}
+                {{ $t(badgeText) }}
               </span>
             </div>
             <p v-if="subtitle || schoolName" class="text-xs text-muted-foreground truncate max-w-[240px]">
-              {{ subtitle || schoolName }}
+              {{ subtitle ? $t(subtitle) : schoolName }}
             </p>
           </div>
         </div>
@@ -230,7 +230,7 @@ const handleShareWhatsApp = () => {
           type="button"
           @click="emit('close')"
           class="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition"
-          aria-label="Fermer"
+          :aria-label="$t('Fermer')"
         >
           <X class="h-4 w-4" />
         </button>
@@ -249,17 +249,17 @@ const handleShareWhatsApp = () => {
             />
             <div v-else class="flex flex-col items-center gap-2 text-muted-foreground">
               <Loader2 class="h-6 w-6 animate-spin text-brand" />
-              <span class="text-xs">Génération du QR Code...</span>
+              <span class="text-xs">{{ $t("Génération du QR Code...") }}</span>
             </div>
           </div>
         </div>
 
         <!-- Instructions de scan -->
         <p class="mt-4 text-xs font-medium text-foreground">
-          Visez ce QR code avec l'appareil photo de votre smartphone
+          {{ $t("Visez ce QR code avec l'appareil photo de votre smartphone") }}
         </p>
         <p class="mt-1 max-w-xs text-[11px] text-muted-foreground leading-relaxed">
-          Ouvre instantanément la PWA sur iPhone (Safari) ou Android (Chrome) sans téléchargement sur un store.
+          {{ $t("Ouvre instantanément la PWA sur iPhone (Safari) ou Android (Chrome) sans téléchargement sur un store.") }}
         </p>
 
         <!-- Champ URL & Copie -->
@@ -277,7 +277,7 @@ const handleShareWhatsApp = () => {
           >
             <CheckCircle2 v-if="isCopied" class="h-3.5 w-3.5 text-brand" />
             <Copy v-else class="h-3.5 w-3.5 text-muted-foreground" />
-            <span>{{ isCopied ? 'Copié' : 'Copier' }}</span>
+            <span>{{ isCopied ? $t('Copié') : $t('Copier') }}</span>
           </button>
         </div>
 
@@ -289,7 +289,7 @@ const handleShareWhatsApp = () => {
             class="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-medium text-foreground transition hover:bg-muted hover:border-foreground/20"
           >
             <Download class="h-3.5 w-3.5 text-brand" />
-            <span>Télécharger</span>
+            <span>{{ $t("Télécharger") }}</span>
           </button>
 
           <button
@@ -298,7 +298,7 @@ const handleShareWhatsApp = () => {
             class="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-medium text-foreground transition hover:bg-muted hover:border-foreground/20"
           >
             <Printer class="h-3.5 w-3.5 text-muted-foreground" />
-            <span>Imprimer</span>
+            <span>{{ $t("Imprimer") }}</span>
           </button>
 
           <button

@@ -64,7 +64,7 @@ onUnmounted(() => {
         <div class="flex items-center gap-2">
           <Brain class="h-4 w-4 text-brand" />
           <h1 class="text-base font-bold text-foreground">
-            Formulaires de Quiz & Réponses Élèves (Style Google Forms)
+            {{ $t("Formulaires de Quiz & Réponses Élèves (Style Google Forms)") }}
           </h1>
           <span
             class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
@@ -75,13 +75,11 @@ onUnmounted(() => {
             "
           >
             <Radio class="h-3 w-3" />
-            {{ isWsConnected ? "Temps réel WS" : "Sync locale" }}
+            {{ isWsConnected ? $t("Temps réel WS") : $t("Sync locale") }}
           </span>
         </div>
         <p class="text-xs text-muted-foreground mt-0.5">
-          Créez vos formulaires de quiz interactifs, envoyez-les instantanément
-          aux élèves et consultez les copies corrigées de chaque élève en
-          direct.
+          {{ $t("Créez vos formulaires de quiz interactifs, envoyez-les instantanément aux élèves et consultez les copies corrigées de chaque élève en direct.") }}
         </p>
       </div>
 
@@ -99,7 +97,7 @@ onUnmounted(() => {
           "
         >
           <Plus class="h-3.5 w-3.5" />
-          <span>Créer un Quiz</span>
+          <span>{{ $t("Créer un Quiz") }}</span>
         </button>
 
         <button
@@ -113,7 +111,7 @@ onUnmounted(() => {
           "
         >
           <ListChecks class="h-3.5 w-3.5" />
-          <span>Quiz Publiés</span>
+          <span>{{ $t("Quiz Publiés") }}</span>
           <span
             class="rounded-full bg-brand-light px-1.5 py-0.2 text-[10px] font-bold text-brand-dark"
           >
@@ -132,7 +130,7 @@ onUnmounted(() => {
           "
         >
           <FileCheck2 class="h-3.5 w-3.5" />
-          <span>Réponses des Élèves</span>
+          <span>{{ $t("Réponses des Élèves") }}</span>
           <span
             class="rounded-full px-1.5 py-0.2 text-[10px] font-bold"
             :class="
@@ -157,14 +155,14 @@ onUnmounted(() => {
           class="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white"
         >
           <Radio class="h-3 w-3" />
-          Nouvelle copie reçue en direct
+          {{ $t("Nouvelle copie reçue en direct") }}
         </span>
         <span class="font-bold text-foreground">
           {{ quizStore.lastReceivedSubmission.candidat_nom }}
         </span>
         <span class="text-muted-foreground">
-          a répondu à « {{ quizStore.lastReceivedSubmission.quiz_titre }} » —
-          Score :
+          {{ $t("a répondu à") }} « {{ $td(quizStore.lastReceivedSubmission.quiz_titre) }} » —
+          {{ $t("Score :") }}
           <strong class="text-foreground">
             {{ quizStore.lastReceivedSubmission.score_obtenu }} /
             {{ quizStore.lastReceivedSubmission.total_points }} pts ({{
@@ -182,7 +180,7 @@ onUnmounted(() => {
           "
           class="rounded bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-emerald-700 transition cursor-pointer"
         >
-          Voir sa copie
+          {{ $t("Voir sa copie") }}
         </button>
         <button
           type="button"

@@ -2,6 +2,7 @@
 import { computed, ref, onMounted, onUnmounted } from "vue";
 import { useAuthStore } from "../../stores/authStore";
 import { useGuichetStore } from "../../stores/guichetStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import { realtimeSocket } from "../../services/realtimeSocketService";
 import {
   X,
@@ -16,6 +17,8 @@ import {
 
 const authStore = useAuthStore();
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 const isWsConnected = realtimeSocket.isConnected;
 let unsubscribeWs: (() => void) | null = null;
 
@@ -87,7 +90,7 @@ const vehiculesDisponibles = computed(() => {
         label: `${v.marque_modele} (${v.immatriculation}) · ${v.type_boite === "AUTOMATIQUE" ? "BVA" : "BVM"}`,
       }));
   }
-  return [{ id: "", label: "Véhicule École (Attribution automatique)" }];
+  return [{ id: "", label: t("Véhicule École (Attribution automatique)") }];
 });
 
 const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -155,7 +158,7 @@ const handleConfirm = () => {
     heureDebut: selectedHeure.value.debut,
     heureFin: selectedHeure.value.fin,
     vehiculeId: selectedVehiculeId.value || undefined,
-    vehiculeLabel: vChoisi?.label || "Véhicule École",
+    vehiculeLabel: vChoisi?.label || t("Véhicule École"),
   });
 };
 
@@ -182,7 +185,7 @@ const bouton = (actif: boolean) =>
           <div
             class="flex items-center gap-2 text-xs font-semibold leading-tight text-foreground"
           >
-            <span>Réserver une leçon de conduite</span>
+            <span>{{ $t("Réserver une leçon de conduite") }}</span>
             <span
               class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
               :class="
@@ -192,17 +195,17 @@ const bouton = (actif: boolean) =>
               "
             >
               <Radio class="h-2.5 w-2.5" />
-              {{ isWsConnected ? "Temps réel WS" : "Sync..." }}
+              {{ isWsConnected ? $t("Temps réel WS") : $t("Sync...") }}
             </span>
           </div>
           <div class="text-[11px] text-muted-foreground">
-            {{ candidatNom }} · dossier {{ numeroDossier }} · 2 h
+            {{ candidatNom }} · {{ $t("dossier") }} {{ numeroDossier }} · 2 h
           </div>
         </div>
         <button
           @click="emit('close')"
           class="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition"
-          aria-label="Fermer"
+          :aria-label="$t('Fermer')"
         >
           <X class="h-4 w-4" />
         </button>
@@ -228,13 +231,11 @@ const bouton = (actif: boolean) =>
             class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500"
           />
           <span v-if="isEligible"
-            >Règlement à jour : les créneaux au volant peuvent être
-            réservés.</span
+            >{{ $t("Règlement à jour : les créneaux au volant peuvent être réservés.") }}</span
           >
           <span v-else>
-            Solde restant de {{ soldeRestant.toLocaleString("fr-FR") }} FCFA :
-            la 2e tranche (60% réglés) doit être acquittée avant de réserver une
-            leçon pratique.
+            {{ $t("Solde restant de") }} {{ soldeRestant.toLocaleString("fr-FR") }} FCFA :
+            {{ $t("la 2e tranche (60% réglés) doit être acquittée avant de réserver une leçon pratique.") }}
           </span>
         </div>
 
@@ -244,7 +245,7 @@ const bouton = (actif: boolean) =>
             class="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground"
           >
             <Calendar class="h-3.5 w-3.5 text-brand-dark" />
-            <span>Sélectionnez un jour</span>
+            <span>{{ $t("Sélectionnez un jour") }}</span>
           </div>
           <div class="grid grid-cols-3 gap-2">
             <button
@@ -268,7 +269,7 @@ const bouton = (actif: boolean) =>
             class="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground"
           >
             <Clock class="h-3.5 w-3.5 text-brand-dark" />
-            <span>Créneau horaire (2 heures)</span>
+            <span>{{ $t("Créneau horaire (2 heures)") }}</span>
           </div>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <button
@@ -293,7 +294,7 @@ const bouton = (actif: boolean) =>
               class="mb-1 flex items-center gap-1.5 text-xs font-medium text-muted-foreground"
             >
               <Car class="h-3.5 w-3.5 text-brand-dark" />
-              Véhicule auto-école
+              {{ $t("Véhicule auto-école") }}
             </span>
             <select
               v-model="selectedVehiculeId"
@@ -313,12 +314,12 @@ const bouton = (actif: boolean) =>
               class="mb-1 flex items-center gap-1.5 text-xs font-medium text-muted-foreground"
             >
               <UserCheck class="h-3.5 w-3.5 text-brand-dark" />
-              Moniteur instructeur
+              {{ $t("Moniteur instructeur") }}
             </span>
             <div
               class="w-full rounded-[5px] border border-border bg-muted/40 px-2.5 py-1.5 text-xs text-foreground"
             >
-              Moniteur Référent Auto-École
+              {{ $t("Moniteur Référent Auto-École") }}
             </div>
           </label>
         </div>
@@ -328,22 +329,22 @@ const bouton = (actif: boolean) =>
           class="space-y-1.5 rounded-[5px] border border-border bg-muted/30 px-3 py-2.5"
         >
           <div class="flex justify-between gap-2">
-            <span class="text-muted-foreground">Rendez-vous</span>
+            <span class="text-muted-foreground">{{ $t("Rendez-vous") }}</span>
             <span class="text-right font-medium text-foreground"
               >{{ selectedDate.valeur }}, {{ selectedHeure.label }}</span
             >
           </div>
           <div class="flex justify-between gap-2">
-            <span class="text-muted-foreground">Point de départ</span>
+            <span class="text-muted-foreground">{{ $t("Point de départ") }}</span>
             <span class="text-foreground">{{
               authStore.schoolAddress || authStore.schoolName
             }}</span>
           </div>
           <div class="flex justify-between gap-2">
-            <span class="text-muted-foreground">Volume de conduite</span>
+            <span class="text-muted-foreground">{{ $t("Volume de conduite") }}</span>
             <span class="font-mono text-foreground"
               >{{ heuresEffectuees }} / {{ heuresTotal }} h (+2h
-              réservées)</span
+              {{ $t("réservées") }})</span
             >
           </div>
         </div>
@@ -358,7 +359,7 @@ const bouton = (actif: boolean) =>
           @click="emit('close')"
           class="inline-flex h-10 sm:h-8 items-center rounded-[3px] border border-border bg-card px-3 text-xs font-medium text-foreground hover:bg-muted transition"
         >
-          Annuler
+          {{ $t("Annuler") }}
         </button>
         <button
           type="button"
@@ -367,7 +368,7 @@ const bouton = (actif: boolean) =>
           class="flex-1 sm:flex-initial inline-flex h-10 sm:h-8 items-center justify-center gap-1.5 rounded-[3px] bg-brand-dark px-3 text-xs font-semibold text-white hover:bg-brand disabled:cursor-not-allowed disabled:opacity-40 transition"
         >
           <Check class="h-3.5 w-3.5" />
-          {{ isSubmitting ? "Réservation..." : "Confirmer la réservation" }}
+          {{ isSubmitting ? $t("Réservation...") : $t("Confirmer la réservation") }}
         </button>
       </footer>
     </div>

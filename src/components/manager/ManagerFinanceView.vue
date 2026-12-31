@@ -192,10 +192,10 @@ const exporterCsv = () => {
         </button>
         <div>
           <h1 class="text-[15px] sm:text-sm font-semibold leading-tight text-foreground tracking-tight">
-            Audit financier & Caisse
+            {{ $t("Audit financier & Caisse") }}
           </h1>
           <p class="text-[11px] sm:text-xs text-muted-foreground/85 mt-0.5">
-            Ventilation réelle des encaissements et recouvrement des créances
+            {{ $t("Ventilation réelle des encaissements et recouvrement des créances") }}
           </p>
         </div>
       </div>
@@ -205,13 +205,13 @@ const exporterCsv = () => {
           type="button"
           @click="guichetStore.loadGerantDashboard()"
           class="h-7 sm:h-auto flex items-center gap-1.5 rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition"
-          title="Actualiser les données financières"
+          :title="$t('Actualiser')"
         >
           <RefreshCw
             class="h-3 w-3 sm:h-3.5 sm:w-3.5"
             :class="{ 'animate-spin': guichetStore.loading }"
           />
-          Actualiser
+          {{ $t("Actualiser") }}
         </button>
         <button
           type="button"
@@ -219,7 +219,7 @@ const exporterCsv = () => {
           class="flex-1 sm:flex-initial h-7 sm:h-auto flex items-center justify-center gap-1.5 rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-foreground hover:bg-muted transition"
         >
           <Download class="h-3 w-3 sm:h-3.5 sm:w-3.5 text-muted-foreground" />
-          Exporter en CSV
+          {{ $t("Exporter en CSV") }}
         </button>
       </div>
     </div>
@@ -233,7 +233,7 @@ const exporterCsv = () => {
       >
         <div class="flex items-center gap-1.5 text-[11px] sm:text-xs text-muted-foreground">
           <span class="h-2 w-2 rounded-full" :class="m.dot"></span>
-          {{ m.label }}
+          {{ $t(m.label) }}
         </div>
         <div class="mt-1 flex items-baseline justify-between gap-1">
           <span
@@ -254,10 +254,10 @@ const exporterCsv = () => {
       >
         <div>
           <span class="text-xs font-semibold text-foreground"
-            >Créances à recouvrer</span
+            >{{ $t("Créances à recouvrer") }}</span
           >
           <span class="ml-1.5 text-xs text-muted-foreground">
-            {{ impayes.length }} dossiers débiteurs
+            {{ impayes.length }} {{ $t("dossiers débiteurs") }}
           </span>
         </div>
         <div

@@ -74,10 +74,10 @@ const handleReset = () => {
           </div>
           <div>
             <h2 class="text-sm font-bold text-foreground">
-              Configuration des Créneaux & Jours de Passage
+              {{ $t("Configuration des Créneaux & Jours de Passage") }}
             </h2>
             <p class="text-[11px] text-muted-foreground">
-              Définissez votre propre grille horaire de conduite et activez les jours de formation de votre établissement.
+              {{ $t("Définissez votre propre grille horaire de conduite et activez les jours de formation de votre établissement.") }}
             </p>
           </div>
         </div>
@@ -98,15 +98,15 @@ const handleReset = () => {
           <div class="flex items-center justify-between">
             <label class="text-xs font-bold text-foreground flex items-center gap-1.5">
               <Calendar class="w-3.5 h-3.5 text-brand" />
-              <span>1. Jours de passage des leçons pratiques (Semaine)</span>
+              <span>{{ $t("1. Jours de passage des leçons pratiques (Semaine)") }}</span>
             </label>
             <span class="text-[10px] text-muted-foreground font-mono">
-              {{ configStore.joursActifs.length }} / 7 jours cochés
+              {{ configStore.joursActifs.length }} / 7 {{ $t("jours cochés") }}
             </span>
           </div>
 
           <p class="text-[11px] text-muted-foreground">
-            Cochez les jours où les moniteurs effectuent les séances sur piste ou circulation :
+            {{ $t("Cochez les jours où les moniteurs effectuent les séances sur piste ou circulation :") }}
           </p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
@@ -128,7 +128,7 @@ const handleReset = () => {
                 >
                   <span v-if="jour.actif">✓</span>
                 </span>
-                <span>{{ jour.label }}</span>
+                <span>{{ $t(jour.label) }}</span>
               </div>
               <span class="text-[9px] font-mono uppercase" :class="jour.actif ? 'text-primary font-bold' : 'text-muted-foreground'">
                 {{ jour.code }}
@@ -142,21 +142,21 @@ const handleReset = () => {
           <div class="flex items-center justify-between">
             <label class="text-xs font-bold text-foreground flex items-center gap-1.5">
               <Clock class="w-3.5 h-3.5 text-brand" />
-              <span>2. Créneaux horaires personnalisés (Grille du planning)</span>
+              <span>{{ $t("2. Créneaux horaires personnalisés (Grille du planning)") }}</span>
             </label>
             <button
               type="button"
               @click="handleReset"
               class="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1 transition cursor-pointer"
-              title="Rétablir les 4 créneaux par défaut"
+              :title="$t('Rétablir les 4 créneaux par défaut')"
             >
               <RotateCcw class="w-3 h-3" />
-              <span>Réinitialiser par défaut</span>
+              <span>{{ $t("Réinitialiser par défaut") }}</span>
             </button>
           </div>
 
           <p class="text-[11px] text-muted-foreground">
-            Ajustez les heures de début et fin de chaque plage ou ajoutez vos propres créneaux selon votre organisation :
+            {{ $t("Ajustez les heures de début et fin de chaque plage ou ajoutez vos propres créneaux selon votre organisation :") }}
           </p>
 
           <!-- Liste des créneaux existants -->
@@ -171,7 +171,7 @@ const handleReset = () => {
                   type="text"
                   v-model="cr.label"
                   @change="configStore.save()"
-                  placeholder="Intitulé créneau..."
+                  :placeholder="$t('Intitulé créneau...')"
                   class="px-2 py-1 text-xs rounded bg-background border border-border focus:border-brand outline-none flex-1 font-semibold text-foreground min-w-[120px]"
                 />
 
@@ -182,7 +182,7 @@ const handleReset = () => {
                     @change="configStore.save()"
                     class="px-1.5 py-1 text-xs rounded bg-background border border-border focus:border-brand outline-none text-foreground font-bold"
                   />
-                  <span class="text-muted-foreground">à</span>
+                  <span class="text-muted-foreground">{{ $t("à") }}</span>
                   <input
                     type="time"
                     v-model="cr.fin"
@@ -197,7 +197,7 @@ const handleReset = () => {
                 type="button"
                 @click="configStore.supprimerCreneau(cr.id)"
                 class="p-1.5 rounded text-muted-foreground hover:text-red-500 hover:bg-red-500/10 transition cursor-pointer"
-                title="Supprimer ce créneau"
+                :title="$t('Supprimer ce créneau')"
               >
                 <Trash2 class="w-3.5 h-3.5" />
               </button>
@@ -207,18 +207,18 @@ const handleReset = () => {
           <!-- Formulaire d'ajout rapide d'un créneau -->
           <div class="p-3 rounded-[6px] bg-background border border-dashed border-border space-y-2">
             <span class="text-[11px] font-bold text-foreground flex items-center gap-1">
-              <Plus class="w-3.5 h-3.5 text-brand" /> Ajouter un nouveau créneau horaire
+              <Plus class="w-3.5 h-3.5 text-brand" /> {{ $t("Ajouter un nouveau créneau horaire") }}
             </span>
 
             <div v-if="addError" class="text-[11px] text-red-500 font-medium">
-              {{ addError }}
+              {{ $t(addError) }}
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
               <input
                 type="text"
                 v-model="newLabel"
-                placeholder="Libellé (ex: Début de matinée, Midi...)"
+                :placeholder="$t('Libellé (ex: Début de matinée, Midi...)')"
                 class="px-2.5 py-1.5 text-xs rounded bg-muted/40 border border-border focus:border-brand outline-none flex-1 min-w-[160px]"
               />
 
@@ -228,7 +228,7 @@ const handleReset = () => {
                   v-model="newDebut"
                   class="px-2 py-1.5 text-xs rounded bg-muted/40 border border-border focus:border-brand outline-none font-bold"
                 />
-                <span class="text-muted-foreground">à</span>
+                <span class="text-muted-foreground">{{ $t("à") }}</span>
                 <input
                   type="time"
                   v-model="newFin"
@@ -242,7 +242,7 @@ const handleReset = () => {
                 class="px-3 py-1.5 rounded bg-brand hover:bg-brand-dark text-primary font-bold text-xs uppercase tracking-wider transition cursor-pointer flex items-center gap-1 shadow-xs"
               >
                 <Plus class="w-3.5 h-3.5" />
-                <span>Ajouter</span>
+                <span>{{ $t("Ajouter") }}</span>
               </button>
             </div>
           </div>
@@ -252,7 +252,7 @@ const handleReset = () => {
         <div class="p-3 rounded-[6px] bg-sky-500/10 border border-sky-500/20 text-sky-700 dark:text-sky-300 text-xs flex items-start gap-2">
           <Info class="w-4 h-4 shrink-0 mt-0.5" />
           <div class="text-[11px] leading-relaxed">
-            Ces créneaux personnalisés s'appliqueront instantanément sur la grille du Directeur et de la Secrétaire. Les heures de conduite libres restent également programmables manuellement.
+            {{ $t("Ces créneaux personnalisés s'appliqueront instantanément sur la grille du Directeur et de la Secrétaire. Les heures de conduite libres restent également programmables manuellement.") }}
           </div>
         </div>
       </div>
@@ -264,7 +264,7 @@ const handleReset = () => {
           @click="emit('close')"
           class="px-5 py-2 rounded-[5px] bg-brand hover:bg-brand-dark text-primary font-bold text-xs uppercase tracking-wider transition cursor-pointer shadow-xs"
         >
-          Valider & Appliquer
+          {{ $t("Valider & Appliquer") }}
         </button>
       </footer>
     </div>

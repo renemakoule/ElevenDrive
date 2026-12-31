@@ -158,11 +158,134 @@ pub fn get_impayes_et_alertes_gerant(db: State<Database>) -> Result<serde_json::
     let count_paiements: i64 = conn.query_row("SELECT count(*) FROM paiements", [], |r| r.get(0)).unwrap_or(0);
     let count_sync_pending: i64 = conn.query_row("SELECT count(*) FROM journal_sync_events WHERE statut_sync = 'EN_ATTENTE'", [], |r| r.get(0)).unwrap_or(0);
 
+    // Ventilation réelle des encaissements par mode de règlement
+    let (esp, wave, om, mtn, moov, vir, total_encaisse): (f64, f64, f64, f64, f64, f64, f64) = conn
+        .query_row(
+            "SELECT
+                COALESCE(SUM(CASE WHEN mode_reglement = 'ESPECES' THEN montant ELSE 0 END), 0),
+                COALESCE(SUM(CASE WHEN mode_reglement = 'WAVE' THEN montant ELSE 0 END), 0),
+                COALESCE(SUM(CASE WHEN mode_reglement = 'ORANGE_MONEY' THEN montant ELSE 0 END), 0),
+                COALESCE(SUM(CASE WHEN mode_reglement = 'MTN_MOMO' THEN montant ELSE 0 END), 0),
+                COALESCE(SUM(CASE WHEN mode_reglement = 'MOOV' THEN montant ELSE 0 END), 0),
+                COALESCE(SUM(CASE WHEN mode_reglement = 'VIREMENT' THEN montant ELSE 0 END), 0),
+                COALESCE(SUM(montant), 0)
+             FROM paiements
+             WHERE COALESCE(est_annule, 0) = 0",
+            [],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?)),
+        )
+        .unwrap_or((0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+
+    // Évolution mensuelle des recettes
+    let mut recettes_par_mois = Vec::new();
+    if let Ok(mut stmt_m) = conn.prepare(
+        "SELECT substr(date_paiement, 1, 7) AS mois, COALESCE(SUM(montant), 0) AS total
+         FROM paiements
+         WHERE COALESCE(est_annule, 0) = 0 AND length(date_paiement) >= 7
+         GROUP BY substr(date_paiement, 1, 7)
+         ORDER BY mois ASC
+         LIMIT 12",
+    ) {
+        if let Ok(rows) = stmt_m.query_map([], |r| {
+            Ok(serde_json::json!({
+                "mois": r.get::<_, String>(0)?,
+                "montant": r.get::<_, f64>(1)?,
+            }))
+        }) {
+            for item in rows.flatten() {
+                recettes_par_mois.push(item);
+            }
+        }
+    }
+
+    // Inscriptions par formule
+    let mut inscriptions_formules = Vec::new();
+    if let Ok(mut stmt_f) = conn.prepare(
+        "SELECT f.id, f.intitule, COUNT(d.id) AS nb
+         FROM formules_permis f
+         LEFT JOIN dossiers_inscription d ON d.formule_id = f.id
+         GROUP BY f.id, f.intitule
+         ORDER BY nb DESC, f.intitule ASC",
+    ) {
+        if let Ok(rows) = stmt_f.query_map([], |r| {
+            Ok(serde_json::json!({
+                "formule_id": r.get::<_, String>(0)?,
+                "intitule": r.get::<_, String>(1)?,
+                "inscrits": r.get::<_, i64>(2)?,
+            }))
+        }) {
+            for item in rows.flatten() {
+                inscriptions_formules.push(item);
+            }
+        }
+    }
+
+    // Derniers paiements encaissés
+    let mut derniers_paiements = Vec::new();
+    if let Ok(mut stmt_p) = conn.prepare(
+        "SELECT p.id, COALESCE(r.numero_recu, ''), d.numero_dossier,
+                c.nom || ' ' || c.prenoms, f.intitule, p.montant,
+                p.mode_reglement, p.date_paiement
+         FROM paiements p
+         LEFT JOIN recus_caisse r ON r.paiement_id = p.id
+         JOIN dossiers_inscription d ON d.id = p.dossier_id
+         JOIN candidats c ON c.id = d.candidat_id
+         JOIN formules_permis f ON f.id = d.formule_id
+         WHERE COALESCE(p.est_annule, 0) = 0
+         ORDER BY p.date_paiement DESC
+         LIMIT 10",
+    ) {
+        if let Ok(rows) = stmt_p.query_map([], |r| {
+            Ok(serde_json::json!({
+                "id": r.get::<_, String>(0)?,
+                "numero_recu": r.get::<_, String>(1)?,
+                "numero_dossier": r.get::<_, String>(2)?,
+                "candidat_nom": r.get::<_, String>(3)?,
+                "formule_nom": r.get::<_, String>(4)?,
+                "montant": r.get::<_, f64>(5)?,
+                "mode_reglement": r.get::<_, String>(6)?,
+                "date_paiement": r.get::<_, String>(7)?,
+            }))
+        }) {
+            for item in rows.flatten() {
+                derniers_paiements.push(item);
+            }
+        }
+    }
+
+    let taux_reussite: f64 = conn
+        .query_row(
+            "SELECT COALESCE(
+                ROUND(
+                    CAST(SUM(CASE WHEN resultat_final = 'ADMIS' THEN 1 ELSE 0 END) AS REAL) /
+                    NULLIF(SUM(CASE WHEN resultat_final IN ('ADMIS', 'AJOURNE') THEN 1 ELSE 0 END), 0) * 100.0
+                , 1),
+            0.0)
+             FROM candidats_examen",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap_or(0.0);
+
     Ok(serde_json::json!({
         "total_creances_impayes": total_creances,
         "nombre_dossiers_impayes": impayes.len(),
         "impayes": impayes,
         "eleves_assidus_code": assidus,
+        "ventilation": {
+            "especes": esp,
+            "wave": wave,
+            "orange_money": om,
+            "mtn_momo": mtn,
+            "moov": moov,
+            "virement": vir,
+            "total_encaisse": total_encaisse
+        },
+        "recettes_par_mois": recettes_par_mois,
+        "inscriptions_formules": inscriptions_formules,
+        "derniers_paiements": derniers_paiements,
+        "taux_reussite_examen": taux_reussite,
+        "total_candidats_actifs": count_candidats,
         "recette_mvp": {
             "autonomie_offline_validee": true,
             "mode_wal_sqlite_actif": true,

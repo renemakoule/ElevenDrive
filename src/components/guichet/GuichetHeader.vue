@@ -117,7 +117,7 @@ const sync = computed(() => {
       <!-- Agent connecté -->
       <div class="hidden items-center gap-1.5 text-muted-foreground md:flex">
         <span class="h-1.5 w-1.5 rounded-full bg-brand" />
-        Agent
+        {{ $t("Agent") }}
         <span class="font-medium text-foreground">{{ currentUserName }}</span>
       </div>
 
@@ -125,7 +125,7 @@ const sync = computed(() => {
 
       <!-- Tiroir-caisse -->
       <div class="hidden items-center gap-1.5 text-muted-foreground sm:flex">
-        Tiroir
+        {{ $t("Tiroir") }}
         <span class="font-semibold tabular-nums text-foreground"
           >{{ tiroir }} FCFA</span
         >
@@ -137,7 +137,7 @@ const sync = computed(() => {
       <button
         type="button"
         @click="isSyncModalOpen = true"
-        title="Gérer la synchronisation cloud"
+        :title="$t('Gérer la synchronisation cloud')"
         class="inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 font-medium transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
         :class="sync.box"
       >
@@ -146,9 +146,9 @@ const sync = computed(() => {
           class="h-3.5 w-3.5"
           :class="{ 'animate-spin': sync.spin }"
         />
-        {{ sync.label }}
+        {{ $t(sync.label) }}
         <span v-if="enAttente > 0" class="tabular-nums opacity-80"
-          >· {{ enAttente }} en attente</span
+          >· {{ enAttente }} {{ $t("en attente") }}</span
         >
       </button>
 

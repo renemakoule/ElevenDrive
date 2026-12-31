@@ -121,8 +121,8 @@ const handleSubmit = async () => {
             <FileText class="w-4 h-4 text-brand" />
           </div>
           <div>
-            <h2 class="text-sm font-bold text-foreground">Ajouter un support de cours</h2>
-            <p class="text-[11px] text-muted-foreground">Publication d'un manuel, livret PDF ou lien externe</p>
+            <h2 class="text-sm font-bold text-foreground">{{ $t("Ajouter un support de cours") }}</h2>
+            <p class="text-[11px] text-muted-foreground">{{ $t("Publication d'un manuel, livret PDF ou lien externe") }}</p>
           </div>
         </div>
         <button
@@ -138,7 +138,7 @@ const handleSubmit = async () => {
       <form @submit.prevent="handleSubmit" class="p-5 overflow-y-auto space-y-4 text-xs">
         <!-- Type de support : PDF vs Lien Web -->
         <div>
-          <label class="block font-semibold text-foreground mb-1.5">Format du support *</label>
+          <label class="block font-semibold text-foreground mb-1.5">{{ $t("Format du support *") }}</label>
           <div class="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -149,7 +149,7 @@ const handleSubmit = async () => {
                 : 'border-border bg-card text-muted-foreground hover:bg-muted'"
             >
               <FileText class="w-4 h-4 text-brand" />
-              <span>Document PDF à télécharger</span>
+              <span>{{ $t("Document PDF à télécharger") }}</span>
             </button>
 
             <button
@@ -161,46 +161,46 @@ const handleSubmit = async () => {
                 : 'border-border bg-card text-muted-foreground hover:bg-muted'"
             >
               <Link class="w-4 h-4 text-brand" />
-              <span>🔗 Lien Web externe (Drive, Web)</span>
+              <span>🔗 {{ $t("Lien Web externe (Drive, Web)") }}</span>
             </button>
           </div>
         </div>
 
         <!-- Titre du cours -->
         <div>
-          <label class="block font-semibold text-foreground mb-1">Titre du cours *</label>
+          <label class="block font-semibold text-foreground mb-1">{{ $t("Titre du cours *") }}</label>
           <input
             v-model="formTitre"
             type="text"
             required
-            placeholder="Ex : Guide complet des Panneaux et Signaux Routiers"
+            :placeholder="$t('Ex : Guide complet des Panneaux et Signaux Routiers')"
             class="w-full h-8 px-2.5 rounded-[4px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark"
           />
         </div>
 
         <!-- Catégorie de Permis -->
         <div>
-          <label class="block font-semibold text-foreground mb-1">Catégorie de Permis *</label>
+          <label class="block font-semibold text-foreground mb-1">{{ $t("Catégorie de Permis *") }}</label>
           <select
             v-model="formCategorie"
             class="w-full h-8 px-2 rounded-[4px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark font-medium"
           >
             <option v-for="c in CATEGORIES_OPTIONS" :key="c.value" :value="c.value">
-              {{ c.label }}
+              {{ $t(c.label) }}
             </option>
           </select>
         </div>
 
         <!-- Si mode PDF : Déposer le fichier -->
         <div v-if="formTypeSupport === 'PDF'" class="space-y-1">
-          <label class="block font-semibold text-foreground mb-1">Fichier PDF du Cours *</label>
+          <label class="block font-semibold text-foreground mb-1">{{ $t("Fichier PDF du Cours *") }}</label>
           <label class="border-2 border-dashed border-border hover:border-brand rounded-[5px] p-4 flex flex-col items-center justify-center gap-1.5 cursor-pointer bg-muted/20 hover:bg-brand-light/20 transition">
             <UploadCloud class="w-6 h-6 text-brand" />
             <span class="font-medium text-foreground text-xs">
-              {{ fichierNom ? fichierNom : 'Cliquez pour sélectionner le fichier PDF' }}
+              {{ fichierNom ? fichierNom : $t('Cliquez pour sélectionner le fichier PDF') }}
             </span>
             <span class="text-[10px] text-muted-foreground">
-              {{ fichierTaille ? `Taille : ${fichierTaille}` : 'Format PDF uniquement (Max 15 Mo)' }}
+              {{ fichierTaille ? `${$t("Taille :")} ${fichierTaille}` : $t('Format PDF uniquement (Max 15 Mo)') }}
             </span>
             <input
               type="file"
@@ -213,7 +213,7 @@ const handleSubmit = async () => {
 
         <!-- Si mode Lien Web : Saisir l'URL -->
         <div v-else class="space-y-1">
-          <label class="block font-semibold text-foreground mb-1">Lien Web du support de cours *</label>
+          <label class="block font-semibold text-foreground mb-1">{{ $t("Lien Web du support de cours *") }}</label>
           <div class="relative">
             <input
               v-model="formUrlExterne"
@@ -225,17 +225,17 @@ const handleSubmit = async () => {
             <Link class="w-3.5 h-3.5 text-muted-foreground absolute left-2.5 top-2.5" />
           </div>
           <p class="text-[10px] text-muted-foreground">
-            L'élève sera redirigé vers ce lien sécurisé pour consulter le support.
+            {{ $t("L'élève sera redirigé vers ce lien sécurisé pour consulter le support.") }}
           </p>
         </div>
 
         <!-- Description -->
         <div>
-          <label class="block font-semibold text-foreground mb-1">Description / Sommaire (Facultatif)</label>
+          <label class="block font-semibold text-foreground mb-1">{{ $t("Description / Sommaire (Facultatif)") }}</label>
           <textarea
             v-model="formDescription"
             rows="3"
-            placeholder="Chapitres abordés, notions clés, recommandations d'étude..."
+            :placeholder="$t('Chapitres abordés, notions clés, recommandations d\'étude...')"
             class="w-full p-2 rounded-[4px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark resize-none"
           />
         </div>
@@ -247,7 +247,7 @@ const handleSubmit = async () => {
             @click="$emit('close')"
             class="px-3 py-1.5 rounded-[4px] border border-border hover:bg-muted text-xs font-semibold text-foreground transition cursor-pointer"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
 
           <button
@@ -256,7 +256,7 @@ const handleSubmit = async () => {
             class="flex items-center space-x-1.5 px-4 py-1.5 rounded-[4px] bg-brand hover:bg-brand-dark text-primary font-bold text-xs uppercase tracking-wider transition cursor-pointer disabled:opacity-50"
           >
             <FileText class="w-3.5 h-3.5" />
-            <span>{{ isSubmitting ? 'Téléversement...' : 'Publier le support' }}</span>
+            <span>{{ isSubmitting ? $t('Téléversement...') : $t('Publier le support') }}</span>
           </button>
         </div>
       </form>

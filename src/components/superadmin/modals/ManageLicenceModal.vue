@@ -5,6 +5,7 @@ import type {
   UpdateSchoolLicencePayload,
 } from "../../../types";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import {
   X,
   ShieldCheck,
@@ -157,11 +158,12 @@ const projectedExpirationDate = computed(() => {
 });
 
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 
 const handleSubmit = () => {
   if (form.max_machines < 1) {
     guichetStore.showToast(
-      "Le nombre de machines doit être au minimum de 1.",
+      languageStore.t("Le nombre de machines doit être au minimum de 1."),
       "error",
     );
     return;
@@ -199,7 +201,7 @@ const handleSubmit = () => {
         >
           <ShieldCheck class="w-4 h-4 text-brand" />
           <span
-            >Gestion des Postes & Licence · {{ school.nom_commercial }}</span
+            >{{ $t("Gestion des Postes & Licence") }} · {{ school.nom_commercial }}</span
           >
         </div>
         <button
@@ -224,17 +226,16 @@ const handleSubmit = () => {
             <div class="flex items-center gap-2">
               <Monitor class="w-4 h-4 text-brand" />
               <span class="font-semibold text-foreground"
-                >Nombre de Machines Autorisées (Postes Desktop)</span
+                >{{ $t("Nombre de Machines Autorisées (Postes Desktop)") }}</span
               >
             </div>
             <span class="text-[11px] font-mono text-muted-foreground">
-              Actuellement actives : {{ school.machines_actives || 0 }} /
+              {{ $t("Actuellement actives") }} : {{ school.machines_actives || 0 }} /
               {{ school.max_machines || 3 }}
             </span>
           </div>
           <p class="text-[11px] text-muted-foreground leading-relaxed">
-            Définit le nombre maximal d'ordinateurs pouvant faire tourner
-            l'application desktop connectée à cette auto-école.
+            {{ $t("Définit le nombre maximal d'ordinateurs pouvant faire tourner l'application desktop connectée à cette auto-école.") }}
           </p>
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <button
@@ -249,7 +250,7 @@ const handleSubmit = () => {
                   : 'bg-background border-border text-foreground hover:bg-muted',
               ]"
             >
-              {{ qty }} {{ qty === 1 ? "poste" : "postes" }}
+              {{ qty }} {{ qty === 1 ? $t("poste") : $t("postes") }}
             </button>
             <input
               v-model.number="form.max_machines"
@@ -269,11 +270,11 @@ const handleSubmit = () => {
             <div class="flex items-center gap-2">
               <Calendar class="w-4 h-4 text-brand" />
               <span class="font-semibold text-foreground"
-                >Période & Durée d'Utilisation du Système</span
+                >{{ $t("Période & Durée d'Utilisation du Système") }}</span
               >
             </div>
             <span class="text-[11px] font-mono text-brand font-medium">
-              Formule: {{ form.type_licence }}
+              {{ $t("Formule:") }} {{ form.type_licence }}
             </span>
           </div>
 
@@ -291,9 +292,9 @@ const handleSubmit = () => {
                   : 'bg-background border-border text-foreground hover:bg-muted',
               ]"
             >
-              <div class="font-bold text-xs">30 Jours</div>
+              <div class="font-bold text-xs">{{ $t("30 Jours") }}</div>
               <div class="text-[10px] text-muted-foreground">
-                Période d'essai (1 Mois)
+                {{ $t("Période d'essai (1 Mois)") }}
               </div>
             </button>
 
@@ -309,9 +310,9 @@ const handleSubmit = () => {
                   : 'bg-background border-border text-foreground hover:bg-muted',
               ]"
             >
-              <div class="font-bold text-xs">1 Mois</div>
+              <div class="font-bold text-xs">{{ $t("1 Mois") }}</div>
               <div class="text-[10px] text-muted-foreground">
-                Abonnement 30j
+                {{ $t("Abonnement 30j") }}
               </div>
             </button>
 
@@ -327,8 +328,8 @@ const handleSubmit = () => {
                   : 'bg-background border-border text-foreground hover:bg-muted',
               ]"
             >
-              <div class="font-bold text-xs">3 Mois</div>
-              <div class="text-[10px] text-muted-foreground">Trimestriel</div>
+              <div class="font-bold text-xs">{{ $t("3 Mois") }}</div>
+              <div class="text-[10px] text-muted-foreground">{{ $t("Trimestriel") }}</div>
             </button>
 
             <button
@@ -343,8 +344,8 @@ const handleSubmit = () => {
                   : 'bg-background border-border text-foreground hover:bg-muted',
               ]"
             >
-              <div class="font-bold text-xs">6 Mois</div>
-              <div class="text-[10px] text-muted-foreground">Semestriel</div>
+              <div class="font-bold text-xs">{{ $t("6 Mois") }}</div>
+              <div class="text-[10px] text-muted-foreground">{{ $t("Semestriel") }}</div>
             </button>
 
             <button
@@ -359,9 +360,9 @@ const handleSubmit = () => {
                   : 'bg-background border-border text-foreground hover:bg-muted',
               ]"
             >
-              <div class="font-bold text-xs">1 An</div>
+              <div class="font-bold text-xs">{{ $t("1 An") }}</div>
               <div class="text-[10px] text-muted-foreground">
-                Annuel complet
+                {{ $t("Annuel complet") }}
               </div>
             </button>
 
@@ -377,8 +378,8 @@ const handleSubmit = () => {
                   : 'bg-background border-border text-foreground hover:bg-muted',
               ]"
             >
-              <div class="font-bold text-xs">3 Ans</div>
-              <div class="text-[10px] text-muted-foreground">Long terme</div>
+              <div class="font-bold text-xs">{{ $t("3 Ans") }}</div>
+              <div class="text-[10px] text-muted-foreground">{{ $t("Long terme") }}</div>
             </button>
           </div>
 
@@ -398,7 +399,7 @@ const handleSubmit = () => {
                     : 'bg-background border-border text-muted-foreground hover:text-foreground',
                 ]"
               >
-                Définir dès aujourd'hui
+                {{ $t("Définir dès aujourd'hui") }}
               </button>
               <button
                 type="button"
@@ -413,7 +414,7 @@ const handleSubmit = () => {
                     : 'bg-background border-border text-muted-foreground hover:text-foreground',
                 ]"
               >
-                Cumuler à l'échéance
+                {{ $t("Cumuler à l'échéance") }}
               </button>
               <button
                 v-if="school.date_expiration_licence"
@@ -429,7 +430,7 @@ const handleSubmit = () => {
                     : 'bg-background border-border text-muted-foreground hover:text-foreground',
                 ]"
               >
-                Postes uniquement (date inchangée)
+                {{ $t("Postes uniquement (date inchangée)") }}
               </button>
             </div>
 
@@ -444,7 +445,7 @@ const handleSubmit = () => {
                   class="rounded-[3px] bg-background border-input text-brand focus:ring-0"
                 />
                 <span class="text-xs"
-                  >Définir une date d'expiration exacte</span
+                  >{{ $t("Définir une date d'expiration exacte") }}</span
                 >
               </label>
               <input
@@ -461,7 +462,7 @@ const handleSubmit = () => {
             class="p-2.5 rounded-[4px] bg-background border border-border flex items-center justify-between text-xs font-mono"
           >
             <span class="text-muted-foreground"
-              >Nouvelle date d'échéance :</span
+              >{{ $t("Nouvelle date d'échéance :") }}</span
             >
             <span class="font-bold text-brand">{{
               projectedExpirationDate
@@ -478,7 +479,7 @@ const handleSubmit = () => {
             @click="emit('close')"
             class="px-3 py-1.5 rounded-[4px] bg-muted hover:bg-muted/80 text-foreground border border-border font-medium transition cursor-pointer"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
@@ -490,7 +491,7 @@ const handleSubmit = () => {
               class="w-3.5 h-3.5 animate-spin text-white"
             />
             <Check v-else class="w-3.5 h-3.5" />
-            <span>Appliquer la Licence</span>
+            <span>{{ $t("Appliquer la Licence") }}</span>
           </button>
         </div>
       </form>

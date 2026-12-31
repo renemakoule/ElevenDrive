@@ -32,7 +32,7 @@ const emit = defineEmits<{
       "
     >
       <FolderArchive class="w-4 h-4 text-brand" />
-      <span>Coffre-Fort des Archives ({{ archivesCount }})</span>
+      <span>{{ $t("Coffre-Fort des Archives") }} ({{ archivesCount }})</span>
     </button>
 
     <button
@@ -46,7 +46,7 @@ const emit = defineEmits<{
       "
     >
       <Layers class="w-4 h-4 text-amber-500" />
-      <span>Dossiers Éligibles à l'Archivage ({{ eligiblesCount }})</span>
+      <span>{{ $t("Dossiers Éligibles à l'Archivage") }} ({{ eligiblesCount }})</span>
     </button>
 
     <button
@@ -60,7 +60,7 @@ const emit = defineEmits<{
       "
     >
       <FileText class="w-4 h-4 text-emerald-600" />
-      <span>Pièces & Documents Téléversés ({{ documentsCount }})</span>
+      <span>{{ $t("Pièces & Documents Téléversés") }} ({{ documentsCount }})</span>
     </button>
   </div>
 </template>

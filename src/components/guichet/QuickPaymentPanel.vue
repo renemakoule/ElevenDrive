@@ -2,10 +2,13 @@
 import { ref, computed, watch } from "vue";
 import { useGuichetStore } from "../../stores/guichetStore";
 import { useAuthStore } from "../../stores/authStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import { CheckCircle2, Printer } from "lucide-vue-next";
 
 const store = useGuichetStore();
 const authStore = useAuthStore();
+const languageStore = useLanguageStore();
+const t = (txt: string) => languageStore.t(txt);
 
 const MONTANT_PAR_DEFAUT = 50000;
 const PRESETS = [25000, 50000, 100000];
@@ -90,16 +93,16 @@ const payFullBalance = () => {
 const submitPayment = () => {
   if (!detail.value) return;
   if (montant.value <= 0) {
-    store.showToast("Saisissez un montant supérieur à 0 FCFA.", "error");
+    store.showToast(t("Saisissez un montant supérieur à 0 FCFA."), "error");
     return;
   }
   if (montant.value > solde.value) {
-    store.showToast("Le montant saisi dépasse le solde restant.", "error");
+    store.showToast(t("Le montant saisi dépasse le solde restant."), "error");
     return;
   }
   if (modeReglement.value === "ESPECES" && manque.value > 0) {
     store.showToast(
-      `Espèces insuffisantes : il manque ${fcfa(manque.value)} FCFA.`,
+      `${t("Espèces insuffisantes : il manque")} ${fcfa(manque.value)} FCFA.`,
       "error",
     );
     return;
@@ -124,7 +127,7 @@ const field =
       class="flex items-center justify-between gap-3 border-b border-border px-5 py-3.5 shrink-0"
     >
       <h2 class="flex items-center gap-2 text-sm font-semibold text-foreground">
-        Encaissement
+        {{ $t("Encaissement") }}
         <kbd
           class="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] font-normal text-muted-foreground"
           >F2</kbd
@@ -134,7 +137,7 @@ const field =
         class="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground"
       >
         <span class="h-1.5 w-1.5 rounded-full bg-brand" />
-        Prêt
+        {{ $t("Prêt") }}
       </span>
     </header>
 
@@ -155,7 +158,7 @@ const field =
           </p>
         </div>
         <div class="shrink-0 text-right">
-          <p class="text-[11px] text-muted-foreground">Reste à payer</p>
+          <p class="text-[11px] text-muted-foreground">{{ $t("Reste à payer") }}</p>
           <p
             class="text-sm font-semibold tabular-nums"
             :class="solde > 0 ? 'text-amber-600' : 'text-brand-dark'"
@@ -172,10 +175,10 @@ const field =
       >
         <CheckCircle2 class="h-6 w-6 text-brand" />
         <p class="text-xs font-semibold text-foreground">
-          Dossier entièrement soldé
+          {{ $t("Dossier entièrement soldé") }}
         </p>
         <p class="max-w-xs text-[11px] text-muted-foreground">
-          Aucun paiement supplémentaire n'est dû pour cette formation.
+          {{ $t("Aucun paiement supplémentaire n'est dû pour cette formation.") }}
         </p>
       </section>
 
@@ -185,7 +188,7 @@ const field =
           <label
             for="montant-input"
             class="block text-xs font-semibold text-foreground"
-            >Montant encaissé</label
+            >{{ $t("Montant encaissé") }}</label
           >
 
           <div class="relative">
@@ -211,7 +214,7 @@ const field =
           </div>
 
           <p v-if="montant > solde" class="text-[11px] text-destructive">
-            Le montant dépasse le solde restant.
+            {{ $t("Le montant dépasse le solde restant.") }}
           </p>
 
           <div class="flex flex-wrap items-center gap-1.5">
@@ -229,7 +232,7 @@ const field =
               @click="payFullBalance"
               class="ml-auto h-7 rounded-[4px] border border-amber-200 bg-amber-50 px-2.5 text-[11px] font-medium tabular-nums text-amber-800 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40"
             >
-              Tout régler · {{ fcfa(solde) }} F
+              {{ $t("Tout régler") }} · {{ fcfa(solde) }} F
             </button>
           </div>
         </section>
@@ -237,7 +240,7 @@ const field =
         <!-- Mode de règlement -->
         <section class="space-y-3 px-5 py-5">
           <h3 id="mode-label" class="text-xs font-semibold text-foreground">
-            Mode de règlement
+            {{ $t("Mode de règlement") }}
           </h3>
 
           <div
@@ -260,7 +263,7 @@ const field =
               "
             >
               <span class="h-1.5 w-1.5 shrink-0 rounded-full" :class="m.dot" />
-              <span class="truncate">{{ m.label }}</span>
+              <span class="truncate">{{ $t(m.label) }}</span>
             </button>
           </div>
 
@@ -268,7 +271,7 @@ const field =
             <label
               for="ref-transaction"
               class="mb-1 block text-xs text-muted-foreground"
-              >Référence de transaction (SMS)</label
+              >{{ $t("Référence de transaction (SMS)") }}</label
             >
             <input
               id="ref-transaction"
@@ -283,7 +286,7 @@ const field =
         <!-- Espèces reçues -->
         <section v-if="modeReglement === 'ESPECES'" class="space-y-3 px-5 py-5">
           <h3 class="text-xs font-semibold text-foreground">
-            Espèces reçues et rendu
+            {{ $t("Espèces reçues et rendu") }}
           </h3>
 
           <div class="grid grid-cols-2 gap-3">
@@ -291,7 +294,7 @@ const field =
               <label
                 for="especes-remises"
                 class="mb-1 block text-xs text-muted-foreground"
-                >Montant remis</label
+                >{{ $t("Montant remis") }}</label
               >
               <div class="relative">
                 <input
@@ -311,7 +314,7 @@ const field =
 
             <div>
               <p class="mb-1 text-xs text-muted-foreground">
-                {{ manque > 0 ? "Manquant" : "Rendu" }}
+                {{ manque > 0 ? $t("Manquant") : $t("Rendu") }}
               </p>
               <p
                 class="flex h-8 items-center justify-end rounded-[4px] bg-muted px-2.5 text-xs font-semibold tabular-nums"
@@ -333,10 +336,10 @@ const field =
             class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[4px] bg-brand-dark px-4 text-xs font-semibold text-white transition hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Printer class="h-3.5 w-3.5" />
-            Valider et imprimer le reçu
+            {{ $t("Valider et imprimer le reçu") }}
             <kbd
               class="rounded bg-white/20 px-1 font-mono text-[10px] text-white/90"
-              >Entrée</kbd
+              >{{ $t("Entrée") }}</kbd
             >
           </button>
         </section>
@@ -346,9 +349,9 @@ const field =
       <section class="px-4 py-4">
         <div class="mb-2 flex items-baseline justify-between">
           <h3 class="text-xs font-semibold text-foreground">
-            Aperçu du ticket
+            {{ $t("Aperçu du ticket") }}
           </h3>
-          <span class="text-[11px] text-muted-foreground">Format 80 mm</span>
+          <span class="text-[11px] text-muted-foreground">{{ $t("Format 80 mm") }}</span>
         </div>
 
         <div
@@ -365,43 +368,43 @@ const field =
               v-if="authStore.schoolPhone"
               class="text-[9px] text-muted-foreground"
             >
-              Tél. {{ authStore.schoolPhone }}
+              {{ $t("Tél.") }} {{ authStore.schoolPhone }}
             </div>
-            <div class="mt-1 text-[9px] font-bold">REÇU DE CAISSE</div>
+            <div class="mt-1 text-[9px] font-bold">{{ $t("REÇU DE CAISSE") }}</div>
           </div>
 
           <div class="space-y-0.5 text-[9px]">
             <div class="flex justify-between gap-2">
-              <span>Date : {{ today }}</span>
-              <span>Caissière : {{ nomCaissier }}</span>
+              <span>{{ $t("Date :") }} {{ today }}</span>
+              <span>{{ $t("Caissière :") }} {{ nomCaissier }}</span>
             </div>
             <div class="flex justify-between gap-2">
-              <span>Dossier : {{ detail.dossier.numero_dossier }}</span>
+              <span>{{ $t("Dossier :") }} {{ detail.dossier.numero_dossier }}</span>
               <span class="font-bold"
-                >Permis {{ detail.formule.categorie_permis }}</span
+                >{{ $t("Permis") }} {{ detail.formule.categorie_permis }}</span
               >
             </div>
             <div>
-              Élève : {{ detail.candidat.nom }} {{ detail.candidat.prenoms }}
+              {{ $t("Élève :") }} {{ detail.candidat.nom }} {{ detail.candidat.prenoms }}
             </div>
           </div>
 
           <div class="space-y-1 border-y border-dashed border-border py-1.5">
             <div class="flex justify-between gap-2 text-[11px] font-bold">
-              <span>ENCAISSÉ</span>
+              <span>{{ $t("ENCAISSÉ") }}</span>
               <span class="tabular-nums">{{ fcfa(montant || 0) }} FCFA</span>
             </div>
             <div
               class="flex justify-between gap-2 text-[9px] text-muted-foreground"
             >
-              <span>Mode : {{ modeLabel }}</span>
-              <span class="tabular-nums">Solde : {{ fcfa(soldeApres) }} F</span>
+              <span>{{ $t("Mode :") }} {{ $t(modeLabel) }}</span>
+              <span class="tabular-nums">{{ $t("Solde :") }} {{ fcfa(soldeApres) }} F</span>
             </div>
           </div>
 
           <div class="text-center text-[9px] text-muted-foreground">
-            <div>Code de sécurité généré à l'impression</div>
-            <div class="mt-0.5 italic">Merci de votre confiance.</div>
+            <div>{{ $t("Code de sécurité généré à l'impression") }}</div>
+            <div class="mt-0.5 italic">{{ $t("Merci de votre confiance.") }}</div>
           </div>
         </div>
       </section>
@@ -411,7 +414,7 @@ const field =
       v-else
       class="flex flex-1 items-center justify-center p-8 text-center text-xs text-muted-foreground"
     >
-      Sélectionnez un dossier pour encaisser une tranche.
+      {{ $t("Sélectionnez un dossier pour encaisser une tranche.") }}
     </div>
   </div>
 </template>

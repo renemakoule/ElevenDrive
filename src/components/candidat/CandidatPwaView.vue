@@ -30,6 +30,7 @@ import CandidatNavTabs, {
 } from "./tabs/CandidatNavTabs.vue";
 import CandidatHeaderBar from "./tabs/CandidatHeaderBar.vue";
 import CandidatDashboardSkeleton from "../common/skeleton/CandidatDashboardSkeleton.vue";
+import { useLanguageStore } from "../../stores/languageStore";
 import { FileText } from "lucide-vue-next";
 
 const store = useGuichetStore();
@@ -40,6 +41,8 @@ const supportsStore = useSupportsCoursStore();
 const tutorielsStore = useTutorielsStore();
 const offlineStore = useOfflineDownloadsStore();
 const quizStore = useQuizFormsStore();
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 
 const activeMainTab = ref<CandidatMainTab>("dashboard");
 const selectedCandId = ref<string>("");
@@ -217,10 +220,10 @@ const activeCand = computed<CandidatProfileSummary | null>(() => {
     return {
       id: u.id,
       dossierId: "",
-      nom: `${u.nom || ""} ${u.prenom || ""}`.trim() || "Apprenant Connecté",
+      nom: `${u.nom || ""} ${u.prenom || ""}`.trim() || t("Apprenant Connecté"),
       numeroDossier: "DOS-ELEVE",
       telephone: u.telephone || "",
-      formule: "Formation Permis B",
+      formule: t("Formation Permis B"),
       categoriePermis: "B",
       agence: authStore.schoolName,
       montantTotal: 0,
@@ -291,12 +294,12 @@ const handleQuizFinish = async (s: number) => {
       });
       await store.selectCandidat(activeCand.value.id);
       store.showToast(
-        `Quiz enregistré : ${s} / 40 (${s >= SEUIL_EXAMEN ? "Éligible pour l'examen officiel !" : "Poursuivez vos entraînements."})`,
+        `${t("Quiz enregistré :")} ${s} / 40 (${s >= SEUIL_EXAMEN ? t("Éligible pour l'examen officiel !") : t("Poursuivez vos entraînements.")})`,
         "success",
       );
     } catch (err: any) {
       store.showToast(
-        `Quiz terminé : ${s} / 40 (Erreur enregistrement: ${err.message})`,
+        `${t("Quiz terminé :")} ${s} / 40 (${t("Erreur enregistrement:")} ${err.message})`,
         "info",
       );
     }
@@ -321,12 +324,12 @@ const handleReserved = async (payload: {
     });
     isReservationModalOpen.value = false;
     store.showToast(
-      `Leçon de conduite réservée le ${new Date(payload.date).toLocaleDateString("fr-FR")} (${payload.heureDebut} – ${payload.heureFin})`,
+      `${t("Leçon de conduite réservée le")} ${new Date(payload.date).toLocaleDateString("fr-FR")} (${payload.heureDebut} – ${payload.heureFin})`,
       "success",
     );
     if (activeCand.value) await store.selectCandidat(activeCand.value.id);
   } catch (err: any) {
-    store.showToast(`Erreur lors de la réservation : ${err.message}`, "error");
+    store.showToast(`${t("Erreur lors de la réservation :")} ${err.message}`, "error");
   }
 };
 
@@ -334,7 +337,7 @@ const startPayment = (provider: string) => {
   if (!activeCand.value) return;
   const amount = activeCand.value.soldeRestant.toLocaleString("fr-FR");
   store.showToast(
-    `Paiement de ${amount} FCFA via ${provider} : redirection vers la passerelle sécurisée...`,
+    `${t("Paiement de")} ${amount} FCFA ${t("via")} ${provider} : ${t("redirection vers la passerelle sécurisée...")}`,
     "info",
   );
 };
@@ -411,7 +414,7 @@ watch(
         class="h-5 w-5 animate-spin rounded-full border-2 border-brand-dark border-t-transparent"
       />
       <span class="text-xs text-muted-foreground"
-        >Chargement du dossier apprenant...</span
+        >{{ $t("Chargement du dossier apprenant...") }}</span
       >
     </div>
 
@@ -425,11 +428,10 @@ watch(
     >
       <FileText class="h-8 w-8 text-muted-foreground/60" />
       <div class="text-sm font-semibold text-foreground">
-        Aucun dossier apprenant actif
+        {{ $t("Aucun dossier apprenant actif") }}
       </div>
       <p class="max-w-xs text-xs text-muted-foreground">
-        Aucun candidat n'a été trouvé pour cette auto-école. Veuillez inscrire
-        un nouveau candidat au guichet.
+        {{ $t("Aucun candidat n'a été trouvé pour cette auto-école. Veuillez inscrire un nouveau candidat au guichet.") }}
       </p>
     </div>
 

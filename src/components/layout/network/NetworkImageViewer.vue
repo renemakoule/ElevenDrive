@@ -191,18 +191,18 @@ onUnmounted(() => {
             v-if="image.category"
             class="px-2.5 py-0.5 rounded-[3px] text-[10px] uppercase font-bold bg-brand text-white tracking-wider"
           >
-            {{ image.category }}
+            {{ $td(image.category) }}
           </span>
 
           <div class="flex flex-col">
             <span
               class="font-bold text-sm sm:text-base leading-tight text-white/95"
             >
-              {{ image.title }}
+              {{ $td(image.title) }}
             </span>
             <span class="text-[11px] text-white/50 font-mono">
               <template v-if="totalImages > 1">
-                {{ currentIndex + 1 }} sur {{ totalImages }} ·
+                {{ currentIndex + 1 }} {{ $t("sur") }} {{ totalImages }} ·
               </template>
               {{ image.date }}
             </span>
@@ -218,7 +218,7 @@ onUnmounted(() => {
             rel="noopener"
             class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition cursor-pointer"
           >
-            <span>Ouvrir l'annonce</span>
+            <span>{{ $t("Ouvrir l'annonce") }}</span>
             <ExternalLink class="w-3.5 h-3.5" />
           </a>
 
@@ -227,7 +227,7 @@ onUnmounted(() => {
             type="button"
             @click="handleClose"
             class="p-2 rounded-full bg-white/10 hover:bg-white/25 text-white/90 hover:text-white transition cursor-pointer"
-            title="Fermer la visionneuse (Échap)"
+            :title="$t('Fermer la visionneuse (Échap)')"
           >
             <X class="w-5 h-5" />
           </button>
@@ -245,7 +245,7 @@ onUnmounted(() => {
           type="button"
           @click.stop="emit('prev')"
           class="absolute left-2 sm:left-6 z-40 p-2.5 rounded-full bg-black/40 hover:bg-black/75 text-white/80 hover:text-white transition cursor-pointer border border-white/10"
-          title="Image précédente (Flèche gauche)"
+          :title="$t('Image précédente (Flèche gauche)')"
         >
           <ChevronLeft class="w-6 h-6" />
         </button>
@@ -262,7 +262,7 @@ onUnmounted(() => {
             :alt="image.title"
             class="max-w-[90vw] max-h-[72vh] object-contain rounded-[4px] border border-white/10 cursor-zoom-in"
             @dblclick="resetZoom"
-            title="Double-cliquer pour réinitialiser le zoom"
+            :title="$t('Double-cliquer pour réinitialiser le zoom')"
           />
         </div>
 
@@ -272,7 +272,7 @@ onUnmounted(() => {
           type="button"
           @click.stop="emit('next')"
           class="absolute right-2 sm:right-6 z-40 p-2.5 rounded-full bg-black/40 hover:bg-black/75 text-white/80 hover:text-white transition cursor-pointer border border-white/10"
-          title="Image suivante (Flèche droite)"
+          :title="$t('Image suivante (Flèche droite)')"
         >
           <ChevronRight class="w-6 h-6" />
         </button>
@@ -289,7 +289,7 @@ onUnmounted(() => {
             type="button"
             @click.stop="emit('prev')"
             class="p-2 rounded-full hover:bg-white/15 text-white/80 hover:text-white transition cursor-pointer"
-            title="Image précédente (←)"
+            :title="$t('Image précédente (←)')"
           >
             <ChevronLeft class="w-4 h-4" />
           </button>
@@ -299,7 +299,7 @@ onUnmounted(() => {
             type="button"
             @click.stop="zoomOut"
             class="p-2 rounded-full hover:bg-white/15 text-white/80 hover:text-white transition cursor-pointer"
-            title="Zoom arrière (-)"
+            :title="$t('Zoom arrière (-)')"
           >
             <ZoomOut class="w-4 h-4" />
           </button>
@@ -309,7 +309,7 @@ onUnmounted(() => {
             type="button"
             @click.stop="resetZoom"
             class="px-2.5 py-1 rounded-full text-xs font-mono font-bold hover:bg-white/15 text-white/90 hover:text-white transition cursor-pointer"
-            title="Réinitialiser (100%)"
+            :title="$t('Réinitialiser (100%)')"
           >
             {{ Math.round(zoomScale * 100) }}%
           </button>
@@ -319,7 +319,7 @@ onUnmounted(() => {
             type="button"
             @click.stop="zoomIn"
             class="p-2 rounded-full hover:bg-white/15 text-white/80 hover:text-white transition cursor-pointer"
-            title="Zoom avant (+)"
+            :title="$t('Zoom avant (+)')"
           >
             <ZoomIn class="w-4 h-4" />
           </button>
@@ -331,7 +331,7 @@ onUnmounted(() => {
             type="button"
             @click.stop="rotateImage"
             class="p-2 rounded-full hover:bg-white/15 text-white/80 hover:text-white transition cursor-pointer"
-            title="Pivoter de 90° (R)"
+            :title="$t('Pivoter de 90° (R)')"
           >
             <RotateCw class="w-4 h-4" />
           </button>
@@ -351,10 +351,10 @@ onUnmounted(() => {
             ]"
             :title="
               downloadSuccess
-                ? 'Téléchargement terminé !'
+                ? $t('Téléchargement terminé !')
                 : isDownloading
-                  ? 'Téléchargement en cours...'
-                  : 'Télécharger l\'image'
+                  ? $t('Téléchargement en cours...')
+                  : $t('Télécharger l\'image')
             "
           >
             <Loader2
@@ -374,7 +374,7 @@ onUnmounted(() => {
             type="button"
             @click.stop="emit('next')"
             class="p-2 rounded-full hover:bg-white/15 text-white/80 hover:text-white transition cursor-pointer"
-            title="Image suivante (→)"
+            :title="$t('Image suivante (→)')"
           >
             <ChevronRight class="w-4 h-4" />
           </button>
@@ -385,7 +385,7 @@ onUnmounted(() => {
           v-if="image.content"
           class="max-w-xl text-center text-xs text-white/75 px-4 line-clamp-2 leading-relaxed"
         >
-          {{ image.content }}
+          {{ $td(image.content) }}
         </div>
       </div>
     </div>

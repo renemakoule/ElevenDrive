@@ -24,6 +24,7 @@ export interface Candidat {
     | "VALIDE_AVEC_VERRES"
     | "INAPTE";
   date_visite_medicale?: string;
+  code_acces_web?: string;
   created_at: string;
   numero_dossier?: string;
   formule_nom?: string;

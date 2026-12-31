@@ -44,13 +44,13 @@ const emit = defineEmits<{
           <div>
             <span
               class="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider block"
-              >Établissement</span
+              >{{ $t("Établissement") }}</span
             >
             <span class="font-bold text-sm text-foreground block">{{
               form.nom_commercial || "—"
             }}</span>
             <span class="font-mono text-xs text-muted-foreground mt-0.5 block"
-              >Agrément : {{ form.numero_agrement || "—" }}</span
+              >{{ $t("Agrément :") }} {{ form.numero_agrement || "—" }}</span
             >
           </div>
         </div>
@@ -60,7 +60,7 @@ const emit = defineEmits<{
           class="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium text-brand hover:bg-brand-light transition"
         >
           <Edit3 class="h-3 w-3" />
-          <span>Modifier</span>
+          <span>{{ $t("Modifier") }}</span>
         </button>
       </div>
 
@@ -77,7 +77,7 @@ const emit = defineEmits<{
           <div>
             <span
               class="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider block"
-              >Siège & Devise</span
+              >{{ $t("Siège & Devise") }}</span
             >
             <span class="font-medium text-xs text-foreground block">
               {{ form.commune ? form.commune + ", " : "" }}{{ form.ville }} ({{
@@ -93,7 +93,7 @@ const emit = defineEmits<{
             <span
               class="inline-block mt-1 rounded bg-muted px-2 py-0.5 text-[10px] font-mono font-medium text-muted-foreground"
             >
-              Devise : {{ form.devise }}
+              {{ $t("Devise :") }} {{ form.devise }}
             </span>
           </div>
         </div>
@@ -103,7 +103,7 @@ const emit = defineEmits<{
           class="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium text-brand hover:bg-brand-light transition"
         >
           <Edit3 class="h-3 w-3" />
-          <span>Modifier</span>
+          <span>{{ $t("Modifier") }}</span>
         </button>
       </div>
 
@@ -120,7 +120,7 @@ const emit = defineEmits<{
           <div>
             <span
               class="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider block"
-              >Directeur / Gérant</span
+              >{{ $t("Directeur / Gérant") }}</span
             >
             <span class="font-medium text-xs text-foreground block">
               {{ form.directeur_prenoms }} {{ form.directeur_nom }}
@@ -150,7 +150,7 @@ const emit = defineEmits<{
           class="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium text-brand hover:bg-brand-light transition"
         >
           <Edit3 class="h-3 w-3" />
-          <span>Modifier</span>
+          <span>{{ $t("Modifier") }}</span>
         </button>
       </div>
 
@@ -165,19 +165,19 @@ const emit = defineEmits<{
           <div>
             <span
               class="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider block"
-              >Sécurité du compte</span
+              >{{ $t("Sécurité du compte") }}</span
             >
             <span class="text-xs text-muted-foreground block">
-              Mot de passe :
+              {{ $t("Mot de passe :") }}
               <span
                 class="font-mono tracking-widest text-foreground font-semibold"
                 >••••••••</span
               >
             </span>
             <span class="text-xs text-muted-foreground block mt-0.5">
-              Code PIN Manager :
+              {{ $t("Code PIN Manager :") }}
               <span class="font-mono tracking-widest text-brand font-semibold"
-                >•••• (4 chiffres)</span
+                >•••• ({{ $t("4 chiffres") }})</span
               >
             </span>
           </div>
@@ -188,14 +188,13 @@ const emit = defineEmits<{
           class="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium text-brand hover:bg-brand-light transition"
         >
           <Edit3 class="h-3 w-3" />
-          <span>Modifier</span>
+          <span>{{ $t("Modifier") }}</span>
         </button>
       </div>
     </div>
 
     <p class="text-center text-[11px] text-muted-foreground">
-      Vérifiez vos données avant confirmation. Vous pourrez modifier ces
-      paramètres depuis votre espace Direction.
+      {{ $t("Vérifiez vos données avant confirmation. Vous pourrez modifier ces paramètres depuis votre espace Direction.") }}
     </p>
 
     <div
@@ -212,14 +211,14 @@ const emit = defineEmits<{
         type="button"
         @click="emit('prev')"
         :class="[ghostBtn, 'shrink-0']"
-        aria-label="Retour à l'étape 4"
+        :aria-label="$t('Retour à l\'étape 4')"
       >
         <ArrowLeft class="h-4 w-4" />
       </button>
       <button type="submit" :disabled="isLoading" :class="primaryBtn">
-        <span v-if="isLoading">Création de l'établissement...</span>
+        <span v-if="isLoading">{{ $t("Création de l'établissement...") }}</span>
         <template v-else>
-          <span>Confirmer et créer l'auto-école</span>
+          <span>{{ $t("Confirmer et créer l'auto-école") }}</span>
           <CheckCircle2 class="h-4 w-4" />
         </template>
       </button>

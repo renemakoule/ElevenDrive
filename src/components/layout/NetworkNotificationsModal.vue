@@ -209,7 +209,7 @@ watch(
             <div
               class="font-bold text-foreground text-sm flex items-center gap-2"
             >
-              <span>Communications Réseau & Retours</span>
+              <span>{{ $t("Communications Réseau & Retours") }}</span>
               <span
                 class="text-[9px] uppercase font-mono px-1.5 py-0.2 rounded bg-brand/10 text-brand font-semibold"
               >
@@ -217,7 +217,7 @@ watch(
               </span>
             </div>
             <div class="text-[11px] text-muted-foreground">
-              Annonces officielles, alertes système et notation du réseau
+              {{ $t("Annonces officielles, alertes système et notation du réseau") }}
             </div>
           </div>
         </div>
@@ -226,7 +226,7 @@ watch(
           type="button"
           @click="emit('close')"
           class="p-1.5 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
-          title="Fermer la fenêtre"
+          :title="$t('Fermer la fenêtre')"
         >
           <X class="w-4 h-4" />
         </button>
@@ -245,7 +245,7 @@ watch(
           "
         >
           <Megaphone class="w-3.5 h-3.5" />
-          <span>Panneaux Ads ({{ visibleAnnouncements.length }})</span>
+          <span>{{ $t("Panneaux Ads") }} ({{ visibleAnnouncements.length }})</span>
         </button>
 
         <button
@@ -259,7 +259,7 @@ watch(
           "
         >
           <AlertTriangle class="w-3.5 h-3.5" />
-          <span>Alertes Système ({{ visibleAlerts.length }})</span>
+          <span>{{ $t("Alertes Système") }} ({{ visibleAlerts.length }})</span>
         </button>
 
         <button
@@ -273,7 +273,7 @@ watch(
           "
         >
           <Star class="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-          <span>Donner mon avis</span>
+          <span>{{ $t("Donner mon avis") }}</span>
         </button>
       </div>
 
@@ -284,7 +284,7 @@ watch(
           class="py-16 flex flex-col items-center justify-center text-muted-foreground gap-2"
         >
           <Loader2 class="w-6 h-6 animate-spin text-brand" />
-          <span>Synchronisation des panneaux en direct...</span>
+          <span>{{ $t("Synchronisation des panneaux en direct...") }}</span>
         </div>
 
         <!-- 1. Onglet Panneaux Ads -->
@@ -323,7 +323,7 @@ watch(
           >
             <RotateCcw class="w-3 h-3" />
             <span
-              >Réinitialiser les {{ totalDismissedCount }} annonces masquées</span
+              >{{ $t("Réinitialiser les") }} {{ totalDismissedCount }} {{ $t("annonces masquées") }}</span
             >
           </button>
         </div>
@@ -333,7 +333,7 @@ watch(
           @click="emit('close')"
           class="px-4 py-1.5 text-xs font-semibold rounded-[3px] bg-muted hover:bg-muted/80 text-foreground transition cursor-pointer"
         >
-          Fermer
+          {{ $t("Fermer") }}
         </button>
       </div>
     </div>

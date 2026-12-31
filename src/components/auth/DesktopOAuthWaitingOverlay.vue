@@ -31,18 +31,16 @@ const emit = defineEmits<{
     </div>
 
     <h3 class="text-lg font-bold text-foreground mb-2">
-      Validation {{ providerNames[provider] }} dans votre navigateur
+      {{ $t("Validation") }} {{ providerNames[provider] }} {{ $t("dans votre navigateur") }}
     </h3>
 
     <p class="text-xs text-muted-foreground max-w-sm leading-relaxed mb-6">
-      Votre navigateur par défaut s'est ouvert pour vous connecter en toute
-      sécurité avec votre compte
+      {{ $t("Votre navigateur par défaut s'est ouvert pour vous connecter en toute sécurité avec votre compte") }}
       <strong class="text-foreground font-semibold">{{
         providerNames[provider]
       }}</strong
       >. <br /><br />
-      Dès que vous avez validé sur le navigateur, vous serez connecté
-      automatiquement ici sans aucune saisie.
+      {{ $t("Dès que vous avez validé sur le navigateur, vous serez connecté automatiquement ici sans aucune saisie.") }}
     </p>
 
     <button
@@ -50,7 +48,7 @@ const emit = defineEmits<{
       @click="emit('cancel')"
       class="px-5 py-2 rounded-[4px] border border-border bg-card hover:bg-muted text-xs font-semibold text-foreground transition active:scale-95 shadow-xs"
     >
-      Annuler la connexion
+      {{ $t("Annuler la connexion") }}
     </button>
   </div>
 </template>

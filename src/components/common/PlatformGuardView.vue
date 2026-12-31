@@ -52,17 +52,17 @@ const switchToPwa = () => {
       <div class="space-y-2">
         <h2 class="text-base font-bold text-foreground">
           {{ authStore.currentRole === 'secretaire' 
-            ? "Accès Restreint : Interface Secrétaire Réservée au Desktop" 
-            : `Interface ${authStore.currentUser.roleLabel} Exclusivement Mobile (PWA)` 
+            ? $t("Accès Restreint : Interface Secrétaire Réservée au Desktop") 
+            : `${$t("Interface")} ${$t(authStore.currentUser.roleLabel)} ${$t("Exclusivement Mobile (PWA)")}` 
           }}
         </h2>
 
         <p v-if="authStore.currentRole === 'secretaire'" class="text-xs text-muted-foreground leading-relaxed max-w-md mx-auto">
-          Pour des impératifs stricts de sécurité financière, de gestion du tiroir-caisse et de liaison matérielle directe avec l'imprimante thermique 80 mm, <strong>le rôle Secrétaire Guichet n'est pas accessible sur le Web</strong> et fonctionne exclusivement sur l'ordinateur Desktop de l'agence.
+          {{ $t("Pour des impératifs stricts de sécurité financière, de gestion du tiroir-caisse et de liaison matérielle directe avec l'imprimante thermique 80 mm, le rôle Secrétaire Guichet n'est pas accessible sur le Web et fonctionne exclusivement sur l'ordinateur Desktop de l'agence.") }}
         </p>
 
         <p v-else class="text-xs text-muted-foreground leading-relaxed max-w-md mx-auto">
-          L'espace <strong>{{ authStore.currentUser.roleLabel }}</strong> est spécialement calibré pour les smartphones et tablettes des moniteurs et apprenants en mobilité (voiture de conduite, entraînement code 24/7). <strong>Il n'est pas prévu pour l'environnement Desktop de bureau</strong>.
+          {{ $t("L'espace") }} <strong>{{ $t(authStore.currentUser.roleLabel) }}</strong> {{ $t("est spécialement calibré pour les smartphones et tablettes des moniteurs et apprenants en mobilité (voiture de conduite, entraînement code 24/7). Il n'est pas prévu pour l'environnement Desktop de bureau.") }}
         </p>
       </div>
 
@@ -73,7 +73,7 @@ const switchToPwa = () => {
         </div>
         <span class="mt-2 text-[11px] font-medium text-foreground flex items-center gap-1.5">
           <QrCode class="h-3 w-3 text-brand" />
-          Scannez avec l'appareil photo du smartphone
+          {{ $t("Scannez avec l'appareil photo du smartphone") }}
         </span>
       </div>
 
@@ -86,7 +86,7 @@ const switchToPwa = () => {
           class="w-full sm:w-auto px-4 py-2 rounded-lg bg-foreground hover:bg-foreground/90 text-background font-semibold text-xs flex items-center justify-center gap-2 transition active:scale-95 shadow-sm"
         >
           <Monitor class="w-3.5 h-3.5" />
-          <span>Basculer sur l'Application Desktop</span>
+          <span>{{ $t("Basculer sur l'Application Desktop") }}</span>
         </button>
 
         <button
@@ -96,7 +96,7 @@ const switchToPwa = () => {
           class="w-full sm:w-auto px-4 py-2 rounded-lg bg-brand-dark hover:bg-brand text-white font-semibold text-xs flex items-center justify-center gap-2 transition active:scale-95 shadow-sm"
         >
           <Smartphone class="w-3.5 h-3.5" />
-          <span>Ouvrir en Mode PWA Mobile</span>
+          <span>{{ $t("Ouvrir en Mode PWA Mobile") }}</span>
         </button>
 
         <button
@@ -104,7 +104,7 @@ const switchToPwa = () => {
           @click="authStore.setRole('manager')"
           class="w-full sm:w-auto px-4 py-2 rounded-lg border border-border bg-card hover:bg-muted text-foreground font-medium text-xs transition"
         >
-          Changer de profil (Manager)
+          {{ $t("Changer de profil (Manager)") }}
         </button>
       </div>
     </div>

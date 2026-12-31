@@ -13,6 +13,13 @@ export const examensApi = {
         "/examens/session-active",
       );
     } catch {
+      if (isTauri) {
+        try {
+          return await invokeTauri<SessionExamenActiveResponse>(
+            "get_session_examen_active",
+          );
+        } catch {}
+      }
       return {
         session: null,
         candidats: [],

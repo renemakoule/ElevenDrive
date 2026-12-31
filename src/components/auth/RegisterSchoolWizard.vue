@@ -142,11 +142,10 @@ defineExpose({
         <CheckCircle2 class="h-4 w-4 text-brand shrink-0" />
         <div>
           <span class="font-semibold text-xs text-brand-dark">
-            Identité {{ connectedOAuthProvider.toUpperCase() }} vérifiée
+            {{ $t("Identité") }} {{ connectedOAuthProvider.toUpperCase() }} {{ $t("vérifiée") }}
           </span>
           <p class="text-[11px] text-muted-foreground">
-            {{ registerForm.directeur_email || "Profil social rattaché" }} · Vos
-            coordonnées sont pré-remplies.
+            {{ registerForm.directeur_email || $t("Profil social rattaché") }} · {{ $t("Vos coordonnées sont pré-remplies.") }}
           </p>
         </div>
       </div>
@@ -155,7 +154,7 @@ defineExpose({
         @click="connectedOAuthProvider = null"
         class="text-[10px] font-medium text-muted-foreground hover:text-foreground underline underline-offset-2"
       >
-        Détacher
+        {{ $t("Détacher") }}
       </button>
     </div>
 
@@ -170,7 +169,7 @@ defineExpose({
         ></span>
       </div>
       <span class="text-xs font-medium text-muted-foreground tabular-nums"
-        >Étape {{ registerStep }} sur 5</span
+        >{{ $t("Étape") }} {{ registerStep }} {{ $t("sur 5") }}</span
       >
     </div>
 
@@ -179,7 +178,7 @@ defineExpose({
       <template v-if="!connectedOAuthProvider">
         <div>
           <span class="mb-2 block text-xs font-medium text-foreground">
-            Créer rapidement avec un compte :
+            {{ $t("Créer rapidement avec un compte :") }}
           </span>
           <OAuthProviderButtons
             :disabled="isLoading"
@@ -193,7 +192,7 @@ defineExpose({
           <span
             class="text-[11px] font-medium text-muted-foreground uppercase tracking-wider"
           >
-            Ou inscription classique
+            {{ $t("Ou inscription classique") }}
           </span>
           <span class="h-px flex-1 bg-border"></span>
         </div>
@@ -206,18 +205,17 @@ defineExpose({
         <CheckCircle2 class="h-4 w-4 text-brand shrink-0 mt-0.5" />
         <div>
           <span class="font-semibold text-xs"
-            >Compte {{ connectedOAuthProvider.toUpperCase() }} connecté</span
+            >{{ $t("Compte") }} {{ connectedOAuthProvider.toUpperCase() }} {{ $t("connecté") }}</span
           >
           <p class="text-[11px] text-muted-foreground mt-0.5">
-            Renseignez maintenant le nom et l'agrément de votre auto-école pour
-            finaliser la création de votre établissement.
+            {{ $t("Renseignez maintenant le nom et l'agrément de votre auto-école pour finaliser la création de votre établissement.") }}
           </p>
         </div>
       </div>
 
       <div>
         <label for="reg-nom" :class="labelClass"
-          >Nom commercial de l'établissement</label
+          >{{ $t("Nom commercial de l'établissement") }}</label
         >
         <input
           id="reg-nom"
@@ -226,14 +224,14 @@ defineExpose({
           data-step="1"
           type="text"
           required
-          placeholder="Ex : Auto-École de l'Avenir"
+          :placeholder="$t('Ex : Auto-École de l\'Avenir')"
           :class="[inputBase, 'px-3']"
         />
       </div>
 
       <div>
         <label for="reg-agrement" :class="labelClass"
-          >Numéro d'agrément ministériel</label
+          >{{ $t("Numéro d'agrément ministériel") }}</label
         >
         <input
           id="reg-agrement"
@@ -248,7 +246,7 @@ defineExpose({
       </div>
 
       <button type="button" @click="nextStep" :class="[primaryBtn, 'mt-4']">
-        <span>Continuer</span>
+        <span>{{ $t("Continuer") }}</span>
         <ArrowRight class="h-4 w-4" />
       </button>
     </div>
@@ -256,7 +254,7 @@ defineExpose({
     <!-- ÉTAPE 2 : Localisation & Siège -->
     <div v-show="registerStep === 2" class="space-y-4">
       <div>
-        <label for="reg-pays" :class="labelClass">Pays et Devise</label>
+        <label for="reg-pays" :class="labelClass">{{ $t("Pays et Devise") }}</label>
         <select
           id="reg-pays"
           v-model="registerForm.pays"
@@ -276,7 +274,7 @@ defineExpose({
 
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label for="reg-ville" :class="labelClass">Ville</label>
+          <label for="reg-ville" :class="labelClass">{{ $t("Ville") }}</label>
           <input
             id="reg-ville"
             v-model="registerForm.ville"
@@ -284,12 +282,12 @@ defineExpose({
             data-step="2"
             type="text"
             required
-            placeholder="Ex : Douala"
+            :placeholder="$t('Ex : Douala')"
             :class="[inputBase, 'px-3']"
           />
         </div>
         <div>
-          <label for="reg-commune" :class="labelClass">Commune du siège</label>
+          <label for="reg-commune" :class="labelClass">{{ $t("Commune du siège") }}</label>
           <input
             id="reg-commune"
             v-model="registerForm.commune"
@@ -297,7 +295,7 @@ defineExpose({
             data-step="2"
             type="text"
             required
-            placeholder="Ex : Makepe"
+            :placeholder="$t('Ex : Makepe')"
             :class="[inputBase, 'px-3']"
           />
         </div>
@@ -305,15 +303,15 @@ defineExpose({
 
       <div>
         <label for="reg-adresse" :class="labelClass">
-          Adresse physique / Rue
-          <span class="font-normal text-muted-foreground">(facultatif)</span>
+          {{ $t("Adresse physique / Rue") }}
+          <span class="font-normal text-muted-foreground">({{ $t("facultatif") }})</span>
         </label>
         <input
           id="reg-adresse"
           v-model="registerForm.adresse"
           data-step="2"
           type="text"
-          placeholder="Ex : Rond-poulin, Boulangerie Saker"
+          :placeholder="$t('Ex : Rond-poulin, Boulangerie Saker')"
           :class="[inputBase, 'px-3']"
         />
       </div>
@@ -323,12 +321,12 @@ defineExpose({
           type="button"
           @click="prevStep"
           :class="[ghostBtn, 'shrink-0']"
-          aria-label="Retour à l'étape 1"
+          :aria-label="$t('Retour à l\'étape 1')"
         >
           <ArrowLeft class="h-4 w-4" />
         </button>
         <button type="button" @click="nextStep" :class="primaryBtn">
-          <span>Continuer vers le directeur</span>
+          <span>{{ $t("Continuer vers le directeur") }}</span>
           <ArrowRight class="h-4 w-4" />
         </button>
       </div>

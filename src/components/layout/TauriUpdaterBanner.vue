@@ -19,7 +19,7 @@ import { DownloadCloud, Loader2, X } from "lucide-vue-next";
     <div class="flex items-center gap-2 min-w-0">
       <DownloadCloud class="h-4 w-4 text-brand shrink-0" />
       <span class="truncate font-medium">
-        Nouvelle version disponible (<strong>v{{ updateVersion }}</strong>) — Vos données locales sont conservées.
+        {{ $t("Nouvelle version disponible") }} (<strong>v{{ updateVersion }}</strong>) — {{ $t("Vos données locales sont conservées.") }}
       </span>
       <span
         v-if="isInstallingUpdate && downloadProgress > 0"
@@ -39,8 +39,8 @@ import { DownloadCloud, Loader2, X } from "lucide-vue-next";
         <Loader2 v-if="isInstallingUpdate" class="h-3 w-3 animate-spin" />
         <span>{{
           isInstallingUpdate
-            ? "Installation..."
-            : "Mettre à jour et redémarrer"
+            ? $t("Installation...")
+            : $t("Mettre à jour et redémarrer")
         }}</span>
       </button>
 
@@ -49,7 +49,7 @@ import { DownloadCloud, Loader2, X } from "lucide-vue-next";
         type="button"
         @click="isUpdateDismissed = true"
         class="rounded p-0.5 text-brand-dark/70 hover:bg-brand/10 hover:text-brand-dark"
-        aria-label="Plus tard"
+        :aria-label="$t('Plus tard')"
       >
         <X class="h-3.5 w-3.5" />
       </button>

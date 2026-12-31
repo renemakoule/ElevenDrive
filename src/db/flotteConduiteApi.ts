@@ -74,7 +74,19 @@ export const flotteConduiteApi = {
     if (date) params.append("date", date);
     if (moniteurId) params.append("moniteur_id", moniteurId);
     const qs = params.toString() ? `?${params.toString()}` : "";
-    return apiFetch<SeanceConduite[]>(`/pedagogie/planning-conduite${qs}`);
+    try {
+      return await apiFetch<SeanceConduite[]>(
+        `/pedagogie/planning-conduite${qs}`,
+      );
+    } catch (err) {
+      if (isTauri) {
+        return invokeTauri<SeanceConduite[]>("get_planning_conduite", {
+          date,
+          moniteurId,
+        });
+      }
+      throw err;
+    }
   },
 
   async annulerSeanceConduite(id: string): Promise<any> {

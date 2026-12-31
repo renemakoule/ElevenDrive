@@ -3,6 +3,7 @@ import { computed, nextTick, ref, watch, onMounted, onUnmounted } from "vue";
 import type { SeanceConduite, CompetenceItem } from "../../types";
 import { speechAudioService } from "../../services/speechAudioService";
 import { realtimeSocket } from "../../services/realtimeSocketService";
+import { useLanguageStore } from "../../stores/languageStore";
 import {
   X,
   Car,
@@ -107,6 +108,8 @@ const setLevel = (comp: CompetenceItem, niveau: Niveau) => {
 
 const isWsConnected = realtimeSocket.isConnected;
 const lastLiveSyncAt = ref<string>("");
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 let unsubscribeWs: (() => void) | null = null;
 
 const broadcastLiveUpdate = (field: string) => {
@@ -258,7 +261,7 @@ const handleQuickPresent = () => {
     kmDebut: kmDebut.value,
     kmFin: kmFin.value > kmDebut.value ? kmFin.value : kmDebut.value + 15,
     commentaire:
-      commentaire.value.trim() || "Présence validée en 1 clic par le moniteur",
+      commentaire.value.trim() || t("Présence validée en 1 clic par le moniteur"),
     competences: localCompetences.value,
     signatureEleve:
       props.session.signature_eleve_url || "PRESENCE_VALIDEE_1_CLIC",
@@ -287,7 +290,7 @@ const handleQuickPresent = () => {
             <div
               class="flex items-center gap-2 text-xs font-semibold leading-tight text-foreground"
             >
-              <span>Leçon de conduite n° {{ numeroLecon }}</span>
+              <span>{{ $t("Leçon de conduite n°") }} {{ numeroLecon }}</span>
               <span
                 class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
                 :class="
@@ -297,7 +300,7 @@ const handleQuickPresent = () => {
                 "
               >
                 <Radio class="h-2.5 w-2.5" />
-                {{ isWsConnected ? "Direct WS" : "Sync locale" }}
+                {{ isWsConnected ? $t("Direct WS") : $t("Sync locale") }}
               </span>
             </div>
             <div class="text-[11px] text-muted-foreground">
@@ -307,7 +310,7 @@ const handleQuickPresent = () => {
                 v-if="lastLiveSyncAt"
                 class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono ml-1"
               >
-                (Sync {{ lastLiveSyncAt }})
+                ({{ $t("Sync") }} {{ lastLiveSyncAt }})
               </span>
             </div>
           </div>
@@ -316,7 +319,7 @@ const handleQuickPresent = () => {
           type="button"
           @click="handleClose"
           class="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition cursor-pointer"
-          aria-label="Fermer"
+          :aria-label="$t('Fermer')"
         >
           <X class="h-4 w-4" />
         </button>
@@ -337,7 +340,7 @@ const handleQuickPresent = () => {
           "
         >
           <component :is="o.icone" class="h-3.5 w-3.5" />
-          {{ o.label }}
+          {{ $t(o.label) }}
         </button>
       </nav>
 
@@ -362,17 +365,17 @@ const handleQuickPresent = () => {
                   type="button"
                   @click="vocaliserCompetence(comp)"
                   class="p-1 rounded hover:bg-muted text-muted-foreground hover:text-brand transition cursor-pointer"
-                  title="Écouter la compétence à voix haute"
+                  :title="$t('Écouter la compétence à voix haute')"
                 >
                   <Volume2 class="w-3.5 h-3.5" />
                 </button>
               </div>
               <span class="text-[10px] text-muted-foreground">{{
-                comp.categorie
+                $td(comp.categorie)
               }}</span>
             </div>
             <div class="font-medium text-foreground leading-snug">
-              {{ comp.libelle }}
+              {{ $td(comp.libelle) }}
             </div>
 
             <!-- Boutons de niveau 1 à 4 -->
@@ -389,7 +392,7 @@ const handleQuickPresent = () => {
                     : 'border-border text-muted-foreground hover:bg-muted'
                 "
               >
-                {{ niv.label }}
+                {{ $t(niv.label) }}
               </button>
             </div>
           </div>
@@ -401,7 +404,7 @@ const handleQuickPresent = () => {
             class="rounded-[3px] border border-border bg-card p-3 space-y-1.5"
           >
             <div class="text-[11px] text-muted-foreground">
-              Véhicule assigné
+              {{ $t("Véhicule assigné") }}
             </div>
             <div class="font-semibold text-sm text-foreground">
               {{ session.vehicule_modele }}
@@ -414,7 +417,7 @@ const handleQuickPresent = () => {
           <div class="grid grid-cols-2 gap-3">
             <label class="block">
               <span class="mb-1 block text-xs text-muted-foreground"
-                >Km au départ</span
+                >{{ $t("Km au départ") }}</span
               >
               <input
                 v-model.number="kmDebut"
@@ -426,7 +429,7 @@ const handleQuickPresent = () => {
             </label>
             <label class="block">
               <span class="mb-1 block text-xs text-muted-foreground"
-                >Km à l'arrivée</span
+                >{{ $t("Km à l'arrivée") }}</span
               >
               <input
                 v-model.number="kmFin"
@@ -447,15 +450,14 @@ const handleQuickPresent = () => {
             class="flex items-center justify-between rounded-[4px] border border-border bg-muted/30 px-3 py-2"
           >
             <span class="text-xs text-muted-foreground"
-              >Distance parcourue</span
+              >{{ $t("Distance parcourue") }}</span
             >
             <span class="font-mono text-xs font-medium text-foreground"
               >{{ distance }} km</span
             >
           </div>
           <div v-if="!kmValide" class="text-xs text-destructive">
-            Le kilométrage d'arrivée doit être supérieur ou égal à celui de
-            départ.
+            {{ $t("Le kilométrage d'arrivée doit être supérieur ou égal à celui de départ.") }}
           </div>
         </div>
 
@@ -464,23 +466,23 @@ const handleQuickPresent = () => {
           <label class="block">
             <div class="flex items-center justify-between mb-1">
               <span class="text-xs text-muted-foreground"
-                >Bilan et observations pédagogiques</span
+                >{{ $t("Bilan et observations pédagogiques") }}</span
               >
               <button
                 v-if="commentaire"
                 type="button"
                 @click="vocaliserBilan"
                 class="flex items-center gap-1 text-[11px] font-medium text-brand hover:underline cursor-pointer"
-                title="Écouter le bilan de la séance à voix haute"
+                :title="$t('Écouter le bilan de la séance à voix haute')"
               >
                 <Volume2 class="w-3 h-3" />
-                <span>Écouter le bilan</span>
+                <span>{{ $t("Écouter le bilan") }}</span>
               </button>
             </div>
             <textarea
               v-model="commentaire"
               rows="3"
-              placeholder="Ex: Bonne maîtrise du volant, travailler le démarrage en côte..."
+              :placeholder="$t('Ex: Bonne maîtrise du volant, travailler le démarrage en côte...')"
               class="w-full resize-none rounded-[4px] border border-border bg-card p-2 text-xs leading-relaxed text-foreground focus:border-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-dark/20 transition"
             ></textarea>
           </label>
@@ -488,7 +490,7 @@ const handleQuickPresent = () => {
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-xs text-muted-foreground"
-                >Signature tactile de l'élève</span
+                >{{ $t("Signature tactile de l'élève") }}</span
               >
               <button
                 type="button"
@@ -496,7 +498,7 @@ const handleQuickPresent = () => {
                 class="flex items-center gap-1 text-xs text-muted-foreground hover:text-destructive transition cursor-pointer"
               >
                 <RotateCcw class="h-3 w-3" />
-                Effacer
+                {{ $t("Effacer") }}
               </button>
             </div>
 
@@ -506,7 +508,7 @@ const handleQuickPresent = () => {
               <img
                 v-if="session.signature_eleve_url && !hasSigned"
                 :src="session.signature_eleve_url"
-                alt="Signature enregistrée"
+                :alt="$t('Signature enregistrée')"
                 class="absolute inset-0 h-full w-full object-contain p-2 pointer-events-none"
               />
               <canvas
@@ -522,7 +524,7 @@ const handleQuickPresent = () => {
                 v-if="!hasSigned && !session.signature_eleve_url"
                 class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-muted-foreground/60"
               >
-                Signer ici au doigt ou au stylet
+                {{ $t("Signer ici au doigt ou au stylet") }}
               </div>
             </div>
           </div>
@@ -532,7 +534,7 @@ const handleQuickPresent = () => {
           >
             <div class="flex items-center justify-between">
               <span class="text-foreground font-medium"
-                >+{{ DUREE_SEANCE_H }} h décomptées du forfait</span
+                >+{{ DUREE_SEANCE_H }} h {{ $t("décomptées du forfait") }}</span
               >
               <span class="font-mono text-muted-foreground"
                 >{{ heuresApres }} / {{ session.heures_forfait_total }} h</span
@@ -557,10 +559,10 @@ const handleQuickPresent = () => {
           type="button"
           @click="handleQuickPresent"
           class="flex-1 sm:flex-initial inline-flex h-10 sm:h-8 items-center justify-center gap-1.5 rounded-[3px] bg-emerald-600 hover:bg-emerald-700 text-white px-3 text-xs font-semibold transition cursor-pointer active:scale-95"
-          title="Marquer l'élève présent et valider la leçon en 1 clic sans formalités"
+          :title="$t('Marquer l\'élève présent et valider la leçon en 1 clic sans formalités')"
         >
           <Check class="h-3.5 w-3.5 stroke-[3]" />
-          <span>Présent (1 clic)</span>
+          <span>{{ $t("Présent (1 clic)") }}</span>
         </button>
         <div v-else class="hidden sm:block"></div>
 
@@ -570,7 +572,7 @@ const handleQuickPresent = () => {
             @click="handleClose"
             class="inline-flex h-10 sm:h-8 items-center rounded-[3px] border border-border bg-card px-3 text-xs font-medium text-foreground hover:bg-muted transition cursor-pointer"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="button"
@@ -579,7 +581,7 @@ const handleQuickPresent = () => {
             class="flex-1 sm:flex-initial inline-flex h-10 sm:h-8 items-center justify-center gap-1.5 rounded-[3px] bg-brand-dark px-3 text-xs font-semibold text-white hover:bg-brand disabled:cursor-not-allowed disabled:opacity-40 transition cursor-pointer"
           >
             <Check class="h-3.5 w-3.5" />
-            Valider la leçon
+            {{ $t("Valider la leçon") }}
           </button>
         </div>
       </footer>

@@ -1,5 +1,5 @@
 // ==============================================================================
-// ElevenDrive - Store Pinia de Gestion Multilingue (100% DeepL API, Zéro i18n)
+// ElevenDrive - Store Pinia Multilingue Hybride (i18n UI + DeepL Données DB)
 // ==============================================================================
 
 import { defineStore } from "pinia";
@@ -9,6 +9,7 @@ import {
   type SupportedLanguage,
   type LanguageMeta,
 } from "../services/deepLTranslationService";
+import { translateUi } from "../i18n";
 import { speechAudioService } from "../services/speechAudioService";
 import { useGuichetStore } from "./guichetStore";
 
@@ -103,19 +104,25 @@ export const useLanguageStore = defineStore("language", {
     },
 
     /**
-     * Traduit un texte de façon réactive et immédiate.
-     * Si le texte n'a pas encore été traduit, déclenche automatiquement la traduction
-     * groupée via le backend DeepL et réactualise l'interface dès réception !
+     * Traduit un libellé d'interface via i18n local (0 ms, hors-ligne, zéro appel DeepL).
      */
     t(texte: string): string {
+      if (!texte || typeof texte !== "string") return "";
+      const _ = this.translationsRevision;
+      return translateUi(texte, this.currentLanguage);
+    },
+
+    /**
+     * Traduit une donnée dynamique issue de la base de données via DeepL + cache persistant.
+     * À utiliser uniquement pour les textes saisis/stockés en base (cours, épreuves, annonces, tickets).
+     */
+    translateDynamic(texte: string): string {
       if (!texte || typeof texte !== "string") return "";
       const trimmed = texte.trim();
       if (!trimmed || this.currentLanguage === "fr") return texte;
 
-      // Dépendance réactive Vue 3
       const _ = this.translationsRevision;
 
-      // 1. Chercher dans le cache certifié ou dynamique
       if (deepLTranslationService.hasTranslation(trimmed, this.currentLanguage)) {
         return deepLTranslationService.traduireSynchrone(
           trimmed,
@@ -123,12 +130,10 @@ export const useLanguageStore = defineStore("language", {
         );
       }
 
-      // 2. Déclencher uniquement si non déjà demandé ou en cours
       if (!deepLTranslationService.isPendingOrProcessed(trimmed, this.currentLanguage)) {
         this.demanderTraduction(trimmed);
       }
 
-      // 3. Renvoyer le texte original en attendant la réponse de DeepL (évite les écrans blancs)
       return texte;
     },
 

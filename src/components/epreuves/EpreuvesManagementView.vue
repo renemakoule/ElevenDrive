@@ -88,7 +88,7 @@ const handleDelete = async (ep: EpreuvePdf) => {
           class="flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Déposer une épreuve PDF</span>
+          <span>{{ $t("Déposer une épreuve PDF") }}</span>
         </button>
       </div>
     </header>
@@ -124,7 +124,7 @@ const handleDelete = async (ep: EpreuvePdf) => {
         class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-xs font-semibold transition cursor-pointer"
       >
         <Plus class="w-3.5 h-3.5" />
-        <span>Ajouter une épreuve</span>
+        <span>{{ $t("Ajouter une épreuve") }}</span>
       </button>
     </div>
 

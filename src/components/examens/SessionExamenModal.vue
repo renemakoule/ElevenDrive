@@ -128,10 +128,10 @@ const supprimer = async () => {
           </div>
           <div>
             <h3 class="text-sm font-semibold text-foreground">
-              {{ isEditing ? 'Modifier la session d\'examen' : 'Planifier une session d\'examen d\'État' }}
+              {{ isEditing ? $t('Modifier la session d\'examen') : $t('Planifier une session d\'examen d\'État') }}
             </h3>
             <p class="text-[10px] text-muted-foreground">
-              Définissez la date réelle, le centre et la catégorie d'examen officiel.
+              {{ $t("Définissez la date réelle, le centre et la catégorie d'examen officiel.") }}
             </p>
           </div>
         </div>
@@ -139,7 +139,7 @@ const supprimer = async () => {
           type="button"
           @click="emit('close')"
           class="rounded-lg p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition"
-          aria-label="Fermer"
+          :aria-label="$t('Fermer')"
         >
           <X class="h-4 w-4" />
         </button>
@@ -158,26 +158,26 @@ const supprimer = async () => {
         <!-- Code / Intitulé de la session -->
         <div>
           <label class="mb-1 block font-medium text-foreground">
-            Intitulé / Code officiel de la session <span class="text-rose-500">*</span>
+            {{ $t("Intitulé / Code officiel de la session") }} <span class="text-rose-500">*</span>
           </label>
           <div class="relative">
             <input
               type="text"
               v-model="form.code_session"
-              placeholder="Ex: SESSION-NOVEMBRE-2026 ou EXAM-B-01"
+              :placeholder="$t('Ex: SESSION-NOVEMBRE-2026 ou EXAM-B-01')"
               required
               class="w-full rounded-md border border-border bg-background px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand font-mono"
             />
           </div>
           <p class="mt-1 text-[10px] text-muted-foreground">
-            Saisissez le code ou la désignation officielle délivrée par le Ministère ou l'Auto-École.
+            {{ $t("Saisissez le code ou la désignation officielle délivrée par le Ministère ou l'Auto-École.") }}
           </p>
         </div>
 
         <!-- Date de l'examen -->
         <div>
           <label class="mb-1 block font-medium text-foreground">
-            Date officielle de déroulement <span class="text-rose-500">*</span>
+            {{ $t("Date officielle de déroulement") }} <span class="text-rose-500">*</span>
           </label>
           <div class="relative">
             <input
@@ -188,7 +188,7 @@ const supprimer = async () => {
             />
           </div>
           <p class="mt-1 text-[10px] text-muted-foreground">
-            Aucune date n'est imposée par défaut : choisissez le jour exact du passage des épreuves.
+            {{ $t("Aucune date n'est imposée par défaut : choisissez le jour exact du passage des épreuves.") }}
           </p>
         </div>
 
@@ -196,13 +196,13 @@ const supprimer = async () => {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="mb-1 block font-medium text-foreground">
-              Centre officiel d'examen <span class="text-rose-500">*</span>
+              {{ $t("Centre officiel d'examen") }} <span class="text-rose-500">*</span>
             </label>
             <div class="relative">
               <input
                 type="text"
                 v-model="form.centre_examen"
-                placeholder="Ex: Centre DGTTC / Ministère"
+                :placeholder="$t('Ex: Centre DGTTC / Ministère')"
                 required
                 class="w-full rounded-md border border-border bg-background px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
               />
@@ -211,14 +211,14 @@ const supprimer = async () => {
 
           <div>
             <label class="mb-1 block font-medium text-foreground">
-              Catégorie de permis <span class="text-rose-500">*</span>
+              {{ $t("Catégorie de permis") }} <span class="text-rose-500">*</span>
             </label>
             <select
               v-model="form.categorie_permis"
               class="w-full rounded-md border border-border bg-background px-3 py-2 text-xs text-foreground focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
             >
               <option v-for="c in categoriesPermis" :key="c.code" :value="c.code">
-                {{ c.code }} - {{ c.label }}
+                {{ c.code }} - {{ $t(c.label) }}
               </option>
             </select>
           </div>
@@ -227,13 +227,13 @@ const supprimer = async () => {
         <!-- Inspecteur / Examinateur d'État -->
         <div>
           <label class="mb-1 block font-medium text-foreground">
-            Inspecteur / Examinateur d'État (Optionnel)
+            {{ $t("Inspecteur / Examinateur d'État (Optionnel)") }}
           </label>
           <div class="relative">
             <input
               type="text"
               v-model="form.inspecteur_nom"
-              placeholder="Ex: Inspecteur DGTTC / Ministère des Transports"
+              :placeholder="$t('Ex: Inspecteur DGTTC / Ministère des Transports')"
               class="w-full rounded-md border border-border bg-background px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
             />
           </div>
@@ -242,14 +242,14 @@ const supprimer = async () => {
         <!-- Statut de la session (si modification) -->
         <div v-if="isEditing">
           <label class="mb-1 block font-medium text-foreground">
-            Statut de la session d'examen
+            {{ $t("Statut de la session d'examen") }}
           </label>
           <select
             v-model="form.statut_session"
             class="w-full rounded-md border border-border bg-background px-3 py-2 text-xs text-foreground focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
           >
             <option v-for="s in statutsSession" :key="s.code" :value="s.code">
-              {{ s.label }}
+              {{ $t(s.label) }}
             </option>
           </select>
         </div>
@@ -257,12 +257,12 @@ const supprimer = async () => {
         <!-- Observations / Consignes particulières -->
         <div>
           <label class="mb-1 block font-medium text-foreground">
-            Observations / Consignes ministérielles (Optionnel)
+            {{ $t("Observations / Consignes ministérielles (Optionnel)") }}
           </label>
           <textarea
             v-model="form.observations"
             rows="2"
-            placeholder="Consignes particulières, heure de convocation ou mentions spéciales..."
+            :placeholder="$t('Consignes particulières, heure de convocation ou mentions spéciales...')"
             class="w-full rounded-md border border-border bg-background px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
           ></textarea>
         </div>
@@ -278,7 +278,7 @@ const supprimer = async () => {
               class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/40 transition disabled:opacity-50"
             >
               <Trash2 class="h-3.5 w-3.5" />
-              Supprimer la session
+              {{ $t("Supprimer la session") }}
             </button>
           </div>
 
@@ -288,7 +288,7 @@ const supprimer = async () => {
               @click="emit('close')"
               class="rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition"
             >
-              Annuler
+              {{ $t("Annuler") }}
             </button>
             <button
               type="submit"
@@ -296,7 +296,7 @@ const supprimer = async () => {
               class="inline-flex items-center gap-1.5 rounded-md bg-brand-dark px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-brand transition disabled:opacity-50 shadow-sm"
             >
               <CheckCircle2 class="h-3.5 w-3.5" />
-              {{ isEditing ? 'Mettre à jour' : 'Enregistrer et planifier' }}
+              {{ isEditing ? $t('Mettre à jour') : $t('Enregistrer et planifier') }}
             </button>
           </div>
         </div>

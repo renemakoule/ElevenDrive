@@ -52,7 +52,7 @@ const emit = defineEmits<{
         <div class="flex items-center justify-between gap-3">
           <dt class="flex items-center gap-1.5 text-muted-foreground">
             <Phone class="h-3.5 w-3.5" />
-            Téléphone
+            {{ $t("Téléphone") }}
           </dt>
           <dd>
             <a
@@ -73,7 +73,7 @@ const emit = defineEmits<{
           class="text-xs font-semibold text-foreground flex items-center gap-1.5"
         >
           <Car class="h-3.5 w-3.5 text-brand" />
-          Véhicule d'apprentissage
+          {{ $t("Véhicule d'apprentissage") }}
         </h3>
 
         <!-- Sélecteur si plusieurs véhicules -->
@@ -97,13 +97,13 @@ const emit = defineEmits<{
 
       <dl class="space-y-2 text-xs">
         <div class="flex items-center justify-between gap-3">
-          <dt class="text-muted-foreground">Modèle</dt>
+          <dt class="text-muted-foreground">{{ $t("Modèle") }}</dt>
           <dd class="truncate font-medium text-foreground">
             {{ vehiculeInfo.modele }}
           </dd>
         </div>
         <div class="flex items-center justify-between gap-3">
-          <dt class="text-muted-foreground">Immatriculation</dt>
+          <dt class="text-muted-foreground">{{ $t("Immatriculation") }}</dt>
           <dd class="font-mono font-medium text-foreground">
             {{ vehiculeInfo.immatriculation }}
           </dd>
@@ -111,7 +111,7 @@ const emit = defineEmits<{
         <div class="flex items-center justify-between gap-3">
           <dt class="flex items-center gap-1.5 text-muted-foreground">
             <Wrench class="h-3.5 w-3.5" />
-            Visite technique
+            {{ $t("Visite technique") }}
           </dt>
           <dd class="font-medium text-foreground">
             {{ vehiculeInfo.visiteTechnique }}
@@ -120,7 +120,7 @@ const emit = defineEmits<{
         <div class="flex items-center justify-between gap-3">
           <dt class="flex items-center gap-1.5 text-muted-foreground">
             <ShieldCheck class="h-3.5 w-3.5 text-brand" />
-            Assurance
+            {{ $t("Assurance") }}
           </dt>
           <dd class="truncate font-medium text-brand-dark">
             {{ vehiculeInfo.assurance }}

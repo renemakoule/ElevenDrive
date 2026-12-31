@@ -52,7 +52,13 @@ pub struct Candidat {
     pub date_expiration_piece: Option<String>,
     pub visite_medicale_statut: String,
     pub date_visite_medicale: Option<String>,
+    pub code_acces_web: Option<String>,
     pub created_at: String,
+    pub numero_dossier: Option<String>,
+    pub formule_nom: Option<String>,
+    pub categorie_permis: Option<String>,
+    pub solde_restant: Option<f64>,
+    pub statut_dossier: Option<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]

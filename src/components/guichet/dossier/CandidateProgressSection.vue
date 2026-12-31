@@ -17,12 +17,12 @@ const emit = defineEmits<{
 
 <template>
   <section class="space-y-4 p-4">
-    <h3 class="text-sm font-semibold text-foreground">Progression</h3>
+    <h3 class="text-sm font-semibold text-foreground">{{ $t("Progression") }}</h3>
 
     <!-- Code -->
     <div>
       <div class="mb-1.5 flex items-center justify-between text-xs">
-        <span class="text-foreground">Code de la route</span>
+        <span class="text-foreground">{{ $t("Code de la route") }}</span>
         <span class="tabular-nums text-muted-foreground">
           <span class="font-medium text-foreground">
             {{ detail.dossier.heures_code_effectuees }} /
@@ -37,7 +37,7 @@ const emit = defineEmits<{
         :aria-valuenow="pctCode"
         aria-valuemin="0"
         aria-valuemax="100"
-        aria-label="Progression du code"
+        :aria-label="$t('Progression du code')"
       >
         <div
           class="h-full rounded-full bg-brand transition-all duration-500"
@@ -49,7 +49,7 @@ const emit = defineEmits<{
     <!-- Conduite -->
     <div>
       <div class="mb-1.5 flex items-center justify-between text-xs">
-        <span class="text-foreground">Conduite pratique</span>
+        <span class="text-foreground">{{ $t("Conduite pratique") }}</span>
         <span class="tabular-nums text-muted-foreground">
           <span class="font-medium text-foreground">
             {{ detail.dossier.heures_conduite_effectuees }} /
@@ -64,7 +64,7 @@ const emit = defineEmits<{
         :aria-valuenow="pctConduite"
         aria-valuemin="0"
         aria-valuemax="100"
-        aria-label="Progression de la conduite"
+        :aria-label="$t('Progression de la conduite')"
       >
         <div
           class="h-full rounded-full bg-brand transition-all duration-500"
@@ -80,7 +80,7 @@ const emit = defineEmits<{
         >
           <CheckCircle2 class="h-3.5 w-3.5 shrink-0 text-brand" />
           <span class="flex-1"
-            >Dérogation manager active : conduite déverrouillée.</span
+            >{{ $t("Dérogation manager active : conduite déverrouillée.") }}</span
           >
         </div>
 
@@ -90,14 +90,14 @@ const emit = defineEmits<{
         >
           <AlertTriangle class="h-3.5 w-3.5 shrink-0 text-amber-600" />
           <span class="flex-1"
-            >Tranche 2 requise (≥ 60 % payé) pour débuter la conduite.</span
+            >{{ $t("Tranche 2 requise (≥ 60 % payé) pour débuter la conduite.") }}</span
           >
           <button
             type="button"
             @click="emit('open-override')"
             class="shrink-0 rounded-md bg-amber-600 px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/50"
           >
-            Dérogation PIN
+            {{ $t("Dérogation PIN") }}
           </button>
         </div>
       </template>

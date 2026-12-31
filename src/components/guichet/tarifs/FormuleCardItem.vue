@@ -39,12 +39,12 @@ const tranches = computed(() => parseTranches(props.formule.tranches_paiement));
             {{
               formule.categorie_permis === "REC" ||
               formule.categorie_permis === "RECYCLAGE"
-                ? "Recyclage / Performance"
-                : `Permis ${formule.categorie_permis}`
+                ? $t("Recyclage / Performance")
+                : `${$t("Permis")} ${formule.categorie_permis}`
             }}
           </span>
           <h3 class="text-base font-bold text-foreground mt-2 leading-snug">
-            {{ formule.intitule }}
+            {{ $td(formule.intitule) }}
           </h3>
         </div>
         <div class="text-right">
@@ -52,13 +52,13 @@ const tranches = computed(() => parseTranches(props.formule.tranches_paiement));
             {{ formatFcfa(formule.prix_total) }}
           </span>
           <span class="block text-[10px] text-muted-foreground">
-            Acompte min. {{ formatFcfa(formule.acompte_minimum) }}
+            {{ $t("Acompte min.") }} {{ formatFcfa(formule.acompte_minimum) }}
           </span>
         </div>
       </div>
 
       <p v-if="formule.description" class="text-xs text-muted-foreground mt-2">
-        {{ formule.description }}
+        {{ $td(formule.description) }}
       </p>
 
       <!-- Détails heures théoriques & pratiques -->
@@ -71,7 +71,7 @@ const tranches = computed(() => parseTranches(props.formule.tranches_paiement));
             <span class="block font-bold text-foreground"
               >{{ formule.heures_theoriques }}h</span
             >
-            <span class="text-[10px] text-muted-foreground">Code en salle</span>
+            <span class="text-[10px] text-muted-foreground">{{ $t("Code en salle") }}</span>
           </div>
         </div>
         <div
@@ -83,7 +83,7 @@ const tranches = computed(() => parseTranches(props.formule.tranches_paiement));
               >{{ formule.heures_pratiques }}h</span
             >
             <span class="text-[10px] text-muted-foreground"
-              >Conduite réelle</span
+              >{{ $t("Conduite réelle") }}</span
             >
           </div>
         </div>
@@ -96,16 +96,16 @@ const tranches = computed(() => parseTranches(props.formule.tranches_paiement));
             class="text-[11px] font-semibold text-foreground flex items-center gap-1.5"
           >
             <Layers class="w-3.5 h-3.5 text-brand" />
-            <span>Modalités de Paiement Échelonné</span>
+            <span>{{ $t("Modalités de Paiement Échelonné") }}</span>
           </span>
           <span
             v-if="tranches.length > 0"
             class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
           >
-            {{ tranches.length }} Tranche{{ tranches.length > 1 ? "s" : "" }}
+            {{ tranches.length }} {{ tranches.length > 1 ? $t("Tranches") : $t("Tranche") }}
           </span>
           <span v-else class="text-[10px] text-muted-foreground">
-            Acompte + Solde standard
+            {{ $t("Acompte + Solde standard") }}
           </span>
         </div>
 
@@ -126,13 +126,13 @@ const tranches = computed(() => parseTranches(props.formule.tranches_paiement));
               </span>
               <div>
                 <span class="font-medium text-foreground">{{
-                  t.intitule
+                  $td(t.intitule)
                 }}</span>
                 <span
                   v-if="t.echeance"
                   class="block text-[9px] text-muted-foreground"
                 >
-                  {{ t.echeance }}
+                  {{ $td(t.echeance) }}
                 </span>
               </div>
             </div>
@@ -147,13 +147,13 @@ const tranches = computed(() => parseTranches(props.formule.tranches_paiement));
           class="text-[11px] text-muted-foreground bg-muted/20 rounded-[4px] p-2.5 border border-dashed border-border"
         >
           <div class="flex justify-between">
-            <span>1. Acompte initial obligatoire :</span>
+            <span>{{ $t("1. Acompte initial obligatoire :") }}</span>
             <strong class="text-foreground tabular-nums">{{
               formatFcfa(formule.acompte_minimum)
             }}</strong>
           </div>
           <div class="flex justify-between mt-1">
-            <span>2. Solde restant :</span>
+            <span>{{ $t("2. Solde restant :") }}</span>
             <strong class="text-foreground tabular-nums">{{
               formatFcfa(
                 Math.max(0, formule.prix_total - formule.acompte_minimum),
@@ -165,7 +165,7 @@ const tranches = computed(() => parseTranches(props.formule.tranches_paiement));
             class="text-[10px] text-brand hover:underline cursor-pointer mt-1.5 font-medium"
             @click="emit('edit', formule)"
           >
-            + Configurer l'échéancier détaillé en 2, 3 ou 4 tranches
+            {{ $t("+ Configurer l'échéancier détaillé en 2, 3 ou 4 tranches") }}
           </p>
         </div>
       </div>
@@ -179,7 +179,7 @@ const tranches = computed(() => parseTranches(props.formule.tranches_paiement));
         class="text-[11px] text-muted-foreground flex items-center space-x-1"
       >
         <CheckCircle2 class="w-3.5 h-3.5 text-emerald-500" />
-        <span>Catalogue Actif</span>
+        <span>{{ $t("Catalogue Actif") }}</span>
       </span>
 
       <div class="flex items-center gap-1.5">
@@ -188,7 +188,7 @@ const tranches = computed(() => parseTranches(props.formule.tranches_paiement));
           @click="emit('delete', formule)"
           type="button"
           class="inline-flex items-center p-1.5 rounded-[4px] text-muted-foreground hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-transparent hover:border-rose-200 dark:hover:border-rose-900 transition active:scale-95 cursor-pointer"
-          title="Supprimer cette formule du catalogue"
+          :title="$t('Supprimer cette formule du catalogue')"
         >
           <Trash2 class="w-3.5 h-3.5" />
         </button>
@@ -198,10 +198,10 @@ const tranches = computed(() => parseTranches(props.formule.tranches_paiement));
           @click="emit('edit', formule)"
           type="button"
           class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-[4px] bg-muted hover:bg-brand-light hover:text-brand-dark border border-border hover:border-brand-border text-xs font-semibold text-foreground transition active:scale-95 cursor-pointer"
-          title="Modifier le tarif officiel ou les tranches de ce permis"
+          :title="$t('Modifier le tarif officiel ou les tranches de ce permis')"
         >
           <Edit3 class="w-3.5 h-3.5 text-brand" />
-          <span>Modifier Tarif & Tranches</span>
+          <span>{{ $t("Modifier Tarif & Tranches") }}</span>
         </button>
 
         <button
@@ -209,10 +209,10 @@ const tranches = computed(() => parseTranches(props.formule.tranches_paiement));
           @click="emit('edit', formule)"
           type="button"
           class="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-[4px] bg-muted/50 text-muted-foreground border border-border/60 text-xs font-medium cursor-not-allowed hover:bg-muted transition"
-          title="Seul le Directeur peut modifier un tarif fixé"
+          :title="$t('Seul le Directeur peut modifier un tarif fixé')"
         >
           <Lock class="w-3.5 h-3.5 text-muted-foreground" />
-          <span>Tarif fixé (Directeur)</span>
+          <span>{{ $t("Tarif fixé (Directeur)") }}</span>
         </button>
       </div>
     </div>

@@ -52,11 +52,11 @@ defineEmits<{
       </div>
 
       <h3 class="text-xs sm:text-sm font-bold text-foreground leading-snug line-clamp-2">
-        {{ epreuve.titre }}
+        {{ $td(epreuve.titre) }}
       </h3>
 
       <p v-if="epreuve.description" class="text-xs text-muted-foreground line-clamp-2">
-        {{ epreuve.description }}
+        {{ $td(epreuve.description) }}
       </p>
     </div>
 
@@ -88,7 +88,7 @@ defineEmits<{
         class="flex-1 flex items-center justify-center space-x-1.5 px-2.5 py-1.5 rounded-[4px] bg-muted hover:bg-muted/80 text-foreground text-xs font-medium transition cursor-pointer"
       >
         <Eye class="w-3.5 h-3.5 text-brand" />
-        <span>Aperçu PDF</span>
+        <span>{{ $t("Aperçu PDF") }}</span>
       </button>
 
       <!-- Écouter vocalement -->

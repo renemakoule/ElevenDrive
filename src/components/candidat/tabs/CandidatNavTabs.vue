@@ -77,7 +77,7 @@ const tabs = computed(() => [
   },
   {
     id: "epreuves" as CandidatMainTab,
-    label: `Mes Épreuves PDF (Permis ${props.studentCategory})`,
+    label: "Mes Épreuves PDF",
     icon: BookOpen,
     iconClass: "text-brand",
     count: props.epreuvesCount,
@@ -124,25 +124,25 @@ const tabs = computed(() => [
     class="flex items-center gap-1.5 sm:space-x-1.5 border-0 sm:border sm:border-border bg-transparent sm:bg-muted/15 p-0 sm:p-1 rounded-none sm:rounded-[3px] shrink-0 overflow-x-auto no-scrollbar pb-0.5 sm:pb-1"
   >
     <button
-      v-for="t in tabs"
-      :key="t.id"
+      v-for="tab in tabs"
+      :key="tab.id"
       type="button"
-      @click="emit('update:modelValue', t.id)"
+      @click="emit('update:modelValue', tab.id)"
       class="flex items-center space-x-1.5 h-7 sm:h-auto px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full sm:rounded-[3px] text-[11px] sm:text-xs font-medium sm:font-semibold transition shrink-0"
       :class="
-        modelValue === t.id
+        modelValue === tab.id
           ? 'bg-brand/12 text-brand border border-brand/30 sm:bg-card sm:text-foreground sm:border-border'
           : 'bg-muted/40 sm:bg-transparent text-muted-foreground hover:text-foreground border border-border/40 sm:border-transparent'
       "
     >
-      <component :is="t.icon" class="w-3 h-3 sm:w-3.5 sm:h-3.5" :class="t.iconClass" />
-      <span>{{ t.label }}</span>
+      <component :is="tab.icon" class="w-3 h-3 sm:w-3.5 sm:h-3.5" :class="tab.iconClass" />
+      <span>{{ $t(tab.label) }}<template v-if="tab.id === 'epreuves'"> ({{ $t("Permis") }} {{ studentCategory }})</template></span>
       <span
-        v-if="t.count !== undefined"
+        v-if="tab.count !== undefined"
         class="px-1.5 py-0.2 rounded-full text-[9.5px] sm:text-[10px] font-bold"
-        :class="t.activeBadgeClass"
+        :class="tab.activeBadgeClass"
       >
-        {{ t.count }}
+        {{ tab.count }}
       </span>
     </button>
   </div>

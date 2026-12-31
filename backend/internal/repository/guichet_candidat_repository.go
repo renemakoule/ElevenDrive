@@ -2,17 +2,83 @@ package repository
 
 import (
 	"context"
+	"crypto/rand"
 	"database/sql"
 	"errors"
 	"fmt"
 	"math"
+	"math/big"
 	"strings"
 	"time"
 
 	"github.com/google/uuid"
+	"golang.org/x/crypto/bcrypt"
 
 	"autoschool/backend/internal/models"
 )
+
+const candidatePwdAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+func generateCandidatePassword() string {
+	b := make([]byte, 6)
+	for i := range b {
+		n, err := rand.Int(rand.Reader, big.NewInt(int64(len(candidatePwdAlphabet))))
+		if err != nil {
+			b[i] = candidatePwdAlphabet[i%len(candidatePwdAlphabet)]
+			continue
+		}
+		b[i] = candidatePwdAlphabet[n.Int64()]
+	}
+	return string(b)
+}
+
+func (r *GuichetRepository) ensureCandidateAccessColumn(ctx context.Context) {
+	_, _ = r.db.ExecContext(ctx, `ALTER TABLE candidats ADD COLUMN IF NOT EXISTS code_acces_web TEXT DEFAULT ''`)
+}
+
+type sqlExecQuerier interface {
+	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
+	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
+}
+
+func syncCandidateUserAccount(
+	ctx context.Context,
+	exec sqlExecQuerier,
+	autoEcoleID, agenceID, nom, prenoms, telephone, plainPassword string,
+) {
+	tel := strings.TrimSpace(telephone)
+	if tel == "" || plainPassword == "" {
+		return
+	}
+	hash, err := bcrypt.GenerateFromPassword([]byte(plainPassword), 12)
+	if err != nil {
+		return
+	}
+	var existingID string
+	err = exec.QueryRowContext(ctx, `
+		SELECT id FROM utilisateurs
+		WHERE auto_ecole_id = $1 AND telephone = $2
+		LIMIT 1
+	`, autoEcoleID, tel).Scan(&existingID)
+	if err == nil && existingID != "" {
+		_, _ = exec.ExecContext(ctx, `
+			UPDATE utilisateurs
+			SET mot_de_passe_hash = $1, updated_at = NOW()
+			WHERE id = $2
+		`, string(hash), existingID)
+		return
+	}
+	var agPtr *string
+	if strings.TrimSpace(agenceID) != "" {
+		agPtr = &agenceID
+	}
+	_, _ = exec.ExecContext(ctx, `
+		INSERT INTO utilisateurs (
+			id, auto_ecole_id, agence_id, nom, prenoms, telephone,
+			mot_de_passe_hash, role, statut
+		) VALUES ($1, $2, $3, $4, $5, $6, $7, 'ELEVE', 'ACTIF')
+	`, uuid.New().String(), autoEcoleID, agPtr, strings.ToUpper(strings.TrimSpace(nom)), strings.TrimSpace(prenoms), tel, string(hash))
+}
 
 // SearchCandidats : Recherche multi-critères avec dossier et formule associés
 func (r *GuichetRepository) SearchCandidats(ctx context.Context, autoEcoleID string, term string) ([]models.Candidat, error) {
@@ -91,14 +157,17 @@ func (r *GuichetRepository) SearchCandidats(ctx context.Context, autoEcoleID str
 
 // GetCandidatDossier : Dossier complet avec formule, solde et paiements
 func (r *GuichetRepository) GetCandidatDossier(ctx context.Context, autoEcoleID, candidatID string) (*models.DossierDetailComplet, error) {
+	r.ensureCandidateAccessColumn(ctx)
+
 	// Candidat
 	var c models.Candidat
+	var codeAcces string
 	queryCand := `
 		SELECT id, auto_ecole_id, agence_id, nom, prenoms, genre,
 		       to_char(date_naissance, 'YYYY-MM-DD'), lieu_naissance, nationalite,
 		       profession, quartier_residence, telephone_whatsapp, telephone_urgence,
 		       groupe_sanguin, photo_url, type_piece_id, numero_piece_id,
-		       visite_medicale_statut, created_at, updated_at
+		       visite_medicale_statut, COALESCE(code_acces_web, ''), created_at, updated_at
 		FROM candidats
 		WHERE auto_ecole_id = $1 AND id = $2
 	`
@@ -107,11 +176,17 @@ func (r *GuichetRepository) GetCandidatDossier(ctx context.Context, autoEcoleID,
 		&c.DateNaissance, &c.LieuNaissance, &c.Nationalite, &c.Profession,
 		&c.QuartierResidence, &c.TelephoneWhatsApp, &c.TelephoneUrgence,
 		&c.GroupeSanguin, &c.PhotoURL, &c.TypePieceID, &c.NumeroPieceID,
-		&c.VisiteMedicaleStatut, &c.CreatedAt, &c.UpdatedAt,
+		&c.VisiteMedicaleStatut, &codeAcces, &c.CreatedAt, &c.UpdatedAt,
 	)
 	if err != nil {
 		return nil, fmt.Errorf("candidat introuvable: %w", err)
 	}
+	if strings.TrimSpace(codeAcces) == "" {
+		codeAcces = generateCandidatePassword()
+		_, _ = r.db.ExecContext(ctx, `UPDATE candidats SET code_acces_web = $1 WHERE id = $2 AND auto_ecole_id = $3`, codeAcces, c.ID, autoEcoleID)
+		syncCandidateUserAccount(ctx, r.db, autoEcoleID, c.AgenceID, c.Nom, c.Prenoms, c.TelephoneWhatsApp, codeAcces)
+	}
+	c.CodeAccesWeb = &codeAcces
 
 	// Dossier
 	var d models.DossierInscription
@@ -254,14 +329,17 @@ func (r *GuichetRepository) CreerCandidatAvecDossier(
 		medStatut = *input.VisiteMedicaleStatut
 	}
 
+	r.ensureCandidateAccessColumn(ctx)
+
 	// 1. Insertion candidat
+	codeAcces := generateCandidatePassword()
 	candQuery := `
 		INSERT INTO candidats (
 			id, auto_ecole_id, agence_id, nom, prenoms, genre, date_naissance,
 			lieu_naissance, telephone_whatsapp, type_piece_id, numero_piece_id,
-			visite_medicale_statut, photo_url
+			visite_medicale_statut, photo_url, code_acces_web
 		) VALUES (
-			$1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13
+			$1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14
 		) RETURNING created_at, updated_at
 	`
 	var cand models.Candidat
@@ -278,15 +356,18 @@ func (r *GuichetRepository) CreerCandidatAvecDossier(
 	cand.NumeroPieceID = strings.TrimSpace(input.NumeroPieceID)
 	cand.VisiteMedicaleStatut = medStatut
 	cand.PhotoURL = input.PhotoURL
+	cand.CodeAccesWeb = &codeAcces
 
 	err = tx.QueryRowContext(ctx, candQuery,
 		cand.ID, cand.AutoEcoleID, cand.AgenceID, cand.Nom, cand.Prenoms, cand.Genre,
 		cand.DateNaissance, cand.LieuNaissance, cand.TelephoneWhatsApp, cand.TypePieceID,
-		cand.NumeroPieceID, cand.VisiteMedicaleStatut, cand.PhotoURL,
+		cand.NumeroPieceID, cand.VisiteMedicaleStatut, cand.PhotoURL, codeAcces,
 	).Scan(&cand.CreatedAt, &cand.UpdatedAt)
 	if err != nil {
 		return nil, nil, fmt.Errorf("erreur création candidat: %w", err)
 	}
+
+	syncCandidateUserAccount(ctx, tx, autoEcoleID, agenceID, cand.Nom, cand.Prenoms, cand.TelephoneWhatsApp, codeAcces)
 
 	// 2. Insertion dossier
 	soldeRestant := math.Max(0, f.PrixTotal-input.AcompteInitial)

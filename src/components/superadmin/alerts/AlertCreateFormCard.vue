@@ -64,14 +64,14 @@ defineExpose({ resetFields });
         class="font-bold text-xs text-foreground uppercase tracking-wider flex items-center gap-1.5"
       >
         <Radio class="w-4 h-4 text-brand" />
-        <span>Nouvelle Alerte</span>
+        <span>{{ $t("Nouvelle Alerte") }}</span>
       </span>
       <span
         v-if="isFormSuccess"
         class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1"
       >
         <CheckCircle2 class="w-3.5 h-3.5" />
-        <span>Diffusée avec succès !</span>
+        <span>{{ $t("Diffusée avec succès !") }}</span>
       </span>
     </div>
 
@@ -79,7 +79,7 @@ defineExpose({ resetFields });
       <!-- Destinataires -->
       <div>
         <label class="block text-[11px] font-semibold text-muted-foreground mb-1">
-          Cible de l'alerte
+          {{ $t("Cible de l'alerte") }}
         </label>
         <div class="grid grid-cols-2 gap-2 mb-2">
           <button
@@ -92,7 +92,7 @@ defineExpose({ resetFields });
                 : 'bg-muted text-muted-foreground border-border hover:text-foreground'
             "
           >
-            Toutes les auto-écoles
+            {{ $t("Toutes les auto-écoles") }}
           </button>
           <button
             type="button"
@@ -104,7 +104,7 @@ defineExpose({ resetFields });
                 : 'bg-muted text-muted-foreground border-border hover:text-foreground'
             "
           >
-            Auto-école spécifique
+            {{ $t("Auto-école spécifique") }}
           </button>
         </div>
 
@@ -114,14 +114,14 @@ defineExpose({ resetFields });
           required
           class="w-full p-2 text-xs rounded-[4px] border border-border bg-background focus:outline-hidden focus:ring-1 focus:ring-brand"
         >
-          <option value="" disabled>Sélectionner un établissement...</option>
+          <option value="" disabled>{{ $t("Sélectionner un établissement...") }}</option>
           <option
             v-for="school in schools"
             :key="school.id"
             :value="school.id"
           >
             {{ school.nom_commercial || (school as any).nom }} ({{
-              school.ville || "Actif"
+              school.ville || $t("Actif")
             }})
           </option>
         </select>
@@ -130,7 +130,7 @@ defineExpose({ resetFields });
       <!-- Sévérité -->
       <div>
         <label class="block text-[11px] font-semibold text-muted-foreground mb-1">
-          Niveau de sévérité
+          {{ $t("Niveau de sévérité") }}
         </label>
         <div class="grid grid-cols-3 gap-2">
           <button
@@ -144,7 +144,7 @@ defineExpose({ resetFields });
             "
           >
             <Info class="w-3 h-3 text-blue-500" />
-            <span>Info</span>
+            <span>{{ $t("Info") }}</span>
           </button>
           <button
             type="button"
@@ -157,7 +157,7 @@ defineExpose({ resetFields });
             "
           >
             <AlertTriangle class="w-3 h-3 text-amber-500" />
-            <span>Avertissement</span>
+            <span>{{ $t("Avertissement") }}</span>
           </button>
           <button
             type="button"
@@ -170,7 +170,7 @@ defineExpose({ resetFields });
             "
           >
             <ShieldAlert class="w-3 h-3 text-rose-500" />
-            <span>Critique</span>
+            <span>{{ $t("Critique") }}</span>
           </button>
         </div>
       </div>
@@ -178,13 +178,13 @@ defineExpose({ resetFields });
       <!-- Titre -->
       <div>
         <label class="block text-[11px] font-semibold text-muted-foreground mb-1">
-          Titre de l'alerte
+          {{ $t("Titre de l'alerte") }}
         </label>
         <input
           v-model="form.titre"
           type="text"
           required
-          placeholder="Ex: Maintenance système / Suspension temporaire..."
+          :placeholder="$t('Ex: Maintenance système / Suspension temporaire...')"
           class="w-full px-3 py-1.5 text-xs rounded-[4px] border border-border bg-background focus:outline-hidden focus:ring-1 focus:ring-brand"
         />
       </div>
@@ -192,13 +192,13 @@ defineExpose({ resetFields });
       <!-- Message -->
       <div>
         <label class="block text-[11px] font-semibold text-muted-foreground mb-1">
-          Message détaillé
+          {{ $t("Message détaillé") }}
         </label>
         <textarea
           v-model="form.message"
           rows="3"
           required
-          placeholder="Saisissez le texte de l'alerte diffusée sur les écrans du personnel..."
+          :placeholder="$t('Saisissez le texte de l\'alerte diffusée sur les écrans du personnel...')"
           class="w-full p-2.5 text-xs rounded-[4px] border border-border bg-background focus:outline-hidden focus:ring-1 focus:ring-brand"
         ></textarea>
       </div>
@@ -214,7 +214,7 @@ defineExpose({ resetFields });
           for="bloquante-check"
           class="text-xs text-foreground cursor-pointer select-none"
         >
-          Affichage modal bloquant (impose une confirmation de lecture)
+          {{ $t("Affichage modal bloquant (impose une confirmation de lecture)") }}
         </label>
       </div>
 
@@ -223,7 +223,7 @@ defineExpose({ resetFields });
         class="p-2.5 rounded-[4px] bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs flex items-center gap-2"
       >
         <AlertCircle class="w-4 h-4 shrink-0" />
-        <span>{{ errorMessage }}</span>
+        <span>{{ $td(errorMessage) }}</span>
       </div>
 
       <div class="pt-2">
@@ -236,8 +236,8 @@ defineExpose({ resetFields });
           <Send v-else class="w-3.5 h-3.5" />
           <span>{{
             isSubmitting
-              ? "Diffusion en cours..."
-              : "Diffuser l'alerte sur le réseau"
+              ? $t("Diffusion en cours...")
+              : $t("Diffuser l'alerte sur le réseau")
           }}</span>
         </button>
       </div>

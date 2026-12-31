@@ -374,11 +374,10 @@ const handleSubmit = async () => {
           </div>
           <div>
             <h2 class="text-sm font-bold text-foreground">
-              Planifier une Leçon de Conduite Pratique
+              {{ $t("Planifier une Leçon de Conduite Pratique") }}
             </h2>
             <p class="text-[11px] text-muted-foreground">
-              Affectation personnalisée : élève par catégorie de permis, créneau
-              horaire, moniteur et véhicule.
+              {{ $t("Affectation personnalisée : élève par catégorie de permis, créneau horaire, moniteur et véhicule.") }}
             </p>
           </div>
         </div>
@@ -428,7 +427,7 @@ const handleSubmit = async () => {
               class="block text-xs font-bold text-foreground flex items-center gap-1.5"
             >
               <Calendar class="w-3.5 h-3.5 text-brand" />
-              <span>Date de la séance <span class="text-red-500">*</span></span>
+              <span>{{ $t("Date de la séance") }} <span class="text-red-500">*</span></span>
             </label>
             <input
               type="date"
@@ -444,8 +443,7 @@ const handleSubmit = async () => {
             >
               <AlertCircle class="w-3 h-3 shrink-0" />
               <span
-                >{{ nomJourDate }} n'est pas coché dans vos jours de passage
-                habituels (dérogation accordée).</span
+                >{{ $t(nomJourDate) }} {{ $t("n'est pas coché dans vos jours de passage habituels (dérogation accordée).") }}</span
               >
             </div>
           </div>
@@ -457,7 +455,7 @@ const handleSubmit = async () => {
             >
               <User class="w-3.5 h-3.5 text-brand" />
               <span
-                >Moniteur en charge <span class="text-red-500">*</span></span
+                >{{ $t("Moniteur en charge") }} <span class="text-red-500">*</span></span
               >
             </label>
             <select
@@ -481,7 +479,7 @@ const handleSubmit = async () => {
               class="block text-xs font-bold text-foreground flex items-center gap-1.5"
             >
               <Clock class="w-3.5 h-3.5 text-brand" />
-              <span>Créneaux horaires de l'établissement</span>
+              <span>{{ $t("Créneaux horaires de l'établissement") }}</span>
             </label>
 
             <button
@@ -490,7 +488,7 @@ const handleSubmit = async () => {
               class="text-[11px] text-brand hover:underline flex items-center gap-1 font-semibold cursor-pointer"
             >
               <Sliders class="w-3 h-3" />
-              <span>Configurer mes créneaux & jours</span>
+              <span>{{ $t("Configurer mes créneaux & jours") }}</span>
             </button>
           </div>
 
@@ -512,7 +510,7 @@ const handleSubmit = async () => {
                 >{{ cr.debut }} – {{ cr.fin }}</span
               >
               <span class="text-[9px] text-muted-foreground mt-0.5">{{
-                cr.label
+                $t(cr.label)
               }}</span>
             </button>
 
@@ -527,9 +525,9 @@ const handleSubmit = async () => {
                   : 'bg-muted/40 border-border text-foreground hover:bg-muted'
               "
             >
-              <span class="text-xs font-bold">⏰ Horaire libre</span>
+              <span class="text-xs font-bold">⏰ {{ $t("Horaire libre") }}</span>
               <span class="text-[9px] text-muted-foreground mt-0.5"
-                >Personnalisé</span
+                >{{ $t("Personnalisé") }}</span
               >
             </button>
           </div>
@@ -540,7 +538,7 @@ const handleSubmit = async () => {
             class="p-3 rounded-[4px] bg-sky-500/5 border border-sky-500/20 flex flex-wrap items-center gap-3"
           >
             <div class="flex items-center gap-2 text-xs">
-              <span class="font-bold text-foreground">Heure début :</span>
+              <span class="font-bold text-foreground">{{ $t("Heure début :") }}</span>
               <input
                 type="time"
                 v-model="formHeureDebut"
@@ -549,7 +547,7 @@ const handleSubmit = async () => {
             </div>
 
             <div class="flex items-center gap-2 text-xs">
-              <span class="font-bold text-foreground">Heure fin :</span>
+              <span class="font-bold text-foreground">{{ $t("Heure fin :") }}</span>
               <input
                 type="time"
                 v-model="formHeureFin"
@@ -558,7 +556,7 @@ const handleSubmit = async () => {
             </div>
 
             <span class="text-[11px] font-semibold text-brand ml-auto">
-              Durée calculée : {{ dureeCalculee }}
+              {{ $t("Durée calculée :") }} {{ dureeCalculee }}
             </span>
           </div>
         </div>
@@ -571,7 +569,7 @@ const handleSubmit = async () => {
             class="block text-xs font-bold text-foreground flex items-center gap-1.5"
           >
             <Car class="w-3.5 h-3.5 text-brand" />
-            <span>Véhicule École assigné</span>
+            <span>{{ $t("Véhicule École assigné") }}</span>
           </label>
 
           <select
@@ -579,18 +577,18 @@ const handleSubmit = async () => {
             class="w-full px-3 py-2 text-xs rounded-[4px] bg-background border border-border focus:border-brand outline-none cursor-pointer"
           >
             <option value="">
-              Attribution automatique (premier véhicule disponible)
+              {{ $t("Attribution automatique (premier véhicule disponible)") }}
             </option>
             <option
               v-for="v in guichetStore.vehicules"
               :key="v.id"
               :value="v.id"
             >
-              {{ v.marque_modele }} ({{ v.immatriculation }}) · Boîte
+              {{ v.marque_modele }} ({{ v.immatriculation }}) · {{ $t("Boîte") }}
               {{
                 v.type_boite === "AUTOMATIQUE"
-                  ? "Automatique (BVA)"
-                  : "Manuelle (BVM)"
+                  ? $t("Automatique (BVA)")
+                  : $t("Manuelle (BVM)")
               }}
             </option>
           </select>
@@ -603,10 +601,9 @@ const handleSubmit = async () => {
           <ShieldCheck class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
           <div class="text-[11px] text-muted-foreground leading-relaxed">
             <span class="font-bold text-foreground"
-              >Autorisation Directe de Direction & Guichet :</span
+              >{{ $t("Autorisation Directe de Direction & Guichet :") }}</span
             >
-            Cette planification est automatiquement synchronisée avec la feuille
-            de route du moniteur.
+            {{ $t("Cette planification est automatiquement synchronisée avec la feuille de route du moniteur.") }}
           </div>
         </div>
 
@@ -619,7 +616,7 @@ const handleSubmit = async () => {
             @click="emit('close')"
             class="px-4 py-2 rounded-[4px] bg-muted hover:bg-muted/80 text-foreground text-xs font-semibold transition cursor-pointer"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
 
           <button
@@ -633,10 +630,10 @@ const handleSubmit = async () => {
             />
             <span>{{
               isSubmitting
-                ? "Programmation..."
+                ? $t("Programmation...")
                 : selectedCandidats.length > 1
-                  ? `Confirmer pour ${selectedCandidats.length} élèves`
-                  : "Confirmer la leçon"
+                  ? `${$t("Confirmer pour")} ${selectedCandidats.length} ${$t("élèves")}`
+                  : $t("Confirmer la leçon")
             }}</span>
           </button>
         </div>

@@ -4,6 +4,7 @@ import { useGuichetStore } from "../../stores/guichetStore";
 import { useAuthStore } from "../../stores/authStore";
 import type { Candidat } from "../../types";
 import ExportCandidatsButton from "../secretaire/ExportCandidatsButton.vue";
+import CandidatDossierModal from "./dossier/CandidatDossierModal.vue";
 import {
   Search,
   UserPlus,
@@ -12,6 +13,7 @@ import {
   Phone,
   GraduationCap,
   ChevronRight,
+  ArrowUpDown,
 } from "lucide-vue-next";
 
 const guichetStore = useGuichetStore();
@@ -21,7 +23,12 @@ const searchQuery = ref("");
 const statusFilter = ref<
   "ALL" | "EN_COURS" | "PREPARE_EXAMEN" | "ADMIS" | "SOLDE" | "IMPAYE"
 >("ALL");
+const sortBy = ref<"DATE_DESC" | "DATE_ASC" | "ALPHA_ASC" | "ALPHA_DESC">(
+  "ALPHA_ASC",
+);
 const isRefreshing = ref(false);
+const isDossierModalOpen = ref(false);
+const isDossierLoading = ref(false);
 
 const loadCandidats = async () => {
   isRefreshing.value = true;
@@ -47,7 +54,7 @@ const candidats = computed(() => guichetStore.searchResults || []);
 
 const filteredCandidats = computed(() => {
   const q = searchQuery.value.trim().toLowerCase();
-  return candidats.value.filter((c) => {
+  const list = candidats.value.filter((c) => {
     if (statusFilter.value === "SOLDE" && (c.solde_restant ?? 0) > 0) {
       return false;
     }
@@ -71,6 +78,18 @@ const filteredCandidats = computed(() => {
       (c.numero_piece_id || "").toLowerCase().includes(q)
     );
   });
+
+  return [...list].sort((a, b) => {
+    if (sortBy.value === "ALPHA_ASC" || sortBy.value === "ALPHA_DESC") {
+      const nameA = `${a.nom || ""} ${a.prenoms || ""}`.trim();
+      const nameB = `${b.nom || ""} ${b.prenoms || ""}`.trim();
+      const cmp = nameA.localeCompare(nameB, "fr", { sensitivity: "base" });
+      return sortBy.value === "ALPHA_ASC" ? cmp : -cmp;
+    }
+    const timeA = a.created_at ? new Date(a.created_at).getTime() : 0;
+    const timeB = b.created_at ? new Date(b.created_at).getTime() : 0;
+    return sortBy.value === "DATE_ASC" ? timeA - timeB : timeB - timeA;
+  });
 });
 
 const fcfa = (n?: number | null) => (n ?? 0).toLocaleString("fr-FR");
@@ -92,9 +111,17 @@ const statutLabel = (c: Candidat) => {
 };
 
 const openDossier = async (c: Candidat) => {
-  await guichetStore.selectCandidat(c.id);
   if (authStore.currentRole === "secretaire") {
+    await guichetStore.selectCandidat(c.id);
     authStore.setActiveSection("guichet");
+    return;
+  }
+  isDossierModalOpen.value = true;
+  isDossierLoading.value = true;
+  try {
+    await guichetStore.selectCandidat(c.id);
+  } finally {
+    isDossierLoading.value = false;
   }
 };
 </script>
@@ -109,7 +136,7 @@ const openDossier = async (c: Candidat) => {
         <div class="flex items-center gap-2">
           <GraduationCap class="h-4 w-4 text-brand shrink-0" />
           <h1 class="text-sm sm:text-base font-semibold text-foreground">
-            Candidats inscrits
+            {{ $t("Candidats inscrits") }}
           </h1>
           <span
             class="rounded-[3px] border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground"
@@ -118,8 +145,7 @@ const openDossier = async (c: Candidat) => {
           </span>
         </div>
         <p class="text-[11px] sm:text-xs text-muted-foreground mt-0.5">
-          Liste complète des apprenants enregistrés dans votre établissement,
-          dossiers et soldes de formation.
+          {{ $t("Liste complète des apprenants enregistrés dans votre établissement, dossiers et soldes de formation.") }}
         </p>
       </div>
 
@@ -134,7 +160,7 @@ const openDossier = async (c: Candidat) => {
             class="h-3.5 w-3.5"
             :class="{ 'animate-spin': isRefreshing }"
           />
-          <span class="hidden sm:inline">Actualiser</span>
+          <span class="hidden sm:inline">{{ $t("Actualiser") }}</span>
         </button>
 
         <ExportCandidatsButton :candidats="filteredCandidats" />
@@ -146,7 +172,7 @@ const openDossier = async (c: Candidat) => {
           class="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-border bg-card px-2.5 text-xs font-medium text-foreground hover:bg-muted transition cursor-pointer"
         >
           <FileSpreadsheet class="h-3.5 w-3.5 text-brand" />
-          <span>Importer Excel</span>
+          <span>{{ $t("Importer Excel") }}</span>
         </button>
 
         <button
@@ -156,7 +182,7 @@ const openDossier = async (c: Candidat) => {
           class="inline-flex h-8 items-center gap-1.5 rounded-[4px] bg-brand px-3 text-xs font-semibold text-white hover:bg-brand-dark transition cursor-pointer"
         >
           <UserPlus class="h-3.5 w-3.5" />
-          <span>Nouveau candidat</span>
+          <span>{{ $t("Nouveau candidat") }}</span>
         </button>
       </div>
     </header>
@@ -165,16 +191,34 @@ const openDossier = async (c: Candidat) => {
     <div
       class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"
     >
-      <div class="relative w-full sm:max-w-xs">
-        <Search
-          class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
-        />
-        <input
-          v-model="searchQuery"
-          type="text"
-          placeholder="Rechercher nom, dossier, téléphone..."
-          class="h-8 w-full rounded-[4px] border border-border bg-card pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-none"
-        />
+      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+        <div class="relative flex-1 sm:w-64 sm:flex-initial">
+          <Search
+            class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
+          />
+          <input
+            v-model="searchQuery"
+            type="text"
+            :placeholder="$t('Rechercher nom, dossier, téléphone...')"
+            class="h-8 w-full rounded-[4px] border border-border bg-card pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-none"
+          />
+        </div>
+
+        <div class="relative shrink-0">
+          <ArrowUpDown
+            class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
+          />
+          <select
+            v-model="sortBy"
+            :aria-label="$t('Trier les candidats')"
+            class="h-8 rounded-[4px] border border-border bg-card pl-8 pr-7 text-xs font-medium text-foreground focus:border-brand focus:outline-none cursor-pointer"
+          >
+            <option value="ALPHA_ASC">{{ $t("Nom A → Z") }}</option>
+            <option value="ALPHA_DESC">{{ $t("Nom Z → A") }}</option>
+            <option value="DATE_DESC">{{ $t("Plus récents") }}</option>
+            <option value="DATE_ASC">{{ $t("Plus anciens") }}</option>
+          </select>
+        </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-1 rounded-[4px] border border-border bg-muted/40 p-0.5 text-[11px]">
@@ -197,7 +241,7 @@ const openDossier = async (c: Candidat) => {
               : 'text-muted-foreground hover:text-foreground border border-transparent'
           "
         >
-          {{ tab.label }}
+          {{ $t(tab.label) }}
         </button>
       </div>
     </div>
@@ -208,7 +252,7 @@ const openDossier = async (c: Candidat) => {
         v-if="filteredCandidats.length === 0"
         class="px-4 py-10 text-center text-xs text-muted-foreground"
       >
-        Aucun candidat inscrit ne correspond à votre recherche.
+        {{ $t("Aucun candidat inscrit ne correspond à votre recherche.") }}
       </div>
 
       <!-- Mobile (< md) -->
@@ -237,8 +281,8 @@ const openDossier = async (c: Candidat) => {
                 {{ c.nom }} {{ c.prenoms }}
               </div>
               <div class="truncate text-[10.5px] text-muted-foreground font-mono">
-                {{ c.numero_dossier || "En attente" }} ·
-                {{ c.formule_nom || "Forfait" }}
+                {{ c.numero_dossier || $t("En attente") }} ·
+                {{ c.formule_nom ? $td(c.formule_nom) : $t("Forfait") }}
               </div>
             </div>
           </div>
@@ -254,7 +298,7 @@ const openDossier = async (c: Candidat) => {
             >
               {{
                 (c.solde_restant ?? 0) <= 0
-                  ? "Soldé"
+                  ? $t("Soldé")
                   : `${fcfa(c.solde_restant)} F`
               }}
             </span>
@@ -270,13 +314,13 @@ const openDossier = async (c: Candidat) => {
             <tr
               class="border-b border-border bg-muted/40 text-[11px] text-muted-foreground font-medium whitespace-nowrap"
             >
-              <th class="px-4 py-2.5">Candidat</th>
-              <th class="px-3 py-2.5">N° Dossier</th>
-              <th class="px-3 py-2.5">Téléphone</th>
-              <th class="px-3 py-2.5">Forfait</th>
-              <th class="px-3 py-2.5">Statut</th>
-              <th class="px-3 py-2.5 text-right">Solde restant</th>
-              <th class="px-4 py-2.5 text-right">Inscription</th>
+              <th class="px-4 py-2.5">{{ $t("Candidat") }}</th>
+              <th class="px-3 py-2.5">{{ $t("N° Dossier") }}</th>
+              <th class="px-3 py-2.5">{{ $t("Téléphone") }}</th>
+              <th class="px-3 py-2.5">{{ $t("Forfait") }}</th>
+              <th class="px-3 py-2.5">{{ $t("Statut") }}</th>
+              <th class="px-3 py-2.5 text-right">{{ $t("Solde restant") }}</th>
+              <th class="px-4 py-2.5 text-right">{{ $t("Inscription") }}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-border">
@@ -305,7 +349,7 @@ const openDossier = async (c: Candidat) => {
                 </div>
               </td>
               <td class="px-3 py-2.5 align-middle whitespace-nowrap font-mono text-[11px] text-muted-foreground">
-                {{ c.numero_dossier || "En attente" }}
+                {{ c.numero_dossier || $t("En attente") }}
               </td>
               <td class="px-3 py-2.5 align-middle whitespace-nowrap font-mono text-[11px] text-foreground tabular-nums">
                 <span class="inline-flex items-center gap-1">
@@ -313,14 +357,14 @@ const openDossier = async (c: Candidat) => {
                   {{ c.telephone_whatsapp || "—" }}
                 </span>
               </td>
-              <td class="px-3 py-2.5 align-middle text-foreground max-w-[220px] truncate" :title="c.formule_nom || 'Non assignée'">
-                {{ c.formule_nom || "Non assignée" }}
+              <td class="px-3 py-2.5 align-middle text-foreground max-w-[220px] truncate" :title="c.formule_nom || $t('Non assignée')">
+                {{ c.formule_nom ? $td(c.formule_nom) : $t("Non assignée") }}
               </td>
               <td class="px-3 py-2.5 align-middle whitespace-nowrap">
                 <span
                   class="inline-flex items-center rounded-[3px] border border-border bg-muted/50 px-1.5 py-0.5 text-[10px] font-medium text-foreground"
                 >
-                  {{ statutLabel(c) }}
+                  {{ $t(statutLabel(c)) }}
                 </span>
               </td>
               <td class="px-3 py-2.5 align-middle whitespace-nowrap text-right font-mono font-semibold tabular-nums">
@@ -333,7 +377,7 @@ const openDossier = async (c: Candidat) => {
                 >
                   {{
                     (c.solde_restant ?? 0) <= 0
-                      ? "Soldé"
+                      ? $t("Soldé")
                       : `${fcfa(c.solde_restant)} FCFA`
                   }}
                 </span>
@@ -350,5 +394,11 @@ const openDossier = async (c: Candidat) => {
         </table>
       </div>
     </div>
+
+    <CandidatDossierModal
+      :is-open="isDossierModalOpen"
+      :is-loading="isDossierLoading"
+      @close="isDossierModalOpen = false"
+    />
   </div>
 </template>

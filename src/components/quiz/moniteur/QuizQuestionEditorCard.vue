@@ -106,19 +106,19 @@ const toggleCorrectOption = (optIdx: number) => {
               <span
                 class="inline-flex items-center justify-center rounded bg-brand-light px-2 py-0.5 text-[10px] font-extrabold text-brand-dark"
               >
-                Question {{ index + 1 }}
+                {{ $t("Question") }} {{ index + 1 }}
               </span>
               <span
                 v-if="question.obligatoire"
                 class="text-[10px] font-bold text-rose-500"
               >
-                * Obligatoire
+                * {{ $t("Obligatoire") }}
               </span>
             </div>
             <input
               v-model="question.intitule"
               type="text"
-              placeholder="Saisissez l'énoncé de la question ici..."
+              :placeholder="$t('Saisissez l\'énoncé de la question ici...')"
               class="w-full rounded-md border border-border bg-muted/20 px-3 py-2 text-xs sm:text-sm font-semibold text-foreground focus:border-brand focus:bg-background focus:outline-none"
             />
           </div>
@@ -127,7 +127,7 @@ const toggleCorrectOption = (optIdx: number) => {
             <label
               class="block text-[10px] font-semibold uppercase text-muted-foreground mb-1"
             >
-              Type de réponse
+              {{ $t("Type de réponse") }}
             </label>
             <select
               :value="question.type_question"
@@ -138,13 +138,13 @@ const toggleCorrectOption = (optIdx: number) => {
               "
               class="w-full rounded-md border border-border bg-background px-2.5 py-2 text-xs font-semibold text-foreground focus:border-brand focus:outline-none"
             >
-              <option value="CHOIX_UNIQUE">🔘 Choix unique (QCM Radio)</option>
+              <option value="CHOIX_UNIQUE">🔘 {{ $t("Choix unique (QCM Radio)") }}</option>
               <option value="CHOIX_MULTIPLE">
-                ☑️ Cases à cocher (Choix multiple)
+                ☑️ {{ $t("Cases à cocher (Choix multiple)") }}
               </option>
-              <option value="VRAI_FAUX">⚖️ Vrai / Faux</option>
+              <option value="VRAI_FAUX">⚖️ {{ $t("Vrai / Faux") }}</option>
               <option value="REPONSE_COURTE">
-                ✍️ Réponse courte (Texte/Nombre)
+                ✍️ {{ $t("Réponse courte (Texte/Nombre)") }}
               </option>
             </select>
           </div>
@@ -159,10 +159,9 @@ const toggleCorrectOption = (optIdx: number) => {
             class="flex items-center justify-between text-[11px] text-muted-foreground"
           >
             <span>
-              Propositions de réponse (cliquez sur le bouton à gauche pour
-              définir la
+              {{ $t("Propositions de réponse (cliquez sur le bouton à gauche pour définir la") }}
               <strong class="text-emerald-600 dark:text-emerald-400"
-                >bonne réponse</strong
+                >{{ $t("bonne réponse") }}</strong
               >) :
             </span>
           </div>
@@ -191,8 +190,8 @@ const toggleCorrectOption = (optIdx: number) => {
               ]"
               :title="
                 opt.est_correcte
-                  ? 'Bonne réponse sélectionnée'
-                  : 'Cliquer pour définir comme bonne réponse'
+                  ? $t('Bonne réponse sélectionnée')
+                  : $t('Cliquer pour définir comme bonne réponse')
               "
             >
               <CheckCircle2 v-if="opt.est_correcte" class="h-3.5 w-3.5" />
@@ -202,7 +201,7 @@ const toggleCorrectOption = (optIdx: number) => {
               v-model="opt.texte"
               type="text"
               :readonly="question.type_question === 'VRAI_FAUX'"
-              placeholder="Texte de la proposition..."
+              :placeholder="$t('Texte de la proposition...')"
               class="flex-1 bg-transparent text-xs font-medium text-foreground focus:outline-none"
             />
 
@@ -210,7 +209,7 @@ const toggleCorrectOption = (optIdx: number) => {
               v-if="opt.est_correcte"
               class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0"
             >
-              Bonne réponse
+              {{ $t("Bonne réponse") }}
             </span>
 
             <button
@@ -221,7 +220,7 @@ const toggleCorrectOption = (optIdx: number) => {
               type="button"
               @click="removeOption(optIdx)"
               class="p-1 text-muted-foreground hover:text-rose-500 transition cursor-pointer"
-              title="Retirer cette option"
+              :title="$t('Retirer cette option')"
             >
               <X class="h-3.5 w-3.5" />
             </button>
@@ -234,7 +233,7 @@ const toggleCorrectOption = (optIdx: number) => {
             class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-dark hover:underline pt-1 cursor-pointer"
           >
             <Plus class="h-3.5 w-3.5" />
-            Ajouter une option
+            {{ $t("Ajouter une option") }}
           </button>
         </div>
 
@@ -246,17 +245,16 @@ const toggleCorrectOption = (optIdx: number) => {
           <label
             class="block text-[11px] font-bold text-emerald-700 dark:text-emerald-300"
           >
-            Réponse exacte attendue (Clé de correction automatique) *
+            {{ $t("Réponse exacte attendue (Clé de correction automatique) *") }}
           </label>
           <input
             v-model="question.reponse_attendue"
             type="text"
-            placeholder="Ex : 80 ou priorité à droite"
+            :placeholder="$t('Ex : 80 ou priorité à droite')"
             class="w-full rounded border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground focus:border-brand focus:outline-none"
           />
           <p class="text-[10px] text-muted-foreground">
-            La réponse de l'élève sera comparée (sans distinction de
-            majuscules/minuscules).
+            {{ $t("La réponse de l'élève sera comparée (sans distinction de majuscules/minuscules).") }}
           </p>
         </div>
 
@@ -264,7 +262,7 @@ const toggleCorrectOption = (optIdx: number) => {
           <input
             v-model="question.explication"
             type="text"
-            placeholder="Explication pédagogique affichée à l'élève après correction (optionnel)..."
+            :placeholder="$t('Explication pédagogique affichée à l\'élève après correction (optionnel)...')"
             class="w-full rounded-md border border-dashed border-border bg-muted/15 px-3 py-1.5 text-xs text-muted-foreground focus:border-brand focus:text-foreground focus:outline-none"
           />
         </div>
@@ -275,16 +273,16 @@ const toggleCorrectOption = (optIdx: number) => {
         >
           <div class="flex items-center gap-3">
             <div class="flex items-center gap-1.5">
-              <span class="text-muted-foreground">Barème :</span>
+              <span class="text-muted-foreground">{{ $t("Barème :") }}</span>
               <select
                 v-model.number="question.points"
                 class="rounded border border-border bg-background px-2 py-1 text-xs font-bold text-foreground"
               >
-                <option :value="1">1 point</option>
-                <option :value="2">2 points</option>
-                <option :value="3">3 points</option>
-                <option :value="4">4 points</option>
-                <option :value="5">5 points</option>
+                <option :value="1">1 {{ $t("point") }}</option>
+                <option :value="2">2 {{ $t("points") }}</option>
+                <option :value="3">3 {{ $t("points") }}</option>
+                <option :value="4">4 {{ $t("points") }}</option>
+                <option :value="5">5 {{ $t("points") }}</option>
               </select>
             </div>
 
@@ -294,7 +292,7 @@ const toggleCorrectOption = (optIdx: number) => {
                 type="checkbox"
                 class="rounded border-border text-brand focus:ring-brand"
               />
-              <span class="text-muted-foreground">Obligatoire</span>
+              <span class="text-muted-foreground">{{ $t("Obligatoire") }}</span>
             </label>
           </div>
 
@@ -304,7 +302,7 @@ const toggleCorrectOption = (optIdx: number) => {
               @click="emit('move', -1)"
               :disabled="index === 0"
               class="p-1.5 rounded hover:bg-muted text-muted-foreground hover:text-foreground disabled:opacity-30 cursor-pointer"
-              title="Monter la question"
+              :title="$t('Monter la question')"
             >
               <ArrowUp class="h-3.5 w-3.5" />
             </button>
@@ -313,7 +311,7 @@ const toggleCorrectOption = (optIdx: number) => {
               @click="emit('move', 1)"
               :disabled="index === totalQuestions - 1"
               class="p-1.5 rounded hover:bg-muted text-muted-foreground hover:text-foreground disabled:opacity-30 cursor-pointer"
-              title="Descendre la question"
+              :title="$t('Descendre la question')"
             >
               <ArrowDown class="h-3.5 w-3.5" />
             </button>
@@ -321,7 +319,7 @@ const toggleCorrectOption = (optIdx: number) => {
               type="button"
               @click="emit('duplicate')"
               class="p-1.5 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer"
-              title="Dupliquer cette question"
+              :title="$t('Dupliquer cette question')"
             >
               <Copy class="h-3.5 w-3.5" />
             </button>
@@ -329,7 +327,7 @@ const toggleCorrectOption = (optIdx: number) => {
               type="button"
               @click="emit('remove')"
               class="p-1.5 rounded hover:bg-rose-500/10 text-rose-500 cursor-pointer"
-              title="Supprimer cette question"
+              :title="$t('Supprimer cette question')"
             >
               <Trash2 class="h-3.5 w-3.5" />
             </button>

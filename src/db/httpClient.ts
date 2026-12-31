@@ -43,8 +43,19 @@ export async function apiFetch<T>(
   };
 
   const startedAt = typeof performance !== "undefined" ? performance.now() : Date.now();
+  const controller =
+    !options.signal && typeof AbortController !== "undefined"
+      ? new AbortController()
+      : null;
+  const timeoutId = controller
+    ? setTimeout(() => controller.abort(), 15000)
+    : null;
   try {
-    let response = await fetch(url, { ...options, headers });
+    let response = await fetch(url, {
+      ...options,
+      headers,
+      signal: options.signal ?? controller?.signal,
+    });
 
     if (response.status === 401) {
       try {
@@ -61,6 +72,7 @@ export async function apiFetch<T>(
     const duration =
       (typeof performance !== "undefined" ? performance.now() : Date.now()) -
       startedAt;
+    if (timeoutId) clearTimeout(timeoutId);
     const result = await response.json();
     if (!response.ok || !result.success) {
       recordApiCallMetric(endpoint, duration, false, response.status);
@@ -87,6 +99,8 @@ export async function apiFetch<T>(
       );
     }
     throw err;
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
   }
 }
 

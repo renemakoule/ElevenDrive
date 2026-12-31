@@ -7,6 +7,7 @@ import { ref, onMounted } from "vue";
 import type { SchoolItemSummary } from "../../../types";
 import { superAdminApi } from "../../../services/superAdminService";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import { toUserFriendlyMessage } from "../../../services/errorTelemetryService";
 import type { NetworkAnnouncementItem } from "../announcements/types";
 import AnnouncementFormCard, {
@@ -22,6 +23,7 @@ defineProps<{
 
 const announcements = ref<NetworkAnnouncementItem[]>([]);
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 const isFormSuccess = ref(false);
 const isLoading = ref(false);
 const isSubmitting = ref(false);
@@ -94,7 +96,7 @@ const publierAnnonce = async (payload: CreateAnnouncementFormPayload) => {
 
 const supprimerAnnonce = async (id: string) => {
   if (
-    !confirm("Supprimer définitivement cette annonce de la base de données ?")
+    !confirm(languageStore.t("Supprimer définitivement cette annonce de la base de données ?"))
   )
     return;
   try {
@@ -115,20 +117,17 @@ const supprimerAnnonce = async (id: string) => {
       <div>
         <h2 class="text-base font-bold text-foreground flex items-center gap-2">
           <Megaphone class="w-5 h-5 text-blue-500" />
-          <span>Annonces Réseau & Événements</span>
+          <span>{{ $t("Annonces Réseau & Événements") }}</span>
         </h2>
         <p class="text-xs text-muted-foreground mt-0.5">
-          Publiez des annonces d'événements, nouveautés ou messages officiels
-          avec ou sans illustration visuelle.
+          {{ $t("Publiez des annonces d'événements, nouveautés ou messages officiels avec ou sans illustration visuelle.") }}
         </p>
       </div>
       <span
         class="text-xs px-2.5 py-1 rounded-[4px] bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 font-medium"
       >
-        {{ announcements.length }} annonce{{
-          announcements.length > 1 ? "s" : ""
-        }}
-        en ligne
+        {{ announcements.length }}
+        {{ announcements.length > 1 ? $t("annonces en ligne") : $t("annonce en ligne") }}
       </span>
     </div>
 

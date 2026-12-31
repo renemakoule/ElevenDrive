@@ -52,15 +52,15 @@ const openExternal = (url?: string) => {
         <div class="flex items-center space-x-2.5 min-w-0">
           <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
             <CheckCircle2 class="w-3 h-3" />
-            Lecture Hors-Ligne Sécurisée
+            {{ $t("Lecture Hors-Ligne Sécurisée") }}
           </span>
 
           <span class="text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-brand-light text-brand-dark border border-brand-border uppercase">
-            Permis {{ item.categorie_permis }}
+            {{ $t("Permis") }} {{ item.categorie_permis }}
           </span>
 
           <h2 class="text-xs sm:text-sm font-bold text-foreground truncate max-w-sm">
-            {{ item.titre }}
+            {{ $td(item.titre) }}
           </h2>
         </div>
 
@@ -71,14 +71,14 @@ const openExternal = (url?: string) => {
             :class="isOnline ? 'bg-sky-500/10 text-sky-600 border-sky-500/20' : 'bg-amber-500/10 text-amber-600 border-amber-500/20'"
           >
             <component :is="isOnline ? Wifi : WifiOff" class="w-3 h-3" />
-            {{ isOnline ? 'Connecté' : 'Sans connexion (100% Hors-Ligne)' }}
+            {{ isOnline ? $t('Connecté') : $t('Sans connexion (100% Hors-Ligne)') }}
           </span>
 
           <button
             type="button"
             @click="$emit('close')"
             class="p-1 rounded-[4px] text-muted-foreground hover:text-foreground transition cursor-pointer"
-            title="Fermer la visionneuse"
+            :title="$t('Fermer la visionneuse')"
           >
             <X class="w-5 h-5" />
           </button>
@@ -93,11 +93,11 @@ const openExternal = (url?: string) => {
             v-if="item.blob_or_data"
             :src="item.blob_or_data"
             class="w-full h-full border-none"
-            title="Visionneuse Document Hors-Ligne"
+            :title="$t('Visionneuse Document Hors-Ligne')"
           />
           <div v-else class="flex-1 flex flex-col items-center justify-center p-8 text-center text-muted-foreground">
             <FileText class="w-12 h-12 mb-3 text-muted-foreground/40" />
-            <p class="text-sm font-semibold text-foreground">Fichier PDF introuvable en mémoire</p>
+            <p class="text-sm font-semibold text-foreground">{{ $t("Fichier PDF introuvable en mémoire") }}</p>
           </div>
         </template>
 
@@ -111,7 +111,7 @@ const openExternal = (url?: string) => {
               class="w-full max-h-full rounded-[4px] bg-black"
               :src="item.blob_or_data"
             >
-              Votre navigateur ne prend pas en charge la balise vidéo.
+              {{ $t("Votre navigateur ne prend pas en charge la balise vidéo.") }}
             </video>
           </div>
         </template>
@@ -124,21 +124,21 @@ const openExternal = (url?: string) => {
             </div>
 
             <div class="space-y-1">
-              <h3 class="text-base font-bold text-white">{{ item.titre }}</h3>
+              <h3 class="text-base font-bold text-white">{{ $td(item.titre) }}</h3>
               <p class="text-xs text-zinc-400">
-                Guide pédagogique enregistré hors-ligne · Permis {{ item.categorie_permis }}
+                {{ $t("Guide pédagogique enregistré hors-ligne") }} · {{ $t("Permis") }} {{ item.categorie_permis }}
               </p>
             </div>
 
             <div v-if="item.description" class="p-3.5 rounded bg-zinc-900 border border-zinc-800 text-left text-xs text-zinc-300 w-full space-y-1">
-              <strong class="text-zinc-100 block">Notes & Résumé Pédagogique :</strong>
-              <p>{{ item.description }}</p>
+              <strong class="text-zinc-100 block">{{ $t("Notes & Résumé Pédagogique :") }}</strong>
+              <p>{{ $td(item.description) }}</p>
             </div>
 
             <div class="text-[11px] text-zinc-400 bg-zinc-900/80 p-3 rounded border border-zinc-800 flex items-start gap-2 text-left">
               <Wifi class="w-4 h-4 text-brand shrink-0 mt-0.5" />
               <span>
-                Ce tutoriel utilise le lecteur sécurisé en ligne. Ses métadonnées, notes et résumés sont disponibles 100% hors-ligne. Une connexion Internet est requise pour le streaming direct du flux YouTube.
+                {{ $t("Ce tutoriel utilise le lecteur sécurisé en ligne. Ses métadonnées, notes et résumés sont disponibles 100% hors-ligne. Une connexion Internet est requise pour le streaming direct du flux YouTube.") }}
               </span>
             </div>
 
@@ -149,7 +149,7 @@ const openExternal = (url?: string) => {
               class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition"
             >
               <ExternalLink class="w-3.5 h-3.5" />
-              <span>Ouvrir sur la plateforme (si connecté)</span>
+              <span>{{ $t("Ouvrir sur la plateforme (si connecté)") }}</span>
             </button>
           </div>
         </template>
@@ -157,8 +157,8 @@ const openExternal = (url?: string) => {
 
       <!-- Pied de page -->
       <footer class="px-4 py-2 bg-card border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
-        <span>Taille stockée en local : <strong>{{ item.taille_formatee }}</strong></span>
-        <span>Téléchargé le {{ new Date(item.date_telechargement).toLocaleDateString('fr-FR') }}</span>
+        <span>{{ $t("Taille stockée en local :") }} <strong>{{ item.taille_formatee }}</strong></span>
+        <span>{{ $t("Téléchargé le") }} {{ new Date(item.date_telechargement).toLocaleDateString('fr-FR') }}</span>
       </footer>
     </div>
   </div>

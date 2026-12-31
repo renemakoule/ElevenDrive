@@ -2,6 +2,7 @@
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import { useGuichetStore } from "../../stores/guichetStore";
 import { useAuthStore } from "../../stores/authStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import { api } from "../../db/api";
 import { realtimeSocket } from "../../services/realtimeSocketService";
 import CodeAttendanceSheetModal from "./CodeAttendanceSheetModal.vue";
@@ -9,6 +10,8 @@ import { Check, Printer, Save, Users, Radio } from "lucide-vue-next";
 
 const store = useGuichetStore();
 const authStore = useAuthStore();
+const languageStore = useLanguageStore();
+const t = (txt: string) => languageStore.t(txt);
 const isWsConnected = realtimeSocket.isConnected;
 let unsubscribeWs: (() => void) | null = null;
 
@@ -164,7 +167,7 @@ const clampNote = (student: any) => {
 
 const saveAttendance = async () => {
   if (!formateur.value) {
-    store.showToast("Veuillez sélectionner un formateur responsable.", "error");
+    store.showToast(t("Veuillez sélectionner un formateur responsable."), "error");
     return;
   }
   const presencesPayload = codeStudents.value.map((s) => ({
@@ -201,7 +204,7 @@ const fieldClass =
         <h1
           class="flex items-center gap-2 text-base font-semibold text-foreground"
         >
-          Salle de code
+          {{ $t("Salle de code") }}
 
           <kbd
             class="rounded bg-muted px-1 font-mono text-[10px] font-normal text-muted-foreground"
@@ -209,13 +212,12 @@ const fieldClass =
           >
         </h1>
         <p class="text-xs text-muted-foreground">
-          Chaque présence validée crédite +{{ HEURES_CREDITEES }} h de théorie
-          sur le dossier de l'apprenant.
+          {{ $t("Chaque présence validée crédite +") }}{{ HEURES_CREDITEES }} {{ $t("h de théorie sur le dossier de l'apprenant.") }}
         </p>
       </div>
 
       <div class="shrink-0 text-right">
-        <p class="text-xs text-muted-foreground">Présents en salle</p>
+        <p class="text-xs text-muted-foreground">{{ $t("Présents en salle") }}</p>
         <p class="text-lg font-semibold tabular-nums text-foreground">
           {{ nbPresents
           }}<span class="text-muted-foreground">
@@ -231,23 +233,23 @@ const fieldClass =
     >
       <div>
         <label for="theme" class="mb-1 block text-xs text-muted-foreground"
-          >Thème traité</label
+          >{{ $t("Thème traité") }}</label
         >
         <select id="theme" v-model="themeSelectionne" :class="fieldClass">
-          <option v-for="t in THEMES_CODE" :key="t" :value="t">{{ t }}</option>
+          <option v-for="th in THEMES_CODE" :key="th" :value="th">{{ $t(th) }}</option>
         </select>
       </div>
 
       <div>
         <label for="formateur" class="mb-1 block text-xs text-muted-foreground"
-          >Formateur responsable</label
+          >{{ $t("Formateur responsable") }}</label
         >
         <select id="formateur" v-model="formateur" :class="fieldClass">
           <option value="" disabled>
             {{
               formateursList.length === 0
-                ? "Aucun moniteur / formateur enregistré"
-                : "Sélectionner un formateur..."
+                ? $t("Aucun moniteur / formateur enregistré")
+                : $t("Sélectionner un formateur...")
             }}
           </option>
           <option v-for="f in formateursList" :key="f" :value="f">
@@ -261,7 +263,7 @@ const fieldClass =
           <label
             for="heure-debut"
             class="mb-1 block text-xs text-muted-foreground"
-            >Début</label
+            >{{ $t("Début") }}</label
           >
           <input
             id="heure-debut"
@@ -274,7 +276,7 @@ const fieldClass =
           <label
             for="heure-fin"
             class="mb-1 block text-xs text-muted-foreground"
-            >Fin</label
+            >{{ $t("Fin") }}</label
           >
           <input
             id="heure-fin"
@@ -292,10 +294,10 @@ const fieldClass =
     >
       <div class="flex items-center justify-between gap-3 px-4 py-3">
         <h2 class="text-sm font-semibold text-foreground">
-          Apprenants inscrits
+          {{ $t("Apprenants inscrits") }}
         </h2>
         <span class="text-[11px] text-muted-foreground"
-          >Test blanc : admissible dès {{ SEUIL_ADMISSIBLE }} / 40</span
+          >{{ $t("Test blanc : admissible dès") }} {{ SEUIL_ADMISSIBLE }} / 40</span
         >
       </div>
 
@@ -308,11 +310,10 @@ const fieldClass =
         >
           <Users class="w-8 h-8 text-muted-foreground/50 mb-2" />
           <p class="text-xs font-medium text-foreground">
-            Aucun apprenant enregistré dans l'auto-école
+            {{ $t("Aucun apprenant enregistré dans l'auto-école") }}
           </p>
           <p class="text-[11px] text-muted-foreground mt-1 max-w-sm">
-            Enregistrez des candidats via le guichet (touche F1 Inscription)
-            pour pouvoir effectuer leur émargement et noter leurs tests de code.
+            {{ $t("Enregistrez des candidats via le guichet (touche F1 Inscription) pour pouvoir effectuer leur émargement et noter leurs tests de code.") }}
           </p>
         </li>
 
@@ -369,7 +370,7 @@ const fieldClass =
                 <span
                   v-if="isAssidu(s)"
                   class="text-[11px] font-medium text-brand-dark"
-                  >· Assidu</span
+                  >· {{ $t("Assidu") }}</span
                 >
               </span>
             </span>
@@ -386,13 +387,13 @@ const fieldClass =
                 class="h-1.5 w-1.5 rounded-full"
                 :class="mention(s.note).dot"
               />
-              {{ mention(s.note).label }}
+              {{ $t(mention(s.note).label) }}
             </span>
-            <span v-else class="text-[11px] text-muted-foreground">Absent</span>
+            <span v-else class="text-[11px] text-muted-foreground">{{ $t("Absent") }}</span>
 
             <div class="relative w-16">
               <label :for="`score-${s.id}`" class="sr-only"
-                >Score de {{ s.nom }}</label
+                >{{ $t("Score de") }} {{ s.nom }}</label
               >
               <input
                 :id="`score-${s.id}`"
@@ -423,7 +424,7 @@ const fieldClass =
           class="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-border bg-card px-3 text-xs font-medium text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
         >
           <Printer class="h-3.5 w-3.5 text-muted-foreground" />
-          Feuille d'émargement A4
+          {{ $t("Feuille d'émargement A4") }}
         </button>
 
         <button
@@ -433,7 +434,7 @@ const fieldClass =
           class="inline-flex h-8 items-center gap-1.5 rounded-[4px] bg-brand-dark px-3 text-xs font-medium text-white transition hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Save class="h-3.5 w-3.5" />
-          Valider la séance (+{{ HEURES_CREDITEES }} h)
+          {{ $t("Valider la séance") }} (+{{ HEURES_CREDITEES }} h)
         </button>
       </footer>
     </section>

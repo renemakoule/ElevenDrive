@@ -69,17 +69,17 @@ const printContract = () => {
       >
         <div class="min-w-0">
           <h2 id="contract-title" class="text-sm font-semibold text-foreground">
-            Contrat de formation
+            {{ $t("Contrat de formation") }}
           </h2>
           <p class="text-[11px] text-muted-foreground">
-            Fiche d'enrôlement et contrat · format A4
+            {{ $t("Fiche d'enrôlement et contrat · format A4") }}
           </p>
         </div>
         <button
           type="button"
           @click="emit('close')"
           class="flex h-7 w-7 items-center justify-center rounded-[4px] text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
-          aria-label="Fermer"
+          :aria-label="$t('Fermer')"
         >
           <X class="h-4 w-4" />
         </button>
@@ -99,7 +99,7 @@ const printContract = () => {
                 {{ authStore.schoolName.toUpperCase() }}
               </h1>
               <p class="text-[10px] font-medium text-slate-700">
-                Agrément ministériel : {{ authStore.schoolAgrement }}
+                {{ $t("Agrément ministériel :") }} {{ authStore.schoolAgrement }}
               </p>
               <p class="text-[10px] text-slate-500">
                 {{ authStore.schoolAddress }}
@@ -108,7 +108,7 @@ const printContract = () => {
                 v-if="authStore.schoolPhone"
                 class="text-[10px] text-slate-500"
               >
-                Tél. {{ authStore.schoolPhone }}
+                {{ $t("Tél.") }} {{ authStore.schoolPhone }}
               </p>
             </div>
 
@@ -116,13 +116,13 @@ const printContract = () => {
               <div
                 class="inline-block rounded border border-slate-900 px-2 py-0.5 font-mono text-[11px] font-semibold"
               >
-                Dossier {{ detail.dossier.numero_dossier }}
+                {{ $t("Dossier") }} {{ detail.dossier.numero_dossier }}
               </div>
               <p class="mt-1 text-[10px] text-slate-500">
-                Enrôlé le {{ detail.dossier.date_inscription }}
+                {{ $t("Enrôlé le") }} {{ detail.dossier.date_inscription }}
               </p>
               <p class="text-[10px] font-medium">
-                Permis catégorie {{ detail.formule.categorie_permis }}
+                {{ $t("Permis catégorie") }} {{ detail.formule.categorie_permis }}
               </p>
             </div>
           </header>
@@ -130,7 +130,7 @@ const printContract = () => {
           <h3
             class="text-center text-[11px] font-semibold uppercase tracking-wider"
           >
-            Contrat d'apprentissage à la conduite automobile
+            {{ $t("Contrat d'apprentissage à la conduite automobile") }}
           </h3>
 
           <!-- Candidat -->
@@ -141,18 +141,18 @@ const printContract = () => {
               <img
                 v-if="detail.candidat.photo_url"
                 :src="detail.candidat.photo_url"
-                alt="Photo d'identité"
+                :alt="$t('Photo d\'identité')"
                 class="h-full w-full object-cover"
               />
               <span v-else class="flex flex-col items-center text-slate-400">
                 <User class="h-7 w-7" />
-                <span class="text-[9px]">Photo 4x4</span>
+                <span class="text-[9px]">{{ $t("Photo 4x4") }}</span>
               </span>
             </div>
 
             <dl class="grid flex-1 grid-cols-2 gap-x-4 gap-y-2">
               <div v-for="i in identite" :key="i.label" class="min-w-0">
-                <dt class="text-[10px] text-slate-500">{{ i.label }}</dt>
+                <dt class="text-[10px] text-slate-500">{{ $t(i.label) }}</dt>
                 <dd class="font-medium">{{ i.value }}</dd>
               </div>
             </dl>
@@ -163,23 +163,23 @@ const printContract = () => {
             <h4
               class="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500"
             >
-              Prestation souscrite
+              {{ $t("Prestation souscrite") }}
             </h4>
             <dl class="grid grid-cols-3 gap-4">
               <div>
-                <dt class="text-[10px] text-slate-500">Formule</dt>
-                <dd class="font-medium">{{ detail.formule.intitule }}</dd>
+                <dt class="text-[10px] text-slate-500">{{ $t("Formule") }}</dt>
+                <dd class="font-medium">{{ $td(detail.formule.intitule) }}</dd>
               </div>
               <div>
-                <dt class="text-[10px] text-slate-500">Code théorique</dt>
+                <dt class="text-[10px] text-slate-500">{{ $t("Code théorique") }}</dt>
                 <dd class="font-medium tabular-nums">
-                  {{ detail.formule.heures_theoriques }} heures
+                  {{ detail.formule.heures_theoriques }} {{ $t("heures") }}
                 </dd>
               </div>
               <div>
-                <dt class="text-[10px] text-slate-500">Conduite</dt>
+                <dt class="text-[10px] text-slate-500">{{ $t("Conduite") }}</dt>
                 <dd class="font-medium tabular-nums">
-                  {{ detail.formule.heures_pratiques }} heures
+                  {{ detail.formule.heures_pratiques }} {{ $t("heures") }}
                 </dd>
               </div>
             </dl>
@@ -190,23 +190,23 @@ const printContract = () => {
             <h4
               class="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500"
             >
-              Conditions financières
+              {{ $t("Conditions financières") }}
             </h4>
             <dl class="grid grid-cols-3 gap-4">
               <div>
-                <dt class="text-[10px] text-slate-500">Montant total</dt>
+                <dt class="text-[10px] text-slate-500">{{ $t("Montant total") }}</dt>
                 <dd class="font-semibold tabular-nums">
                   {{ fcfa(detail.dossier.montant_total) }} FCFA
                 </dd>
               </div>
               <div>
-                <dt class="text-[10px] text-slate-500">Déjà versé</dt>
+                <dt class="text-[10px] text-slate-500">{{ $t("Déjà versé") }}</dt>
                 <dd class="font-semibold tabular-nums text-emerald-700">
                   {{ fcfa(verse) }} FCFA
                 </dd>
               </div>
               <div>
-                <dt class="text-[10px] text-slate-500">Solde restant</dt>
+                <dt class="text-[10px] text-slate-500">{{ $t("Solde restant") }}</dt>
                 <dd
                   class="font-semibold tabular-nums"
                   :class="
@@ -221,10 +221,7 @@ const printContract = () => {
             </dl>
 
             <p class="mt-2 text-[10px] italic leading-snug text-slate-500">
-              Le versement d'au moins 60 % du montant total est obligatoire
-              avant le début des leçons de conduite. Le solde doit être
-              intégralement réglé avant la convocation à l'examen officiel du
-              permis.
+              {{ $t("Le versement d'au moins 60 % du montant total est obligatoire avant le début des leçons de conduite. Le solde doit être intégralement réglé avant la convocation à l'examen officiel du permis.") }}
             </p>
           </section>
 
@@ -235,10 +232,10 @@ const printContract = () => {
             >
               <span
                 class="text-[10px] font-semibold uppercase tracking-wide text-slate-600"
-                >Signature de l'élève</span
+                >{{ $t("Signature de l'élève") }}</span
               >
               <span class="text-[9px] italic text-slate-400"
-                >Mention « Lu et approuvé »</span
+                >{{ $t("Mention « Lu et approuvé »") }}</span
               >
             </div>
 
@@ -250,7 +247,7 @@ const printContract = () => {
                 >{{ authStore.schoolName }}</span
               >
               <span class="text-[9px] text-slate-400"
-                >Cachet et signature de la direction</span
+                >{{ $t("Cachet et signature de la direction") }}</span
               >
             </div>
           </section>
@@ -265,10 +262,10 @@ const printContract = () => {
           @click="emit('close')"
           class="inline-flex h-8 items-center gap-2 rounded-[4px] border border-border bg-card px-3 text-xs font-medium text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
         >
-          Fermer
+          {{ $t("Fermer") }}
           <kbd
             class="rounded bg-muted px-1 font-mono text-[10px] text-muted-foreground"
-            >Échap</kbd
+            >{{ $t("Échap") }}</kbd
           >
         </button>
 
@@ -278,10 +275,10 @@ const printContract = () => {
           class="inline-flex h-8 items-center gap-1.5 rounded-[4px] bg-brand-dark px-3 text-xs font-medium text-white transition hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40 focus-visible:ring-offset-1"
         >
           <Printer class="h-3.5 w-3.5" />
-          Imprimer le contrat A4
+          {{ $t("Imprimer le contrat A4") }}
           <kbd
             class="rounded bg-white/20 px-1 font-mono text-[10px] text-white/90"
-            >Entrée</kbd
+            >{{ $t("Entrée") }}</kbd
           >
         </button>
       </footer>

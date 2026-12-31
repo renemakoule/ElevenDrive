@@ -352,11 +352,10 @@ const envoyerResultat = (c: CandidatExamenItem) => {
     >
       <div>
         <h2 class="text-sm font-semibold leading-tight text-foreground">
-          Examens et bordereaux d'État
+          {{ $t("Examens et bordereaux d'État") }}
         </h2>
         <p class="text-[10px] text-muted-foreground">
-          Éligibilité ministérielle, bordereau de présentation A4 et
-          procès-verbal
+          {{ $t("Éligibilité ministérielle, bordereau de présentation A4 et procès-verbal") }}
         </p>
       </div>
 

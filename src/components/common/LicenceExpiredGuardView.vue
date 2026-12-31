@@ -3,6 +3,7 @@ import { ref, computed } from "vue";
 import { useAuthStore } from "../../stores/authStore";
 import { authBackend } from "../../services/authBackendService";
 import { useGuichetStore } from "../../stores/guichetStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import {
   Lock,
   ShieldAlert,
@@ -21,6 +22,8 @@ const emit = defineEmits<{
 
 const authStore = useAuthStore();
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 const isChecking = ref(false);
 
 const isDirecteur = computed(() => authStore.currentRole === "manager");
@@ -137,7 +140,7 @@ const proFeatures = [
             :class="isChecking ? 'animate-spin' : ''"
             :stroke-width="1.75"
           />
-          <span>{{ isChecking ? "Vérification..." : "Actualiser" }}</span>
+          <span>{{ isChecking ? t("Vérification...") : t("Actualiser") }}</span>
         </button>
 
         <button
@@ -146,7 +149,7 @@ const proFeatures = [
           class="inline-flex h-8 items-center gap-1.5 rounded-[3px] border border-border bg-card px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
         >
           <LogOut class="h-3.5 w-3.5" :stroke-width="1.75" />
-          <span>Déconnexion</span>
+          <span>{{ t("Déconnexion") }}</span>
         </button>
       </div>
     </header>

@@ -25,7 +25,7 @@ const emit = defineEmits<{
       class="p-12 text-center text-xs text-muted-foreground space-y-2"
     >
       <Car class="w-8 h-8 text-muted-foreground/40 mx-auto" />
-      <p>Aucune séance de conduite correspondant aux critères de recherche.</p>
+      <p>{{ $t("Aucune séance de conduite correspondant aux critères de recherche.") }}</p>
     </div>
 
     <div v-else class="overflow-x-auto">
@@ -34,13 +34,13 @@ const emit = defineEmits<{
           class="bg-muted text-[11px] text-muted-foreground uppercase tracking-wider border-b border-border"
         >
           <tr>
-            <th class="py-2.5 px-4 font-bold">Horaire</th>
-            <th class="py-2.5 px-4 font-bold">Apprenant / Candidat</th>
-            <th class="py-2.5 px-4 font-bold">Moniteur Référent</th>
-            <th class="py-2.5 px-4 font-bold">Véhicule École</th>
-            <th class="py-2.5 px-4 font-bold">Avancement</th>
-            <th class="py-2.5 px-4 font-bold">Statut</th>
-            <th class="py-2.5 px-4 font-bold text-right">Actions</th>
+            <th class="py-2.5 px-4 font-bold">{{ $t("Horaire") }}</th>
+            <th class="py-2.5 px-4 font-bold">{{ $t("Apprenant / Candidat") }}</th>
+            <th class="py-2.5 px-4 font-bold">{{ $t("Moniteur Référent") }}</th>
+            <th class="py-2.5 px-4 font-bold">{{ $t("Véhicule École") }}</th>
+            <th class="py-2.5 px-4 font-bold">{{ $t("Avancement") }}</th>
+            <th class="py-2.5 px-4 font-bold">{{ $t("Statut") }}</th>
+            <th class="py-2.5 px-4 font-bold text-right">{{ $t("Actions") }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-border">
@@ -73,11 +73,11 @@ const emit = defineEmits<{
                     <span
                       class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-sky-500/10 text-sky-600 border border-sky-500/20"
                     >
-                      Permis {{ extraireCategorie(s.formule_nom) }}
+                      {{ $t("Permis") }} {{ extraireCategorie(s.formule_nom) }}
                     </span>
                   </div>
                   <span class="text-[10px] text-muted-foreground block font-mono"
-                    >{{ s.telephone_whatsapp || "Non renseigné" }}</span
+                    >{{ s.telephone_whatsapp || $t("Non renseigné") }}</span
                   >
                 </div>
               </div>
@@ -88,14 +88,14 @@ const emit = defineEmits<{
                 class="flex items-center gap-1.5 text-foreground font-medium"
               >
                 <User class="w-3.5 h-3.5 text-muted-foreground" />
-                <span>{{ s.moniteur_nom || "Moniteur Assigné" }}</span>
+                <span>{{ s.moniteur_nom || $t("Moniteur Assigné") }}</span>
               </div>
             </td>
 
             <td class="py-3 px-4 whitespace-nowrap">
               <div>
                 <span class="font-bold font-mono text-foreground">{{
-                  s.vehicule_immatriculation || "En rotation"
+                  s.vehicule_immatriculation || $t("En rotation")
                 }}</span>
                 <span
                   v-if="s.vehicule_modele"
@@ -130,7 +130,7 @@ const emit = defineEmits<{
                 class="text-[10px] font-bold px-2 py-0.5 rounded border uppercase tracking-wider"
                 :class="getStatutBadge(s.statut).class"
               >
-                {{ getStatutBadge(s.statut).label }}
+                {{ $t(getStatutBadge(s.statut).label) }}
               </span>
             </td>
 
@@ -149,7 +149,7 @@ const emit = defineEmits<{
                 @click="emit('cancel', s)"
                 :disabled="isCancellingId === s.id"
                 class="p-1.5 rounded-[4px] text-muted-foreground hover:text-red-500 hover:bg-red-500/10 transition cursor-pointer"
-                title="Supprimer la réservation"
+                :title="$t('Supprimer la réservation')"
               >
                 <Trash2 class="w-3.5 h-3.5" />
               </button>

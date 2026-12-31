@@ -150,7 +150,7 @@ const handleDelete = async (support: SupportCours) => {
           class="flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Ajouter un support de cours</span>
+          <span>{{ $t("Ajouter un support de cours") }}</span>
         </button>
       </div>
     </header>
@@ -223,9 +223,9 @@ const handleDelete = async (support: SupportCours) => {
           v-model="supportsStore.selectedTypeFilter"
           class="h-8 px-2 rounded-[4px] border border-border bg-card text-foreground text-xs focus:outline-none focus:border-brand-dark"
         >
-          <option value="ALL">Tous les formats</option>
-          <option value="PDF">PDF uniquement</option>
-          <option value="LIEN_WEB">Liens web uniquement</option>
+          <option value="ALL">{{ $t("Tous les formats") }}</option>
+          <option value="PDF">{{ $t("PDF uniquement") }}</option>
+          <option value="LIEN_WEB">{{ $t("Liens web uniquement") }}</option>
         </select>
 
         <div class="relative w-full sm:w-56">
@@ -283,7 +283,7 @@ const handleDelete = async (support: SupportCours) => {
                   : 'bg-sky-500/10 text-sky-600 border-sky-500/20'
               "
             >
-              {{ s.type_support === "PDF" ? "Document PDF" : "Lien Web" }}
+              {{ s.type_support === "PDF" ? $t("Document PDF") : $t("Lien Web") }}
             </span>
 
             <span
@@ -298,7 +298,7 @@ const handleDelete = async (support: SupportCours) => {
             class="text-xs sm:text-sm font-bold text-foreground leading-snug line-clamp-2 cursor-pointer hover:text-brand transition"
             :title="s.titre"
           >
-            {{ s.titre }}
+            {{ $td(s.titre) }}
           </h3>
 
           <!-- Lien Web directement cliquable et visible -->
@@ -321,7 +321,7 @@ const handleDelete = async (support: SupportCours) => {
             v-if="s.description"
             class="text-[11px] text-muted-foreground line-clamp-2"
           >
-            {{ s.description }}
+            {{ $td(s.description) }}
           </p>
         </div>
 

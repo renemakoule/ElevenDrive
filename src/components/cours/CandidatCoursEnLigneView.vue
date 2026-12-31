@@ -128,13 +128,13 @@ const rejoindreSession = (s: SeanceCode) => {
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-sm sm:text-base font-bold text-foreground">
-                {{ modeConfig.label }}
+                {{ $t(modeConfig.label) }}
               </h2>
               <span
                 class="text-[10px] font-bold px-2 py-0.5 rounded-full border uppercase"
                 :class="modeConfig.badgeClass"
               >
-                Permis {{ candidat.categoriePermis }}
+                {{ $t("Permis") }} {{ candidat.categoriePermis }}
               </span>
               <span
                 class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
@@ -145,11 +145,11 @@ const rejoindreSession = (s: SeanceCode) => {
                 "
               >
                 <Radio class="h-3 w-3" />
-                {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
+                {{ isWsConnected ? $t("Temps réel WS") : $t("Reconnexion WS...") }}
               </span>
             </div>
             <p class="text-xs text-muted-foreground mt-0.5">
-              {{ modeConfig.desc }}
+              {{ $t(modeConfig.desc) }}
             </p>
           </div>
         </div>
@@ -157,7 +157,7 @@ const rejoindreSession = (s: SeanceCode) => {
         <div
           class="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-2 sm:pt-0 border-border"
         >
-          <span class="text-[11px] text-muted-foreground">Volume validé :</span>
+          <span class="text-[11px] text-muted-foreground">{{ $t("Volume validé :") }}</span>
           <span
             class="text-sm sm:text-base font-bold text-foreground tabular-nums"
           >
@@ -170,11 +170,10 @@ const rejoindreSession = (s: SeanceCode) => {
       <div class="space-y-1.5 pt-1">
         <div class="flex items-center justify-between text-[11px]">
           <span class="text-muted-foreground flex items-center gap-1">
-            <CheckCircle2 class="w-3.5 h-3.5 text-brand" /> +2h créditées
-            automatiquement par séance suivie
+            <CheckCircle2 class="w-3.5 h-3.5 text-brand" /> {{ $t("+2h créditées automatiquement par séance suivie") }}
           </span>
           <span class="font-bold text-brand-dark tabular-nums"
-            >{{ pctHeures }}% effectué</span
+            >{{ pctHeures }}% {{ $t("effectué") }}</span
           >
         </div>
         <div class="w-full h-2 rounded-full bg-muted overflow-hidden">
@@ -192,11 +191,10 @@ const rejoindreSession = (s: SeanceCode) => {
         <div>
           <h3 class="text-sm font-bold text-foreground flex items-center gap-2">
             <Video class="w-4 h-4 text-sky-600" />
-            Planning des Cours Théoriques & Classes Virtuelles (Visio)
+            {{ $t("Planning des Cours Théoriques & Classes Virtuelles (Visio)") }}
           </h3>
           <p class="text-xs text-muted-foreground">
-            Retrouvez en temps réel toutes les séances de code en salle et les
-            visioconférences programmées par la direction et le secrétariat.
+            {{ $t("Retrouvez en temps réel toutes les séances de code en salle et les visioconférences programmées par la direction et le secrétariat.") }}
           </p>
         </div>
 
@@ -211,7 +209,7 @@ const rejoindreSession = (s: SeanceCode) => {
                 : 'bg-card text-muted-foreground border-border'
             "
           >
-            Tous ({{ coursStore.seances.length }})
+            {{ $t("Tous") }} ({{ coursStore.seances.length }})
           </button>
           <button
             type="button"
@@ -223,7 +221,7 @@ const rejoindreSession = (s: SeanceCode) => {
                 : 'bg-card text-muted-foreground border-border'
             "
           >
-            En Ligne ({{
+            {{ $t("En Ligne") }} ({{
               coursStore.seances.filter((s) => s.type_seance === "EN_LIGNE")
                 .length
             }})
@@ -238,7 +236,7 @@ const rejoindreSession = (s: SeanceCode) => {
                 : 'bg-card text-muted-foreground border-border'
             "
           >
-            En Salle ({{
+            {{ $t("En Salle") }} ({{
               coursStore.seances.filter((s) => s.type_seance === "PRESENTIEL")
                 .length
             }})
@@ -253,12 +251,10 @@ const rejoindreSession = (s: SeanceCode) => {
       >
         <Video class="w-8 h-8 text-muted-foreground/40 mx-auto" />
         <h4 class="text-xs sm:text-sm font-semibold text-foreground">
-          Aucun cours théorique ou classe virtuelle en attente
+          {{ $t("Aucun cours théorique ou classe virtuelle en attente") }}
         </h4>
         <p class="text-xs text-muted-foreground max-w-md mx-auto">
-          Les moniteurs et la direction publient régulièrement le planning des
-          cours en salle et en direct. Consultez également vos entraînements
-          Quiz et Annales PDF.
+          {{ $t("Les moniteurs et la direction publient régulièrement le planning des cours en salle et en direct. Consultez également vos entraînements Quiz et Annales PDF.") }}
         </p>
       </div>
 
@@ -278,14 +274,14 @@ const rejoindreSession = (s: SeanceCode) => {
                 <span
                   class="w-1.5 h-1.5 rounded-full bg-sky-500"
                 />
-                Visioconférence Jitsi
+                {{ $t("Visioconférence Jitsi") }}
               </span>
               <span
                 v-else
                 class="inline-flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 uppercase"
               >
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                Cours Théorique en Salle
+                {{ $t("Cours Théorique en Salle") }}
               </span>
 
               <span
@@ -296,11 +292,11 @@ const rejoindreSession = (s: SeanceCode) => {
             </div>
 
             <h4 class="text-sm font-bold text-foreground leading-snug">
-              {{ s.theme_traite }}
+              {{ $td(s.theme_traite) }}
             </h4>
 
             <p class="text-xs text-muted-foreground">
-              Formateur :
+              {{ $t("Formateur :") }}
               <strong class="text-foreground">{{ s.formateur_nom }}</strong>
             </p>
           </div>
@@ -318,7 +314,7 @@ const rejoindreSession = (s: SeanceCode) => {
               <span
                 class="text-[11px] font-medium text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded"
               >
-                Crédit +2 heures
+                {{ $t("Crédit +2 heures") }}
               </span>
             </div>
 
@@ -337,8 +333,8 @@ const rejoindreSession = (s: SeanceCode) => {
               <Video class="w-4 h-4" />
               <span>{{
                 isSeanceCodeExpired(s, nowTick)
-                  ? "Cours terminé — Accès fermé"
-                  : "Entrer dans la classe virtuelle"
+                  ? $t("Cours terminé — Accès fermé")
+                  : $t("Entrer dans la classe virtuelle")
               }}</span>
             </button>
             <div
@@ -353,8 +349,8 @@ const rejoindreSession = (s: SeanceCode) => {
               <Building2 class="w-4 h-4" />
               <span>{{
                 isSeanceCodeExpired(s, nowTick)
-                  ? "Séance en salle terminée"
-                  : "Séance programmée en salle de code"
+                  ? $t("Séance en salle terminée")
+                  : $t("Séance programmée en salle de code")
               }}</span>
             </div>
           </div>
@@ -368,20 +364,17 @@ const rejoindreSession = (s: SeanceCode) => {
     >
       <div class="font-bold text-foreground flex items-center gap-1.5">
         <HelpCircle class="w-4 h-4 text-brand" />
-        Comment se déroule la validation de votre formation théorique ?
+        {{ $t("Comment se déroule la validation de votre formation théorique ?") }}
       </div>
       <ul class="space-y-1 text-muted-foreground list-disc list-inside">
         <li>
-          Chaque participation active à une classe virtuelle crédite
-          <strong>+2 heures</strong> sur votre livret d'apprentissage.
+          {{ $t("Chaque participation active à une classe virtuelle crédite +2 heures sur votre livret d'apprentissage.") }}
         </li>
         <li>
-          Les cours sont interactifs : micro et caméra peuvent être activés pour
-          poser vos questions au moniteur.
+          {{ $t("Les cours sont interactifs : micro et caméra peuvent être activés pour poser vos questions au moniteur.") }}
         </li>
         <li>
-          Une fois votre quota d'heures théoriques atteint et un score ≥ 35/40
-          aux tests blancs, vous êtes présenté à l'examen officiel.
+          {{ $t("Une fois votre quota d'heures théoriques atteint et un score ≥ 35/40 aux tests blancs, vous êtes présenté à l'examen officiel.") }}
         </li>
       </ul>
     </div>

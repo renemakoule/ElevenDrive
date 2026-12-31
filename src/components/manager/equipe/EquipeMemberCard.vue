@@ -88,7 +88,7 @@ const getRoleConfig = (role: string) =>
             <div class="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5">
               <Building2 class="h-3 w-3 shrink-0 text-brand" />
               <span class="truncate">{{
-                member.agence_nom || "Agence Principale"
+                member.agence_nom ? $td(member.agence_nom) : $t("Agence Principale")
               }}</span>
             </div>
           </div>
@@ -102,7 +102,7 @@ const getRoleConfig = (role: string) =>
             class="h-1.5 w-1.5 rounded-full"
             :class="getRoleConfig(member.role).dot"
           ></span>
-          {{ getRoleConfig(member.role).label }}
+          {{ $t(getRoleConfig(member.role).label) }}
         </span>
       </div>
 
@@ -130,7 +130,7 @@ const getRoleConfig = (role: string) =>
           :class="member.email ? 'text-muted-foreground' : 'text-muted-foreground/50'"
         >
           <Mail class="h-3 w-3 shrink-0" />
-          <span class="truncate">{{ member.email || "Aucun email renseigné" }}</span>
+          <span class="truncate">{{ member.email || $t("Aucun email renseigné") }}</span>
         </div>
       </div>
     </div>
@@ -141,10 +141,10 @@ const getRoleConfig = (role: string) =>
       <a
         :href="'tel:' + member.telephone"
         class="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-border bg-background py-1.5 text-xs font-medium text-foreground transition hover:bg-muted"
-        title="Appeler"
+        :title="$t('Appeler')"
       >
         <Phone class="h-3 w-3 text-brand" />
-        <span>Appeler</span>
+        <span>{{ $t("Appeler") }}</span>
       </a>
       <a
         :href="'https://wa.me/' + member.telephone.replace(/[^0-9]/g, '')"
@@ -159,7 +159,7 @@ const getRoleConfig = (role: string) =>
         type="button"
         @click="emit('edit', member)"
         class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-background text-foreground transition hover:bg-muted hover:border-brand/50"
-        title="Modifier ce collaborateur"
+        :title="$t('Modifier ce collaborateur')"
       >
         <Pencil
           class="h-3.5 w-3.5 text-muted-foreground hover:text-foreground"
@@ -170,7 +170,7 @@ const getRoleConfig = (role: string) =>
         type="button"
         @click="emit('delete', member)"
         class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-600 transition hover:bg-rose-500/20 dark:text-rose-400"
-        title="Supprimer ce collaborateur"
+        :title="$t('Supprimer ce collaborateur')"
       >
         <Trash2 class="h-3.5 w-3.5" />
       </button>

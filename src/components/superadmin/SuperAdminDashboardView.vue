@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 import { useAuthStore } from "../../stores/authStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import { superAdminApi } from "../../services/superAdminService";
 import { useGuichetStore } from "../../stores/guichetStore";
 import { toUserFriendlyMessage } from "../../services/errorTelemetryService";
@@ -29,6 +30,7 @@ import SuspendSchoolConfirmModal from "./modals/SuspendSchoolConfirmModal.vue";
 
 const authStore = useAuthStore();
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 
 // État de navigation
 const activeTab = ref<SuperAdminTab>("schools");
@@ -97,14 +99,14 @@ const confirmToggleStatus = async () => {
     suspendTargetSchool.value = null;
     guichetStore.showToast(
       newStatus
-        ? `Établissement ${school.nom_commercial} réactivé en temps réel.`
-        : `Établissement ${school.nom_commercial} suspendu en temps réel.`,
+        ? `${school.nom_commercial} — ${languageStore.t("Établissement réactivé en temps réel.")}`
+        : `${school.nom_commercial} — ${languageStore.t("Établissement suspendu en temps réel.")}`,
       newStatus ? "success" : "info",
     );
   } catch (err: any) {
     guichetStore.showToast(
       toUserFriendlyMessage(
-        err?.message || "Impossible de modifier le statut.",
+        err?.message || languageStore.t("Impossible de modifier le statut."),
         "super-admin:status",
       ),
       "error",
@@ -196,7 +198,7 @@ onUnmounted(() => {
             <div class="flex items-center gap-2 text-amber-700 dark:text-amber-300 min-w-0">
               <AlertTriangle class="h-3.5 w-3.5 shrink-0" />
               <span class="font-medium truncate">
-                {{ technicalErrorsLog.length }} erreur(s) technique(s) interceptée(s) ·
+                {{ technicalErrorsLog.length }} {{ $t("erreur(s) technique(s) interceptée(s)") }} ·
                 <span class="font-mono text-[11px]">{{ technicalErrorsLog[0]?.technicalMessage }}</span>
               </span>
             </div>
@@ -206,13 +208,13 @@ onUnmounted(() => {
                 @click="activeTab = 'telemetry'"
                 class="rounded-[3px] border border-border bg-card px-2 py-0.5 text-[11px] font-semibold text-foreground hover:bg-muted transition cursor-pointer"
               >
-                Ouvrir Logs &amp; Télémétrie
+                {{ $t("Ouvrir Logs & Télémétrie") }}
               </button>
               <button
                 type="button"
                 @click="clearTechnicalErrors"
                 class="rounded-[3px] border border-border bg-card p-1 text-muted-foreground hover:text-foreground transition cursor-pointer"
-                title="Effacer"
+                :title="$t('Effacer')"
               >
                 <Trash2 class="h-3 w-3" />
               </button>

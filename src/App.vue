@@ -200,13 +200,20 @@ const handleVisibilitySync = () => {
 };
 
 onMounted(async () => {
+  const bootSafetyTimer = setTimeout(() => {
+    isAppInitializing.value = false;
+  }, 4000);
   try {
     languageStore.init();
     checkDesktopTourState();
-    await authStore.initFromEnvironment();
+    await Promise.race([
+      authStore.initFromEnvironment(),
+      new Promise<void>((resolve) => setTimeout(resolve, 3500)),
+    ]);
+    isAppInitializing.value = false;
     if (authStore.isAuthenticated) {
-      await guichetStore.init();
-      await initAuthenticatedSync();
+      void guichetStore.init();
+      void initAuthenticatedSync();
     }
     domAutoTranslator.init();
     window.addEventListener("keydown", handleGlobalKeyDown);
@@ -217,6 +224,7 @@ onMounted(async () => {
       setInterval(() => checkForAppUpdate(true), 4 * 60 * 60 * 1000);
     }
   } finally {
+    clearTimeout(bootSafetyTimer);
     isAppInitializing.value = false;
   }
 });

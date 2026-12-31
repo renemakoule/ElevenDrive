@@ -88,8 +88,8 @@ const handleSubmit = async () => {
             <Play class="w-3.5 h-3.5 fill-current" />
           </div>
           <div>
-            <h2 class="text-sm font-bold text-foreground">Ajouter un tutoriel vidéo pédagogique</h2>
-            <p class="text-[11px] text-muted-foreground">Publication d'un guide vidéo pour les apprenants</p>
+            <h2 class="text-sm font-bold text-foreground">{{ $t("Ajouter un tutoriel vidéo pédagogique") }}</h2>
+            <p class="text-[11px] text-muted-foreground">{{ $t("Publication d'un guide vidéo pour les apprenants") }}</p>
           </div>
         </div>
         <button
@@ -105,12 +105,12 @@ const handleSubmit = async () => {
       <form @submit.prevent="handleSubmit" class="p-5 overflow-y-auto space-y-4 text-xs">
         <!-- Titre de la vidéo -->
         <div>
-          <label class="block font-semibold text-foreground mb-1">Titre du tutoriel vidéo *</label>
+          <label class="block font-semibold text-foreground mb-1">{{ $t("Titre du tutoriel vidéo *") }}</label>
           <input
             v-model="formTitre"
             type="text"
             required
-            placeholder="Ex : Réussir son créneau à droite étape par étape"
+            :placeholder="$t('Ex : Réussir son créneau à droite étape par étape')"
             class="w-full h-8 px-2.5 rounded-[4px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark"
           />
         </div>
@@ -118,19 +118,19 @@ const handleSubmit = async () => {
         <!-- Catégorie & Durée -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-foreground mb-1">Catégorie de Permis *</label>
+            <label class="block font-semibold text-foreground mb-1">{{ $t("Catégorie de Permis *") }}</label>
             <select
               v-model="formCategorie"
               class="w-full h-8 px-2 rounded-[4px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark font-medium"
             >
               <option v-for="c in CATEGORIES_OPTIONS" :key="c.value" :value="c.value">
-                {{ c.label }}
+                {{ $t(c.label) }}
               </option>
             </select>
           </div>
 
           <div>
-            <label class="block font-semibold text-foreground mb-1">Durée approximative (minutes) *</label>
+            <label class="block font-semibold text-foreground mb-1">{{ $t("Durée approximative (minutes) *") }}</label>
             <input
               v-model.number="formDuree"
               type="number"
@@ -144,7 +144,7 @@ const handleSubmit = async () => {
 
         <!-- URL de la vidéo (YouTube, Vimeo, MP4 direct) -->
         <div>
-          <label class="block font-semibold text-foreground mb-1">Lien de la vidéo (YouTube, Vimeo ou MP4) *</label>
+          <label class="block font-semibold text-foreground mb-1">{{ $t("Lien de la vidéo (YouTube, Vimeo ou MP4) *") }}</label>
           <div class="relative">
             <input
               v-model="formUrlVideo"
@@ -156,28 +156,28 @@ const handleSubmit = async () => {
             <Link class="w-3.5 h-3.5 text-muted-foreground absolute left-2.5 top-2.5" />
           </div>
           <p class="text-[10px] text-muted-foreground mt-1">
-            Compatible avec YouTube, Vimeo ou les liens directs de fichiers vidéo (.mp4).
+            {{ $t("Compatible avec YouTube, Vimeo ou les liens directs de fichiers vidéo (.mp4).") }}
           </p>
         </div>
 
         <!-- Aperçu de miniature si détectée -->
         <div v-if="autoThumbnail" class="p-2.5 rounded-[4px] border border-border bg-muted/20 flex items-center gap-3">
-          <img :src="autoThumbnail" alt="Aperçu" class="w-20 h-12 object-cover rounded border border-border" />
+          <img :src="autoThumbnail" :alt="$t('Aperçu')" class="w-20 h-12 object-cover rounded border border-border" />
           <div>
             <span class="text-[11px] font-semibold text-foreground flex items-center gap-1">
-              <CheckCircle2 class="w-3.5 h-3.5 text-brand" /> Miniature détectée
+              <CheckCircle2 class="w-3.5 h-3.5 text-brand" /> {{ $t("Miniature détectée") }}
             </span>
-            <p class="text-[10px] text-muted-foreground">La couverture sera automatiquement affichée sur la fiche vidéo.</p>
+            <p class="text-[10px] text-muted-foreground">{{ $t("La couverture sera automatiquement affichée sur la fiche vidéo.") }}</p>
           </div>
         </div>
 
         <!-- Description & repères pédagogiques -->
         <div>
-          <label class="block font-semibold text-foreground mb-1">Description & Conseils clés (Facultatif)</label>
+          <label class="block font-semibold text-foreground mb-1">{{ $t("Description & Conseils clés (Facultatif)") }}</label>
           <textarea
             v-model="formDescription"
             rows="3"
-            placeholder="Points de repère, règles à respecter, conseils du moniteur..."
+            :placeholder="$t('Points de repère, règles à respecter, conseils du moniteur...')"
             class="w-full p-2 rounded-[4px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark resize-none"
           />
         </div>
@@ -189,7 +189,7 @@ const handleSubmit = async () => {
             @click="$emit('close')"
             class="px-3 py-1.5 rounded-[4px] border border-border hover:bg-muted text-xs font-semibold text-foreground transition cursor-pointer"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
 
           <button
@@ -198,7 +198,7 @@ const handleSubmit = async () => {
             class="flex items-center space-x-1.5 px-4 py-1.5 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition cursor-pointer disabled:opacity-50"
           >
             <Play class="w-3.5 h-3.5 fill-current" />
-            <span>{{ isSubmitting ? 'Enregistrement...' : 'Publier le tutoriel' }}</span>
+            <span>{{ isSubmitting ? $t('Enregistrement...') : $t('Publier le tutoriel') }}</span>
           </button>
         </div>
       </form>

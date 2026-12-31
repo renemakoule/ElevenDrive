@@ -2,6 +2,7 @@
 import { ref, computed, nextTick, onMounted } from "vue";
 import { useAuthStore } from "../../stores/authStore";
 import { useGuichetStore } from "../../stores/guichetStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import type { RegisterSchoolPayload, LoginCredentials } from "../../types";
 import appLogo from "@root/app-icon.png";
 import {
@@ -40,6 +41,7 @@ const emit = defineEmits<{
 
 const authStore = useAuthStore();
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 
 const activeTab = ref<"login" | "register">("login");
 const isProvisioning = ref(false);
@@ -187,7 +189,7 @@ const handleLogin = async (credentials: LoginCredentials) => {
   try {
     await authStore.login(credentials);
     guichetStore.showToast(
-      `Bienvenue, ${authStore.currentUser.prenom} ! Session guichet active.`,
+      `${languageStore.t("Bienvenue,")} ${authStore.currentUser.prenom} ! ${languageStore.t("Session guichet active.")}`,
       "success",
     );
   } catch {
@@ -201,7 +203,7 @@ const handleRegister = async (payload: RegisterSchoolPayload) => {
     await authStore.registerSchool(payload);
     isProvisioning.value = true;
     guichetStore.showToast(
-      "Auto-École enregistrée. Lancement du traitement et déploiement...",
+      languageStore.t("Auto-École enregistrée. Lancement du traitement et déploiement..."),
       "info",
     );
   } catch {
@@ -213,7 +215,7 @@ const handleFinishProvisioning = () => {
   isProvisioning.value = false;
   authStore.registrationSuccessData = null;
   guichetStore.showToast(
-    "Bienvenue ! Période d'essai Super-Admin de 30 jours activée avec succès.",
+    languageStore.t("Bienvenue ! Période d'essai Super-Admin de 30 jours activée avec succès."),
     "success",
   );
 };
@@ -235,7 +237,7 @@ const handleOAuthConfirm = async (data: {
 
     if (res.status === "authenticated") {
       guichetStore.showToast(
-        `Bienvenue, ${authStore.currentUser?.prenom || data.prenoms || "Directeur"} ! Session active.`,
+        `${languageStore.t("Bienvenue,")} ${authStore.currentUser?.prenom || data.prenoms || languageStore.t("Directeur")} ! ${languageStore.t("Session active.")}`,
         "success",
       );
     } else if (res.status === "needs_registration") {
@@ -249,7 +251,7 @@ const handleOAuthConfirm = async (data: {
         prenoms: res.profile?.prenoms || data.prenoms,
       });
       guichetStore.showToast(
-        `Compte ${data.provider.toUpperCase()} vérifié ! Complétez les informations de votre établissement pour finaliser la création.`,
+        `${languageStore.t("Compte")} ${data.provider.toUpperCase()} ${languageStore.t("vérifié ! Complétez les informations de votre établissement pour finaliser la création.")}`,
         "info",
       );
     }
@@ -280,22 +282,22 @@ const finishRegistrationAndEnter = () => {
         v-if="!isDesktopTauri"
         type="button"
         class="absolute right-5 top-5 z-20 flex items-center gap-1.5 rounded-[4px] border border-border bg-card/90 px-3 py-1.5 text-[11px] font-medium text-muted-foreground shadow-xs backdrop-blur-sm transition hover:bg-muted hover:text-foreground"
-        title="Retour à l'accueil"
+        :title="$t('Retour à l\'accueil')"
         @click="emit('close')"
       >
         <ArrowLeft class="h-3.5 w-3.5" />
-        <span>Accueil</span>
+        <span>{{ $t("Accueil") }}</span>
       </button>
 
       <button
         v-else
         type="button"
         class="absolute right-5 top-5 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1.5 text-[11px] font-medium text-muted-foreground shadow-xs backdrop-blur-sm transition hover:bg-muted hover:text-foreground hover:border-emerald-500/40"
-        title="Revoir la visite guidée d'accueil"
+        :title="$t('Revoir la visite guidée d\'accueil')"
         @click="emit('reopen-tour')"
       >
         <Compass class="h-3.5 w-3.5 text-emerald-500" />
-        <span>Visite guidée</span>
+        <span>{{ $t("Visite guidée") }}</span>
       </button>
 
       <DesktopOAuthWaitingOverlay
@@ -346,29 +348,27 @@ const finishRegistrationAndEnter = () => {
             <div class="text-center">
               <h1 class="text-xl font-semibold tracking-tight text-foreground">
                 {{
-                  activeTab === "login" ? "Connexion" : "Créer votre auto-école"
+                  activeTab === "login" ? $t("Connexion") : $t("Créer votre auto-école")
                 }}
               </h1>
               <p class="mt-2 text-xs text-muted-foreground">
                 <template v-if="activeTab === 'login'">
-                  Accédez à votre espace Auto-ecole.
+                  {{ $t("Accédez à votre espace Auto-ecole.") }}
                 </template>
                 <template v-else-if="currentRegisterStep === 1">
-                  Étape 1 sur 5 : Démarrage rapide ou identité de
-                  l'établissement.
+                  {{ $t("Étape 1 sur 5 : Démarrage rapide ou identité de l'établissement.") }}
                 </template>
                 <template v-else-if="currentRegisterStep === 2">
-                  Étape 2 sur 5 : Localisation géographique et siège social.
+                  {{ $t("Étape 2 sur 5 : Localisation géographique et siège social.") }}
                 </template>
                 <template v-else-if="currentRegisterStep === 3">
-                  Étape 3 sur 5 : Coordonnées du Directeur / Administrateur.
+                  {{ $t("Étape 3 sur 5 : Coordonnées du Directeur / Administrateur.") }}
                 </template>
                 <template v-else-if="currentRegisterStep === 4">
-                  Étape 4 sur 5 : Sécurité du compte et code PIN managérial.
+                  {{ $t("Étape 4 sur 5 : Sécurité du compte et code PIN managérial.") }}
                 </template>
                 <template v-else>
-                  Étape 5 sur 5 : Récapitulatif et validation finale de
-                  l'auto-école.
+                  {{ $t("Étape 5 sur 5 : Récapitulatif et validation finale de l'auto-école.") }}
                 </template>
               </p>
 
@@ -388,7 +388,7 @@ const finishRegistrationAndEnter = () => {
             >
               <AlertTriangle class="mt-0.5 h-4 w-4 shrink-0" />
               <div class="flex-1">
-                <span class="font-semibold">Erreur d'authentification</span>
+                <span class="font-semibold">{{ $t("Erreur d'authentification") }}</span>
                 <p class="mt-0.5">
                   {{ toUserFriendlyMessage(authStore.authError, "auth-portal") }}
                 </p>
@@ -397,7 +397,7 @@ const finishRegistrationAndEnter = () => {
                 type="button"
                 @click="clearError"
                 class="rounded p-0.5 text-rose-500 hover:bg-rose-500/20"
-                aria-label="Fermer"
+                :aria-label="$t('Fermer')"
               >
                 <X class="h-4 w-4" />
               </button>
@@ -424,23 +424,23 @@ const finishRegistrationAndEnter = () => {
 
             <p class="mt-8 text-center text-sm text-muted-foreground">
               <template v-if="activeTab === 'login'">
-                Nouvel établissement ?
+                {{ $t("Nouvel établissement ?") }}
                 <button
                   type="button"
                   @click="switchTab('register')"
                   class="font-medium text-brand underline-offset-4 transition hover:underline focus:outline-none focus-visible:underline"
                 >
-                  Enregistrer mon auto-école
+                  {{ $t("Enregistrer mon auto-école") }}
                 </button>
               </template>
               <template v-else>
-                Déjà enregistré ?
+                {{ $t("Déjà enregistré ?") }}
                 <button
                   type="button"
                   @click="switchTab('login')"
                   class="font-medium text-brand underline-offset-4 transition hover:underline focus:outline-none focus-visible:underline"
                 >
-                  Se connecter
+                  {{ $t("Se connecter") }}
                 </button>
               </template>
             </p>
@@ -458,7 +458,7 @@ const finishRegistrationAndEnter = () => {
                         : 'border-border bg-muted text-muted-foreground',
                   ]"
                   @click="checkServerConnection"
-                  :title="'Cliquez pour retester la connexion à ' + activeBackendOrigin"
+                  :title="$t('Cliquez pour retester la connexion à') + ' ' + activeBackendOrigin"
                 >
                   <span
                     class="h-1.5 w-1.5 rounded-full"
@@ -470,7 +470,7 @@ const finishRegistrationAndEnter = () => {
                           : 'bg-amber-500',
                     ]"
                   ></span>
-                  <span>{{ serverStatus === 'online' ? 'Cloud En Ligne' : serverStatus === 'offline' ? 'Cloud Injoignable' : 'Vérification...' }}</span>
+                  <span>{{ serverStatus === 'online' ? $t('Cloud En Ligne') : serverStatus === 'offline' ? $t('Cloud Injoignable') : $t('Vérification...') }}</span>
                   <RotateCw class="w-3 h-3 ml-0.5 opacity-60 hover:opacity-100" />
                 </div>
 
@@ -478,7 +478,7 @@ const finishRegistrationAndEnter = () => {
                   type="button"
                   @click="isConfigServerModalOpen = true"
                   class="p-1 text-muted-foreground hover:text-foreground transition rounded"
-                  title="Configurer l'adresse du serveur API"
+                  :title="$t('Configurer l\'adresse du serveur API')"
                 >
                   <Settings2 class="w-3.5 h-3.5" />
                 </button>
@@ -490,7 +490,7 @@ const finishRegistrationAndEnter = () => {
                 class="inline-flex items-center gap-1.5 text-xs text-muted-foreground/70 hover:text-emerald-500 transition font-mono"
               >
                 <Terminal class="w-3.5 h-3.5" />
-                <span>Console Super-Admin</span>
+                <span>{{ $t("Console Super-Admin") }}</span>
               </button>
             </div>
           </template>
@@ -531,7 +531,7 @@ const finishRegistrationAndEnter = () => {
         <div class="flex items-center justify-between pb-3 border-b border-border">
           <div class="flex items-center gap-2">
             <Server class="w-4 h-4 text-brand" />
-            <h3 class="font-bold text-sm">Configuration Serveur Cloud</h3>
+            <h3 class="font-bold text-sm">{{ $t("Configuration Serveur Cloud") }}</h3>
           </div>
           <button
             type="button"
@@ -544,13 +544,12 @@ const finishRegistrationAndEnter = () => {
 
         <div class="space-y-3 text-xs">
           <p class="text-muted-foreground leading-relaxed">
-            Par défaut, l'application se connecte au cluster Cloud Neon / Render hébergé.
-            Si vous disposez d'une instance dédiée ou d'un serveur local, vous pouvez spécifier son URL ici.
+            {{ $t("Par défaut, l'application se connecte au cluster Cloud Neon / Render hébergé. Si vous disposez d'une instance dédiée ou d'un serveur local, vous pouvez spécifier son URL ici.") }}
           </p>
 
           <div>
             <label class="block font-medium mb-1 text-foreground">
-              URL Serveur API Backend
+              {{ $t("URL Serveur API Backend") }}
             </label>
             <input
               v-model="customUrlInput"
@@ -559,7 +558,7 @@ const finishRegistrationAndEnter = () => {
               class="w-full h-9 px-3 rounded-[3px] border border-border bg-background text-xs font-mono focus:border-brand focus:outline-none"
             />
             <span class="text-[10px] text-muted-foreground mt-1 block">
-              Actuel : <span class="font-mono text-foreground">{{ activeBackendOrigin }}</span>
+              {{ $t("Actuel :") }} <span class="font-mono text-foreground">{{ activeBackendOrigin }}</span>
             </span>
           </div>
 
@@ -570,7 +569,7 @@ const finishRegistrationAndEnter = () => {
               class="px-2.5 py-1.5 rounded-[3px] border border-border bg-muted hover:bg-muted/80 text-foreground text-[11px] font-semibold flex items-center gap-1.5 transition"
             >
               <RotateCw class="w-3 h-3" />
-              <span>Tester la connexion</span>
+              <span>{{ $t("Tester la connexion") }}</span>
             </button>
 
             <span
@@ -578,7 +577,7 @@ const finishRegistrationAndEnter = () => {
               class="text-[11px] font-mono font-bold"
               :class="serverStatus === 'online' ? 'text-emerald-500' : 'text-rose-500'"
             >
-              {{ serverStatus === 'online' ? '✓ Serveur Joignable' : '✗ Serveur Injoignable' }}
+              {{ serverStatus === 'online' ? '✓ ' + $t('Serveur Joignable') : '✗ ' + $t('Serveur Injoignable') }}
             </span>
           </div>
         </div>
@@ -589,14 +588,14 @@ const finishRegistrationAndEnter = () => {
             @click="isConfigServerModalOpen = false"
             class="px-3 py-1.5 rounded-[3px] bg-muted hover:bg-muted/80 text-foreground text-xs font-medium transition"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="button"
             @click="saveCustomServerUrl"
             class="px-3.5 py-1.5 rounded-[3px] bg-brand hover:bg-brand-dark text-white text-xs font-bold transition shadow-xs"
           >
-            Enregistrer & Recharger
+            {{ $t("Enregistrer & Recharger") }}
           </button>
         </div>
       </div>

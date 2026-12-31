@@ -22,11 +22,11 @@ const currentYear = new Date().getFullYear();
       <div>
         <span class="font-bold text-foreground">{{ schoolName }}</span>
         <span class="mx-1.5">·</span>
-        <span>Identifiant portail : <code class="font-mono text-[11px] text-brand font-semibold">#{{ schoolSlug || 'auto-ecole' }}</code></span>
+        <span>{{ $t("Identifiant portail :") }} <code class="font-mono text-[11px] text-brand font-semibold">#{{ schoolSlug || 'auto-ecole' }}</code></span>
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-        <span>© {{ currentYear }} · Propulsé par <strong class="text-foreground">GAS</strong></span>
+        <span>© {{ currentYear }} · {{ $t("Propulsé par") }} <strong class="text-foreground">GAS</strong></span>
         <span class="text-muted-foreground/60">·</span>
         <button
           type="button"
@@ -34,7 +34,7 @@ const currentYear = new Date().getFullYear();
           class="hover:text-brand hover:underline inline-flex items-center gap-1 font-medium"
         >
           <HelpCircle class="w-3.5 h-3.5" />
-          <span>Guide PWA</span>
+          <span>{{ $t("Guide PWA") }}</span>
         </button>
       </div>
     </div>

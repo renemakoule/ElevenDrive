@@ -47,7 +47,7 @@ const emit = defineEmits<{
           </div>
           <div>
             <span class="text-xs font-bold text-foreground">{{
-              creneau.label
+              $t(creneau.label)
             }}</span>
             <span class="text-xs font-mono font-bold text-primary ml-2">
               {{ creneau.debut }} – {{ creneau.fin }}
@@ -67,7 +67,7 @@ const emit = defineEmits<{
                 : 'bg-muted text-muted-foreground'
             "
           >
-            {{ creneau.seances.length }} leçon(s)
+            {{ creneau.seances.length }} {{ $t("leçon(s)") }}
           </span>
 
           <button
@@ -76,7 +76,7 @@ const emit = defineEmits<{
             class="px-2 py-1 rounded-[4px] bg-brand-light hover:bg-brand-light/80 text-primary text-[11px] font-bold border border-brand-border flex items-center gap-1 transition cursor-pointer"
           >
             <Plus class="w-3 h-3" />
-            <span>Affecter</span>
+            <span>{{ $t("Affecter") }}</span>
           </button>
         </div>
       </div>
@@ -87,7 +87,7 @@ const emit = defineEmits<{
           v-if="creneau.seances.length === 0"
           class="py-4 text-center text-xs text-muted-foreground/60 italic border border-dashed border-border rounded-[4px]"
         >
-          Aucune leçon programmée sur cette plage horaire.
+          {{ $t("Aucune leçon programmée sur cette plage horaire.") }}
         </div>
 
         <div
@@ -120,10 +120,10 @@ const emit = defineEmits<{
                       <span
                         class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-sky-500/10 text-sky-600 border border-sky-500/20"
                       >
-                        Permis {{ extraireCategorie(s.formule_nom) }}
+                        {{ $t("Permis") }} {{ extraireCategorie(s.formule_nom) }}
                       </span>
                       <span class="truncate">{{
-                        s.formule_nom || "Formation pratique"
+                        s.formule_nom ? $td(s.formule_nom) : $t("Formation pratique")
                       }}</span>
                     </div>
                   </div>
@@ -133,7 +133,7 @@ const emit = defineEmits<{
                   class="text-[9px] font-bold px-1.5 py-0.5 rounded border shrink-0 uppercase tracking-wider"
                   :class="getStatutBadge(s.statut).class"
                 >
-                  {{ getStatutBadge(s.statut).label }}
+                  {{ $t(getStatutBadge(s.statut).label) }}
                 </span>
               </div>
 
@@ -142,7 +142,7 @@ const emit = defineEmits<{
                 <div
                   class="flex items-center justify-between text-[10px] text-muted-foreground"
                 >
-                  <span>Heures effectuées :</span>
+                  <span>{{ $t("Heures effectuées :") }}</span>
                   <span class="font-bold font-mono text-foreground">
                     {{ s.heures_deja_effectuees || 0 }}h /
                     {{ s.heures_forfait_total || 20 }}h
@@ -164,15 +164,15 @@ const emit = defineEmits<{
               >
                 <div class="truncate">
                   <span class="font-medium text-foreground block"
-                    >Moniteur :</span
+                    >{{ $t("Moniteur :") }}</span
                   >
                   <span class="truncate">{{
-                    s.moniteur_nom || "Non assigné"
+                    s.moniteur_nom || $t("Non assigné")
                   }}</span>
                 </div>
                 <div class="truncate">
                   <span class="font-medium text-foreground block"
-                    >Véhicule :</span
+                    >{{ $t("Véhicule :") }}</span
                   >
                   <span
                     class="font-mono truncate font-semibold text-foreground"
@@ -180,7 +180,7 @@ const emit = defineEmits<{
                     {{
                       s.vehicule_immatriculation ||
                       s.vehicule_modele ||
-                      "En rotation"
+                      $t("En rotation")
                     }}
                   </span>
                 </div>
@@ -195,7 +195,7 @@ const emit = defineEmits<{
                 type="button"
                 @click="emit('whatsapp', s)"
                 class="flex-1 flex items-center justify-center space-x-1 px-2 py-1 rounded-[4px] bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 font-semibold text-[11px] transition cursor-pointer"
-                title="Confirmer la séance par WhatsApp"
+                :title="$t('Confirmer la séance par WhatsApp')"
               >
                 <MessageSquare class="w-3 h-3" />
                 <span>WhatsApp</span>
@@ -206,7 +206,7 @@ const emit = defineEmits<{
                 @click="emit('cancel', s)"
                 :disabled="isCancellingId === s.id"
                 class="p-1 rounded-[4px] text-muted-foreground hover:text-red-500 hover:bg-red-500/10 transition cursor-pointer"
-                title="Annuler / Libérer ce créneau"
+                :title="$t('Annuler / Libérer ce créneau')"
               >
                 <Trash2 class="w-3.5 h-3.5" />
               </button>
@@ -227,13 +227,13 @@ const emit = defineEmits<{
         <div class="flex items-center space-x-2">
           <Clock class="w-4 h-4 text-amber-600" />
           <span class="text-xs font-bold text-foreground"
-            >Autres Créneaux Horaires Spécifiques</span
+            >{{ $t("Autres Créneaux Horaires Spécifiques") }}</span
           >
         </div>
         <span
           class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700"
         >
-          {{ seancesHorsCreneaux.length }} leçon(s)
+          {{ seancesHorsCreneaux.length }} {{ $t("leçon(s)") }}
         </span>
       </div>
 
@@ -250,7 +250,7 @@ const emit = defineEmits<{
             >
           </div>
           <p class="text-[10px] text-muted-foreground">
-            Moniteur : {{ s.moniteur_nom }} · Véhicule :
+            {{ $t("Moniteur :") }} {{ s.moniteur_nom }} · {{ $t("Véhicule :") }}
             {{ s.vehicule_immatriculation }}
           </p>
         </div>

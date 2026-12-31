@@ -2,6 +2,7 @@
 import { ref, reactive, computed, watch } from "vue";
 import { useAuthStore } from "../../../stores/authStore";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import {
   Phone,
   Mail,
@@ -29,6 +30,8 @@ const props = defineProps<{
 
 const authStore = useAuthStore();
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 
 const isSaving = ref(false);
 const perms = computed(() => authStore.rolePermissions);
@@ -74,10 +77,10 @@ const handlePhotoUpload = async (e: Event) => {
   try {
     userForm.photo_url = await compressImageFileToDataUrl(file, 256, 0.85);
     await authStore.updateUserProfile({ photo_url: userForm.photo_url });
-    guichetStore.showToast("Photo de profil mise à jour.", "success");
+    guichetStore.showToast(t("Photo de profil mise à jour."), "success");
   } catch (err: any) {
     guichetStore.showToast(
-      err?.message || "Impossible de charger la photo.",
+      err?.message || t("Impossible de charger la photo."),
       "error",
     );
   }
@@ -87,7 +90,7 @@ const removePhoto = async () => {
   userForm.photo_url = "";
   try {
     await authStore.updateUserProfile({ photo_url: "" });
-    guichetStore.showToast("Photo de profil supprimée.", "info");
+    guichetStore.showToast(t("Photo de profil supprimée."), "info");
   } catch {}
 };
 
@@ -99,7 +102,7 @@ watch(
 
 const saveUserProfile = async () => {
   if (!userForm.nom.trim() || !userForm.prenom.trim()) {
-    guichetStore.showToast("Le nom et le prénom sont obligatoires.", "error");
+    guichetStore.showToast(t("Le nom et le prénom sont obligatoires."), "error");
     return;
   }
   if (
@@ -108,7 +111,7 @@ const saveUserProfile = async () => {
     userForm.nouveau_mot_de_passe !== userForm.confirmer_mot_de_passe
   ) {
     guichetStore.showToast(
-      "Les mots de passe saisis ne correspondent pas.",
+      t("Les mots de passe saisis ne correspondent pas."),
       "error",
     );
     return;
@@ -119,7 +122,7 @@ const saveUserProfile = async () => {
     !/^\d{4}$/.test(userForm.code_pin_manager.trim())
   ) {
     guichetStore.showToast(
-      "Le code PIN Manager doit être composé exactement de 4 chiffres.",
+      t("Le code PIN Manager doit être composé exactement de 4 chiffres."),
       "error",
     );
     return;
@@ -141,14 +144,14 @@ const saveUserProfile = async () => {
         : undefined,
     });
     guichetStore.showToast(
-      `Profil ${props.roleBadgeMeta.label} mis à jour avec succès.`,
+      `${t("Profil")} ${t(props.roleBadgeMeta.label)} ${t("mis à jour avec succès.")}`,
       "success",
     );
     userForm.nouveau_mot_de_passe = "";
     userForm.confirmer_mot_de_passe = "";
   } catch (err: any) {
     guichetStore.showToast(
-      err?.message || "Erreur lors de la sauvegarde du profil.",
+      err?.message || t("Erreur lors de la sauvegarde du profil."),
       "error",
     );
   } finally {
@@ -178,7 +181,7 @@ const saveUserProfile = async () => {
           </div>
           <label
             class="absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-[4px] border border-border bg-card text-foreground hover:bg-muted transition cursor-pointer"
-            title="Changer la photo de profil"
+            :title="$t('Changer la photo de profil')"
           >
             <Camera class="h-3 w-3" />
             <input
@@ -223,7 +226,7 @@ const saveUserProfile = async () => {
           class="inline-flex h-7 items-center gap-1.5 rounded-[4px] border border-border bg-background px-2.5 text-[11px] font-medium text-foreground hover:bg-muted transition cursor-pointer"
         >
           <Camera class="h-3 w-3 text-brand" />
-          <span>Importer photo</span>
+          <span>{{ $t("Importer photo") }}</span>
           <input
             type="file"
             accept="image/png,image/jpeg,image/webp"
@@ -236,7 +239,7 @@ const saveUserProfile = async () => {
           type="button"
           @click="removePhoto"
           class="inline-flex h-7 items-center justify-center rounded-[4px] border border-border bg-background px-2 text-muted-foreground hover:text-destructive transition cursor-pointer"
-          title="Supprimer la photo"
+          :title="$t('Supprimer la photo')"
         >
           <Trash2 class="h-3 w-3" />
         </button>
@@ -252,12 +255,12 @@ const saveUserProfile = async () => {
         <h3
           class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 flex items-center gap-1.5"
         >
-          <Award class="w-4 h-4" /> Mon Dossier Candidat Permis
+          <Award class="w-4 h-4" /> {{ $t("Mon Dossier Candidat Permis") }}
         </h3>
         <span
           class="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-300"
         >
-          N° {{ userForm.dossier || "En cours d'attribution" }}
+          N° {{ userForm.dossier || $t("En cours d'attribution") }}
         </span>
       </div>
 
@@ -266,27 +269,27 @@ const saveUserProfile = async () => {
         class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1"
       >
         <div class="p-2.5 rounded bg-card border border-border">
-          <div class="text-[10px] text-muted-foreground">Formule inscrite</div>
+          <div class="text-[10px] text-muted-foreground">{{ $t("Formule inscrite") }}</div>
           <div class="text-xs font-bold text-foreground truncate">
-            {{ eleveDossier.formule?.intitule || "Permis B" }}
+            {{ eleveDossier.formule?.intitule ? $td(eleveDossier.formule.intitule) : $t("Permis B") }}
           </div>
         </div>
         <div class="p-2.5 rounded bg-card border border-border">
-          <div class="text-[10px] text-muted-foreground">Séances Code</div>
+          <div class="text-[10px] text-muted-foreground">{{ $t("Séances Code") }}</div>
           <div class="text-xs font-bold text-foreground">
             {{ eleveDossier.dossier.heures_code_effectuees }} /
             {{ eleveDossier.formule?.heures_theoriques || 20 }}h
           </div>
         </div>
         <div class="p-2.5 rounded bg-card border border-border">
-          <div class="text-[10px] text-muted-foreground">Heures Conduite</div>
+          <div class="text-[10px] text-muted-foreground">{{ $t("Heures Conduite") }}</div>
           <div class="text-xs font-bold text-foreground">
             {{ eleveDossier.dossier.heures_conduite_effectuees }} /
             {{ eleveDossier.formule?.heures_pratiques || 20 }}h
           </div>
         </div>
         <div class="p-2.5 rounded bg-card border border-border">
-          <div class="text-[10px] text-muted-foreground">Solde Restant</div>
+          <div class="text-[10px] text-muted-foreground">{{ $t("Solde Restant") }}</div>
           <div
             class="text-xs font-bold"
             :class="
@@ -312,12 +315,12 @@ const saveUserProfile = async () => {
       <h3
         class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 flex items-center gap-1.5"
       >
-        <Car class="w-4 h-4" /> Affectation Pédagogique & Flotte
+        <Car class="w-4 h-4" /> {{ $t("Affectation Pédagogique & Flotte") }}
       </h3>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="p-2.5 rounded bg-card border border-border">
           <div class="text-[10px] text-muted-foreground">
-            Agence de rattachement
+            {{ $t("Agence de rattachement") }}
           </div>
           <div class="text-xs font-bold text-foreground">
             {{ userForm.agence }}
@@ -325,22 +328,22 @@ const saveUserProfile = async () => {
         </div>
         <div class="p-2.5 rounded bg-card border border-border">
           <div class="text-[10px] text-muted-foreground">
-            Véhicule d'instruction
+            {{ $t("Véhicule d'instruction") }}
           </div>
           <div class="text-xs font-bold text-foreground">
             {{
               moniteurVehicule
                 ? `${moniteurVehicule.marque_modele} (${moniteurVehicule.immatriculation})`
-                : "Flotte Auto-École"
+                : $t("Flotte Auto-École")
             }}
           </div>
         </div>
         <div class="p-2.5 rounded bg-card border border-border">
           <div class="text-[10px] text-muted-foreground">
-            Statut Instructeur
+            {{ $t("Statut Instructeur") }}
           </div>
           <div class="text-xs font-bold text-emerald-500">
-            Habilité Code & Conduite
+            {{ $t("Habilité Code & Conduite") }}
           </div>
         </div>
       </div>
@@ -353,14 +356,14 @@ const saveUserProfile = async () => {
           <label
             class="block text-xs font-semibold text-muted-foreground mb-1.5"
           >
-            Prénom(s) *
+            {{ $t("Prénom(s) *") }}
           </label>
           <input
             v-model="userForm.prenom"
             type="text"
             required
             class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 focus:border-brand outline-none transition"
-            placeholder="Ex : René"
+            :placeholder="$t('Ex : René')"
           />
         </div>
 
@@ -368,14 +371,14 @@ const saveUserProfile = async () => {
           <label
             class="block text-xs font-semibold text-muted-foreground mb-1.5"
           >
-            Nom de famille *
+            {{ $t("Nom de famille *") }}
           </label>
           <input
             v-model="userForm.nom"
             type="text"
             required
             class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 focus:border-brand outline-none transition"
-            placeholder="Ex : Makou"
+            :placeholder="$t('Ex : Makou')"
           />
         </div>
 
@@ -383,7 +386,7 @@ const saveUserProfile = async () => {
           <label
             class="block text-xs font-semibold text-muted-foreground mb-1.5"
           >
-            Numéro de Téléphone (WhatsApp) *
+            {{ $t("Numéro de Téléphone (WhatsApp) *") }}
           </label>
           <div class="relative">
             <Phone
@@ -394,7 +397,7 @@ const saveUserProfile = async () => {
               type="tel"
               required
               class="w-full pl-9 pr-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 focus:border-brand outline-none transition"
-              placeholder="Ex : 651727932"
+              :placeholder="$t('Ex : 651727932')"
             />
           </div>
         </div>
@@ -403,7 +406,7 @@ const saveUserProfile = async () => {
           <label
             class="block text-xs font-semibold text-muted-foreground mb-1.5"
           >
-            Adresse Email
+            {{ $t("Adresse Email") }}
           </label>
           <div class="relative">
             <Mail
@@ -430,8 +433,8 @@ const saveUserProfile = async () => {
           <Lock class="w-3.5 h-3.5 text-brand" />
           {{
             perms.canConfigurePin
-              ? "Sécurité du Compte & Code PIN Manager (Directeur)"
-              : "Sécurité & Mot de passe de session"
+              ? $t("Sécurité du Compte & Code PIN Manager (Directeur)")
+              : $t("Sécurité & Mot de passe de session")
           }}
         </h3>
 
@@ -443,7 +446,7 @@ const saveUserProfile = async () => {
             <label
               class="block text-xs font-semibold text-muted-foreground mb-1.5"
             >
-              Code PIN Manager (4 chiffres)
+              {{ $t("Code PIN Manager (4 chiffres)") }}
             </label>
             <input
               v-model="userForm.code_pin_manager"
@@ -453,7 +456,7 @@ const saveUserProfile = async () => {
               placeholder="••••"
             />
             <p class="text-[10px] text-muted-foreground mt-1">
-              Réservé au Directeur pour autoriser les dérogations au guichet.
+              {{ $t("Réservé au Directeur pour autoriser les dérogations au guichet.") }}
             </p>
           </div>
 
@@ -461,13 +464,13 @@ const saveUserProfile = async () => {
             <label
               class="block text-xs font-semibold text-muted-foreground mb-1.5"
             >
-              Nouveau mot de passe
+              {{ $t("Nouveau mot de passe") }}
             </label>
             <input
               v-model="userForm.nouveau_mot_de_passe"
               type="password"
               class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 focus:border-brand outline-none transition"
-              placeholder="Laisser vide si inchangé"
+              :placeholder="$t('Laisser vide si inchangé')"
             />
           </div>
 
@@ -475,13 +478,13 @@ const saveUserProfile = async () => {
             <label
               class="block text-xs font-semibold text-muted-foreground mb-1.5"
             >
-              Confirmer le mot de passe
+              {{ $t("Confirmer le mot de passe") }}
             </label>
             <input
               v-model="userForm.confirmer_mot_de_passe"
               type="password"
               class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 focus:border-brand outline-none transition"
-              placeholder="Répéter le mot de passe"
+              :placeholder="$t('Répéter le mot de passe')"
             />
           </div>
         </div>
@@ -495,7 +498,7 @@ const saveUserProfile = async () => {
         >
           <Save class="w-3.5 h-3.5" />
           <span>
-            {{ isSaving ? "Enregistrement..." : "Enregistrer mon profil" }}
+            {{ isSaving ? $t("Enregistrement...") : $t("Enregistrer mon profil") }}
           </span>
         </button>
       </div>

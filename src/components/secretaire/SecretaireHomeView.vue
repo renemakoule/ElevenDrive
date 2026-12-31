@@ -250,7 +250,7 @@ const selectCandidate = async (id: string) => {
           class="inline-flex h-7 sm:h-8 shrink-0 items-center gap-1.5 rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card px-2.5 sm:px-3 text-[11px] sm:text-xs font-medium text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
         >
           <Car class="h-3 w-3 sm:h-3.5 sm:w-3.5 text-brand" />
-          Planning Conduite
+          {{ $t("Planning Conduite") }}
         </button>
 
         <button
@@ -259,7 +259,7 @@ const selectCandidate = async (id: string) => {
           class="inline-flex h-7 sm:h-8 shrink-0 items-center justify-center gap-1.5 rounded-full sm:rounded-[3px] bg-brand-dark px-3 text-[11px] sm:text-xs font-medium text-white transition hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-1"
         >
           <UserPlus class="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-          Nouvelle inscription
+          {{ $t("Nouvelle inscription") }}
           <kbd
             class="hidden sm:inline rounded bg-white/20 px-1 font-mono text-[10px] text-white/90"
             >F1</kbd
@@ -300,10 +300,10 @@ const selectCandidate = async (id: string) => {
       >
         <div class="flex min-w-0 items-baseline gap-2">
           <h2 class="text-sm font-semibold text-foreground">
-            Dossiers récents
+            {{ $t("Dossiers récents") }}
           </h2>
           <span class="truncate text-xs text-muted-foreground"
-            >{{ candidats.length }} candidats enregistrés</span
+            >{{ candidats.length }} {{ $t("candidats enregistrés") }}</span
           >
         </div>
 

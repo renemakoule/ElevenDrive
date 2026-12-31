@@ -139,7 +139,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeyDown));
             @click="skip"
             type="button"
             class="text-muted-foreground hover:text-foreground transition p-0.5 rounded-[3px] hover:bg-muted"
-            title="Passer l'introduction (Échap)"
+            :title="$t('Passer l\'introduction (Échap)')"
           >
             <X class="h-3.5 w-3.5" />
           </button>
@@ -155,12 +155,12 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeyDown));
             <component :is="activeStep.icon" class="h-3.5 w-3.5" />
           </div>
           <h2 class="text-sm font-semibold text-foreground tracking-tight">
-            {{ activeStep.title }}
+            {{ $t(activeStep.title) }}
           </h2>
         </div>
 
         <p class="text-xs text-muted-foreground leading-relaxed mb-4">
-          {{ activeStep.description }}
+          {{ $t(activeStep.description) }}
         </p>
 
         <!-- Points clés sobres -->
@@ -171,7 +171,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeyDown));
             class="flex items-start gap-2 text-[11px] text-muted-foreground"
           >
             <span class="h-1 w-1 rounded-full bg-brand mt-1.5 shrink-0"></span>
-            <span class="leading-tight">{{ point }}</span>
+            <span class="leading-tight">{{ $t(point) }}</span>
           </li>
         </ul>
       </div>
@@ -201,7 +201,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeyDown));
             class="h-7 px-2.5 rounded-[4px] text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition flex items-center gap-1"
           >
             <ArrowLeft class="h-3 w-3" />
-            <span>Retour</span>
+            <span>{{ $t("Retour") }}</span>
           </button>
 
           <button
@@ -210,7 +210,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeyDown));
             type="button"
             class="h-7 px-3 rounded-[4px] text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition flex items-center gap-1 shadow-xs"
           >
-            <span>Suivant</span>
+            <span>{{ $t("Suivant") }}</span>
             <ArrowRight class="h-3 w-3" />
           </button>
 
@@ -220,7 +220,7 @@ onUnmounted(() => window.removeEventListener("keydown", handleKeyDown));
             type="button"
             class="h-7 px-3.5 rounded-[4px] text-xs font-medium bg-brand text-white hover:bg-brand/90 transition flex items-center gap-1 shadow-xs"
           >
-            <span>Commencer</span>
+            <span>{{ $t("Commencer") }}</span>
             <ArrowRight class="h-3 w-3" />
           </button>
         </div>

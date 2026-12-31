@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import { useCoursCodeStore } from "../../../stores/coursCodeStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import type {
   SeanceConduite,
   CompetenceItem,
@@ -99,17 +100,19 @@ const emit = defineEmits<{
 const searchQuery = ref("");
 
 const coursStore = useCoursCodeStore();
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 
 const SEUIL_EXAMEN = 35;
 
-const modeLabels: Record<string, string> = {
-  ESPECES: "Espèces",
+const modeLabels = computed<Record<string, string>>(() => ({
+  ESPECES: t("Espèces"),
   WAVE: "Wave",
   ORANGE_MONEY: "Orange Money",
   MTN_MOMO: "MTN MoMo",
   MOOV: "Moov Money",
-  VIREMENT: "Virement",
-};
+  VIREMENT: t("Virement"),
+}));
 
 const paymentProviders = [
   { label: "Wave", dot: "bg-sky-500" },
@@ -146,8 +149,8 @@ const moduleCards = computed(() => {
       key: "conduite",
       featured: true,
       tag: `${c.heuresConduite}/${c.heuresConduiteMax} h`,
-      title: "Conduite",
-      subtitle: `Permis ${c.categoriePermis}`,
+      title: t("Conduite"),
+      subtitle: `${t("Permis")} ${c.categoriePermis}`,
       icon: Car,
       progress: conduitePct,
       onClick: () => emit("open-reservation"),
@@ -156,8 +159,8 @@ const moduleCards = computed(() => {
       key: "code",
       featured: false,
       tag: `${c.heuresCode}/${c.heuresCodeMax} h`,
-      title: "Code Route",
-      subtitle: "Cours & Visio",
+      title: t("Code Route"),
+      subtitle: t("Cours & Visio"),
       icon: BookOpen,
       progress: codePct,
       onClick: () => emit("open-cours"),
@@ -166,8 +169,8 @@ const moduleCards = computed(() => {
       key: "solde",
       featured: false,
       tag: `${fcfa(c.soldeRestant)} F`,
-      title: "Règlement",
-      subtitle: `${fcfa(c.dejaPaye)} F payés`,
+      title: t("Règlement"),
+      subtitle: `${fcfa(c.dejaPaye)} F ${t("payés")}`,
       icon: Wallet,
       progress: paiementPct,
       onClick: () => emit("open-tab", "historique"),
@@ -175,9 +178,9 @@ const moduleCards = computed(() => {
     {
       key: "quiz",
       featured: false,
-      tag: score.value > 0 ? `${score.value}/40` : "À passer",
-      title: "Quiz & Tests",
-      subtitle: eligible.value ? "Éligible examen" : "Entraînement",
+      tag: score.value > 0 ? `${score.value}/40` : t("À passer"),
+      title: t("Quiz & Tests"),
+      subtitle: eligible.value ? t("Éligible examen") : t("Entraînement"),
       icon: Award,
       progress: quizPct,
       onClick: () => emit("open-tab", "quiz"),
@@ -188,26 +191,26 @@ const moduleCards = computed(() => {
 const quickFolders = computed(() => [
   {
     id: "supports" as CandidatMainTab,
-    label: "Supports PDF",
-    meta: `${props.supportsCount} document(s)`,
+    label: t("Supports PDF"),
+    meta: `${props.supportsCount} ${t("document(s)")}`,
     icon: FileText,
   },
   {
     id: "epreuves" as CandidatMainTab,
-    label: "Épreuves",
-    meta: `${props.epreuvesCount} sujet(s)`,
+    label: t("Épreuves"),
+    meta: `${props.epreuvesCount} ${t("sujet(s)")}`,
     icon: Folder,
   },
   {
     id: "tutoriels" as CandidatMainTab,
-    label: "Tutoriels",
-    meta: `${props.videosCount} vidéo(s)`,
+    label: t("Tutoriels"),
+    meta: `${props.videosCount} ${t("vidéo(s)")}`,
     icon: Film,
   },
   {
     id: "quiz" as CandidatMainTab,
-    label: "Quiz Moniteur",
-    meta: `${props.quizzesCount} quiz`,
+    label: t("Quiz Moniteur"),
+    meta: `${props.quizzesCount} ${t("quiz")}`,
     icon: Brain,
   },
 ]);
@@ -239,13 +242,13 @@ const infos = computed(() => {
   return [
     {
       icon: Phone,
-      label: "Téléphone WhatsApp",
-      value: c.telephone || "Non renseigné",
+      label: t("Téléphone WhatsApp"),
+      value: c.telephone || t("Non renseigné"),
     },
-    { icon: MapPin, label: "Auto-École", value: c.agence },
+    { icon: MapPin, label: t("Auto-École"), value: c.agence },
     {
       icon: CalendarDays,
-      label: "Inscrit le",
+      label: t("Inscrit le"),
       value: c.dateInscription,
     },
   ];
@@ -265,20 +268,20 @@ const infos = computed(() => {
             class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300"
           >
             <Radio class="h-3 w-3" />
-            Émargement & Livret REMC en direct
+            {{ $t("Émargement & Livret REMC en direct") }}
           </span>
           <span class="text-xs font-semibold text-foreground">
-            Votre moniteur évalue actuellement votre séance de conduite
+            {{ $t("Votre moniteur évalue actuellement votre séance de conduite") }}
           </span>
         </div>
         <span class="font-mono text-[11px] text-muted-foreground">
-          Mis à jour à {{ liveLivretEvaluation.updatedAt }} · +{{
+          {{ $t("Mis à jour à") }} {{ liveLivretEvaluation.updatedAt }} · +{{
             Math.max(
               0,
               liveLivretEvaluation.kmFin - liveLivretEvaluation.kmDebut,
             )
           }}
-          km parcourus
+          {{ $t("km parcourus") }}
         </span>
       </div>
 
@@ -292,7 +295,7 @@ const infos = computed(() => {
           class="flex items-center justify-between gap-2 rounded border border-border bg-card px-2.5 py-1.5 text-xs"
         >
           <span class="truncate font-medium text-foreground">
-            {{ comp.code }} · {{ comp.libelle }}
+            {{ comp.code }} · {{ $td(comp.libelle) }}
           </span>
           <span
             class="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold"
@@ -303,7 +306,7 @@ const infos = computed(() => {
               'bg-brand-light text-brand-dark': comp.niveau === 4,
             }"
           >
-            Niv. {{ comp.niveau }}/4
+            {{ $t("Niv.") }} {{ comp.niveau }}/4
           </span>
         </div>
       </div>
@@ -312,7 +315,7 @@ const infos = computed(() => {
         v-if="liveLivretEvaluation.commentaire"
         class="text-xs italic text-muted-foreground"
       >
-        Observation du moniteur : « {{ liveLivretEvaluation.commentaire }} »
+        {{ $t("Observation du moniteur :") }} « {{ $td(liveLivretEvaluation.commentaire) }} »
       </p>
     </div>
 
@@ -324,7 +327,7 @@ const infos = computed(() => {
       <input
         v-model="searchQuery"
         type="text"
-        placeholder="Rechercher une séance, un reçu ou un horaire..."
+        :placeholder="$t('Rechercher une séance, un reçu ou un horaire...')"
         class="h-9 w-full rounded-xl sm:rounded-[4px] border border-border/70 bg-muted/40 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:bg-card focus:outline-none transition"
       />
     </div>
@@ -346,8 +349,8 @@ const infos = computed(() => {
               {{
                 (coursStore.prochaineSeanceEnLigne || coursStore.seances[0])
                   .type_seance === "EN_LIGNE"
-                  ? "Prochain cours · Visio"
-                  : "Prochain cours · Salle"
+                  ? $t("Prochain cours · Visio")
+                  : $t("Prochain cours · Salle")
               }}
             </span>
             <span class="text-[10px] text-muted-foreground font-mono truncate">
@@ -364,8 +367,8 @@ const infos = computed(() => {
           </div>
           <h4 class="text-xs font-semibold text-foreground truncate">
             {{
-              (coursStore.prochaineSeanceEnLigne || coursStore.seances[0])
-                .theme_traite
+              $td((coursStore.prochaineSeanceEnLigne || coursStore.seances[0])
+                .theme_traite)
             }}
           </h4>
         </div>
@@ -376,7 +379,7 @@ const infos = computed(() => {
         @click="emit('open-cours')"
         class="shrink-0 inline-flex h-7 items-center gap-1 rounded-full sm:rounded-[3px] bg-brand px-2.5 text-[10.5px] font-semibold text-white transition hover:bg-brand-dark cursor-pointer"
       >
-        <span>Ouvrir</span>
+        <span>{{ $t("Ouvrir") }}</span>
         <ChevronRight class="w-3 h-3" />
       </button>
     </div>
@@ -385,14 +388,14 @@ const infos = computed(() => {
     <section class="space-y-2">
       <div class="flex items-center justify-between px-0.5">
         <h2 class="text-xs font-semibold text-foreground">
-          Votre formation
+          {{ $t("Votre formation") }}
         </h2>
         <button
           type="button"
           @click="emit('open-tab', 'historique')"
           class="text-[10.5px] font-medium text-muted-foreground hover:text-foreground transition cursor-pointer"
         >
-          Tout voir
+          {{ $t("Tout voir") }}
         </button>
       </div>
 
@@ -447,7 +450,7 @@ const infos = computed(() => {
               <span
                 :class="card.featured ? 'text-white/75' : 'text-muted-foreground'"
               >
-                Progression
+                {{ $t("Progression") }}
               </span>
               <span class="font-semibold tabular-nums">
                 {{ card.progress }}%
@@ -476,14 +479,14 @@ const infos = computed(() => {
     <section class="space-y-2">
       <div class="flex items-center justify-between px-0.5">
         <h2 class="text-xs font-semibold text-foreground">
-          Ressources & Dossiers
+          {{ $t("Ressources & Dossiers") }}
         </h2>
         <button
           type="button"
           @click="emit('open-tab', 'downloads')"
           class="text-[10.5px] font-medium text-muted-foreground hover:text-foreground transition cursor-pointer"
         >
-          Hors-ligne
+          {{ $t("Hors-ligne") }}
         </button>
       </div>
 
@@ -520,10 +523,10 @@ const infos = computed(() => {
       >
         <div class="flex items-center justify-between px-4 py-3">
           <h2 class="text-sm font-semibold text-foreground">
-            Reçus de paiement officiels
+            {{ $t("Reçus de paiement officiels") }}
           </h2>
           <span class="text-xs text-muted-foreground"
-            >{{ candidat.recus.length }} émis</span
+            >{{ candidat.recus.length }} {{ $t("émis") }}</span
           >
         </div>
 
@@ -533,7 +536,7 @@ const infos = computed(() => {
             v-if="filteredRecus.length === 0"
             class="px-4 py-5 text-center text-[11px] text-muted-foreground"
           >
-            Aucun paiement enregistré pour ce dossier.
+            {{ $t("Aucun paiement enregistré pour ce dossier.") }}
           </div>
           <div
             v-for="rec in filteredRecus"
@@ -572,11 +575,11 @@ const infos = computed(() => {
               <tr
                 class="border-y border-border bg-muted/50 text-[11px] text-muted-foreground"
               >
-                <th class="px-4 py-2 font-medium">Reçu</th>
-                <th class="px-3 py-2 font-medium">Mode</th>
-                <th class="px-3 py-2 text-right font-medium">Montant</th>
+                <th class="px-4 py-2 font-medium">{{ $t("Reçu") }}</th>
+                <th class="px-3 py-2 font-medium">{{ $t("Mode") }}</th>
+                <th class="px-3 py-2 text-right font-medium">{{ $t("Montant") }}</th>
                 <th class="hidden px-4 py-2 font-medium sm:table-cell">
-                  Réf. Transaction
+                  {{ $t("Réf. Transaction") }}
                 </th>
               </tr>
             </thead>
@@ -586,7 +589,7 @@ const infos = computed(() => {
                   colspan="4"
                   class="px-4 py-6 text-center text-xs text-muted-foreground"
                 >
-                  Aucun paiement enregistré pour ce dossier.
+                  {{ $t("Aucun paiement enregistré pour ce dossier.") }}
                 </td>
               </tr>
               <tr
@@ -630,14 +633,14 @@ const infos = computed(() => {
               class="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5"
             >
               <Car class="h-3.5 w-3.5 text-brand" />
-              Séances de Conduite & Livret Temps Réel
+              {{ $t("Séances de Conduite & Livret Temps Réel") }}
             </h3>
             <button
               type="button"
               @click="emit('open-reservation')"
               class="text-[11px] font-semibold text-brand-dark hover:underline cursor-pointer"
             >
-              + Réserver un créneau
+              + {{ $t("Réserver un créneau") }}
             </button>
           </div>
 
@@ -666,19 +669,19 @@ const infos = computed(() => {
                   >
                     {{
                       sc.statut === "EFFECTUE"
-                        ? "Émargée & Validée"
-                        : "Programmée"
+                        ? $t("Émargée & Validée")
+                        : $t("Programmée")
                     }}
                   </span>
                 </div>
                 <p class="text-[11px] text-muted-foreground">
-                  Moniteur : {{ sc.moniteur_nom || "Moniteur Assigné" }} ·
-                  Véhicule : {{ sc.vehicule_modele || "Véhicule École" }}
+                  {{ $t("Moniteur :") }} {{ sc.moniteur_nom || $t("Moniteur Assigné") }} ·
+                  {{ $t("Véhicule :") }} {{ sc.vehicule_modele || $t("Véhicule École") }}
                   <span v-if="sc.vehicule_immatriculation">
                     ({{ sc.vehicule_immatriculation }})
                   </span>
                   <span v-if="sc.commentaire_moniteur">
-                    · « {{ sc.commentaire_moniteur }} »</span
+                    · « {{ $td(sc.commentaire_moniteur) }} »</span
                   >
                 </p>
               </div>
@@ -693,8 +696,7 @@ const infos = computed(() => {
             </div>
           </div>
           <p v-else class="text-xs text-muted-foreground">
-            Aucune séance de conduite planifiée aujourd'hui. Cliquez sur «
-            Réserver une leçon » pour choisir un créneau.
+            {{ $t("Aucune séance de conduite planifiée aujourd'hui. Cliquez sur « Réserver une leçon » pour choisir un créneau.") }}
           </p>
         </div>
       </section>
@@ -714,7 +716,7 @@ const infos = computed(() => {
                 {{ candidat.nom }}
               </h2>
               <p class="truncate text-xs text-muted-foreground">
-                {{ candidat.formule }} ·
+                {{ $td(candidat.formule) }} ·
                 <span class="font-mono font-medium">{{
                   candidat.numeroDossier
                 }}</span>
@@ -724,7 +726,7 @@ const infos = computed(() => {
               class="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-light px-2 py-0.5 text-[10px] font-medium text-brand-dark"
             >
               <ShieldCheck class="h-3 w-3" />
-              Conforme
+              {{ $t("Conforme") }}
             </span>
           </div>
 
@@ -749,7 +751,7 @@ const infos = computed(() => {
           <template v-if="candidat.soldeRestant > 0">
             <div class="flex items-baseline justify-between gap-2">
               <h2 class="text-sm font-semibold text-foreground">
-                Régler le solde
+                {{ $t("Régler le solde") }}
               </h2>
               <span class="text-sm font-semibold tabular-nums text-foreground">
                 {{ fcfa(candidat.soldeRestant) }} FCFA
@@ -775,7 +777,7 @@ const infos = computed(() => {
 
           <div v-else class="flex items-center gap-2 text-xs text-brand-dark">
             <ShieldCheck class="h-4 w-4 shrink-0 text-brand-dark" />
-            <span>Votre dossier est entièrement soldé. Félicitations !</span>
+            <span>{{ $t("Votre dossier est entièrement soldé. Félicitations !") }}</span>
           </div>
         </section>
       </div>

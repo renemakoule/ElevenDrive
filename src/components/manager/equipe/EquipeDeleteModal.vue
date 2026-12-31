@@ -33,16 +33,16 @@ const emit = defineEmits<{
         </div>
         <div>
           <h3 class="text-sm font-bold text-foreground">
-            Supprimer le collaborateur
+            {{ $t("Supprimer le collaborateur") }}
           </h3>
           <p class="text-xs text-muted-foreground">
-            Révocation définitive des accès
+            {{ $t("Révocation définitive des accès") }}
           </p>
         </div>
       </div>
 
       <p class="text-xs text-muted-foreground leading-relaxed">
-        Êtes-vous sûr de vouloir supprimer définitivement
+        {{ $t("Êtes-vous sûr de vouloir supprimer définitivement") }}
         <strong class="text-foreground"
           >{{ member.prenoms }} {{ member.nom }}</strong
         >
@@ -52,8 +52,7 @@ const emit = defineEmits<{
       <p
         class="mt-2 text-[11px] text-muted-foreground/80 bg-muted/40 p-2.5 rounded border border-border"
       >
-        Tous les identifiants de ce collaborateur seront désactivés
-        immédiatement.
+        {{ $t("Tous les identifiants de ce collaborateur seront désactivés immédiatement.") }}
       </p>
 
       <div class="mt-6 flex items-center justify-end gap-2">
@@ -62,7 +61,7 @@ const emit = defineEmits<{
           @click="emit('close')"
           class="h-9 rounded-lg border border-border px-4 text-xs font-medium text-foreground hover:bg-muted transition"
         >
-          Annuler
+          {{ $t("Annuler") }}
         </button>
         <button
           type="button"
@@ -72,7 +71,7 @@ const emit = defineEmits<{
         >
           <RefreshCw v-if="isDeleting" class="h-3.5 w-3.5 animate-spin" />
           <span>{{
-            isDeleting ? "Suppression..." : "Supprimer définitivement"
+            isDeleting ? $t("Suppression...") : $t("Supprimer définitivement")
           }}</span>
         </button>
       </div>

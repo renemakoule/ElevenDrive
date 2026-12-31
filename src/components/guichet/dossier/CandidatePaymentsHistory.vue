@@ -37,10 +37,10 @@ const formatDateHeure = (iso: string) => {
 <template>
   <section class="p-4">
     <div class="mb-1 flex items-baseline justify-between">
-      <h3 class="text-sm font-semibold text-foreground">Encaissements</h3>
+      <h3 class="text-sm font-semibold text-foreground">{{ $t("Encaissements") }}</h3>
       <span class="text-[11px] text-muted-foreground"
-        >{{ listePaiements.length }} versement{{
-          listePaiements.length > 1 ? "s" : ""
+        >{{ listePaiements.length }} {{
+          listePaiements.length > 1 ? $t("versements") : $t("versement")
         }}</span
       >
     </div>
@@ -57,13 +57,13 @@ const formatDateHeure = (iso: string) => {
               p.reference_recu
             }}</span>
             <span class="text-muted-foreground">{{
-              modeLabel(p.mode_reglement)
+              $t(modeLabel(p.mode_reglement))
             }}</span>
           </div>
           <div class="truncate text-[11px] text-muted-foreground">
             {{ formatDateHeure(p.date_paiement) }}
             <template v-if="p.reference_transaction">
-              · Réf. {{ p.reference_transaction }}</template
+              · {{ $t("Réf.") }} {{ p.reference_transaction }}</template
             >
           </div>
         </div>
@@ -74,25 +74,25 @@ const formatDateHeure = (iso: string) => {
               +{{ fcfa(p.montant) }} F
             </div>
             <div class="text-[11px] tabular-nums text-muted-foreground">
-              Solde {{ fcfa(p.solde_apres_paiement) }} F
+              {{ $t("Solde") }} {{ fcfa(p.solde_apres_paiement) }} F
             </div>
           </div>
 
           <button
             type="button"
             @click="emit('reprint', p.id)"
-            title="Réimprimer le ticket officiel (marqué DUPLICATA)"
+            :title="$t('Réimprimer le ticket officiel (marqué DUPLICATA)')"
             class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-[11px] font-medium text-muted-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
           >
             <Printer class="h-3.5 w-3.5 text-muted-foreground" />
-            Duplicata
+            {{ $t("Duplicata") }}
           </button>
         </div>
       </li>
     </ul>
 
     <p v-else class="py-4 text-center text-xs text-muted-foreground">
-      Aucun encaissement enregistré.
+      {{ $t("Aucun encaissement enregistré.") }}
     </p>
   </section>
 </template>

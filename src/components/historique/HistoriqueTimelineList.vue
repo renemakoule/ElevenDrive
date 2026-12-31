@@ -60,7 +60,7 @@ const FILTER_TABS = [
             )
           "
           type="text"
-          placeholder="Rechercher par candidat, montant, référence, thème..."
+          :placeholder="$t('Rechercher par candidat, montant, référence, thème...')"
           class="w-full pl-9 pr-3 py-1.5 text-xs rounded-[4px] border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-brand"
         />
       </div>
@@ -78,7 +78,7 @@ const FILTER_TABS = [
               : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'
           "
         >
-          {{ tab.label }}
+          {{ $t(tab.label) }}
         </button>
 
         <button
@@ -92,7 +92,7 @@ const FILTER_TABS = [
               : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'
           "
         >
-          Dérogations
+          {{ $t("Dérogations") }}
         </button>
       </div>
     </div>
@@ -102,17 +102,17 @@ const FILTER_TABS = [
       <div
         class="p-3 bg-muted/40 border-b border-border flex items-center justify-between text-xs font-semibold text-muted-foreground"
       >
-        <span>Événements & Actions Chronologiques</span>
-        <span>{{ items.length }} résultat(s)</span>
+        <span>{{ $t("Événements & Actions Chronologiques") }}</span>
+        <span>{{ items.length }} {{ $t("résultat(s)") }}</span>
       </div>
 
       <div v-if="items.length === 0" class="p-12 text-center">
         <History class="h-10 w-10 text-muted-foreground/40 mx-auto mb-3" />
         <p class="text-sm font-medium text-foreground">
-          Aucun événement d'activité trouvé
+          {{ $t("Aucun événement d'activité trouvé") }}
         </p>
         <p class="text-xs text-muted-foreground mt-1">
-          Aucune action ne correspond à vos filtres de recherche actuels.
+          {{ $t("Aucune action ne correspond à vos filtres de recherche actuels.") }}
         </p>
       </div>
 
@@ -156,14 +156,14 @@ const FILTER_TABS = [
             >
               <div class="flex items-center gap-2 flex-wrap">
                 <h3 class="text-xs sm:text-sm font-semibold text-foreground">
-                  {{ item.titre }}
+                  {{ $td(item.titre) }}
                 </h3>
                 <span
                   v-if="item.isRealtimeLive"
                   class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500 text-white"
                 >
                   <Radio class="h-2.5 w-2.5" />
-                  EN DIRECT
+                  {{ $t("EN DIRECT") }}
                 </span>
               </div>
               <span class="text-[11px] text-muted-foreground whitespace-nowrap">
@@ -172,7 +172,7 @@ const FILTER_TABS = [
             </div>
 
             <p class="text-xs text-muted-foreground">
-              {{ item.description }}
+              {{ $td(item.description) }}
             </p>
 
             <div class="flex flex-wrap items-center gap-2 mt-2 pt-1">
@@ -180,7 +180,7 @@ const FILTER_TABS = [
                 class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium border"
                 :class="item.badgeClass"
               >
-                {{ item.badgeLabel }}
+                {{ $t(item.badgeLabel) }}
               </span>
 
               <span

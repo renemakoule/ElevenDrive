@@ -190,7 +190,7 @@ func (h *AuthHandler) Me(w http.ResponseWriter, r *http.Request) {
 			"can_view_agences":    role == models.RoleDirecteur || role == models.RoleSecretaire || role == models.RoleCaissier,
 			"can_configure_pin":   role == models.RoleDirecteur,
 			"can_manage_users":    role == models.RoleDirecteur || role == models.RoleSecretaire,
-			"can_change_password": role != models.RoleEleve,
+			"can_change_password": true,
 		}
 
 		Success(w, http.StatusOK, map[string]interface{}{

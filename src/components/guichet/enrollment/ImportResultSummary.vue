@@ -18,7 +18,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
           {{ result.total_crees }}
         </div>
         <div class="text-[10px] font-medium uppercase text-emerald-800">
-          Inscrits
+          {{ $t("Inscrits") }}
         </div>
       </div>
       <div class="rounded-[3px] border border-amber-200 bg-amber-50 p-2.5">
@@ -26,7 +26,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
           {{ result.total_ignores }}
         </div>
         <div class="text-[10px] font-medium uppercase text-amber-800">
-          Doublons ignorés
+          {{ $t("Doublons ignorés") }}
         </div>
       </div>
       <div class="rounded-[3px] border border-rose-200 bg-rose-50 p-2.5">
@@ -34,7 +34,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
           {{ result.total_erreurs }}
         </div>
         <div class="text-[10px] font-medium uppercase text-rose-800">
-          Erreurs
+          {{ $t("Erreurs") }}
         </div>
       </div>
     </div>
@@ -44,7 +44,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
       class="max-h-40 overflow-auto rounded-[3px] border border-border"
     >
       <div class="border-b border-border bg-muted/60 px-2.5 py-1.5 text-[10px] font-semibold uppercase text-muted-foreground">
-        Derniers dossiers créés
+        {{ $t("Derniers dossiers créés") }}
       </div>
       <ul class="divide-y divide-border text-[11px]">
         <li
@@ -57,7 +57,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
             {{ dos.nom_complet }}
           </span>
           <span class="font-mono text-muted-foreground">
-            {{ dos.numero_dossier }} · Solde: {{ fcfa(dos.solde_restant) }} F
+            {{ dos.numero_dossier }} · {{ $t("Solde:") }} {{ fcfa(dos.solde_restant) }} F
           </span>
         </li>
       </ul>
@@ -70,19 +70,19 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
       <div class="flex items-center justify-between">
         <span class="flex items-center gap-1.5 text-xs font-semibold text-rose-800">
           <AlertCircle class="h-3.5 w-3.5" />
-          Lignes non importées ({{ result.erreurs.length }})
+          {{ $t("Lignes non importées") }} ({{ result.erreurs.length }})
         </span>
         <button
           type="button"
           @click="exportImportErrorsCsv(props.result.erreurs)"
           class="inline-flex items-center gap-1 rounded-[3px] border border-rose-300 bg-white px-2 py-1 text-[10px] font-medium text-rose-800 hover:bg-rose-50"
         >
-          <Download class="h-3 w-3" /> Exporter rejets (.csv)
+          <Download class="h-3 w-3" /> {{ $t("Exporter rejets (.csv)") }}
         </button>
       </div>
       <ul class="max-h-28 overflow-auto space-y-0.5 text-[11px] text-rose-700">
         <li v-for="(err, idx) in result.erreurs" :key="idx">
-          #{{ err.index }} {{ err.nom }} {{ err.prenoms }} ({{ err.numero_piece_id || "—" }}) : {{ err.raison }}
+          #{{ err.index }} {{ err.nom }} {{ err.prenoms }} ({{ err.numero_piece_id || "—" }}) : {{ $td(err.raison) }}
         </li>
       </ul>
     </div>

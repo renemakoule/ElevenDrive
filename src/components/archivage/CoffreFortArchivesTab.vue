@@ -42,7 +42,7 @@ const motifLabels: Record<MotifArchivage, string> = {
         <input
           v-model="archivageStore.searchQuery"
           type="text"
-          placeholder="Rechercher par nom, prénom, N° dossier, boîte physique, permis..."
+          :placeholder="$t('Rechercher par nom, prénom, N° dossier, boîte physique, permis...')"
           class="w-full pl-9 pr-3 py-1.5 text-xs rounded-[4px] border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-brand"
         />
       </div>
@@ -53,12 +53,12 @@ const motifLabels: Record<MotifArchivage, string> = {
           v-model="archivageStore.filterMotif"
           class="px-2.5 py-1.5 rounded-[4px] text-xs border border-border bg-background text-foreground focus:outline-none"
         >
-          <option value="ALL">Tous les motifs</option>
-          <option value="PERMIS_OBTENU">Permis Obtenu / Admis</option>
-          <option value="DOSSIER_SOLDE">Formation Achevée</option>
-          <option value="ABANDON_DESISTEMENT">Abandon / Désistement</option>
-          <option value="PRESCRIPTION_LEGALE">Prescription Légale</option>
-          <option value="TRANSFERT_AUTRE_ECOLE">Transfert</option>
+          <option value="ALL">{{ $t("Tous les motifs") }}</option>
+          <option value="PERMIS_OBTENU">{{ $t("Permis obtenu / Admis") }}</option>
+          <option value="DOSSIER_SOLDE">{{ $t("Formation Achevée") }}</option>
+          <option value="ABANDON_DESISTEMENT">{{ $t("Abandon / Désistement") }}</option>
+          <option value="PRESCRIPTION_LEGALE">{{ $t("Prescription Légale") }}</option>
+          <option value="TRANSFERT_AUTRE_ECOLE">{{ $t("Transfert") }}</option>
         </select>
 
         <!-- Filtre année -->
@@ -66,13 +66,13 @@ const motifLabels: Record<MotifArchivage, string> = {
           v-model="archivageStore.filterAnnee"
           class="px-2.5 py-1.5 rounded-[4px] text-xs border border-border bg-background text-foreground focus:outline-none"
         >
-          <option value="ALL">Toutes les années</option>
+          <option value="ALL">{{ $t("Toutes les années") }}</option>
           <option
             v-for="an in archivageStore.anneesDisponibles"
             :key="an"
             :value="an"
           >
-            Année {{ an }}
+            {{ $t("Année") }} {{ an }}
           </option>
         </select>
       </div>
@@ -88,11 +88,10 @@ const motifLabels: Record<MotifArchivage, string> = {
           class="h-10 w-10 text-muted-foreground/40 mx-auto mb-3"
         />
         <p class="text-sm font-medium text-foreground">
-          Aucun dossier archivé trouvé
+          {{ $t("Aucun dossier archivé trouvé") }}
         </p>
         <p class="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
-          Vous pouvez transférer les dossiers terminés ou soldés depuis l'onglet
-          « Dossiers Éligibles ».
+          {{ $t("Vous pouvez transférer les dossiers terminés ou soldés depuis l'onglet « Dossiers Éligibles ».") }}
         </p>
       </div>
 

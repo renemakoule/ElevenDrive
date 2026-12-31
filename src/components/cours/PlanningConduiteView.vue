@@ -297,7 +297,7 @@ const envoyerWhatsApp = (s: SeanceConduite) => {
           class="px-3 py-1.5 rounded-[4px] flex items-center gap-2 transition cursor-pointer text-muted-foreground hover:text-foreground"
         >
           <Video class="w-3.5 h-3.5 text-sky-600" />
-          <span>Cours Théoriques (Code & Visio)</span>
+          <span>{{ $t("Cours Théoriques (Code & Visio)") }}</span>
         </button>
 
         <button
@@ -306,7 +306,7 @@ const envoyerWhatsApp = (s: SeanceConduite) => {
           class="px-3 py-1.5 rounded-[4px] flex items-center gap-2 transition cursor-pointer bg-card text-foreground font-bold border border-border"
         >
           <Car class="w-3.5 h-3.5 text-brand" />
-          <span>Conduite Pratique (Moniteurs & Flotte)</span>
+          <span>{{ $t("Conduite Pratique (Moniteurs & Flotte)") }}</span>
         </button>
       </div>
 
@@ -318,7 +318,7 @@ const envoyerWhatsApp = (s: SeanceConduite) => {
           title="Configurer vos créneaux horaires et jours de passage"
         >
           <Sliders class="w-3.5 h-3.5 text-brand" />
-          <span class="hidden sm:inline">Créneaux & Jours de passage</span>
+          <span class="hidden sm:inline">{{ $t("Créneaux & Jours de passage") }}</span>
         </button>
 
         <button
@@ -327,7 +327,7 @@ const envoyerWhatsApp = (s: SeanceConduite) => {
           class="flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Planifier une leçon</span>
+          <span>{{ $t("Planifier une leçon") }}</span>
         </button>
       </div>
     </div>

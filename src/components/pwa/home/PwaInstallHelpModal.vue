@@ -22,7 +22,7 @@ const emit = defineEmits<{
       <div class="flex items-center justify-between pb-3 border-b border-border">
         <div class="flex items-center gap-2">
           <Download class="w-5 h-5 text-brand" />
-          <h4 class="text-sm font-bold text-foreground">Comment installer cette application PWA ?</h4>
+          <h4 class="text-sm font-bold text-foreground">{{ $t("Comment installer cette application PWA ?") }}</h4>
         </div>
         <button
           type="button"
@@ -35,17 +35,17 @@ const emit = defineEmits<{
 
       <div class="space-y-3 text-xs text-muted-foreground leading-relaxed">
         <p>
-          Cette Progressive Web App fonctionne comme une application installée sur votre smartphone ou tablette, sans téléchargement lourd depuis les stores :
+          {{ $t("Cette Progressive Web App fonctionne comme une application installée sur votre smartphone ou tablette, sans téléchargement lourd depuis les stores :") }}
         </p>
 
         <div class="p-3 rounded-[4px] border border-border bg-muted/40 space-y-1">
-          <strong class="text-foreground block font-semibold">Sur Android (Google Chrome) :</strong>
-          <span>Appuyez sur les 3 points en haut à droite, puis sélectionnez <strong>« Ajouter à l'écran d'accueil »</strong> ou <strong>« Installer l'application »</strong>.</span>
+          <strong class="text-foreground block font-semibold">{{ $t("Sur Android (Google Chrome) :") }}</strong>
+          <span>{{ $t("Appuyez sur les 3 points en haut à droite, puis sélectionnez") }} <strong>« {{ $t("Ajouter à l'écran d'accueil") }} »</strong> {{ $t("ou") }} <strong>« {{ $t("Installer l'application") }} »</strong>.</span>
         </div>
 
         <div class="p-3 rounded-[4px] border border-border bg-muted/40 space-y-1">
-          <strong class="text-foreground block font-semibold">Sur iPhone / iPad (Apple Safari) :</strong>
-          <span>Appuyez sur l'icône de partage (le rectangle avec la flèche vers le haut), puis faites défiler et choisissez <strong>« Sur l'écran d'accueil »</strong>.</span>
+          <strong class="text-foreground block font-semibold">{{ $t("Sur iPhone / iPad (Apple Safari) :") }}</strong>
+          <span>{{ $t("Appuyez sur l'icône de partage (le rectangle avec la flèche vers le haut), puis faites défiler et choisissez") }} <strong>« {{ $t("Sur l'écran d'accueil") }} »</strong>.</span>
         </div>
       </div>
 
@@ -55,7 +55,7 @@ const emit = defineEmits<{
           @click="emit('close')"
           class="px-4 py-2 rounded-[4px] bg-brand text-white text-xs font-semibold hover:bg-brand-dark transition shadow-xs"
         >
-          J'ai compris
+          {{ $t("J'ai compris") }}
         </button>
       </div>
     </div>

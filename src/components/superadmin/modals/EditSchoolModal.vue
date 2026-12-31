@@ -5,6 +5,7 @@ import type {
   UpdateSchoolAdminPayload,
 } from "../../../types";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import { X, Building2, Save, Loader2 } from "lucide-vue-next";
 
 const props = defineProps<{
@@ -57,11 +58,12 @@ watch(
 );
 
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 
 const handleSubmit = () => {
   if (!form.nom_commercial.trim() || !form.code_unique.trim()) {
     guichetStore.showToast(
-      "Le nom commercial et le slug unique sont obligatoires.",
+      languageStore.t("Le nom commercial et le slug unique sont obligatoires."),
       "error",
     );
     return;
@@ -84,7 +86,7 @@ const handleSubmit = () => {
       >
         <div class="flex items-center gap-2 text-foreground font-semibold text-sm">
           <Building2 class="w-4 h-4 text-brand" />
-          <span>Modifier l'Établissement · {{ school.nom_commercial }}</span>
+          <span>{{ $t("Modifier l'Établissement") }} · {{ school.nom_commercial }}</span>
         </div>
         <button
           type="button"
@@ -103,7 +105,7 @@ const handleSubmit = () => {
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-muted-foreground mb-1 font-medium"
-              >Nom Commercial</label
+              >{{ $t("Nom Commercial") }}</label
             >
             <input
               v-model="form.nom_commercial"
@@ -115,7 +117,7 @@ const handleSubmit = () => {
 
           <div>
             <label class="block text-muted-foreground mb-1 font-medium"
-              >Code Unique (Slug URL)</label
+              >{{ $t("Code Unique (Slug URL)") }}</label
             >
             <input
               v-model="form.code_unique"
@@ -129,7 +131,7 @@ const handleSubmit = () => {
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-muted-foreground mb-1 font-medium"
-              >Numéro d'Agrément Officiel</label
+              >{{ $t("Numéro d'Agrément Officiel") }}</label
             >
             <input
               v-model="form.numero_agrement"
@@ -141,7 +143,7 @@ const handleSubmit = () => {
 
           <div>
             <label class="block text-muted-foreground mb-1 font-medium"
-              >Téléphone & WhatsApp</label
+              >{{ $t("Téléphone & WhatsApp") }}</label
             >
             <input
               v-model="form.telephone"
@@ -155,7 +157,7 @@ const handleSubmit = () => {
         <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block text-muted-foreground mb-1 font-medium"
-              >Email Établissement</label
+              >{{ $t("Email Établissement") }}</label
             >
             <input
               v-model="form.email"
@@ -166,7 +168,7 @@ const handleSubmit = () => {
           </div>
 
           <div>
-            <label class="block text-muted-foreground mb-1 font-medium">Ville</label>
+            <label class="block text-muted-foreground mb-1 font-medium">{{ $t("Ville") }}</label>
             <input
               v-model="form.ville"
               type="text"
@@ -175,7 +177,7 @@ const handleSubmit = () => {
           </div>
 
           <div>
-            <label class="block text-muted-foreground mb-1 font-medium">Pays</label>
+            <label class="block text-muted-foreground mb-1 font-medium">{{ $t("Pays") }}</label>
             <input
               v-model="form.pays"
               type="text"
@@ -187,7 +189,7 @@ const handleSubmit = () => {
         <div class="grid grid-cols-3 gap-3 pt-2 border-t border-border">
           <div>
             <label class="block text-muted-foreground mb-1 font-medium"
-              >Devise Monétaire</label
+              >{{ $t("Devise Monétaire") }}</label
             >
             <select
               v-model="form.devise"
@@ -202,7 +204,7 @@ const handleSubmit = () => {
 
           <div>
             <label class="block text-muted-foreground mb-1 font-medium"
-              >Nombre Postes / Machines</label
+              >{{ $t("Nombre Postes / Machines") }}</label
             >
             <input
               v-model.number="form.max_machines"
@@ -215,15 +217,15 @@ const handleSubmit = () => {
 
           <div>
             <label class="block text-muted-foreground mb-1 font-medium"
-              >Statut d'Accès</label
+              >{{ $t("Statut d'Accès") }}</label
             >
             <select
               v-model="form.est_actif"
               class="w-full h-8 px-2 rounded-[4px] bg-background border border-input font-semibold focus:outline-none focus:ring-1 focus:ring-ring focus:border-ring"
               :class="form.est_actif ? 'text-brand' : 'text-rose-600 dark:text-rose-400'"
             >
-              <option :value="true">ACTIF</option>
-              <option :value="false">SUSPENDU</option>
+              <option :value="true">{{ $t("ACTIF") }}</option>
+              <option :value="false">{{ $t("SUSPENDU") }}</option>
             </select>
           </div>
         </div>
@@ -237,7 +239,7 @@ const handleSubmit = () => {
             @click="emit('close')"
             class="px-3 py-1.5 rounded-[4px] bg-muted hover:bg-muted/80 text-foreground border border-border font-medium transition cursor-pointer"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
@@ -249,7 +251,7 @@ const handleSubmit = () => {
               class="w-3.5 h-3.5 animate-spin text-white"
             />
             <Save v-else class="w-3.5 h-3.5" />
-            <span>Enregistrer les modifications</span>
+            <span>{{ $t("Enregistrer les modifications") }}</span>
           </button>
         </div>
       </form>

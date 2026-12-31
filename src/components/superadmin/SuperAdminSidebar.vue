@@ -50,7 +50,7 @@ const currentYear = new Date().getFullYear();
         <span
           class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider px-2"
         >
-          Gestion Plateforme
+          {{ $t("Gestion Plateforme") }}
         </span>
         <nav class="mt-2 space-y-1">
           <!-- 1. Menu Auto-Écoles -->
@@ -70,7 +70,7 @@ const currentYear = new Date().getFullYear();
                 activeTab === 'schools' ? 'text-brand' : 'text-muted-foreground'
               "
             />
-            <span>Auto-Écoles</span>
+            <span>{{ $t("Auto-Écoles") }}</span>
             <span
               :class="[
                 'ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded-[3px]',
@@ -102,7 +102,7 @@ const currentYear = new Date().getFullYear();
                   : 'text-muted-foreground'
               "
             />
-            <span>Postes & Licences</span>
+            <span>{{ $t("Postes & Licences") }}</span>
           </button>
 
           <!-- 3. Menu Contrôle d'Accès & Droits -->
@@ -124,7 +124,7 @@ const currentYear = new Date().getFullYear();
                   : 'text-muted-foreground'
               "
             />
-            <span>Contrôle d'Accès</span>
+            <span>{{ $t("Contrôle d'Accès") }}</span>
           </button>
 
           <!-- 4. Menu Journal d'Audit Système -->
@@ -144,7 +144,7 @@ const currentYear = new Date().getFullYear();
                 activeTab === 'audit' ? 'text-brand' : 'text-muted-foreground'
               "
             />
-            <span>Journal d'Audit</span>
+            <span>{{ $t("Journal d'Audit") }}</span>
           </button>
 
           <!-- 7. Menu Logs & Télémétrie APM -->
@@ -164,7 +164,7 @@ const currentYear = new Date().getFullYear();
                 activeTab === 'telemetry' ? 'text-brand' : 'text-muted-foreground'
               "
             />
-            <span>Logs &amp; Télémétrie</span>
+            <span>{{ $t("Logs & Télémétrie") }}</span>
             <span
               v-if="technicalErrorsLog.length > 0"
               class="ml-auto rounded-[3px] bg-rose-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-rose-600 dark:text-rose-400"
@@ -187,7 +187,7 @@ const currentYear = new Date().getFullYear();
           <span
             class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider"
           >
-            Diffusion & Retours
+            {{ $t("Diffusion & Retours") }}
           </span>
           <span class="flex h-2 w-2 relative">
             <span
@@ -216,7 +216,7 @@ const currentYear = new Date().getFullYear();
                   : 'text-muted-foreground'
               "
             />
-            <span class="truncate whitespace-nowrap">Alerte</span>
+            <span class="truncate whitespace-nowrap">{{ $t("Alerte") }}</span>
             <span
               :class="[
                 'ml-auto shrink-0 text-[9px] px-1.5 py-0.5 rounded-[3px] font-semibold',
@@ -225,7 +225,7 @@ const currentYear = new Date().getFullYear();
                   : 'bg-muted text-muted-foreground',
               ]"
             >
-              Direct
+              {{ $t("Direct") }}
             </span>
           </button>
 
@@ -248,7 +248,7 @@ const currentYear = new Date().getFullYear();
                   : 'text-muted-foreground'
               "
             />
-            <span class="truncate whitespace-nowrap">Annonce</span>
+            <span class="truncate whitespace-nowrap">{{ $t("Annonce") }}</span>
             <span
               :class="[
                 'ml-auto shrink-0 text-[9px] px-1.5 py-0.5 rounded-[3px] font-semibold',
@@ -257,7 +257,7 @@ const currentYear = new Date().getFullYear();
                   : 'bg-muted text-muted-foreground',
               ]"
             >
-              Médias
+              {{ $t("Médias") }}
             </span>
           </button>
 
@@ -280,7 +280,7 @@ const currentYear = new Date().getFullYear();
                   : 'text-muted-foreground'
               "
             />
-            <span class="truncate whitespace-nowrap">Avis</span>
+            <span class="truncate whitespace-nowrap">{{ $t("Avis") }}</span>
             <span
               :class="[
                 'ml-auto shrink-0 text-[9px] px-1.5 py-0.5 rounded-[3px] font-semibold',
@@ -289,7 +289,7 @@ const currentYear = new Date().getFullYear();
                   : 'bg-muted text-muted-foreground',
               ]"
             >
-              Notes
+              {{ $t("Notes") }}
             </span>
           </button>
 
@@ -312,7 +312,7 @@ const currentYear = new Date().getFullYear();
                   : 'text-muted-foreground'
               "
             />
-            <span class="truncate whitespace-nowrap">Tickets</span>
+            <span class="truncate whitespace-nowrap">{{ $t("Tickets") }}</span>
             <span
               :class="[
                 'ml-auto shrink-0 text-[9px] px-1.5 py-0.5 rounded-[3px] font-semibold',
@@ -321,7 +321,7 @@ const currentYear = new Date().getFullYear();
                   : 'bg-muted text-muted-foreground',
               ]"
             >
-              SAV
+              {{ $t("SAV") }}
             </span>
           </button>
         </nav>
@@ -334,7 +334,7 @@ const currentYear = new Date().getFullYear();
         <span
           class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider"
         >
-          Volume Transigé
+          {{ $t("Volume Transigé") }}
         </span>
         <div class="text-sm font-bold font-mono text-foreground">
           {{ formatFCFA(stats.total_volume_paiement) }}
@@ -343,7 +343,7 @@ const currentYear = new Date().getFullYear();
         <div
           class="text-[11px] text-muted-foreground flex items-center justify-between"
         >
-          <span>Établissements actifs</span>
+          <span>{{ $t("Établissements actifs") }}</span>
           <span class="font-mono text-brand font-medium">
             {{ stats.active_schools }} / {{ stats.total_schools }}
           </span>

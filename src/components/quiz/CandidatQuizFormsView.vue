@@ -274,12 +274,12 @@ onUnmounted(() => {
             class="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
           >
             <ArrowLeft class="h-4 w-4" />
-            <span>Retour aux formulaires de quiz</span>
+            <span>{{ $t("Retour aux formulaires de quiz") }}</span>
           </button>
 
           <div class="flex items-center gap-3 text-xs">
             <span class="text-muted-foreground">
-              Répondu :
+              {{ $t("Répondu :") }}
               <strong class="text-foreground">
                 {{ answeredQuestionsCount }} / {{ activeQuiz.questions.length }}
               </strong>
@@ -302,22 +302,22 @@ onUnmounted(() => {
               <span
                 class="rounded bg-brand-light px-2 py-0.5 text-[10px] font-bold uppercase text-brand-dark"
               >
-                Permis {{ activeQuiz.categorie_permis }} · Envoyé par
+                {{ $t("Permis") }} {{ activeQuiz.categorie_permis }} · {{ $t("Envoyé par") }}
                 {{ activeQuiz.moniteur_nom }}
               </span>
               <span class="text-xs font-semibold text-muted-foreground">
-                Candidat :
+                {{ $t("Candidat :") }}
                 <strong class="text-foreground">{{ candidatNom }}</strong>
               </span>
             </div>
             <h2 class="text-base sm:text-lg font-extrabold text-foreground">
-              {{ activeQuiz.titre }}
+              {{ $td(activeQuiz.titre) }}
             </h2>
             <p
               v-if="activeQuiz.description"
               class="text-xs text-muted-foreground"
             >
-              {{ activeQuiz.description }}
+              {{ $td(activeQuiz.description) }}
             </p>
           </div>
         </div>
@@ -338,7 +338,7 @@ onUnmounted(() => {
             <div class="flex items-start justify-between gap-3">
               <div class="text-xs sm:text-sm font-bold text-foreground">
                 <span class="text-brand-dark mr-1">{{ qIdx + 1 }}.</span>
-                {{ q.intitule }}
+                {{ $td(q.intitule) }}
                 <span v-if="q.obligatoire" class="text-rose-500 ml-0.5">*</span>
               </div>
               <span
@@ -356,8 +356,7 @@ onUnmounted(() => {
                 v-if="q.type_question === 'CHOIX_MULTIPLE'"
                 class="text-[11px] text-muted-foreground"
               >
-                Plusieurs réponses possibles (cochez toutes les bonnes réponses)
-                :
+                {{ $t("Plusieurs réponses possibles (cochez toutes les bonnes réponses) :") }}
               </p>
 
               <button
@@ -388,7 +387,7 @@ onUnmounted(() => {
                     class="h-3 w-3"
                   />
                 </span>
-                <span>{{ opt.texte }}</span>
+                <span>{{ $td(opt.texte) }}</span>
               </button>
             </div>
 
@@ -396,7 +395,7 @@ onUnmounted(() => {
               <input
                 v-model="shortAnswers[q.id]"
                 type="text"
-                placeholder="Votre réponse..."
+                :placeholder="$t('Votre réponse...')"
                 class="w-full border-b-2 border-border bg-transparent px-1 py-2 text-xs sm:text-sm font-semibold text-foreground focus:border-brand focus:outline-none"
               />
             </div>
@@ -408,7 +407,7 @@ onUnmounted(() => {
               @click="closeQuiz"
               class="rounded-lg border border-border bg-card px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
             >
-              Annuler
+              {{ $t("Annuler") }}
             </button>
 
             <button
@@ -421,8 +420,8 @@ onUnmounted(() => {
               <span>
                 {{
                   quizStore.submitting
-                    ? "Envoi en cours..."
-                    : "Envoyer mes réponses au Moniteur"
+                    ? $t("Envoi en cours...")
+                    : $t("Envoyer mes réponses au Moniteur")
                 }}
               </span>
             </button>

@@ -84,14 +84,14 @@ defineExpose({ resetFields });
         class="font-bold text-xs text-foreground uppercase tracking-wider flex items-center gap-1.5"
       >
         <Megaphone class="w-4 h-4 text-brand" />
-        <span>Créer une Annonce</span>
+        <span>{{ $t("Créer une Annonce") }}</span>
       </span>
       <span
         v-if="isFormSuccess"
         class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1"
       >
         <CheckCircle2 class="w-3.5 h-3.5" />
-        <span>Publiée avec succès !</span>
+        <span>{{ $t("Publiée avec succès !") }}</span>
       </span>
     </div>
 
@@ -99,7 +99,7 @@ defineExpose({ resetFields });
       <!-- Format -->
       <div>
         <label class="block text-[11px] font-semibold text-muted-foreground mb-1">
-          Format de l'annonce
+          {{ $t("Format de l'annonce") }}
         </label>
         <div class="grid grid-cols-3 gap-1.5">
           <button
@@ -113,7 +113,7 @@ defineExpose({ resetFields });
             "
           >
             <FileText class="w-3 h-3" />
-            <span>Texte seul</span>
+            <span>{{ $t("Texte seul") }}</span>
           </button>
           <button
             type="button"
@@ -126,7 +126,7 @@ defineExpose({ resetFields });
             "
           >
             <ImageIcon class="w-3 h-3" />
-            <span>Texte + Image</span>
+            <span>{{ $t("Texte + Image") }}</span>
           </button>
           <button
             type="button"
@@ -139,7 +139,7 @@ defineExpose({ resetFields });
             "
           >
             <ImageIcon class="w-3 h-3" />
-            <span>Image seule</span>
+            <span>{{ $t("Image seule") }}</span>
           </button>
         </div>
       </div>
@@ -147,7 +147,7 @@ defineExpose({ resetFields });
       <!-- Audience -->
       <div>
         <label class="block text-[11px] font-semibold text-muted-foreground mb-1">
-          Audience visée
+          {{ $t("Audience visée") }}
         </label>
         <div class="grid grid-cols-2 gap-2 mb-2">
           <button
@@ -160,7 +160,7 @@ defineExpose({ resetFields });
                 : 'bg-muted text-muted-foreground border-border hover:text-foreground'
             "
           >
-            Toutes les auto-écoles
+            {{ $t("Toutes les auto-écoles") }}
           </button>
           <button
             type="button"
@@ -172,7 +172,7 @@ defineExpose({ resetFields });
                 : 'bg-muted text-muted-foreground border-border hover:text-foreground'
             "
           >
-            Établissement précis
+            {{ $t("Établissement précis") }}
           </button>
         </div>
 
@@ -182,9 +182,9 @@ defineExpose({ resetFields });
           required
           class="w-full p-2 text-xs rounded-[4px] border border-border bg-background"
         >
-          <option value="" disabled>Sélectionner l'auto-école ciblée...</option>
+          <option value="" disabled>{{ $t("Sélectionner l'auto-école ciblée...") }}</option>
           <option v-for="s in schools" :key="s.id" :value="s.id">
-            {{ s.nom_commercial || (s as any).nom }} ({{ s.ville || "Actif" }})
+            {{ s.nom_commercial || (s as any).nom }} ({{ s.ville || $t("Actif") }})
           </option>
         </select>
       </div>
@@ -192,13 +192,13 @@ defineExpose({ resetFields });
       <!-- Titre -->
       <div v-if="form.typeFormat !== 'image_only'">
         <label class="block text-[11px] font-semibold text-muted-foreground mb-1">
-          Titre de l'annonce ou de l'événement
+          {{ $t("Titre de l'annonce ou de l'événement") }}
         </label>
         <input
           v-model="form.titre"
           type="text"
           required
-          placeholder="Ex: Stage de recyclage moniteurs / Webinaire..."
+          :placeholder="$t('Ex: Stage de recyclage moniteurs / Webinaire...')"
           class="w-full px-3 py-1.5 text-xs rounded-[4px] border border-border bg-background focus:outline-hidden focus:ring-1 focus:ring-brand"
         />
       </div>
@@ -206,13 +206,13 @@ defineExpose({ resetFields });
       <!-- Contenu texte -->
       <div v-if="form.typeFormat !== 'image_only'">
         <label class="block text-[11px] font-semibold text-muted-foreground mb-1">
-          Message / Description
+          {{ $t("Message / Description") }}
         </label>
         <textarea
           v-model="form.contenu"
           rows="3"
           required
-          placeholder="Détaillez les informations de l'annonce ou de la manifestation..."
+          :placeholder="$t('Détaillez les informations de l\'annonce ou de la manifestation...')"
           class="w-full p-2.5 text-xs rounded-[4px] border border-border bg-background focus:outline-hidden focus:ring-1 focus:ring-brand"
         ></textarea>
       </div>
@@ -223,24 +223,24 @@ defineExpose({ resetFields });
         class="space-y-2"
       >
         <label class="block text-[11px] font-semibold text-muted-foreground">
-          Visuel de l'annonce (Image / Affiche)
+          {{ $t("Visuel de l'annonce (Image / Affiche)") }}
         </label>
 
         <div class="flex items-center gap-2">
           <input
             v-model="form.imageUrl"
             type="url"
-            placeholder="URL de l'image (https://...)"
+            :placeholder="$t('URL de l\'image (https://...)')"
             class="flex-1 px-3 py-1.5 text-xs rounded-[4px] border border-border bg-background"
           />
           <button
             type="button"
             @click="fileInputRef?.click()"
             class="px-2.5 py-1.5 rounded-[4px] border border-border bg-muted hover:bg-muted/80 text-foreground flex items-center gap-1.5 text-xs cursor-pointer"
-            title="Téléverser depuis l'ordinateur"
+            :title="$t('Téléverser depuis l\'ordinateur')"
           >
             <Upload class="w-3.5 h-3.5" />
-            <span>Fichier</span>
+            <span>{{ $t("Fichier") }}</span>
           </button>
           <input
             ref="fileInputRef"
@@ -257,7 +257,7 @@ defineExpose({ resetFields });
         >
           <img
             :src="form.imageUrl"
-            alt="Aperçu annonce"
+            :alt="$t('Aperçu annonce')"
             class="w-full h-36 object-cover"
           />
           <button
@@ -265,7 +265,7 @@ defineExpose({ resetFields });
             @click="form.imageUrl = ''"
             class="absolute top-2 right-2 px-2 py-0.5 rounded bg-black/70 text-white text-[10px] hover:bg-black"
           >
-            Retirer
+            {{ $t("Retirer") }}
           </button>
         </div>
       </div>
@@ -276,7 +276,7 @@ defineExpose({ resetFields });
           <label
             class="block text-[10px] font-semibold text-muted-foreground mb-1"
           >
-            Date de l'événement (Optionnel)
+            {{ $t("Date de l'événement (Optionnel)") }}
           </label>
           <input
             v-model="form.dateEvenement"
@@ -288,7 +288,7 @@ defineExpose({ resetFields });
           <label
             class="block text-[10px] font-semibold text-muted-foreground mb-1"
           >
-            Lien web d'action (Optionnel)
+            {{ $t("Lien web d'action (Optionnel)") }}
           </label>
           <input
             v-model="form.lienAction"
@@ -304,7 +304,7 @@ defineExpose({ resetFields });
         class="p-2.5 rounded-[4px] bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs flex items-center gap-2"
       >
         <AlertCircle class="w-4 h-4 shrink-0" />
-        <span>{{ errorMessage }}</span>
+        <span>{{ $td(errorMessage) }}</span>
       </div>
 
       <div class="pt-2">
@@ -317,8 +317,8 @@ defineExpose({ resetFields });
           <Send v-else class="w-3.5 h-3.5" />
           <span>{{
             isSubmitting
-              ? "Publication en cours..."
-              : "Diffuser l'annonce maintenant"
+              ? $t("Publication en cours...")
+              : $t("Diffuser l'annonce maintenant")
           }}</span>
         </button>
       </div>

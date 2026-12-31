@@ -330,3 +330,72 @@ pub fn get_moniteurs(db: State<Database>) -> Result<Vec<serde_json::Value>, Stri
     Ok(list)
 }
 
+#[tauri::command]
+pub fn get_planning_conduite(
+    date: Option<String>,
+    moniteur_id: Option<String>,
+    db: State<Database>,
+) -> Result<Vec<serde_json::Value>, String> {
+    let conn = db.conn.lock().map_err(|e| e.to_string())?;
+    let trimmed_date = date.unwrap_or_default().trim().to_string();
+    let is_all = trimmed_date.is_empty() || trimmed_date.eq_ignore_ascii_case("ALL");
+    let mon_filter = moniteur_id.unwrap_or_default().trim().to_string();
+
+    let mut sql = String::from(
+        "SELECT id, auto_ecole_id, agence_id, dossier_id, COALESCE(candidat_id, ''), COALESCE(candidat_nom, ''),
+                COALESCE(telephone_whatsapp, ''), photo_url, COALESCE(formule_nom, ''), moniteur_id, COALESCE(moniteur_nom, 'Moniteur Assigné'),
+                vehicule_id, COALESCE(vehicule_immatriculation, ''), COALESCE(vehicule_modele, ''), COALESCE(vehicule_km, 0),
+                date_seance, heure_debut, heure_fin, COALESCE(duree_minutes, 60), COALESCE(statut, 'PLANIFIEE'),
+                COALESCE(heures_deja_effectuees, 0), COALESCE(heures_forfait_total, 20),
+                COALESCE(competences_travaillees, '[]'), commentaire_moniteur, signature_eleve_url
+         FROM seances_conduite WHERE 1=1"
+    );
+
+    if !is_all {
+        sql.push_str(&format!(" AND date_seance = '{}'", trimmed_date.replace('\'', "''")));
+    }
+    if !mon_filter.is_empty() {
+        sql.push_str(&format!(" AND moniteur_id = '{}'", mon_filter.replace('\'', "''")));
+    }
+    sql.push_str(" ORDER BY date_seance DESC, heure_debut ASC LIMIT 150");
+
+    let mut stmt = conn.prepare(&sql).map_err(|e| e.to_string())?;
+    let rows = stmt.query_map([], |row| {
+        let comp_str: String = row.get(22)?;
+        let comps: serde_json::Value = serde_json::from_str(&comp_str).unwrap_or_else(|_| serde_json::json!([]));
+        Ok(serde_json::json!({
+            "id": row.get::<_, String>(0)?,
+            "auto_ecole_id": row.get::<_, String>(1)?,
+            "agence_id": row.get::<_, String>(2)?,
+            "dossier_id": row.get::<_, String>(3)?,
+            "candidat_id": row.get::<_, String>(4)?,
+            "candidat_nom": row.get::<_, String>(5)?,
+            "telephone_whatsapp": row.get::<_, String>(6)?,
+            "photo_url": row.get::<_, Option<String>>(7)?,
+            "formule_nom": row.get::<_, String>(8)?,
+            "moniteur_id": row.get::<_, Option<String>>(9)?,
+            "moniteur_nom": row.get::<_, String>(10)?,
+            "vehicule_id": row.get::<_, Option<String>>(11)?,
+            "vehicule_immatriculation": row.get::<_, String>(12)?,
+            "vehicule_modele": row.get::<_, String>(13)?,
+            "vehicule_km": row.get::<_, i64>(14)?,
+            "date_seance": row.get::<_, String>(15)?,
+            "heure_debut": row.get::<_, String>(16)?,
+            "heure_fin": row.get::<_, String>(17)?,
+            "duree_minutes": row.get::<_, i64>(18)?,
+            "statut": row.get::<_, String>(19)?,
+            "heures_deja_effectuees": row.get::<_, i64>(20)?,
+            "heures_forfait_total": row.get::<_, i64>(21)?,
+            "competences_travaillees": comps,
+            "commentaire_moniteur": row.get::<_, Option<String>>(23)?,
+            "signature_eleve_url": row.get::<_, Option<String>>(24)?,
+        }))
+    }).map_err(|e| e.to_string())?;
+
+    let mut list = Vec::new();
+    for r in rows.flatten() {
+        list.push(r);
+    }
+    Ok(list)
+}
+

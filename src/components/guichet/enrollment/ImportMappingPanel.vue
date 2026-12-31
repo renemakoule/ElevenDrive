@@ -86,7 +86,7 @@ const unmappedSelectedCount = computed(
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="text-[11px] font-semibold text-foreground">
-            Formules à inscrire ({{ includedFormulaLabels.length }}/{{
+            {{ $t("Formules à inscrire") }} ({{ includedFormulaLabels.length }}/{{
               formulaLabels.length
             }})
           </span>
@@ -94,7 +94,7 @@ const unmappedSelectedCount = computed(
             v-if="unmappedSelectedCount > 0"
             class="text-[10px] font-medium text-amber-700"
           >
-            {{ unmappedSelectedCount }} à associer
+            {{ unmappedSelectedCount }} {{ $t("à associer") }}
           </span>
         </div>
 
@@ -104,7 +104,7 @@ const unmappedSelectedCount = computed(
             @click="selectAllFormulas"
             class="font-medium text-brand hover:underline"
           >
-            Tout cocher
+            {{ $t("Tout cocher") }}
           </button>
           <span class="text-border">|</span>
           <button
@@ -112,7 +112,7 @@ const unmappedSelectedCount = computed(
             @click="clearAllFormulas"
             class="font-medium text-muted-foreground hover:text-foreground hover:underline"
           >
-            Tout décocher
+            {{ $t("Tout décocher") }}
           </button>
         </div>
       </div>
@@ -158,9 +158,9 @@ const unmappedSelectedCount = computed(
                 : 'border-amber-400 bg-amber-50 text-amber-900',
             ]"
           >
-            <option value="">-- Non associée --</option>
+            <option value="">{{ $t("-- Non associée --") }}</option>
             <option v-for="f in formules" :key="f.id" :value="f.id">
-              {{ f.intitule }} ({{ f.categorie_permis }})
+              {{ $td(f.intitule) }} ({{ f.categorie_permis }})
             </option>
           </select>
         </div>
@@ -181,7 +181,7 @@ const unmappedSelectedCount = computed(
           type="checkbox"
           class="rounded border-border"
         />
-        Utiliser la formule par défaut si non associée
+        {{ $t("Utiliser la formule par défaut si non associée") }}
       </label>
       <label class="flex items-center gap-1.5 text-foreground cursor-pointer">
         <input
@@ -195,7 +195,7 @@ const unmappedSelectedCount = computed(
           type="checkbox"
           class="rounded border-border"
         />
-        Générer N° provisoire (PROV-...) si pièce absente
+        {{ $t("Générer N° provisoire (PROV-...) si pièce absente") }}
       </label>
     </div>
 
@@ -208,19 +208,18 @@ const unmappedSelectedCount = computed(
       >
         <span class="flex items-center gap-1.5">
           <SlidersHorizontal class="h-3.5 w-3.5 text-brand" />
-          Correspondance des colonnes Excel
+          {{ $t("Correspondance des colonnes Excel") }}
           <span
             v-if="missingRequiredFields.length > 0"
             class="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800"
           >
-            {{ missingRequiredFields.length }} colonne(s) requise(s) à vérifier
+            {{ missingRequiredFields.length }} {{ $t("colonne(s) requise(s) à vérifier") }}
           </span>
           <span
             v-else-if="unmappedExcelHeaders.length > 0"
             class="text-[10px] text-muted-foreground"
           >
-            ({{ unmappedExcelHeaders.length }} colonne(s) supplémentaire(s)
-            ignorée(s))
+            ({{ unmappedExcelHeaders.length }} {{ $t("colonne(s) supplémentaire(s) ignorée(s)") }})
           </span>
         </span>
         <ChevronUp v-if="showColumnMapper" class="h-3.5 w-3.5" />
@@ -235,7 +234,7 @@ const unmappedSelectedCount = computed(
             class="flex flex-col gap-0.5 text-[10px]"
           >
             <label class="font-medium text-muted-foreground">
-              {{ def.label }}
+              {{ $t(def.label) }}
               <span v-if="def.required" class="text-rose-600">*</span>
             </label>
             <select
@@ -249,7 +248,7 @@ const unmappedSelectedCount = computed(
               "
               class="h-7 rounded-[3px] border border-border bg-card px-1.5 text-[11px] text-foreground"
             >
-              <option value="">-- Non mappée / Défaut --</option>
+              <option value="">{{ $t("-- Non mappée / Défaut --") }}</option>
               <option v-for="h in headers" :key="h" :value="h">{{ h }}</option>
             </select>
           </div>
@@ -259,7 +258,7 @@ const unmappedSelectedCount = computed(
           v-if="unmappedExcelHeaders.length > 0"
           class="text-[10px] text-muted-foreground"
         >
-          Colonnes du fichier ignorées (absentes du système) :
+          {{ $t("Colonnes du fichier ignorées (absentes du système) :") }}
           <span class="font-mono text-foreground">{{
             unmappedExcelHeaders.join(", ")
           }}</span>

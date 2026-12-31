@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
 import { useOfflineDownloadsStore } from '../../stores/offlineDownloadsStore';
+import { useLanguageStore } from '../../stores/languageStore';
 import type { OfflineItem } from '../../services/offlineStorageService';
 import OfflineItemViewerModal from './OfflineItemViewerModal.vue';
 import {
@@ -24,6 +25,8 @@ const emit = defineEmits<{
 }>();
 
 const offlineStore = useOfflineDownloadsStore();
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 const activePreviewItem = ref<OfflineItem | null>(null);
 
 onMounted(() => {
@@ -36,13 +39,13 @@ const openItem = (item: OfflineItem) => {
 };
 
 const handleDelete = async (item: OfflineItem) => {
-  if (confirm(`Voulez-vous supprimer "${item.titre}" de votre espace hors-ligne ?`)) {
+  if (confirm(`${t("Voulez-vous supprimer")} "${item.titre}" ${t("de votre espace hors-ligne ?")}`)) {
     await offlineStore.removeDownload(item.id);
   }
 };
 
 const handleClearAll = async () => {
-  if (confirm("Confirmez-vous la suppression de TOUS vos téléchargements hors-ligne ?")) {
+  if (confirm(t("Confirmez-vous la suppression de TOUS vos téléchargements hors-ligne ?"))) {
     await offlineStore.clearAllDownloads();
   }
 };
@@ -57,10 +60,10 @@ const handleClearAll = async () => {
     >
       <div class="flex items-center space-x-2">
         <WifiOff class="w-4 h-4 text-amber-500 shrink-0" />
-        <span>Vous êtes actuellement <strong>hors-ligne</strong>. Vos cours et épreuves téléchargés restent 100% accessibles.</span>
+        <span>{{ $t("Vous êtes actuellement hors-ligne. Vos cours et épreuves téléchargés restent 100% accessibles.") }}</span>
       </div>
       <span class="px-2 py-0.5 rounded bg-amber-500/20 text-[10px] uppercase font-bold tracking-wider">
-        Mode Hors-Ligne
+        {{ $t("Mode Hors-Ligne") }}
       </span>
     </div>
 
@@ -73,14 +76,14 @@ const handleClearAll = async () => {
         <div>
           <div class="flex items-center gap-1.5 flex-wrap">
             <h2 class="text-xs sm:text-sm font-bold text-foreground">
-              Téléchargements Hors-Ligne
+              {{ $t("Téléchargements Hors-Ligne") }}
             </h2>
             <span class="inline-flex items-center gap-1 text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600">
-              <CheckCircle2 class="w-2.5 h-2.5" /> Local
+              <CheckCircle2 class="w-2.5 h-2.5" /> {{ $t("Local") }}
             </span>
           </div>
           <p class="text-[11px] text-muted-foreground mt-0.5">
-            Cours, annales et guides vidéo accessibles sans connexion Internet.
+            {{ $t("Cours, annales et guides vidéo accessibles sans connexion Internet.") }}
           </p>
         </div>
       </div>
@@ -89,9 +92,9 @@ const handleClearAll = async () => {
       <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-between md:justify-end">
         <div class="flex items-center gap-2 px-3 py-1.5 rounded-[5px] border border-border bg-muted/30 text-xs">
           <HardDrive class="w-3.5 h-3.5 text-muted-foreground" />
-          <span class="text-muted-foreground">Espace utilisé :</span>
+          <span class="text-muted-foreground">{{ $t("Espace utilisé :") }}</span>
           <strong class="text-foreground font-mono">{{ offlineStore.stats.totalSizeFormatted }}</strong>
-          <span class="text-muted-foreground">({{ offlineStore.stats.total }} élément(s))</span>
+          <span class="text-muted-foreground">({{ offlineStore.stats.total }} {{ $t("élément(s)") }})</span>
         </div>
 
         <button
@@ -99,10 +102,10 @@ const handleClearAll = async () => {
           type="button"
           @click="handleClearAll"
           class="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-600 text-xs font-semibold transition cursor-pointer"
-          title="Supprimer tous les fichiers pour libérer de l'espace"
+          :title="$t('Supprimer tous les fichiers pour libérer de l\'espace')"
         >
           <Trash2 class="w-3.5 h-3.5" />
-          <span class="hidden sm:inline">Vider l'espace</span>
+          <span class="hidden sm:inline">{{ $t("Vider l'espace") }}</span>
         </button>
       </div>
     </section>
@@ -119,7 +122,7 @@ const handleClearAll = async () => {
             ? 'bg-card text-foreground border border-border'
             : 'text-muted-foreground hover:text-foreground'"
         >
-          Tous ({{ offlineStore.stats.total }})
+          {{ $t("Tous") }} ({{ offlineStore.stats.total }})
         </button>
 
         <button
@@ -130,7 +133,7 @@ const handleClearAll = async () => {
             ? 'bg-card text-foreground border border-border'
             : 'text-muted-foreground hover:text-foreground'"
         >
-          Supports de Cours ({{ offlineStore.stats.supportsCount }})
+          {{ $t("Supports de Cours") }} ({{ offlineStore.stats.supportsCount }})
         </button>
 
         <button
@@ -141,7 +144,7 @@ const handleClearAll = async () => {
             ? 'bg-card text-foreground border border-border'
             : 'text-muted-foreground hover:text-foreground'"
         >
-          Épreuves PDF ({{ offlineStore.stats.epreuvesCount }})
+          {{ $t("Épreuves PDF") }} ({{ offlineStore.stats.epreuvesCount }})
         </button>
 
         <button
@@ -152,7 +155,7 @@ const handleClearAll = async () => {
             ? 'bg-card text-foreground border border-border'
             : 'text-muted-foreground hover:text-foreground'"
         >
-          Vidéos ({{ offlineStore.stats.tutorielsCount }})
+          {{ $t("Vidéos") }} ({{ offlineStore.stats.tutorielsCount }})
         </button>
       </div>
 
@@ -161,7 +164,7 @@ const handleClearAll = async () => {
         <input
           v-model="offlineStore.searchQuery"
           type="text"
-          placeholder="Rechercher hors-ligne..."
+          :placeholder="$t('Rechercher hors-ligne...')"
           class="w-full h-8 pl-8 pr-3 rounded-[5px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark"
         />
         <Search class="w-3.5 h-3.5 text-muted-foreground absolute left-2.5 top-2.5" />
@@ -179,10 +182,10 @@ const handleClearAll = async () => {
 
       <div class="space-y-1 max-w-md mx-auto">
         <h3 class="text-sm sm:text-base font-bold text-foreground">
-          Aucun document téléchargé hors-ligne
+          {{ $t("Aucun document téléchargé hors-ligne") }}
         </h3>
         <p class="text-xs text-muted-foreground">
-          Téléchargez vos cours, fiches pratiques et sujets d'épreuves pour y accéder à tout moment, même dans les transports ou sans forfait data.
+          {{ $t("Téléchargez vos cours, fiches pratiques et sujets d'épreuves pour y accéder à tout moment, même dans les transports ou sans forfait data.") }}
         </p>
       </div>
 
@@ -193,7 +196,7 @@ const handleClearAll = async () => {
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-xs"
         >
           <FileText class="w-3.5 h-3.5" />
-          <span>Explorer les supports</span>
+          <span>{{ $t("Explorer les supports") }}</span>
         </button>
 
         <button
@@ -202,7 +205,7 @@ const handleClearAll = async () => {
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border hover:bg-muted text-foreground font-semibold text-xs transition"
         >
           <BookOpen class="w-3.5 h-3.5 text-brand" />
-          <span>Voir les épreuves PDF</span>
+          <span>{{ $t("Voir les épreuves PDF") }}</span>
         </button>
 
         <button
@@ -211,7 +214,7 @@ const handleClearAll = async () => {
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border hover:bg-muted text-foreground font-semibold text-xs transition"
         >
           <Film class="w-3.5 h-3.5 text-red-500" />
-          <span>Découvrir les tutoriels</span>
+          <span>{{ $t("Découvrir les tutoriels") }}</span>
         </button>
       </div>
     </div>
@@ -238,20 +241,20 @@ const handleClearAll = async () => {
                 :is="item.type === 'TUTORIEL' ? Film : (item.type === 'EPREUVE' ? BookOpen : FileText)"
                 class="w-3 h-3"
               />
-              {{ item.type === 'SUPPORT' ? 'Support de cours' : (item.type === 'EPREUVE' ? 'Épreuve PDF' : 'Tutoriel Vidéo') }}
+              {{ item.type === 'SUPPORT' ? $t('Support de cours') : (item.type === 'EPREUVE' ? $t('Épreuve PDF') : $t('Tutoriel Vidéo')) }}
             </span>
 
             <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-              <CheckCircle2 class="w-3 h-3" /> Hors-Ligne
+              <CheckCircle2 class="w-3 h-3" /> {{ $t("Hors-Ligne") }}
             </span>
           </div>
 
           <h3 class="text-xs sm:text-sm font-bold text-foreground leading-snug line-clamp-2">
-            {{ item.titre }}
+            {{ $td(item.titre) }}
           </h3>
 
           <p v-if="item.description" class="text-[11px] text-muted-foreground line-clamp-2">
-            {{ item.description }}
+            {{ $td(item.description) }}
           </p>
         </div>
 
@@ -259,7 +262,7 @@ const handleClearAll = async () => {
           <!-- Métadonnées taille et date -->
           <div class="flex items-center justify-between text-[10px] text-muted-foreground">
             <span class="font-mono font-semibold text-foreground">{{ item.taille_formatee }}</span>
-            <span>Permis <strong>{{ item.categorie_permis }}</strong></span>
+            <span>{{ $t("Permis") }} <strong>{{ item.categorie_permis }}</strong></span>
             <span>{{ new Date(item.date_telechargement).toLocaleDateString('fr-FR') }}</span>
           </div>
 
@@ -271,14 +274,14 @@ const handleClearAll = async () => {
               class="flex-1 flex items-center justify-center space-x-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer shadow-xs active:scale-[0.99]"
             >
               <component :is="item.type === 'TUTORIEL' ? Play : Eye" class="w-3.5 h-3.5 fill-current" />
-              <span>{{ item.type === 'TUTORIEL' ? 'Regarder' : 'Consulter' }}</span>
+              <span>{{ item.type === 'TUTORIEL' ? $t('Regarder') : $t('Consulter') }}</span>
             </button>
 
             <button
               type="button"
               @click="handleDelete(item)"
               class="p-2 rounded-lg border border-border hover:bg-red-500/10 text-muted-foreground hover:text-red-600 transition cursor-pointer"
-              title="Supprimer du stockage hors-ligne"
+              :title="$t('Supprimer du stockage hors-ligne')"
             >
               <Trash2 class="w-3.5 h-3.5" />
             </button>

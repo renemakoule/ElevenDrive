@@ -79,14 +79,14 @@ const openExternal = () => {
         <div class="flex items-center space-x-2.5 min-w-0">
           <span class="inline-flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-red-500/10 text-red-600 border border-red-500/20 uppercase tracking-wider">
             <Play class="w-3 h-3 fill-current" />
-            Tutoriel Vidéo
+            {{ $t("Tutoriel Vidéo") }}
           </span>
           <div class="min-w-0">
             <h2 class="text-xs sm:text-sm font-bold text-foreground truncate">
-              {{ video.titre }}
+              {{ $td(video.titre) }}
             </h2>
             <p class="text-[10px] text-muted-foreground">
-              Permis <strong>{{ video.categorie_permis }}</strong> · {{ video.duree_minutes ? video.duree_minutes + ' min' : 'Vidéo de formation' }}
+              {{ $t("Permis") }} <strong>{{ video.categorie_permis }}</strong> · {{ video.duree_minutes ? video.duree_minutes + ' min' : $t('Vidéo de formation') }}
             </p>
           </div>
         </div>
@@ -96,10 +96,10 @@ const openExternal = () => {
             type="button"
             @click="openExternal"
             class="flex items-center space-x-1 px-2.5 py-1 rounded-[4px] border border-border hover:bg-muted text-xs font-semibold text-foreground transition cursor-pointer"
-            title="Ouvrir la vidéo sur la plateforme d'origine"
+            :title="$t('Ouvrir la vidéo sur la plateforme d\'origine')"
           >
             <ExternalLink class="w-3.5 h-3.5" />
-            <span class="hidden sm:inline">Plein écran web</span>
+            <span class="hidden sm:inline">{{ $t("Plein écran web") }}</span>
           </button>
 
           <button
@@ -132,7 +132,7 @@ const openExternal = () => {
             autoplay
             class="w-full h-full object-contain"
           >
-            Votre navigateur ne supporte pas la balise vidéo.
+            {{ $t("Votre navigateur ne supporte pas la balise vidéo.") }}
           </video>
         </template>
       </div>
@@ -141,15 +141,15 @@ const openExternal = () => {
       <footer class="p-4 border-t border-border bg-card space-y-2 text-xs">
         <div class="flex items-center justify-between text-[11px] text-muted-foreground">
           <span class="flex items-center gap-1.5 font-medium text-foreground">
-            <User class="w-3.5 h-3.5 text-brand" /> Ajouté par : {{ video.ajoute_par || 'Direction Pédagogique' }}
+            <User class="w-3.5 h-3.5 text-brand" /> {{ $t("Ajouté par :") }} {{ video.ajoute_par || $t('Direction Pédagogique') }}
           </span>
           <span class="flex items-center gap-1">
-            <Clock class="w-3.5 h-3.5" /> {{ video.vues_count || 0 }} consultation(s)
+            <Clock class="w-3.5 h-3.5" /> {{ video.vues_count || 0 }} {{ $t("consultation(s)") }}
           </span>
         </div>
 
         <p v-if="video.description" class="text-muted-foreground leading-relaxed">
-          {{ video.description }}
+          {{ $td(video.description) }}
         </p>
       </footer>
     </div>

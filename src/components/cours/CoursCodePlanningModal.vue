@@ -199,15 +199,15 @@ const handleSubmit = async () => {
             <h2 class="text-sm font-bold text-foreground">
               {{
                 seanceToReprogram
-                  ? "Reprogrammer le cours bloqué"
-                  : "Planifier une séance de code"
+                  ? $t("Reprogrammer le cours bloqué")
+                  : $t("Planifier une séance de code")
               }}
             </h2>
             <p class="text-[11px] text-muted-foreground">
               {{
                 seanceToReprogram
-                  ? "Définissez la nouvelle date et les nouveaux horaires pour réactiver le cours"
-                  : "Définition du créneau, du thème et de la visioconférence"
+                  ? $t("Définissez la nouvelle date et les nouveaux horaires pour réactiver le cours")
+                  : $t("Définition du créneau, du thème et de la visioconférence")
               }}
             </p>
           </div>
@@ -229,7 +229,7 @@ const handleSubmit = async () => {
         <!-- Type de séance : En ligne vs Salle -->
         <div>
           <label class="block font-semibold text-foreground mb-1.5"
-            >Type de session *</label
+            >{{ $t("Type de session *") }}</label
           >
           <div class="grid grid-cols-2 gap-2">
             <button
@@ -243,7 +243,7 @@ const handleSubmit = async () => {
               "
             >
               <Video class="w-4 h-4 text-brand" />
-              <span>Cours en ligne (Visioconférence)</span>
+              <span>{{ $t("Cours en ligne (Visioconférence)") }}</span>
             </button>
 
             <button
@@ -256,7 +256,7 @@ const handleSubmit = async () => {
                   : 'border-border bg-card text-muted-foreground hover:bg-muted'
               "
             >
-              <span>En Salle (Présentiel à l'agence)</span>
+              <span>{{ $t("En Salle (Présentiel à l'agence)") }}</span>
             </button>
           </div>
         </div>
@@ -264,7 +264,7 @@ const handleSubmit = async () => {
         <!-- Thème traité -->
         <div>
           <label class="block font-semibold text-foreground mb-1"
-            >Thème pédagogique *</label
+            >{{ $t("Thème pédagogique *") }}</label
           >
           <select
             v-model="formTheme"
@@ -272,7 +272,7 @@ const handleSubmit = async () => {
             class="w-full h-8 px-2 rounded-[4px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark font-medium"
           >
             <option v-for="t in THEMES_CODE_POPULAIRES" :key="t" :value="t">
-              {{ t }}
+              {{ $t(t) }}
             </option>
           </select>
         </div>
@@ -281,7 +281,7 @@ const handleSubmit = async () => {
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-semibold text-foreground mb-1"
-              >Date de la séance *</label
+              >{{ $t("Date de la séance *") }}</label
             >
             <input
               v-model="formDate"
@@ -293,7 +293,7 @@ const handleSubmit = async () => {
 
           <div>
             <label class="block font-semibold text-foreground mb-1"
-              >Heure de début *</label
+              >{{ $t("Heure de début *") }}</label
             >
             <input
               v-model="formHeureDebut"
@@ -305,7 +305,7 @@ const handleSubmit = async () => {
 
           <div>
             <label class="block font-semibold text-foreground mb-1"
-              >Heure de fin *</label
+              >{{ $t("Heure de fin *") }}</label
             >
             <input
               v-model="formHeureFin"
@@ -320,13 +320,13 @@ const handleSubmit = async () => {
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="block font-semibold text-foreground">
-              Moniteur / Formateur référent *
+              {{ $t("Moniteur / Formateur référent *") }}
             </label>
             <span
               v-if="isLoadingMoniteurs"
               class="text-[10px] text-muted-foreground"
             >
-              Chargement des moniteurs...
+              {{ $t("Chargement des moniteurs...") }}
             </span>
           </div>
 
@@ -343,11 +343,11 @@ const handleSubmit = async () => {
                 :value="m.id"
               >
                 👤 {{ m.nomComplet }} ({{
-                  m.role === "MONITEUR" ? "Moniteur" : "Directeur"
+                  m.role === "MONITEUR" ? $t("Moniteur") : $t("Directeur")
                 }}) {{ m.telephone ? "· " + m.telephone : "" }}
               </option>
               <option value="__AUTRE__">
-                ✏️ Autre intervenant / Saisie manuelle...
+                ✏️ {{ $t("Autre intervenant / Saisie manuelle...") }}
               </option>
             </select>
 
@@ -357,7 +357,7 @@ const handleSubmit = async () => {
               v-model="formFormateur"
               type="text"
               required
-              placeholder="Précisez le nom du moniteur ou formateur"
+              :placeholder="$t('Précisez le nom du moniteur ou formateur')"
               class="w-full h-8 px-2.5 rounded-[4px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark"
             />
           </div>
@@ -372,10 +372,10 @@ const handleSubmit = async () => {
             <span
               class="font-bold text-brand-dark text-xs flex items-center gap-1.5"
             >
-              <Video class="w-4 h-4 text-brand" /> Salon Virtuel de la classe
+              <Video class="w-4 h-4 text-brand" /> {{ $t("Salon Virtuel de la classe") }}
             </span>
             <span class="text-[10px] text-muted-foreground"
-              >Accès direct pour élèves et moniteur</span
+              >{{ $t("Accès direct pour élèves et moniteur") }}</span
             >
           </div>
 
@@ -393,7 +393,7 @@ const handleSubmit = async () => {
                   : 'bg-card border-border text-muted-foreground'
               "
             >
-              Jitsi Meet Intégré (Recommandé)
+              {{ $t("Jitsi Meet Intégré (Recommandé)") }}
             </button>
             <button
               type="button"
@@ -408,7 +408,7 @@ const handleSubmit = async () => {
                   : 'bg-card border-border text-muted-foreground'
               "
             >
-              Lien personnalisé (Google Meet / Zoom)
+              {{ $t("Lien personnalisé (Google Meet / Zoom)") }}
             </button>
           </div>
 
@@ -416,8 +416,8 @@ const handleSubmit = async () => {
             <label class="block font-semibold text-foreground mb-1 text-[11px]">
               {{
                 formModeLien === "JITSI"
-                  ? "Lien de la salle sécurisée (Généré automatiquement)"
-                  : "Collez votre lien de visioconférence (Google Meet, Zoom, Teams...)"
+                  ? $t("Lien de la salle sécurisée (Généré automatiquement)")
+                  : $t("Collez votre lien de visioconférence (Google Meet, Zoom, Teams...)")
               }}
             </label>
             <div class="flex items-center gap-2">
@@ -437,16 +437,14 @@ const handleSubmit = async () => {
                 type="button"
                 @click="genererSalonJitsi"
                 class="px-2.5 py-1.5 rounded-[4px] border border-border bg-card hover:bg-muted text-foreground text-xs font-semibold flex items-center gap-1 transition cursor-pointer shrink-0"
-                title="Générer un nouveau nom de salon"
+                :title="$t('Générer un nouveau nom de salon')"
               >
                 <RefreshCw class="w-3.5 h-3.5 text-brand" />
-                <span>Régénérer</span>
+                <span>{{ $t("Régénérer") }}</span>
               </button>
             </div>
             <p class="text-[10px] text-muted-foreground mt-1">
-              Les apprenants inscrits en mode <strong>En Ligne</strong> ou
-              <strong>Hybride</strong> verront ce lien s'activer 15 min avant le
-              début du cours.
+              {{ $t("Les apprenants inscrits en mode En Ligne ou Hybride verront ce lien s'activer 15 min avant le début du cours.") }}
             </p>
           </div>
         </div>
@@ -460,7 +458,7 @@ const handleSubmit = async () => {
             @click="$emit('close')"
             class="px-3 py-1.5 rounded-[4px] border border-border text-muted-foreground hover:text-foreground text-xs font-semibold transition cursor-pointer"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
@@ -468,7 +466,7 @@ const handleSubmit = async () => {
             class="px-4 py-1.5 rounded-[4px] bg-brand hover:bg-brand-dark text-primary font-bold text-xs uppercase tracking-wider transition cursor-pointer disabled:opacity-50"
           >
             {{
-              coursStore.loading ? "Enregistrement..." : "Programmer la séance"
+              coursStore.loading ? $t("Enregistrement...") : $t("Programmer la séance")
             }}
           </button>
         </div>

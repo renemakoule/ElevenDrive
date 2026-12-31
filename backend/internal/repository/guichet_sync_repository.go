@@ -60,6 +60,16 @@ type SyncCandidatExamenSnapshot struct {
 	ResultatFinal    string  `json:"resultat_final"`
 }
 
+type SyncPresenceCodeSnapshot struct {
+	ID           string `json:"id"`
+	SeanceID     string `json:"seance_id"`
+	CandidatID   string `json:"candidat_id"`
+	DossierID    string `json:"dossier_id"`
+	HeurePointage string `json:"heure_pointage"`
+	ScoreTest    *int   `json:"score_test,omitempty"`
+	EstPresent   bool   `json:"est_present"`
+}
+
 type SyncPullSnapshot struct {
 	AutoEcole       *models.AutoEcole            `json:"auto_ecole,omitempty"`
 	Agences         []models.Agence              `json:"agences"`
@@ -71,8 +81,13 @@ type SyncPullSnapshot struct {
 	Paiements       []models.Paiement            `json:"paiements"`
 	Vehicules       []models.Vehicule            `json:"vehicules"`
 	SeancesCode     []SyncSeanceCodeSnapshot     `json:"seances_code"`
+	PresencesCode   []SyncPresenceCodeSnapshot   `json:"presences_code"`
+	SeancesConduite []models.SeanceConduite      `json:"seances_conduite"`
 	SessionsExamen  []models.SessionExamen       `json:"sessions_examen"`
 	CandidatsExamen []SyncCandidatExamenSnapshot `json:"candidats_examen"`
+	Epreuves        []models.EpreuvePdf          `json:"epreuves_pdf"`
+	Tutoriels       []models.TutorielVideo       `json:"tutoriels_video"`
+	Supports        []models.SupportCours        `json:"supports_cours"`
 	SyncedAt        string                       `json:"synced_at"`
 }
 
@@ -88,8 +103,13 @@ func (r *GuichetRepository) GetSyncPullSnapshot(ctx context.Context, autoEcoleID
 		Paiements:       []models.Paiement{},
 		Vehicules:       []models.Vehicule{},
 		SeancesCode:     []SyncSeanceCodeSnapshot{},
+		PresencesCode:   []SyncPresenceCodeSnapshot{},
+		SeancesConduite: []models.SeanceConduite{},
 		SessionsExamen:  []models.SessionExamen{},
 		CandidatsExamen: []SyncCandidatExamenSnapshot{},
+		Epreuves:        []models.EpreuvePdf{},
+		Tutoriels:       []models.TutorielVideo{},
+		Supports:        []models.SupportCours{},
 		SyncedAt:        time.Now().UTC().Format(time.RFC3339),
 	}
 
@@ -136,7 +156,8 @@ func (r *GuichetRepository) GetSyncPullSnapshot(ctx context.Context, autoEcoleID
 		SELECT id, auto_ecole_id, COALESCE(agence_id::text, ''), nom, prenoms, genre,
 		       COALESCE(to_char(date_naissance, 'YYYY-MM-DD'), ''), COALESCE(lieu_naissance, ''),
 		       COALESCE(nationalite, 'Ivoirienne'), COALESCE(telephone_whatsapp, ''), photo_url,
-		       COALESCE(type_piece_id, 'CNI'), COALESCE(numero_piece_id, ''), COALESCE(visite_medicale_statut, 'EN_ATTENTE'), created_at
+		       COALESCE(type_piece_id, 'CNI'), COALESCE(numero_piece_id, ''), COALESCE(visite_medicale_statut, 'EN_ATTENTE'),
+		       COALESCE(code_acces_web, ''), created_at
 		FROM candidats WHERE auto_ecole_id = $1
 		ORDER BY created_at DESC LIMIT 1000
 	`, autoEcoleID); err == nil {
@@ -145,7 +166,8 @@ func (r *GuichetRepository) GetSyncPullSnapshot(ctx context.Context, autoEcoleID
 			if cRows.Scan(
 				&c.ID, &c.AutoEcoleID, &c.AgenceID, &c.Nom, &c.Prenoms, &c.Genre,
 				&c.DateNaissance, &c.LieuNaissance, &c.Nationalite, &c.TelephoneWhatsApp,
-				&c.PhotoURL, &c.TypePieceID, &c.NumeroPieceID, &c.VisiteMedicaleStatut, &c.CreatedAt,
+				&c.PhotoURL, &c.TypePieceID, &c.NumeroPieceID, &c.VisiteMedicaleStatut,
+				&c.CodeAccesWeb, &c.CreatedAt,
 			) == nil {
 				snap.Candidats = append(snap.Candidats, c)
 			}
@@ -157,7 +179,7 @@ func (r *GuichetRepository) GetSyncPullSnapshot(ctx context.Context, autoEcoleID
 		SELECT id, auto_ecole_id, agence_id, candidat_id, formule_id, numero_dossier,
 		       to_char(date_inscription, 'YYYY-MM-DD'), montant_total, remise_accordee, solde_restant,
 		       statut_dossier, heures_code_effectuees, heures_conduite_effectuees,
-		       COALESCE(derogation_conduite_accordee, false)
+		       COALESCE(derogation_conduite_accordee, false), COALESCE(mode_formation_theorique, 'PRESENTIEL')
 		FROM dossiers_inscription WHERE auto_ecole_id = $1
 		ORDER BY created_at DESC LIMIT 1000
 	`, autoEcoleID); err == nil {
@@ -167,7 +189,7 @@ func (r *GuichetRepository) GetSyncPullSnapshot(ctx context.Context, autoEcoleID
 				&d.ID, &d.AutoEcoleID, &d.AgenceID, &d.CandidatID, &d.FormuleID, &d.NumeroDossier,
 				&d.DateInscription, &d.MontantTotal, &d.RemiseAccordee, &d.SoldeRestant,
 				&d.StatutDossier, &d.HeuresCodeEffectuees, &d.HeuresConduiteEffectuees,
-				&d.DerogationConduiteAccordee,
+				&d.DerogationConduiteAccordee, &d.ModeFormationTheorique,
 			) == nil {
 				snap.Dossiers = append(snap.Dossiers, d)
 			}
@@ -309,6 +331,89 @@ func (r *GuichetRepository) GetSyncPullSnapshot(ctx context.Context, autoEcoleID
 			}
 		}
 		ceRows.Close()
+	}
+
+	if conduiteList, err := r.GetPlanningConduite(ctx, autoEcoleID, "", "ALL"); err == nil && len(conduiteList) > 0 {
+		snap.SeancesConduite = conduiteList
+	}
+
+	if pcRows, err := r.db.QueryContext(ctx, `
+		SELECT pc.id, pc.seance_id, pc.candidat_id, pc.dossier_id,
+		       COALESCE(to_char(pc.heure_pointage, 'YYYY-MM-DD"T"HH24:MI:SS"Z"'), ''),
+		       pc.score_test, COALESCE(pc.est_present, true)
+		FROM presences_code pc
+		JOIN seances_code sc ON sc.id = pc.seance_id
+		WHERE sc.auto_ecole_id = $1
+		LIMIT 1000
+	`, autoEcoleID); err == nil {
+		for pcRows.Next() {
+			var pc SyncPresenceCodeSnapshot
+			if pcRows.Scan(&pc.ID, &pc.SeanceID, &pc.CandidatID, &pc.DossierID, &pc.HeurePointage, &pc.ScoreTest, &pc.EstPresent) == nil {
+				snap.PresencesCode = append(snap.PresencesCode, pc)
+			}
+		}
+		pcRows.Close()
+	}
+
+	if epRows, err := r.db.QueryContext(ctx, `
+		SELECT id, titre, categorie_permis, description, annee, session,
+		       COALESCE(duree_minutes, 45), COALESCE(nombre_questions, 40), COALESCE(avec_corrige, true),
+		       fichier_nom, fichier_taille, COALESCE(fichier_data, ''), ajoute_par, COALESCE(telechargements_count, 0),
+		       created_at
+		FROM epreuves_pdf WHERE auto_ecole_id = $1
+		ORDER BY created_at DESC LIMIT 200
+	`, autoEcoleID); err == nil {
+		for epRows.Next() {
+			var ep models.EpreuvePdf
+			if epRows.Scan(
+				&ep.ID, &ep.Titre, &ep.CategoriePermis, &ep.Description, &ep.Annee, &ep.Session,
+				&ep.DureeMinutes, &ep.NombreQuestions, &ep.AvecCorrige,
+				&ep.FichierNom, &ep.FichierTaille, &ep.FichierData, &ep.AjoutePar, &ep.TelechargementsCount,
+				&ep.CreatedAt,
+			) == nil {
+				snap.Epreuves = append(snap.Epreuves, ep)
+			}
+		}
+		epRows.Close()
+	}
+
+	if tutRows, err := r.db.QueryContext(ctx, `
+		SELECT id, titre, categorie_permis, description, url_video, COALESCE(plateforme, 'YOUTUBE'),
+		       COALESCE(duree_minutes, 5), miniature_url, COALESCE(vues_count, 0), ajoute_par,
+		       to_char(created_at, 'YYYY-MM-DD"T"HH24:MI:SS"Z"')
+		FROM tutoriels_video WHERE auto_ecole_id = $1
+		ORDER BY created_at DESC LIMIT 200
+	`, autoEcoleID); err == nil {
+		for tutRows.Next() {
+			var tut models.TutorielVideo
+			if tutRows.Scan(
+				&tut.ID, &tut.Titre, &tut.CategoriePermis, &tut.Description, &tut.UrlVideo, &tut.Plateforme,
+				&tut.DureeMinutes, &tut.MiniatureURL, &tut.VuesCount, &tut.AjoutePar, &tut.CreatedAt,
+			) == nil {
+				snap.Tutoriels = append(snap.Tutoriels, tut)
+			}
+		}
+		tutRows.Close()
+	}
+
+	if supRows, err := r.db.QueryContext(ctx, `
+		SELECT id, titre, categorie_permis, description, COALESCE(type_support, 'PDF'),
+		       fichier_nom, fichier_taille, fichier_data, url_externe, ajoute_par,
+		       COALESCE(telechargements_count, 0), to_char(created_at, 'YYYY-MM-DD"T"HH24:MI:SS"Z"')
+		FROM supports_cours WHERE auto_ecole_id = $1
+		ORDER BY created_at DESC LIMIT 200
+	`, autoEcoleID); err == nil {
+		for supRows.Next() {
+			var sup models.SupportCours
+			if supRows.Scan(
+				&sup.ID, &sup.Titre, &sup.CategoriePermis, &sup.Description, &sup.TypeSupport,
+				&sup.FichierNom, &sup.FichierTaille, &sup.FichierData, &sup.UrlExterne, &sup.AjoutePar,
+				&sup.TelechargementsCount, &sup.CreatedAt,
+			) == nil {
+				snap.Supports = append(snap.Supports, sup)
+			}
+		}
+		supRows.Close()
 	}
 
 	return snap, nil

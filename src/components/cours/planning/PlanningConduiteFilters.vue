@@ -44,7 +44,7 @@ const emit = defineEmits<{
         <span
           class="text-[11px] text-muted-foreground font-medium flex items-center gap-1"
         >
-          <Calendar class="w-3.5 h-3.5 text-brand" /> Leçons Programmées
+          <Calendar class="w-3.5 h-3.5 text-brand" /> {{ $t("Leçons Programmées") }}
         </span>
         <p class="text-xl font-bold tabular-nums text-foreground mt-1">
           {{ stats.total }}
@@ -58,12 +58,12 @@ const emit = defineEmits<{
         <span
           class="text-[11px] text-sky-600 dark:text-sky-400 font-semibold flex items-center gap-1"
         >
-          <Users class="w-3.5 h-3.5" /> Moniteurs Mobilisés
+          <Users class="w-3.5 h-3.5" /> {{ $t("Moniteurs Mobilisés") }}
         </span>
         <p class="text-xl font-bold tabular-nums text-foreground mt-1">
           {{ stats.uniqueMoniteurs }}
           <span class="text-xs font-normal text-muted-foreground"
-            >instructeurs</span
+            >{{ $t("instructeurs") }}</span
           >
         </p>
       </div>
@@ -72,12 +72,12 @@ const emit = defineEmits<{
         <span
           class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1"
         >
-          <Car class="w-3.5 h-3.5" /> Véhicules en Rotation
+          <Car class="w-3.5 h-3.5" /> {{ $t("Véhicules en Rotation") }}
         </span>
         <p class="text-xl font-bold tabular-nums text-foreground mt-1">
           {{ stats.uniqueVehicules }}
           <span class="text-xs font-normal text-muted-foreground"
-            >voitures</span
+            >{{ $t("voitures") }}</span
           >
         </p>
       </div>
@@ -86,7 +86,7 @@ const emit = defineEmits<{
         <span
           class="text-[11px] text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1"
         >
-          <CheckCircle2 class="w-3.5 h-3.5" /> Séances Effectuées
+          <CheckCircle2 class="w-3.5 h-3.5" /> {{ $t("Séances Effectuées") }}
         </span>
         <p class="text-xl font-bold tabular-nums text-foreground mt-1">
           {{ stats.effectuees }} / {{ stats.total }}
@@ -109,7 +109,7 @@ const emit = defineEmits<{
             @input="
               emit('update:searchQuery', ($event.target as HTMLInputElement).value)
             "
-            placeholder="Rechercher élève, moniteur..."
+            :placeholder="$t('Rechercher élève, moniteur...')"
             class="w-full pl-8 pr-3 py-1.5 text-xs rounded-[4px] bg-background border border-border focus:border-brand outline-none"
           />
         </div>
@@ -129,7 +129,7 @@ const emit = defineEmits<{
             :key="cat.code"
             :value="cat.code"
           >
-            {{ cat.label }}
+            {{ $t(cat.label) }}
           </option>
         </select>
 
@@ -143,7 +143,7 @@ const emit = defineEmits<{
           "
           class="px-2.5 py-1.5 text-xs rounded-[4px] bg-background border border-border focus:border-brand outline-none cursor-pointer"
         >
-          <option value="">Tous les moniteurs ({{ moniteurs.length }})</option>
+          <option value="">{{ $t("Tous les moniteurs") }} ({{ moniteurs.length }})</option>
           <option v-for="m in moniteurs" :key="m.id" :value="m.id">
             {{ m.nomComplet }}
           </option>
@@ -159,7 +159,7 @@ const emit = defineEmits<{
           "
           class="px-2.5 py-1.5 text-xs rounded-[4px] bg-background border border-border focus:border-brand outline-none cursor-pointer"
         >
-          <option value="">Tous les véhicules ({{ vehicules.length }})</option>
+          <option value="">{{ $t("Tous les véhicules") }} ({{ vehicules.length }})</option>
           <option v-for="v in vehicules" :key="v.id" :value="v.id">
             {{ v.immatriculation }} ({{ v.marque_modele }})
           </option>
@@ -175,18 +175,18 @@ const emit = defineEmits<{
           "
           class="px-2.5 py-1.5 text-xs rounded-[4px] bg-background border border-border focus:border-brand outline-none cursor-pointer"
         >
-          <option value="ALL">Tous les statuts</option>
-          <option value="PROGRAMME">Programmées</option>
-          <option value="EN_COURS">En cours</option>
-          <option value="EFFECTUE">Effectuées</option>
-          <option value="ANNULE_ELEVE">Annulées</option>
+          <option value="ALL">{{ $t("Tous les statuts") }}</option>
+          <option value="PROGRAMME">{{ $t("Programmées") }}</option>
+          <option value="EN_COURS">{{ $t("En cours") }}</option>
+          <option value="EFFECTUE">{{ $t("Effectuées") }}</option>
+          <option value="ANNULE_ELEVE">{{ $t("Annulées") }}</option>
         </select>
       </div>
 
       <div
         class="text-[11px] text-muted-foreground font-mono self-end sm:self-center"
       >
-        {{ filteredCount }} séance(s) trouvée(s)
+        {{ filteredCount }} {{ $t("séance(s) trouvée(s)") }}
       </div>
     </div>
   </div>

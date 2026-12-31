@@ -37,16 +37,16 @@ const offlineStore = useOfflineDownloadsStore();
         <div>
           <div class="flex items-center gap-1.5 flex-wrap">
             <h2 class="text-xs sm:text-sm font-bold text-foreground">
-              Annales & Épreuves · Permis {{ studentCategory }}
+              {{ $t("Annales & Épreuves") }} · {{ $t("Permis") }} {{ studentCategory }}
             </h2>
             <span
               class="inline-flex items-center gap-1 text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600"
             >
-              <CheckCircle2 class="w-2.5 h-2.5" /> Actif
+              <CheckCircle2 class="w-2.5 h-2.5" /> {{ $t("Actif") }}
             </span>
           </div>
           <p class="text-[11px] text-muted-foreground mt-0.5">
-            Sujets d'examens théoriques mis à disposition par votre auto-école.
+            {{ $t("Sujets d'examens théoriques mis à disposition par votre auto-école.") }}
           </p>
         </div>
       </div>
@@ -55,7 +55,7 @@ const offlineStore = useOfflineDownloadsStore();
         class="px-2 py-1 rounded-lg sm:rounded-[4px] bg-muted/50 border border-border text-[10.5px] text-muted-foreground flex items-center gap-1.5 shrink-0"
       >
         <Lock class="w-3 h-3 text-brand" />
-        <span>Permis <strong>{{ studentCategory }}</strong></span>
+        <span>{{ $t("Permis") }} <strong>{{ studentCategory }}</strong></span>
       </div>
     </div>
 
@@ -66,12 +66,10 @@ const offlineStore = useOfflineDownloadsStore();
     >
       <FileText class="w-10 h-10 text-muted-foreground/40 mx-auto" />
       <h3 class="text-sm font-semibold text-foreground">
-        Aucune épreuve disponible pour le Permis {{ studentCategory }}
+        {{ $t("Aucune épreuve disponible pour le Permis") }} {{ studentCategory }}
       </h3>
       <p class="text-xs text-muted-foreground max-w-md mx-auto">
-        Votre auto-école n'a pas encore téléversé d'épreuve pour la catégorie
-        Permis {{ studentCategory }}. Vos moniteurs et votre secrétariat en
-        ajouteront prochainement.
+        {{ $t("Votre auto-école n'a pas encore téléversé d'épreuve pour cette catégorie. Vos moniteurs et votre secrétariat en ajouteront prochainement.") }}
       </p>
     </div>
 
@@ -87,29 +85,29 @@ const offlineStore = useOfflineDownloadsStore();
             <span
               class="inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-brand-light text-brand-dark border border-brand-border uppercase tracking-wider"
             >
-              Permis {{ ep.categorie_permis }}
+              {{ $t("Permis") }} {{ ep.categorie_permis }}
             </span>
 
             <span
               v-if="ep.avec_corrige"
               class="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20"
             >
-              <CheckCircle2 class="w-3 h-3" /> Corrigé inclus
+              <CheckCircle2 class="w-3 h-3" /> {{ $t("Corrigé inclus") }}
             </span>
             <span
               v-else
               class="text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded"
             >
-              Sujet d'examen blanc
+              {{ $t("Sujet d'examen blanc") }}
             </span>
           </div>
 
           <h3 class="text-xs sm:text-sm font-bold text-foreground leading-snug">
-            {{ ep.titre }}
+            {{ $td(ep.titre) }}
           </h3>
 
           <p v-if="ep.description" class="text-xs text-muted-foreground line-clamp-2">
-            {{ ep.description }}
+            {{ $td(ep.description) }}
           </p>
         </div>
 
@@ -118,11 +116,11 @@ const offlineStore = useOfflineDownloadsStore();
         >
           <div class="flex items-center justify-between">
             <span class="flex items-center gap-1">
-              <Clock class="w-3.5 h-3.5" /> {{ ep.duree_minutes }} minutes
+              <Clock class="w-3.5 h-3.5" /> {{ ep.duree_minutes }} {{ $t("minutes") }}
             </span>
             <span class="flex items-center gap-1">
               <HelpCircle class="w-3.5 h-3.5" />
-              {{ ep.nombre_questions }} questions
+              {{ ep.nombre_questions }} {{ $t("questions") }}
             </span>
             <span class="font-mono text-[10px]">
               {{ ep.fichier_taille || "PDF" }}
@@ -130,7 +128,7 @@ const offlineStore = useOfflineDownloadsStore();
           </div>
 
           <div class="text-[10px]">
-            Session :
+            {{ $t("Session :") }}
             <strong class="text-foreground">{{ ep.session || ep.annee }}</strong>
           </div>
         </div>
@@ -142,7 +140,7 @@ const offlineStore = useOfflineDownloadsStore();
             class="flex-1 flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-bold text-xs transition"
           >
             <Eye class="w-3.5 h-3.5" />
-            <span>Consulter le Sujet</span>
+            <span>{{ $t("Consulter le Sujet") }}</span>
           </button>
 
           <button
@@ -156,8 +154,8 @@ const offlineStore = useOfflineDownloadsStore();
             "
             :title="
               offlineStore.isDownloaded(ep.id)
-                ? 'Disponible hors-ligne'
-                : 'Conserver pour révision hors-ligne sans connexion'
+                ? $t('Disponible hors-ligne')
+                : $t('Conserver pour révision hors-ligne sans connexion')
             "
           >
             <component

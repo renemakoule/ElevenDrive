@@ -47,12 +47,12 @@ const modesFormationOptions = [
   <div>
     <!-- Formule -->
     <section class="px-4 py-4">
-      <h3 class="mb-2 text-xs font-semibold text-foreground">Formule</h3>
+      <h3 class="mb-2 text-xs font-semibold text-foreground">{{ $t("Formule") }}</h3>
       <div
         v-if="formules.length > 0"
         class="grid grid-cols-1 gap-2 sm:grid-cols-3"
         role="radiogroup"
-        aria-label="Formule de permis"
+        :aria-label="$t('Formule de permis')"
       >
         <button
           v-for="f in formules"
@@ -70,10 +70,10 @@ const modesFormationOptions = [
         >
           <span>
             <span class="block text-xs font-semibold text-foreground">{{
-              f.intitule
+              $td(f.intitule)
             }}</span>
             <span class="mt-0.5 block text-[11px] text-muted-foreground">
-              Code {{ f.heures_theoriques }} h · Conduite
+              {{ $t("Code") }} {{ f.heures_theoriques }} h · {{ $t("Conduite") }}
               {{ f.heures_pratiques }} h
             </span>
           </span>
@@ -83,7 +83,7 @@ const modesFormationOptions = [
               >{{ fcfa(f.prix_total) }} FCFA</span
             >
             <span class="block text-[11px] text-muted-foreground"
-              >Acompte min. {{ fcfa(f.acompte_minimum) }} FCFA</span
+              >{{ $t("Acompte min.") }} {{ fcfa(f.acompte_minimum) }} FCFA</span
             >
           </span>
         </button>
@@ -94,12 +94,11 @@ const modesFormationOptions = [
         class="rounded-[4px] border border-dashed border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/20 p-4 text-center text-xs space-y-1.5"
       >
         <p class="font-semibold text-amber-800 dark:text-amber-300">
-          Aucune formule tarifaire n'est encore configurée.
+          {{ $t("Aucune formule tarifaire n'est encore configurée.") }}
         </p>
         <p class="text-[11px] text-muted-foreground">
-          Rendez-vous dans la section
-          <strong>"Tarifs & Permis"</strong> pour créer vos formules officielles
-          avant d'enregistrer des candidats.
+          {{ $t("Rendez-vous dans la section") }}
+          <strong>"{{ $t("Tarifs & Permis") }}"</strong> {{ $t("pour créer vos formules officielles avant d'enregistrer des candidats.") }}
         </p>
       </div>
     </section>
@@ -109,22 +108,22 @@ const modesFormationOptions = [
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-1.5">
           <span class="text-xs font-semibold text-foreground"
-            >Modalité des cours théoriques (Code)</span
+            >{{ $t("Modalité des cours théoriques (Code)") }}</span
           >
           <span
             class="text-[10px] text-white bg-brand-light px-1.5 py-0.2 rounded font-semibold border border-brand-border"
-            >Nouveau</span
+            >{{ $t("Nouveau") }}</span
           >
         </div>
         <span class="text-[11px] text-muted-foreground"
-          >Option choisie par l'élève</span
+          >{{ $t("Option choisie par l'élève") }}</span
         >
       </div>
 
       <div
         class="grid grid-cols-1 gap-2 sm:grid-cols-3"
         role="radiogroup"
-        aria-label="Modalité de formation théorique"
+        :aria-label="$t('Modalité de formation théorique')"
       >
         <button
           v-for="m in modesFormationOptions"
@@ -151,16 +150,16 @@ const modesFormationOptions = [
                     : 'bg-muted text-muted-foreground'
                 "
               >
-                {{ m.badge }}
+                {{ $t(m.badge) }}
               </span>
             </div>
             <span class="mt-1 block text-xs font-bold text-foreground">{{
-              m.label
+              $t(m.label)
             }}</span>
           </div>
           <span
             class="mt-1 block text-[10px] text-muted-foreground leading-tight"
-            >{{ m.desc }}</span
+            >{{ $t(m.desc) }}</span
           >
         </button>
       </div>

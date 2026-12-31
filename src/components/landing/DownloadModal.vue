@@ -12,6 +12,7 @@ import {
   AlertCircle,
 } from "lucide-vue-next";
 import appLogo from "@root/app-icon.png";
+import { useLanguageStore } from "../../stores/languageStore";
 
 const props = defineProps<{
   isOpen: boolean;
@@ -20,6 +21,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: "close"): void;
 }>();
+
+const languageStore = useLanguageStore();
 
 interface ReleaseAsset {
   name: string;
@@ -99,7 +102,7 @@ const fetchReleases = async () => {
     const data = await res.json();
     releases.value = Array.isArray(data) ? data : [];
   } catch (err: any) {
-    error.value = err?.message || "Impossible de récupérer les versions";
+    error.value = err?.message || languageStore.t("Impossible de récupérer les versions");
   } finally {
     isLoading.value = false;
   }
@@ -203,7 +206,7 @@ onUnmounted(() => {
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-xs sm:text-sm font-semibold tracking-tight text-foreground">
-                Télécharger ElevenDrive Desktop
+                {{ $t("Télécharger ElevenDrive Desktop") }}
               </h2>
               <span
                 class="px-1.5 py-0.2 rounded-[3px] text-[10px] font-mono font-medium bg-muted text-muted-foreground border border-border"
@@ -212,7 +215,7 @@ onUnmounted(() => {
               </span>
             </div>
             <p class="text-[11px] text-muted-foreground">
-              Choisissez la version d'installation pour votre poste de travail
+              {{ $t("Choisissez la version d'installation pour votre poste de travail") }}
             </p>
           </div>
         </div>
@@ -223,7 +226,7 @@ onUnmounted(() => {
             type="button"
             :disabled="isLoading"
             class="h-7 w-7 flex items-center justify-center rounded-[4px] border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground transition disabled:opacity-50"
-            title="Actualiser la liste"
+            :title="$t('Actualiser la liste')"
           >
             <RefreshCw
               class="h-3 w-3"
@@ -234,7 +237,7 @@ onUnmounted(() => {
             @click="emit('close')"
             type="button"
             class="h-7 w-7 flex items-center justify-center rounded-[4px] border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground transition"
-            title="Fermer (Échap)"
+            :title="$t('Fermer (Échap)')"
           >
             <X class="h-3.5 w-3.5" />
           </button>
@@ -250,7 +253,7 @@ onUnmounted(() => {
         >
           <RefreshCw class="h-5 w-5 text-brand animate-spin mb-2" />
           <span class="text-xs text-muted-foreground">
-            Recherche des versions sur GitHub...
+            {{ $t("Recherche des versions sur GitHub...") }}
           </span>
         </div>
 
@@ -261,7 +264,7 @@ onUnmounted(() => {
         >
           <AlertCircle class="h-3.5 w-3.5 text-brand shrink-0" />
           <span>
-            Affichage de la version stable par défaut (reconnexion GitHub en cours).
+            {{ $t("Affichage de la version stable par défaut (reconnexion GitHub en cours).") }}
           </span>
         </div>
 
@@ -270,11 +273,11 @@ onUnmounted(() => {
           <table class="w-full text-left text-xs border-collapse">
             <thead>
               <tr class="border-b border-border text-[11px] text-muted-foreground font-medium">
-                <th class="py-2 px-2.5">Version</th>
-                <th class="py-2 px-2.5">Date</th>
-                <th class="py-2 px-2.5">Système</th>
-                <th class="py-2 px-2.5">Taille</th>
-                <th class="py-2 px-2.5 text-right">Téléchargement</th>
+                <th class="py-2 px-2.5">{{ $t("Version") }}</th>
+                <th class="py-2 px-2.5">{{ $t("Date") }}</th>
+                <th class="py-2 px-2.5">{{ $t("Système") }}</th>
+                <th class="py-2 px-2.5">{{ $t("Taille") }}</th>
+                <th class="py-2 px-2.5 text-right">{{ $t("Téléchargement") }}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-border">
@@ -293,13 +296,13 @@ onUnmounted(() => {
                       v-if="v.isLatest"
                       class="px-1.5 py-0.2 rounded-[3px] text-[9px] font-medium uppercase tracking-wide bg-brand/15 text-brand border border-brand/30"
                     >
-                      Dernière
+                      {{ $t("Dernière") }}
                     </span>
                     <span
                       v-else-if="v.isPrerelease"
                       class="px-1.5 py-0.2 rounded-[3px] text-[9px] font-medium uppercase tracking-wide bg-muted text-muted-foreground border border-border"
                     >
-                      Bêta
+                      {{ $t("Bêta") }}
                     </span>
                   </div>
                 </td>
@@ -341,7 +344,7 @@ onUnmounted(() => {
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition underline underline-offset-2"
                   >
-                    <span>Voir release</span>
+                    <span>{{ $t("Voir release") }}</span>
                     <ExternalLink class="h-3 w-3" />
                   </a>
                 </td>
@@ -367,13 +370,13 @@ onUnmounted(() => {
                   v-if="v.isLatest"
                   class="px-1.5 py-0.2 rounded-[3px] text-[9px] font-medium uppercase tracking-wide bg-brand/15 text-brand border border-brand/30"
                 >
-                  Dernière
+                  {{ $t("Dernière") }}
                 </span>
                 <span
                   v-else-if="v.isPrerelease"
                   class="px-1.5 py-0.2 rounded-[3px] text-[9px] font-medium uppercase tracking-wide bg-muted text-muted-foreground border border-border"
                 >
-                  Bêta
+                  {{ $t("Bêta") }}
                 </span>
               </div>
               <span class="text-[10px] text-muted-foreground">
@@ -402,7 +405,7 @@ onUnmounted(() => {
               class="w-full h-8 flex items-center justify-center gap-1.5 rounded-[4px] font-medium text-xs bg-primary text-primary-foreground hover:bg-primary/90 transition shadow-xs"
             >
               <Download class="h-3.5 w-3.5" />
-              <span>Télécharger l'installateur</span>
+              <span>{{ $t("Télécharger l'installateur") }}</span>
             </a>
           </div>
         </div>
@@ -414,7 +417,7 @@ onUnmounted(() => {
       >
         <div class="flex items-center gap-1.5">
           <CheckCircle2 class="h-3.5 w-3.5 text-brand shrink-0" />
-          <span>Installateur certifié NSIS avec signature cryptographique</span>
+          <span>{{ $t("Installateur certifié NSIS avec signature cryptographique") }}</span>
         </div>
 
         <a
@@ -423,7 +426,7 @@ onUnmounted(() => {
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1 text-[11px] hover:text-foreground transition underline underline-offset-2"
         >
-          <span>Historique complet sur GitHub</span>
+          <span>{{ $t("Historique complet sur GitHub") }}</span>
           <ExternalLink class="h-3 w-3" />
         </a>
       </div>

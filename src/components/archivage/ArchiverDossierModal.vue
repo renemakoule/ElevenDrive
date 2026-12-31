@@ -113,7 +113,7 @@ const onSubmit = () => {
         <div class="flex items-center gap-2">
           <FolderArchive class="h-5 w-5 text-brand" />
           <h2 class="text-base font-bold text-foreground">
-            Archiver un Dossier Candidat
+            {{ $t("Archiver un Dossier Candidat") }}
           </h2>
         </div>
         <button
@@ -129,7 +129,7 @@ const onSubmit = () => {
         <!-- Sélection du candidat -->
         <div>
           <label class="block font-medium text-foreground mb-1">
-            Candidat & Dossier
+            {{ $t("Candidat & Dossier") }}
           </label>
           <select
             v-model="selectedCandidatId"
@@ -142,7 +142,7 @@ const onSubmit = () => {
             >
               {{ cand.nom }} {{ cand.prenoms }} (N°
               {{ cand.numero_dossier || "DOS-ATTENTE" }} •
-              {{ cand.formule_nom || "Permis" }})
+              {{ cand.formule_nom ? $td(cand.formule_nom) : $t("Permis") }})
             </option>
           </select>
         </div>
@@ -150,40 +150,40 @@ const onSubmit = () => {
         <!-- Motif d'archivage -->
         <div>
           <label class="block font-medium text-foreground mb-1">
-            Motif Officiel d'Archivage
+            {{ $t("Motif Officiel d'Archivage") }}
           </label>
           <select
             v-model="formMotif"
             class="w-full rounded-[4px] border border-border bg-background p-2 text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
           >
             <option value="PERMIS_OBTENU">
-              Permis Obtenu avec Succès (Admis)
+              {{ $t("Permis Obtenu avec Succès (Admis)") }}
             </option>
             <option value="DOSSIER_SOLDE">
-              Formation Achevée & Solde 100% Réglé
+              {{ $t("Formation Achevée & Solde 100% Réglé") }}
             </option>
             <option value="ABANDON_DESISTEMENT">
-              Abandon ou Désistement du Candidat
+              {{ $t("Abandon ou Désistement du Candidat") }}
             </option>
             <option value="PRESCRIPTION_LEGALE">
-              Prescription Légale (Délai de Validité Expiré)
+              {{ $t("Prescription Légale (Délai de Validité Expiré)") }}
             </option>
             <option value="TRANSFERT_AUTRE_ECOLE">
-              Transfert vers une Autre Auto-École
+              {{ $t("Transfert vers une Autre Auto-École") }}
             </option>
-            <option value="AUTRE">Autre Motif Administratif</option>
+            <option value="AUTRE">{{ $t("Autre Motif Administratif") }}</option>
           </select>
         </div>
 
         <!-- Référence de boîte / rayon physique -->
         <div>
           <label class="block font-medium text-foreground mb-1">
-            Référence Boîte / Emplacement Physique
+            {{ $t("Référence Boîte / Emplacement Physique") }}
           </label>
           <input
             v-model="formReferenceBoite"
             type="text"
-            placeholder="Ex: BOITE-2026-A12, RAYON-3"
+            :placeholder="$t('Ex: BOITE-2026-A12, RAYON-3')"
             class="w-full rounded-[4px] border border-border bg-background p-2 text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
           />
         </div>
@@ -191,12 +191,12 @@ const onSubmit = () => {
         <!-- Observations -->
         <div>
           <label class="block font-medium text-foreground mb-1">
-            Observations / Bilan de Clôture
+            {{ $t("Observations / Bilan de Clôture") }}
           </label>
           <textarea
             v-model="formObservations"
             rows="2"
-            placeholder="Remarques, date d'obtention de l'attestation, justificatifs annexés..."
+            :placeholder="$t('Remarques, date d\'obtention de l\'attestation, justificatifs annexés...')"
             class="w-full rounded-[4px] border border-border bg-background p-2 text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
           ></textarea>
         </div>
@@ -204,14 +204,14 @@ const onSubmit = () => {
         <!-- Pièces justificatives annexes -->
         <div>
           <label class="block font-medium text-foreground mb-1">
-            Joindre Justificatif (Scan Permis, PV Examen)
+            {{ $t("Joindre Justificatif (Scan Permis, PV Examen)") }}
           </label>
           <div class="flex items-center gap-2">
             <label
               class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border bg-muted/40 hover:bg-muted text-foreground transition text-xs font-medium"
             >
               <UploadCloud class="h-3.5 w-3.5" />
-              <span>Sélectionner Fichier</span>
+              <span>{{ $t("Sélectionner Fichier") }}</span>
               <input
                 type="file"
                 @change="handleFileAttach"
@@ -220,7 +220,7 @@ const onSubmit = () => {
               />
             </label>
             <span class="text-muted-foreground text-[11px]">
-              {{ attachedDocs.length }} fichier(s) joint(s)
+              {{ attachedDocs.length }} {{ $t("fichier(s) joint(s)") }}
             </span>
           </div>
 
@@ -251,7 +251,7 @@ const onSubmit = () => {
           @click="emit('close')"
           class="px-3 py-1.5 rounded-[4px] border border-border bg-card text-xs font-medium text-foreground hover:bg-muted"
         >
-          Annuler
+          {{ $t("Annuler") }}
         </button>
 
         <button
@@ -259,7 +259,7 @@ const onSubmit = () => {
           @click="onSubmit"
           class="px-4 py-1.5 rounded-[4px] bg-brand text-white font-bold text-xs hover:bg-brand-dark transition"
         >
-          Confirmer & Sceller l'Archive
+          {{ $t("Confirmer & Sceller l'Archive") }}
         </button>
       </div>
     </div>

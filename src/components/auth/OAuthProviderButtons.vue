@@ -87,7 +87,7 @@ const handleSelect = (provider: ProviderId) => {
         v-if="showLastBadge && lastProvider === provider.id"
         class="absolute -top-2 right-2 rounded-[5px] bg-brand px-1.5 py-0.5 text-[9px] font-semibold leading-none text-white"
       >
-        Dernier
+        {{ $t("Dernier") }}
       </span>
     </button>
   </div>

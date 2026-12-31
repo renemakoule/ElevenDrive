@@ -19,7 +19,7 @@ defineProps<{
         class="text-xs font-bold text-white/80 uppercase font-mono tracking-wider flex items-center gap-2 mb-3"
       >
         <Layers class="w-3.5 h-3.5 text-brand" />
-        <span>Modules & Structures déployés</span>
+        <span>{{ $t("Modules & Structures déployés") }}</span>
       </div>
 
       <div
@@ -51,10 +51,10 @@ defineProps<{
                 : 'text-white/60'
             "
           >
-            {{ step.title }}
+            {{ $t(step.title) }}
           </div>
           <div class="text-[11px] text-white/50">
-            {{ step.detail }}
+            {{ $t(step.detail) }}
           </div>
         </div>
       </div>
@@ -69,9 +69,9 @@ defineProps<{
       >
         <span class="flex items-center gap-1.5">
           <FileCode class="w-3 h-3 text-cyan-400" />
-          <span>TERMINAL DE DÉPLOIEMENT</span>
+          <span>{{ $t("TERMINAL DE DÉPLOIEMENT") }}</span>
         </span>
-        <span class="text-emerald-400">● LIVE STREAM</span>
+        <span class="text-emerald-400">● {{ $t("LIVE STREAM") }}</span>
       </div>
 
       <div
@@ -95,8 +95,8 @@ defineProps<{
       <div
         class="pt-2 text-[10px] text-white/40 flex items-center justify-between border-t border-white/10 mt-2"
       >
-        <span>Réseau : Neon Serverless Multi-Region</span>
-        <span>Cryptage : AES-256 GCM</span>
+        <span>{{ $t("Réseau : Neon Serverless Multi-Region") }}</span>
+        <span>{{ $t("Cryptage : AES-256 GCM") }}</span>
       </div>
     </div>
   </div>

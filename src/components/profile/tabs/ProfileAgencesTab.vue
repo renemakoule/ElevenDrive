@@ -2,11 +2,14 @@
 import { ref, reactive, computed } from "vue";
 import { useAuthStore } from "../../../stores/authStore";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import type { Agence } from "../../../types";
 import { MapPin, Plus, Edit2, Trash2 } from "lucide-vue-next";
 
 const authStore = useAuthStore();
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 
 const perms = computed(() => authStore.rolePermissions);
 const isEditingAgence = ref(false);
@@ -57,7 +60,7 @@ const cancelAgenceEdit = () => {
 const saveAgence = async () => {
   if (!perms.value.canManageAgences) return;
   if (!agenceForm.nom.trim()) {
-    guichetStore.showToast("Le nom de l'agence est obligatoire.", "error");
+    guichetStore.showToast(t("Le nom de l'agence est obligatoire."), "error");
     return;
   }
 
@@ -73,7 +76,7 @@ const saveAgence = async () => {
         telephone: agenceForm.telephone.trim(),
         est_siege: agenceForm.est_siege,
       });
-      guichetStore.showToast("L'agence a été modifiée avec succès.", "success");
+      guichetStore.showToast(t("L'agence a été modifiée avec succès."), "success");
     } else {
       await authStore.addAgence({
         auto_ecole_id: authStore.currentSchool?.id || "school-primary",
@@ -85,13 +88,13 @@ const saveAgence = async () => {
         telephone: agenceForm.telephone.trim(),
         est_siege: agenceForm.est_siege,
       });
-      guichetStore.showToast("Nouvelle agence ajoutée avec succès.", "success");
+      guichetStore.showToast(t("Nouvelle agence ajoutée avec succès."), "success");
     }
 
     cancelAgenceEdit();
   } catch (err: any) {
     guichetStore.showToast(
-      err.message || "Erreur lors de l'enregistrement de l'agence.",
+      err.message || t("Erreur lors de l'enregistrement de l'agence."),
       "error",
     );
   } finally {
@@ -103,18 +106,18 @@ const removeAgence = async (agence: Agence) => {
   if (!perms.value.canManageAgences) return;
   if (agence.est_siege) {
     guichetStore.showToast(
-      "Impossible de supprimer l'agence siège principale.",
+      t("Impossible de supprimer l'agence siège principale."),
       "error",
     );
     return;
   }
-  if (confirm(`Voulez-vous vraiment supprimer l'agence "${agence.nom}" ?`)) {
+  if (confirm(`${t("Voulez-vous vraiment supprimer l'agence")} "${agence.nom}" ?`)) {
     try {
       await authStore.deleteAgence(agence.id);
-      guichetStore.showToast("L'agence a été supprimée.", "info");
+      guichetStore.showToast(t("L'agence a été supprimée."), "info");
     } catch (err: any) {
       guichetStore.showToast(
-        err.message || "Erreur lors de la suppression de l'agence.",
+        err.message || t("Erreur lors de la suppression de l'agence."),
         "error",
       );
     }
@@ -128,13 +131,13 @@ const removeAgence = async (agence: Agence) => {
     <div class="flex items-center justify-between">
       <div>
         <h3 class="text-sm font-bold text-foreground">
-          Réseau d'Agences de l'Auto-École
+          {{ $t("Réseau d'Agences de l'Auto-École") }}
         </h3>
         <p class="text-xs text-muted-foreground">
           {{
             perms.canManageAgences
-              ? "Gérez votre agence siège et vos succursales géographiques"
-              : "Consultation des agences et succursales de l'établissement"
+              ? $t("Gérez votre agence siège et vos succursales géographiques")
+              : $t("Consultation des agences et succursales de l'établissement")
           }}
         </p>
       </div>
@@ -146,7 +149,7 @@ const removeAgence = async (agence: Agence) => {
         class="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition"
       >
         <Plus class="w-4 h-4" />
-        <span>Ajouter une agence</span>
+        <span>{{ $t("Ajouter une agence") }}</span>
       </button>
     </div>
 
@@ -161,7 +164,7 @@ const removeAgence = async (agence: Agence) => {
         >
           <MapPin class="w-4 h-4" />
           {{
-            editingAgenceId ? "Modifier l'agence" : "Créer une nouvelle agence"
+            editingAgenceId ? $t("Modifier l'agence") : $t("Créer une nouvelle agence")
           }}
         </h4>
         <button
@@ -169,81 +172,81 @@ const removeAgence = async (agence: Agence) => {
           @click="cancelAgenceEdit"
           class="text-xs text-muted-foreground hover:text-foreground"
         >
-          Annuler
+          {{ $t("Annuler") }}
         </button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1">
-            Nom de l'agence *
+            {{ $t("Nom de l'agence *") }}
           </label>
           <input
             v-model="agenceForm.nom"
             type="text"
             required
             class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 outline-none"
-            placeholder="Ex : Agence Makepe ou Succursale Akwa"
+            :placeholder="$t('Ex : Agence Makepe ou Succursale Akwa')"
           />
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1">
-            Code Agence (interne)
+            {{ $t("Code Agence (interne)") }}
           </label>
           <input
             v-model="agenceForm.code_agence"
             type="text"
             class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm font-mono focus:ring-2 focus:ring-brand/40 outline-none"
-            placeholder="Ex : AG-DLA-01"
+            :placeholder="$t('Ex : AG-DLA-01')"
           />
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1">
-            Ville
+            {{ $t("Ville") }}
           </label>
           <input
             v-model="agenceForm.ville"
             type="text"
             class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 outline-none"
-            placeholder="Ex : Douala"
+            :placeholder="$t('Ex : Douala')"
           />
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1">
-            Commune / Arrondissement
+            {{ $t("Commune / Arrondissement") }}
           </label>
           <input
             v-model="agenceForm.commune"
             type="text"
             class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 outline-none"
-            placeholder="Ex : Douala 5ème"
+            :placeholder="$t('Ex : Douala 5ème')"
           />
         </div>
 
         <div class="sm:col-span-2">
           <label class="block text-xs font-semibold text-muted-foreground mb-1">
-            Adresse physique précise
+            {{ $t("Adresse physique précise") }}
           </label>
           <input
             v-model="agenceForm.adresse"
             type="text"
             class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 outline-none"
-            placeholder="Ex : Rond-point poulin, face pharmacie"
+            :placeholder="$t('Ex : Rond-point poulin, face pharmacie')"
           />
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1">
-            Téléphone direct de l'agence
+            {{ $t("Téléphone direct de l'agence") }}
           </label>
           <input
             v-model="agenceForm.telephone"
             type="tel"
             class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 outline-none"
-            placeholder="Ex : 651727932"
+            :placeholder="$t('Ex : 651727932')"
           />
         </div>
 
@@ -258,7 +261,7 @@ const removeAgence = async (agence: Agence) => {
             for="est_siege"
             class="text-xs font-semibold text-foreground cursor-pointer"
           >
-            Définir comme Siège Social Principal
+            {{ $t("Définir comme Siège Social Principal") }}
           </label>
         </div>
       </div>
@@ -269,7 +272,7 @@ const removeAgence = async (agence: Agence) => {
           @click="cancelAgenceEdit"
           class="px-4 py-2 rounded-xl border border-border text-xs font-semibold hover:bg-muted transition"
         >
-          Annuler
+          {{ $t("Annuler") }}
         </button>
         <button
           type="button"
@@ -279,10 +282,10 @@ const removeAgence = async (agence: Agence) => {
         >
           {{
             isSavingAgence
-              ? "Enregistrement en cours..."
+              ? $t("Enregistrement en cours...")
               : editingAgenceId
-                ? "Enregistrer les modifications"
-                : "Créer l'agence"
+                ? $t("Enregistrer les modifications")
+                : $t("Créer l'agence")
           }}
         </button>
       </div>
@@ -314,7 +317,7 @@ const removeAgence = async (agence: Agence) => {
                   : 'bg-muted text-muted-foreground'
               "
             >
-              {{ ag.est_siege ? "Siège Social" : "Succursale" }}
+              {{ ag.est_siege ? $t("Siège Social") : $t("Succursale") }}
             </span>
           </div>
 
@@ -332,7 +335,7 @@ const removeAgence = async (agence: Agence) => {
               v-if="ag.code_agence"
               class="text-[10px] font-mono text-muted-foreground"
             >
-              Code : {{ ag.code_agence }}
+              {{ $t("Code :") }} {{ ag.code_agence }}
             </div>
           </div>
         </div>
@@ -347,7 +350,7 @@ const removeAgence = async (agence: Agence) => {
             class="flex items-center space-x-1 px-2.5 py-1 rounded-lg text-xs font-medium text-foreground hover:bg-muted transition"
           >
             <Edit2 class="w-3.5 h-3.5 text-muted-foreground" />
-            <span>Modifier</span>
+            <span>{{ $t("Modifier") }}</span>
           </button>
 
           <button
@@ -355,7 +358,7 @@ const removeAgence = async (agence: Agence) => {
             type="button"
             @click="removeAgence(ag)"
             class="p-1 rounded-lg text-rose-500 hover:bg-rose-500/10 transition"
-            title="Supprimer cette succursale"
+            :title="$t('Supprimer cette succursale')"
           >
             <Trash2 class="w-3.5 h-3.5" />
           </button>

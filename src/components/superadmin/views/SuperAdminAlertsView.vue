@@ -7,6 +7,7 @@ import { ref, computed, onMounted } from "vue";
 import type { SchoolItemSummary } from "../../../types";
 import { superAdminApi } from "../../../services/superAdminService";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import { toUserFriendlyMessage } from "../../../services/errorTelemetryService";
 import type { NetworkAlertItem } from "../alerts/types";
 import AlertCreateFormCard, {
@@ -22,6 +23,7 @@ defineProps<{
 
 const alerts = ref<NetworkAlertItem[]>([]);
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 const isFormSuccess = ref(false);
 const isLoading = ref(false);
 const isSubmitting = ref(false);
@@ -108,7 +110,7 @@ const toggleAlertStatus = async (alertId: string) => {
 };
 
 const supprimerAlerte = async (alertId: string) => {
-  if (!confirm("Supprimer définitivement cette alerte de la base de données ?"))
+  if (!confirm(languageStore.t("Supprimer définitivement cette alerte de la base de données ?")))
     return;
   try {
     await superAdminApi.deleteAlert(alertId);
@@ -132,21 +134,18 @@ const activeAlertsCount = computed(
       <div>
         <h2 class="text-base font-bold text-foreground flex items-center gap-2">
           <BellRing class="w-5 h-5 text-amber-500" />
-          <span>Diffusion d'Alertes Réseau</span>
+          <span>{{ $t("Diffusion d'Alertes Réseau") }}</span>
         </h2>
         <p class="text-xs text-muted-foreground mt-0.5">
-          Émettez des alertes urgentes ou de maintenance vers l'ensemble du
-          réseau ou vers une auto-école spécifique.
+          {{ $t("Émettez des alertes urgentes ou de maintenance vers l'ensemble du réseau ou vers une auto-école spécifique.") }}
         </p>
       </div>
       <div class="flex items-center gap-2">
         <span
           class="text-xs px-2.5 py-1 rounded-[4px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20 font-medium"
         >
-          {{ activeAlertsCount }} alerte{{
-            activeAlertsCount > 1 ? "s" : ""
-          }}
-          active{{ activeAlertsCount > 1 ? "s" : "" }}
+          {{ activeAlertsCount }}
+          {{ activeAlertsCount > 1 ? $t("alertes actives") : $t("alerte active") }}
         </span>
       </div>
     </div>

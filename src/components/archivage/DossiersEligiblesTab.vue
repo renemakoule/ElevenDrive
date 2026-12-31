@@ -45,7 +45,7 @@ const onCheckboxChange = (id: string, checked: boolean) => {
           class="rounded border-border text-brand focus:ring-brand h-4 w-4"
         />
         <span class="text-xs font-medium text-foreground">
-          Tout sélectionner ({{ selectedIds.length }} sélectionné(s))
+          {{ $t("Tout sélectionner") }} ({{ selectedIds.length }} {{ $t("sélectionné(s)") }})
         </span>
       </div>
 
@@ -56,7 +56,7 @@ const onCheckboxChange = (id: string, checked: boolean) => {
         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-brand text-white font-bold text-xs hover:bg-brand-dark transition"
       >
         <FolderArchive class="h-4 w-4" />
-        Archiver la sélection ({{ selectedIds.length }})
+        {{ $t("Archiver la sélection") }} ({{ selectedIds.length }})
       </button>
     </div>
 
@@ -64,7 +64,7 @@ const onCheckboxChange = (id: string, checked: boolean) => {
       <div v-if="candidates.length === 0" class="p-12 text-center">
         <CheckCircle2 class="h-10 w-10 text-emerald-500/60 mx-auto mb-3" />
         <p class="text-sm font-medium text-foreground">
-          Tous les dossiers terminés sont à jour dans les archives !
+          {{ $t("Tous les dossiers terminés sont à jour dans les archives !") }}
         </p>
       </div>
 
@@ -108,15 +108,15 @@ const onCheckboxChange = (id: string, checked: boolean) => {
                 >
                   {{
                     cand.solde_restant === 0
-                      ? "Solde 100%"
-                      : "Solde restant: " + fcfa(cand.solde_restant || 0) + " F"
+                      ? $t("Solde 100%")
+                      : $t("Solde restant:") + " " + fcfa(cand.solde_restant || 0) + " F"
                   }}
                 </span>
               </div>
 
               <p class="text-xs text-muted-foreground">
-                Permis {{ cand.categorie_permis || "B" }} ({{
-                  cand.formule_nom || "Formation Permis"
+                {{ $t("Permis") }} {{ cand.categorie_permis || "B" }} ({{
+                  cand.formule_nom ? $td(cand.formule_nom) : $t("Formation Permis")
                 }}) • WhatsApp: {{ cand.telephone_whatsapp }}
               </p>
             </div>
@@ -128,7 +128,7 @@ const onCheckboxChange = (id: string, checked: boolean) => {
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] border border-brand bg-brand/10 text-brand-dark dark:text-brand font-semibold text-xs hover:bg-brand hover:text-brand-dark transition shrink-0"
           >
             <Archive class="h-3.5 w-3.5" />
-            Archiver
+            {{ $t("Archiver") }}
           </button>
         </div>
       </div>

@@ -39,8 +39,8 @@ const emit = defineEmits<{
           <span>
             {{
               school.est_actif
-                ? "Confirmer la suspension de l'établissement"
-                : "Confirmer la réactivation de l'établissement"
+                ? $t("Confirmer la suspension de l'établissement")
+                : $t("Confirmer la réactivation de l'établissement")
             }}
           </span>
         </div>
@@ -58,12 +58,12 @@ const emit = defineEmits<{
       <div class="p-4 space-y-3 text-xs">
         <p class="text-foreground leading-relaxed">
           <template v-if="school.est_actif">
-            Vous êtes sur le point de suspendre l'accès à
+            {{ $t("Vous êtes sur le point de suspendre l'accès à") }}
             <strong class="font-semibold">{{ school.nom_commercial }}</strong>
             (<span class="font-mono text-muted-foreground">/{{ school.code_unique }}</span>).
           </template>
           <template v-else>
-            Vous êtes sur le point de réactiver l'accès à
+            {{ $t("Vous êtes sur le point de réactiver l'accès à") }}
             <strong class="font-semibold">{{ school.nom_commercial }}</strong>
             (<span class="font-mono text-muted-foreground">/{{ school.code_unique }}</span>).
           </template>
@@ -78,10 +78,10 @@ const emit = defineEmits<{
           "
         >
           <template v-if="school.est_actif">
-            Tous les utilisateurs connectés (Directeur, Secrétaires, Moniteurs et Élèves) seront immédiatement déconnectés en temps réel et ne pourront plus accéder à la plateforme.
+            {{ $t("Tous les utilisateurs connectés (Directeur, Secrétaires, Moniteurs et Élèves) seront immédiatement déconnectés en temps réel et ne pourront plus accéder à la plateforme.") }}
           </template>
           <template v-else>
-            Tous les collaborateurs, moniteurs et élèves de cette auto-école retrouveront immédiatement l'accès à leurs espaces respectifs.
+            {{ $t("Tous les collaborateurs, moniteurs et élèves de cette auto-école retrouveront immédiatement l'accès à leurs espaces respectifs.") }}
           </template>
         </div>
       </div>
@@ -96,7 +96,7 @@ const emit = defineEmits<{
           :disabled="isLoading"
           class="h-8 px-3 rounded-[4px] border border-border bg-card text-xs font-medium text-foreground hover:bg-muted transition cursor-pointer disabled:opacity-50"
         >
-          Annuler
+          {{ $t("Annuler") }}
         </button>
 
         <button
@@ -115,8 +115,8 @@ const emit = defineEmits<{
           <span>
             {{
               school.est_actif
-                ? "Confirmer la suspension"
-                : "Confirmer la réactivation"
+                ? $t("Confirmer la suspension")
+                : $t("Confirmer la réactivation")
             }}
           </span>
         </button>

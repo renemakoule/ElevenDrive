@@ -58,7 +58,7 @@ const isCloudHealthy = computed(
       <div>
         <div class="flex items-center gap-2.5 flex-wrap">
           <h2 class="text-sm sm:text-base font-bold text-foreground">
-            Logs & Télémétrie APM
+            {{ $t("Logs & Télémétrie APM") }}
           </h2>
           <span
             class="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold"
@@ -72,12 +72,11 @@ const isCloudHealthy = computed(
               class="h-1.5 w-1.5 rounded-full"
               :class="isCloudHealthy ? 'bg-emerald-500' : 'bg-amber-500'"
             />
-            {{ isCloudHealthy ? "Surveillance Active" : "Dégradé" }}
+            {{ isCloudHealthy ? $t("Surveillance Active") : $t("Dégradé") }}
           </span>
         </div>
         <p class="text-[11px] sm:text-xs text-muted-foreground mt-0.5">
-          Métriques temps réel, détection de latence (&gt;800ms) et statut de
-          connexion PostgreSQL Neon.
+          {{ $t("Métriques temps réel, détection de latence (>800ms) et statut de connexion PostgreSQL Neon.") }}
         </p>
       </div>
 
@@ -88,17 +87,17 @@ const isCloudHealthy = computed(
           class="inline-flex items-center gap-1.5 rounded-[4px] border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition cursor-pointer"
         >
           <History class="h-3.5 w-3.5 text-brand" />
-          <span>Journal d'Audit</span>
+          <span>{{ $t("Journal d'Audit") }}</span>
         </button>
 
         <button
           type="button"
           @click="resetApmMetrics"
           class="inline-flex items-center gap-1.5 rounded-[4px] border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
-          title="Réinitialiser les compteurs APM"
+          :title="$t('Réinitialiser les compteurs APM')"
         >
           <RotateCcw class="h-3.5 w-3.5" />
-          <span class="hidden sm:inline">Réinitialiser</span>
+          <span class="hidden sm:inline">{{ $t("Réinitialiser") }}</span>
         </button>
       </div>
     </div>
@@ -107,7 +106,7 @@ const isCloudHealthy = computed(
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="rounded-[4px] border border-border bg-card p-3.5 space-y-2">
         <div class="flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>Débit d'Erreurs</span>
+          <span>{{ $t("Débit d'Erreurs") }}</span>
           <span
             class="h-2 w-2 rounded-full"
             :class="apmSummary.errorsPerMinute === 0 ? 'bg-emerald-500' : 'bg-rose-500'"
@@ -125,8 +124,8 @@ const isCloudHealthy = computed(
 
       <div class="rounded-[4px] border border-border bg-card p-3.5 space-y-2">
         <div class="flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>Temps de Réponse</span>
-          <span class="text-[10px] font-medium">Moyenne</span>
+          <span>{{ $t("Temps de Réponse") }}</span>
+          <span class="text-[10px] font-medium">{{ $t("Moyenne") }}</span>
         </div>
         <div class="flex items-baseline gap-1.5">
           <span class="text-xl font-bold tabular-nums text-foreground">
@@ -138,7 +137,7 @@ const isCloudHealthy = computed(
 
       <div class="rounded-[4px] border border-border bg-card p-3.5 space-y-2">
         <div class="flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>Appels Lents (&gt;800ms)</span>
+          <span>{{ $t("Appels Lents (>800ms)") }}</span>
           <Zap class="h-3.5 w-3.5 text-amber-500" />
         </div>
         <div class="flex items-baseline gap-1.5">
@@ -146,14 +145,14 @@ const isCloudHealthy = computed(
             {{ apmSummary.slowCallsCount }}
           </span>
           <span class="text-[11px] text-muted-foreground font-mono">
-            interceptés
+            {{ $t("interceptés") }}
           </span>
         </div>
       </div>
 
       <div class="rounded-[4px] border border-border bg-card p-3.5 space-y-2">
         <div class="flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>Pool DB & Timeouts</span>
+          <span>{{ $t("Pool DB & Timeouts") }}</span>
           <Database class="h-3.5 w-3.5 text-brand" />
         </div>
         <div class="flex items-baseline gap-1.5">
@@ -161,7 +160,7 @@ const isCloudHealthy = computed(
             {{ apmSummary.timeoutCount }}
           </span>
           <span class="text-[11px] text-muted-foreground font-mono">
-            timeouts ({{ apmSummary.slowCallsCount }} lents)
+            timeouts ({{ apmSummary.slowCallsCount }} {{ $t("lents") }})
           </span>
         </div>
       </div>
@@ -177,11 +176,11 @@ const isCloudHealthy = computed(
           :class="stats.cloud_status !== 'OFFLINE' ? 'bg-emerald-500' : 'bg-rose-500'"
         />
         <span class="font-semibold text-foreground">
-          Gestionnaire de Connexion PostgreSQL Neon :
+          {{ $t("Gestionnaire de Connexion PostgreSQL Neon :") }}
         </span>
         <span class="text-muted-foreground font-mono text-[11px] truncate">
-          Statut = {{ stats.cloud_status || "ONLINE" }} | Latence Cluster =
-          {{ stats.cluster_latency_ms || 0 }}ms | Écoles actives =
+          {{ $t("Statut") }} = {{ stats.cloud_status || "ONLINE" }} | {{ $t("Latence Cluster") }} =
+          {{ stats.cluster_latency_ms || 0 }}ms | {{ $t("Écoles actives") }} =
           {{ stats.active_schools }}/{{ stats.total_schools }}
         </span>
       </div>
@@ -199,7 +198,7 @@ const isCloudHealthy = computed(
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-1.5 text-xs font-semibold text-foreground">
             <AlertTriangle class="h-3.5 w-3.5 text-rose-500" />
-            <span>Débit d'Erreurs</span>
+            <span>{{ $t("Débit d'Erreurs") }}</span>
           </div>
           <span
             class="rounded-[3px] border px-2 py-0.5 text-[10px] font-semibold"
@@ -209,32 +208,32 @@ const isCloudHealthy = computed(
                 : 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400'
             "
           >
-            {{ apmSummary.errorsPerMinute === 0 ? "Nominal" : "Alerte" }}
+            {{ apmSummary.errorsPerMinute === 0 ? $t("Nominal") : $t("Alerte") }}
           </span>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div class="rounded-[4px] border border-border bg-background/60 p-2.5">
-            <div class="text-[10.5px] text-muted-foreground">Débit instantané</div>
+            <div class="text-[10.5px] text-muted-foreground">{{ $t("Débit instantané") }}</div>
             <div class="mt-1 text-sm font-bold tabular-nums text-foreground">
               {{ apmSummary.errorsPerMinute }}
               <span class="text-[10.5px] font-normal text-muted-foreground">err / min</span>
             </div>
           </div>
           <div class="rounded-[4px] border border-border bg-background/60 p-2.5">
-            <div class="text-[10.5px] text-muted-foreground">Taux d'erreurs</div>
+            <div class="text-[10.5px] text-muted-foreground">{{ $t("Taux d'erreurs") }}</div>
             <div class="mt-1 text-sm font-bold tabular-nums text-foreground">
               {{ apmSummary.errorRatePct.toFixed(2) }}%
             </div>
           </div>
           <div class="rounded-[4px] border border-border bg-background/60 p-2.5">
-            <div class="text-[10.5px] text-muted-foreground">Erreurs cumulées</div>
+            <div class="text-[10.5px] text-muted-foreground">{{ $t("Erreurs cumulées") }}</div>
             <div class="mt-1 text-sm font-bold tabular-nums text-foreground">
               {{ apmSummary.totalErrors }}
             </div>
           </div>
           <div class="rounded-[4px] border border-border bg-background/60 p-2.5">
-            <div class="text-[10.5px] text-muted-foreground">Requêtes mesurées</div>
+            <div class="text-[10.5px] text-muted-foreground">{{ $t("Requêtes mesurées") }}</div>
             <div class="mt-1 text-sm font-bold tabular-nums text-foreground">
               {{ apmSummary.totalRequests }}
             </div>
@@ -247,7 +246,7 @@ const isCloudHealthy = computed(
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-1.5 text-xs font-semibold text-foreground">
             <Database class="h-3.5 w-3.5 text-brand" />
-            <span>Pool DB & Timeouts</span>
+            <span>{{ $t("Pool DB & Timeouts") }}</span>
           </div>
           <span
             class="rounded-[3px] border px-2 py-0.5 text-[10px] font-semibold"
@@ -257,19 +256,19 @@ const isCloudHealthy = computed(
                 : 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400'
             "
           >
-            {{ apmSummary.timeoutCount === 0 ? "Pool Sain" : "Surveillance" }}
+            {{ apmSummary.timeoutCount === 0 ? $t("Pool Sain") : $t("Surveillance") }}
           </span>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div class="rounded-[4px] border border-border bg-background/60 p-2.5">
-            <div class="text-[10.5px] text-muted-foreground">Timeouts réseau / DB</div>
+            <div class="text-[10.5px] text-muted-foreground">{{ $t("Timeouts réseau / DB") }}</div>
             <div class="mt-1 text-sm font-bold tabular-nums text-foreground">
               {{ apmSummary.timeoutCount }}
             </div>
           </div>
           <div class="rounded-[4px] border border-border bg-background/60 p-2.5">
-            <div class="text-[10.5px] text-muted-foreground">Requêtes lentes (&gt;800ms)</div>
+            <div class="text-[10.5px] text-muted-foreground">{{ $t("Requêtes lentes (>800ms)") }}</div>
             <div
               class="mt-1 text-sm font-bold tabular-nums"
               :class="apmSummary.slowCallsCount > 0 ? 'text-amber-500' : 'text-foreground'"
@@ -278,13 +277,13 @@ const isCloudHealthy = computed(
             </div>
           </div>
           <div class="rounded-[4px] border border-border bg-background/60 p-2.5">
-            <div class="text-[10.5px] text-muted-foreground">Échantillons récents</div>
+            <div class="text-[10.5px] text-muted-foreground">{{ $t("Échantillons récents") }}</div>
             <div class="mt-1 text-sm font-bold tabular-nums text-foreground">
               {{ apmSummary.samples.length }}
             </div>
           </div>
           <div class="rounded-[4px] border border-border bg-background/60 p-2.5">
-            <div class="text-[10.5px] text-muted-foreground">Latence Cluster</div>
+            <div class="text-[10.5px] text-muted-foreground">{{ $t("Latence Cluster") }}</div>
             <div class="mt-1 text-sm font-bold tabular-nums text-foreground">
               {{ stats.cluster_latency_ms || 0 }}
               <span class="text-[10.5px] font-normal text-muted-foreground">ms</span>
@@ -301,7 +300,7 @@ const isCloudHealthy = computed(
       >
         <div class="flex items-center gap-2 text-xs font-semibold text-foreground">
           <AlertTriangle class="h-3.5 w-3.5 text-rose-500" />
-          <span>Logs Techniques & Traces d'Erreurs</span>
+          <span>{{ $t("Logs Techniques & Traces d'Erreurs") }}</span>
           <span class="font-mono text-[10px] text-muted-foreground">
             ({{ filteredErrors.length }})
           </span>
@@ -315,7 +314,7 @@ const isCloudHealthy = computed(
             <input
               v-model="filterText"
               type="text"
-              placeholder="Filtrer erreurs, codes ED-ERR-..."
+              :placeholder="$t('Filtrer erreurs, codes ED-ERR-...')"
               class="h-7 w-full rounded-[3px] border border-border bg-background pl-7 pr-2.5 text-[11px] text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-none"
             />
           </div>
@@ -327,7 +326,7 @@ const isCloudHealthy = computed(
             class="inline-flex h-7 items-center gap-1 rounded-[3px] border border-border bg-background px-2 text-[11px] text-muted-foreground hover:text-foreground transition cursor-pointer shrink-0"
           >
             <Trash2 class="h-3 w-3" />
-            <span>Effacer</span>
+            <span>{{ $t("Effacer") }}</span>
           </button>
         </div>
       </div>
@@ -336,7 +335,7 @@ const isCloudHealthy = computed(
         v-if="filteredErrors.length === 0"
         class="px-4 py-6 text-center text-xs text-muted-foreground"
       >
-        Aucune erreur technique enregistrée pour le moment.
+        {{ $t("Aucune erreur technique enregistrée pour le moment.") }}
       </div>
 
       <div v-else class="max-h-72 overflow-y-auto divide-y divide-border">

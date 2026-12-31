@@ -17,10 +17,10 @@ const pct = (n: number) => Math.max(0, Math.min(100, Math.round(n ?? 0)));
   <div class="flex flex-1 flex-col overflow-hidden">
     <div class="flex items-center justify-between gap-3 px-4 py-3">
       <h2 class="text-sm font-semibold text-foreground">
-        Dossiers avec solde dû
+        {{ $t("Dossiers avec solde dû") }}
       </h2>
       <span class="text-[11px] text-muted-foreground"
-        >« Relancer » prépare un message WhatsApp prêt à envoyer</span
+        >{{ $t("« Relancer » prépare un message WhatsApp prêt à envoyer") }}</span
       >
     </div>
 
@@ -42,7 +42,7 @@ const pct = (n: number) => Math.max(0, Math.min(100, Math.round(n ?? 0)));
               cand.numero_dossier
             }}</span>
             <span class="text-[11px] text-muted-foreground">{{
-              cand.formule
+              $td(cand.formule)
             }}</span>
           </div>
           <div
@@ -53,10 +53,10 @@ const pct = (n: number) => Math.max(0, Math.min(100, Math.round(n ?? 0)));
               {{ cand.telephone_whatsapp }}
             </span>
             <span
-              >Code {{ cand.heures_code }} /
+              >{{ $t("Code") }} {{ cand.heures_code }} /
               {{ cand.heures_code_requises }} h</span
             >
-            <span>Inscrit le {{ cand.date_inscription }}</span>
+            <span>{{ $t("Inscrit le") }} {{ cand.date_inscription }}</span>
           </div>
         </div>
 
@@ -75,7 +75,7 @@ const pct = (n: number) => Math.max(0, Math.min(100, Math.round(n ?? 0)));
               :aria-valuenow="pct(cand.taux_reglement_pct)"
               aria-valuemin="0"
               aria-valuemax="100"
-              :aria-label="`Règlement de ${cand.candidat_nom}`"
+              :aria-label="`${$t('Règlement de')} ${cand.candidat_nom}`"
             >
               <div
                 class="h-full rounded-full bg-brand"
@@ -85,7 +85,7 @@ const pct = (n: number) => Math.max(0, Math.min(100, Math.round(n ?? 0)));
             <div
               class="mt-1 sm:text-right text-[11px] tabular-nums text-muted-foreground"
             >
-              Réglé {{ fcfa(cand.deja_paye) }} F ·
+              {{ $t("Réglé") }} {{ fcfa(cand.deja_paye) }} F ·
               {{ pct(cand.taux_reglement_pct) }} %
             </div>
           </div>
@@ -96,7 +96,7 @@ const pct = (n: number) => Math.max(0, Math.min(100, Math.round(n ?? 0)));
             class="inline-flex h-9 sm:h-8 items-center gap-1.5 rounded-[3px] border border-border bg-card px-3 text-xs font-medium text-brand-dark transition hover:bg-brand-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
           >
             <Send class="h-3.5 w-3.5" />
-            Relancer
+            {{ $t("Relancer") }}
           </button>
         </div>
       </li>
@@ -105,7 +105,7 @@ const pct = (n: number) => Math.max(0, Math.min(100, Math.round(n ?? 0)));
       v-else
       class="border-t border-border px-4 py-10 text-center text-xs text-muted-foreground"
     >
-      Aucun impayé à relancer.
+      {{ $t("Aucun impayé à relancer.") }}
     </p>
   </div>
 </template>

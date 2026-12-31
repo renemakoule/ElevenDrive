@@ -59,10 +59,10 @@ const handleSubmit = () => {
           </div>
           <div>
             <h2 class="text-sm font-semibold text-foreground">
-              Dérogation Manager
+              {{ $t("Dérogation Manager") }}
             </h2>
             <p class="text-[11px] text-muted-foreground">
-              Déblocage conduite · Code PIN requis
+              {{ $t("Déblocage conduite · Code PIN requis") }}
             </p>
           </div>
         </div>
@@ -79,15 +79,14 @@ const handleSubmit = () => {
         <div
           class="p-2.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 text-xs"
         >
-          Vous autorisez exceptionnellement l'élève
-          <strong>{{ cand.candidat_nom }}</strong> (dossier
-          {{ cand.numero_dossier }}) à débuter ses heures pratiques de conduite
-          malgré un solde restant.
+          {{ $t("Vous autorisez exceptionnellement l'élève") }}
+          <strong>{{ cand.candidat_nom }}</strong> ({{ $t("dossier") }}
+          {{ cand.numero_dossier }}) {{ $t("à débuter ses heures pratiques de conduite malgré un solde restant.") }}
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-foreground mb-1"
-            >Code PIN Manager (4 chiffres) *</label
+            >{{ $t("Code PIN Manager (4 chiffres) *") }}</label
           >
           <div class="relative">
             <input
@@ -107,12 +106,12 @@ const handleSubmit = () => {
 
         <div>
           <label class="block text-xs font-medium text-muted-foreground mb-1"
-            >Motif de la dérogation (optionnel)</label
+            >{{ $t("Motif de la dérogation (optionnel)") }}</label
           >
           <input
             v-model="overrideMotif"
             type="text"
-            placeholder="Ex : Accord de paiement échelonné fin de mois"
+            :placeholder="$t('Ex : Accord de paiement échelonné fin de mois')"
             class="w-full h-8 px-2.5 rounded border border-border bg-background text-foreground text-xs focus:border-brand-dark focus:outline-none"
           />
         </div>
@@ -125,13 +124,13 @@ const handleSubmit = () => {
             @click="emit('close')"
             class="px-3 py-1.5 rounded border border-border hover:bg-muted text-xs font-medium text-foreground transition"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
             class="px-4 py-1.5 rounded bg-brand-dark hover:bg-brand text-xs font-semibold text-white transition shadow-xs"
           >
-            Valider la dérogation
+            {{ $t("Valider la dérogation") }}
           </button>
         </div>
       </form>

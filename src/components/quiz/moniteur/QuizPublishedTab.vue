@@ -30,11 +30,10 @@ const formatDateHeure = (iso: string) => {
     >
       <Brain class="h-10 w-10 text-muted-foreground/40 mx-auto" />
       <h3 class="text-sm font-bold text-foreground">
-        Aucun formulaire de quiz publié
+        {{ $t("Aucun formulaire de quiz publié") }}
       </h3>
       <p class="text-xs text-muted-foreground max-w-md mx-auto">
-        Utilisez l'éditeur « Créer un Quiz » pour concevoir votre premier
-        formulaire interactif et l'envoyer instantanément aux élèves.
+        {{ $t("Utilisez l'éditeur « Créer un Quiz » pour concevoir votre premier formulaire interactif et l'envoyer instantanément aux élèves.") }}
       </p>
       <button
         type="button"
@@ -42,7 +41,7 @@ const formatDateHeure = (iso: string) => {
         class="inline-flex items-center gap-1.5 rounded-lg bg-brand-dark px-4 py-2 text-xs font-bold text-white hover:bg-brand transition cursor-pointer"
       >
         <Plus class="h-4 w-4" />
-        <span>Créer un formulaire de quiz</span>
+        <span>{{ $t("Créer un formulaire de quiz") }}</span>
       </button>
     </div>
 
@@ -57,16 +56,16 @@ const formatDateHeure = (iso: string) => {
             <span
               class="rounded bg-brand-light px-2 py-0.5 text-[10px] font-bold uppercase text-brand-dark border border-brand-border"
             >
-              Permis {{ qf.categorie_permis }}
+              {{ $t("Permis") }} {{ qf.categorie_permis }}
             </span>
             <span class="text-[11px] text-muted-foreground font-mono">
               {{ formatDateHeure(qf.created_at) }}
             </span>
           </div>
 
-          <h3 class="text-sm font-bold text-foreground">{{ qf.titre }}</h3>
+          <h3 class="text-sm font-bold text-foreground">{{ $td(qf.titre) }}</h3>
           <p v-if="qf.description" class="text-xs text-muted-foreground line-clamp-2">
-            {{ qf.description }}
+            {{ $td(qf.description) }}
           </p>
         </div>
 
@@ -74,19 +73,19 @@ const formatDateHeure = (iso: string) => {
           class="grid grid-cols-3 gap-2 rounded-md bg-muted/30 p-2.5 text-center border border-border text-xs"
         >
           <div>
-            <div class="text-[10px] text-muted-foreground">Questions</div>
+            <div class="text-[10px] text-muted-foreground">{{ $t("Questions") }}</div>
             <div class="font-bold text-foreground">
               {{ qf.questions?.length || 0 }}
             </div>
           </div>
           <div>
-            <div class="text-[10px] text-muted-foreground">Durée / Seuil</div>
+            <div class="text-[10px] text-muted-foreground">{{ $t("Durée / Seuil") }}</div>
             <div class="font-bold text-foreground">
               {{ qf.duree_minutes }}m · {{ qf.seuil_reussite_pct }}%
             </div>
           </div>
           <div>
-            <div class="text-[10px] text-muted-foreground">Copies reçues</div>
+            <div class="text-[10px] text-muted-foreground">{{ $t("Copies reçues") }}</div>
             <div class="font-extrabold text-brand-dark">
               {{
                 quizStore.getSoumissionsByQuiz(qf.id).length ||
@@ -105,7 +104,7 @@ const formatDateHeure = (iso: string) => {
           >
             <Users class="h-3.5 w-3.5 text-brand" />
             <span>
-              Voir les réponses ({{ quizStore.getSoumissionsByQuiz(qf.id).length }})
+              {{ $t("Voir les réponses") }} ({{ quizStore.getSoumissionsByQuiz(qf.id).length }})
             </span>
           </button>
 
@@ -113,7 +112,7 @@ const formatDateHeure = (iso: string) => {
             type="button"
             @click="quizStore.supprimerFormulaire(qf.id)"
             class="p-1.5 rounded-md border border-border text-muted-foreground hover:text-rose-600 hover:border-rose-500/40 transition cursor-pointer"
-            title="Supprimer ce formulaire"
+            :title="$t('Supprimer ce formulaire')"
           >
             <Trash2 class="h-4 w-4" />
           </button>

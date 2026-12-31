@@ -110,7 +110,7 @@ const handleSubmit = async () => {
       <header class="px-5 py-3.5 border-b border-border flex items-center justify-between bg-muted/20">
         <div class="flex items-center space-x-2">
           <BookOpen class="w-4 h-4 text-brand" />
-          <h2 class="text-sm font-bold text-foreground">Déposer une nouvelle épreuve PDF</h2>
+          <h2 class="text-sm font-bold text-foreground">{{ $t("Déposer une nouvelle épreuve PDF") }}</h2>
         </div>
         <button
           type="button"
@@ -125,12 +125,12 @@ const handleSubmit = async () => {
       <form @submit.prevent="handleSubmit" class="p-5 overflow-y-auto space-y-4 text-xs">
         <!-- Titre de l'épreuve -->
         <div>
-          <label class="block font-semibold text-foreground mb-1">Titre de l'épreuve *</label>
+          <label class="block font-semibold text-foreground mb-1">{{ $t("Titre de l'épreuve *") }}</label>
           <input
             v-model="formTitre"
             type="text"
             required
-            placeholder="Ex: Épreuve Blanche Permis B 2024 · Spécial Priorités"
+            :placeholder="$t('Ex: Épreuve Blanche Permis B 2024 · Spécial Priorités')"
             class="w-full h-8 px-2.5 rounded-[4px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark"
           />
         </div>
@@ -138,26 +138,26 @@ const handleSubmit = async () => {
         <!-- Catégorie de permis & Année -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-foreground mb-1">Catégorie de Permis Cible *</label>
+            <label class="block font-semibold text-foreground mb-1">{{ $t("Catégorie de Permis Cible *") }}</label>
             <select
               v-model="formCategorie"
               class="w-full h-8 px-2 rounded-[4px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark font-medium"
             >
               <option v-for="cat in CATEGORIES_PERMIS" :key="cat.value" :value="cat.value">
-                {{ cat.label }}
+                {{ $t(cat.label) }}
               </option>
             </select>
             <p class="text-[10px] text-muted-foreground mt-0.5">
-              Seuls les élèves inscrits à cette catégorie y auront accès.
+              {{ $t("Seuls les élèves inscrits à cette catégorie y auront accès.") }}
             </p>
           </div>
 
           <div>
-            <label class="block font-semibold text-foreground mb-1">Session / Examen</label>
+            <label class="block font-semibold text-foreground mb-1">{{ $t("Session / Examen") }}</label>
             <input
               v-model="formSession"
               type="text"
-              placeholder="Ex: Session Normale 2024"
+              :placeholder="$t('Ex: Session Normale 2024')"
               class="w-full h-8 px-2.5 rounded-[4px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark"
             />
           </div>
@@ -166,7 +166,7 @@ const handleSubmit = async () => {
         <!-- Paramètres du test (durée, questions, corrigé) -->
         <div class="grid grid-cols-3 gap-3">
           <div>
-            <label class="block font-semibold text-foreground mb-1">Durée (minutes)</label>
+            <label class="block font-semibold text-foreground mb-1">{{ $t("Durée (minutes)") }}</label>
             <input
               v-model.number="formDuree"
               type="number"
@@ -177,7 +177,7 @@ const handleSubmit = async () => {
           </div>
 
           <div>
-            <label class="block font-semibold text-foreground mb-1">Nb. Questions</label>
+            <label class="block font-semibold text-foreground mb-1">{{ $t("Nb. Questions") }}</label>
             <input
               v-model.number="formQuestions"
               type="number"
@@ -194,25 +194,25 @@ const handleSubmit = async () => {
                 type="checkbox"
                 class="rounded border-border text-brand focus:ring-0"
               />
-              <span>Corrigé inclus</span>
+              <span>{{ $t("Corrigé inclus") }}</span>
             </label>
           </div>
         </div>
 
         <!-- Description pédagogique -->
         <div>
-          <label class="block font-semibold text-foreground mb-1">Description pédagogique ou consignes</label>
+          <label class="block font-semibold text-foreground mb-1">{{ $t("Description pédagogique ou consignes") }}</label>
           <textarea
             v-model="formDescription"
             rows="2"
-            placeholder="Ex: Épreuve d'entraînement conforme aux dernières questions du Ministère..."
+            :placeholder="$t('Ex: Épreuve d\'entraînement conforme aux dernières questions du Ministère...')"
             class="w-full p-2 rounded-[4px] border border-border bg-background text-foreground text-xs focus:outline-none focus:border-brand-dark"
           />
         </div>
 
         <!-- Dépôt du fichier PDF -->
         <div>
-          <label class="block font-semibold text-foreground mb-1">Document PDF du Sujet *</label>
+          <label class="block font-semibold text-foreground mb-1">{{ $t("Document PDF du Sujet *") }}</label>
 
           <!-- Input file caché -->
           <input
@@ -231,11 +231,11 @@ const handleSubmit = async () => {
             <UploadCloud class="w-6 h-6 text-brand mx-auto" />
             <div v-if="uploadedFileName" class="text-xs">
               <span class="font-bold text-foreground">{{ uploadedFileName }}</span>
-              <span class="text-muted-foreground block text-[10px]">Taille : {{ uploadedFileSize }} · Prêt pour publication</span>
+              <span class="text-muted-foreground block text-[10px]">{{ $t("Taille :") }} {{ uploadedFileSize }} · {{ $t("Prêt pour publication") }}</span>
             </div>
             <div v-else class="text-xs">
-              <span class="font-semibold text-foreground">Cliquez pour téléverser votre fichier PDF</span>
-              <p class="text-[10px] text-muted-foreground">Format PDF uniquement (max 10 Mo)</p>
+              <span class="font-semibold text-foreground">{{ $t("Cliquez pour téléverser votre fichier PDF") }}</span>
+              <p class="text-[10px] text-muted-foreground">{{ $t("Format PDF uniquement (max 10 Mo)") }}</p>
             </div>
           </div>
         </div>
@@ -247,7 +247,7 @@ const handleSubmit = async () => {
             @click="$emit('close')"
             class="px-3 py-1.5 rounded-[4px] border border-border text-muted-foreground hover:text-foreground text-xs font-semibold transition cursor-pointer"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
 
           <button
@@ -255,7 +255,7 @@ const handleSubmit = async () => {
             :disabled="isSubmitting"
             class="px-4 py-1.5 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition cursor-pointer disabled:opacity-50"
           >
-            {{ isSubmitting ? 'Publication en cours...' : "Publier l'épreuve" }}
+            {{ isSubmitting ? $t('Publication en cours...') : $t("Publier l'épreuve") }}
           </button>
         </div>
       </form>

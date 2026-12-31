@@ -101,7 +101,7 @@ const stats = computed(() => {
           class="px-3 py-1.5 rounded-[4px] flex items-center gap-2 transition cursor-pointer bg-card text-foreground shadow-xs font-bold border border-border/80"
         >
           <Video class="w-3.5 h-3.5 text-brand" />
-          <span>Cours Théoriques (Code & Visio)</span>
+          <span>{{ $t("Cours Théoriques (Code & Visio)") }}</span>
         </button>
 
         <button
@@ -110,7 +110,7 @@ const stats = computed(() => {
           class="px-3 py-1.5 rounded-[4px] flex items-center gap-2 transition cursor-pointer text-muted-foreground hover:text-foreground"
         >
           <Car class="w-3.5 h-3.5 text-brand" />
-          <span>Conduite Pratique (Moniteurs & Flotte)</span>
+          <span>{{ $t("Conduite Pratique (Moniteurs & Flotte)") }}</span>
         </button>
       </div>
 
@@ -121,7 +121,7 @@ const stats = computed(() => {
           class="flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition shadow-xs cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Planifier un cours de code</span>
+          <span>{{ $t("Planifier un cours de code") }}</span>
         </button>
       </div>
     </div>

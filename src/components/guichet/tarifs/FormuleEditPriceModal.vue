@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from "vue";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import type { FormulePermis, TranchePaiementConfig } from "../../../types";
 import {
   formatFcfa,
@@ -21,6 +22,8 @@ const emit = defineEmits<{
 }>();
 
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
+const t = (txt: string) => languageStore.t(txt);
 
 const nouveauPrix = ref<number | null>(null);
 const nouvelAcompte = ref<number | null>(null);
@@ -62,7 +65,7 @@ const handleUpdatePrice = async () => {
   const prix = Number(nouveauPrix.value);
   if (!prix || prix <= 0) {
     guichetStore.showToast(
-      "Veuillez saisir un nouveau prix valide supérieur à 0.",
+      t("Veuillez saisir un nouveau prix valide supérieur à 0."),
       "error",
     );
     return;
@@ -70,7 +73,7 @@ const handleUpdatePrice = async () => {
 
   if (editTranches.value.length > 0 && editTranchesEcart.value !== 0) {
     guichetStore.showToast(
-      `La somme des tranches (${formatFcfa(editTranchesTotal.value)}) doit correspondre au prix total (${formatFcfa(prix)}).`,
+      `${t("La somme des tranches")} (${formatFcfa(editTranchesTotal.value)}) ${t("doit correspondre au prix total")} (${formatFcfa(prix)}).`,
       "error",
     );
     return;
@@ -80,7 +83,7 @@ const handleUpdatePrice = async () => {
     Number(nouvelAcompte.value) || editTranches.value[0]?.montant || 0;
   if (acompte > prix) {
     guichetStore.showToast(
-      "L'acompte minimum ne peut excéder le prix total.",
+      t("L'acompte minimum ne peut excéder le prix total."),
       "error",
     );
     return;
@@ -118,10 +121,10 @@ const handleUpdatePrice = async () => {
           <Edit3 class="w-4 h-4 text-brand" />
           <div>
             <h2 class="text-sm font-bold text-foreground">
-              Ajustement Tarifaire & Échéancier (Direction)
+              {{ $t("Ajustement Tarifaire & Échéancier (Direction)") }}
             </h2>
             <p class="text-[10px] text-muted-foreground">
-              {{ formule.intitule }} (Permis {{ formule.categorie_permis }})
+              {{ $td(formule.intitule) }} ({{ $t("Permis") }} {{ formule.categorie_permis }})
             </p>
           </div>
         </div>
@@ -137,7 +140,7 @@ const handleUpdatePrice = async () => {
       <form @submit.prevent="handleUpdatePrice" class="p-5 space-y-4 text-xs">
         <div class="rounded-[4px] bg-muted p-3 border border-border">
           <div class="flex justify-between items-center text-muted-foreground">
-            <span>Prix actuellement en vigueur :</span>
+            <span>{{ $t("Prix actuellement en vigueur :") }}</span>
             <span class="font-semibold text-foreground line-through tabular-nums">
               {{ formatFcfa(formule.prix_total) }}
             </span>
@@ -147,7 +150,7 @@ const handleUpdatePrice = async () => {
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-foreground mb-1"
-              >Nouveau Prix Officiel (FCFA) *</label
+              >{{ $t("Nouveau Prix Officiel (FCFA) *") }}</label
             >
             <input
               type="number"
@@ -161,7 +164,7 @@ const handleUpdatePrice = async () => {
 
           <div>
             <label class="block font-medium text-foreground mb-1"
-              >Nouvel Acompte Minimum (FCFA)</label
+              >{{ $t("Nouvel Acompte Minimum (FCFA)") }}</label
             >
             <input
               type="number"
@@ -178,20 +181,20 @@ const handleUpdatePrice = async () => {
           v-model="editTranches"
           v-model:mode="editTranchesMode"
           :prix-total="nouveauPrix"
-          title="Réajustement des Tranches de Paiement"
-          subtitle="Adaptez l'échelonnement au nouveau tarif officiel"
+          :title="$t('Réajustement des Tranches de Paiement')"
+          :subtitle="$t('Adaptez l\'échelonnement au nouveau tarif officiel')"
           :compact-buttons="true"
           @sync-acompte="(val) => (nouvelAcompte = val)"
         />
 
         <div>
           <label class="block font-medium text-foreground mb-1"
-            >Motif de la modification (Audit & Décision de Direction)</label
+            >{{ $t("Motif de la modification (Audit & Décision de Direction)") }}</label
           >
           <input
             type="text"
             v-model="motifModification"
-            placeholder="Ex: Décision tarifaire rentrée 2026, nouvel aménagement d'échéances"
+            :placeholder="$t('Ex: Décision tarifaire rentrée 2026, nouvel aménagement d\'échéances')"
             class="w-full h-8 px-2.5 rounded-[4px] border border-border bg-background text-foreground"
           />
         </div>
@@ -204,7 +207,7 @@ const handleUpdatePrice = async () => {
             @click="emit('close')"
             class="px-3 py-1.5 rounded-[4px] border border-border text-muted-foreground hover:bg-muted font-medium transition"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
@@ -216,8 +219,8 @@ const handleUpdatePrice = async () => {
           >
             {{
               guichetStore.loading
-                ? "Mise à jour..."
-                : "Confirmer Nouveau Tarif & Tranches"
+                ? $t("Mise à jour...")
+                : $t("Confirmer Nouveau Tarif & Tranches")
             }}
           </button>
         </div>

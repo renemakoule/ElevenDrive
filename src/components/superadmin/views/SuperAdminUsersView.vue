@@ -70,7 +70,7 @@ defineExpose({
       class="h-11 border-b border-border bg-card px-4 flex items-center justify-between shrink-0"
     >
       <div class="flex items-center gap-2 text-xs">
-        <span class="font-semibold text-foreground">Utilisateurs Globaux</span>
+        <span class="font-semibold text-foreground">{{ $t("Utilisateurs Globaux") }}</span>
         <span class="text-muted-foreground font-mono"
           >({{ filteredUsers.length }})</span
         >
@@ -90,7 +90,7 @@ defineExpose({
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Tous
+            {{ $t("Tous") }}
           </button>
           <button
             type="button"
@@ -102,7 +102,7 @@ defineExpose({
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Directeurs
+            {{ $t("Directeurs") }}
           </button>
           <button
             type="button"
@@ -114,7 +114,7 @@ defineExpose({
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Secrétaires
+            {{ $t("Secrétaires") }}
           </button>
           <button
             type="button"
@@ -126,7 +126,7 @@ defineExpose({
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Moniteurs
+            {{ $t("Moniteurs") }}
           </button>
           <button
             type="button"
@@ -138,14 +138,14 @@ defineExpose({
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Caissiers
+            {{ $t("Caissiers") }}
           </button>
         </div>
       </div>
 
       <div class="text-[11px] font-mono text-muted-foreground">
-        Supervision:
-        <span class="text-brand font-medium">Collaborateurs Établissements</span>
+        {{ $t("Supervision:") }}
+        <span class="text-brand font-medium">{{ $t("Collaborateurs Établissements") }}</span>
       </div>
     </div>
 
@@ -156,13 +156,13 @@ defineExpose({
           class="sticky top-0 bg-muted/80 backdrop-blur-xs border-b border-border text-[11px] text-muted-foreground font-mono uppercase tracking-wider select-none z-10"
         >
           <tr>
-            <th class="py-2.5 px-3">Collaborateur</th>
-            <th class="py-2.5 px-3">Rôle</th>
-            <th class="py-2.5 px-3">Auto-École Rattachée</th>
-            <th class="py-2.5 px-3">Téléphone</th>
-            <th class="py-2.5 px-3">Email</th>
-            <th class="py-2.5 px-3">Statut</th>
-            <th class="py-2.5 px-3 text-right">Date de création</th>
+            <th class="py-2.5 px-3">{{ $t("Collaborateur") }}</th>
+            <th class="py-2.5 px-3">{{ $t("Rôle") }}</th>
+            <th class="py-2.5 px-3">{{ $t("Auto-École Rattachée") }}</th>
+            <th class="py-2.5 px-3">{{ $t("Téléphone") }}</th>
+            <th class="py-2.5 px-3">{{ $t("Email") }}</th>
+            <th class="py-2.5 px-3">{{ $t("Statut") }}</th>
+            <th class="py-2.5 px-3 text-right">{{ $t("Date de création") }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-border font-mono text-foreground">
@@ -252,7 +252,7 @@ defineExpose({
 
           <tr v-if="filteredUsers.length === 0 && !isLoading">
             <td colspan="7" class="text-center py-12 text-muted-foreground font-sans">
-              Aucun utilisateur trouvé pour cette sélection.
+              {{ $t("Aucun utilisateur trouvé pour cette sélection.") }}
             </td>
           </tr>
           <tr v-if="isLoading && filteredUsers.length === 0">
@@ -260,7 +260,7 @@ defineExpose({
               colspan="7"
               class="text-center py-12 text-muted-foreground font-sans font-mono"
             >
-              Chargement des utilisateurs globaux...
+              {{ $t("Chargement des utilisateurs globaux...") }}
             </td>
           </tr>
         </tbody>

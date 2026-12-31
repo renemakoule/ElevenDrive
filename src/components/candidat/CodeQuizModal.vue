@@ -2,7 +2,11 @@
 import { computed, ref, onMounted, onUnmounted } from 'vue';
 import type { QuizQuestion } from '../../types';
 import { speechAudioService } from '../../services/speechAudioService';
+import { useLanguageStore } from '../../stores/languageStore';
 import { X, Check, ArrowRight, RotateCcw, Award, BookOpen, Volume2, VolumeX } from 'lucide-vue-next';
+
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 
 const emit = defineEmits<{
   (e: 'close'): void;
@@ -139,9 +143,9 @@ const dernier = computed(() => index.value === total.value - 1);
 
 const appreciation = computed(() => {
   const ratio = score.value / total.value;
-  if (ratio >= 0.85) return 'Très bon niveau : priorités et panneaux sont bien maîtrisés.';
-  if (ratio >= 0.6) return "Bonne base. Refaites la série pour viser le sans-faute avant l'examen.";
-  return 'Continuez à vous entraîner, en particulier sur la circulation et les feux.';
+  if (ratio >= 0.85) return t('Très bon niveau : priorités et panneaux sont bien maîtrisés.');
+  if (ratio >= 0.6) return t("Bonne base. Refaites la série pour viser le sans-faute avant l'examen.");
+  return t('Continuez à vous entraîner, en particulier sur la circulation et les feux.');
 });
 
 const modeAudio = ref(true);
@@ -251,10 +255,10 @@ const styleOption = (opt: QuizQuestion['options'][number]) => {
       <!-- En-tête -->
       <header class="flex items-center justify-between border-b border-border px-4 py-3">
         <div>
-          <div class="text-xs font-semibold leading-tight text-foreground">Quiz du code de la route</div>
+          <div class="text-xs font-semibold leading-tight text-foreground">{{ $t("Quiz du code de la route") }}</div>
           <div class="text-[11px] text-muted-foreground">
-            <template v-if="!termine">Question {{ index + 1 }} sur {{ total }} · {{ score }} / {{ repondues }}</template>
-            <template v-else>Résultat</template>
+            <template v-if="!termine">{{ $t("Question") }} {{ index + 1 }} {{ $t("sur") }} {{ total }} · {{ score }} / {{ repondues }}</template>
+            <template v-else>{{ $t("Résultat") }}</template>
           </div>
         </div>
 
@@ -269,17 +273,17 @@ const styleOption = (opt: QuizQuestion['options'][number]) => {
                 ? 'bg-brand/10 border-brand/30 text-brand'
                 : 'bg-muted border-border text-muted-foreground'
             "
-            :title="modeAudio ? 'Désactiver la voix audio' : 'Activer la voix audio'"
+            :title="modeAudio ? $t('Désactiver la voix audio') : $t('Activer la voix audio')"
           >
             <Volume2 v-if="modeAudio" class="w-3.5 h-3.5 text-brand" />
             <VolumeX v-else class="w-3.5 h-3.5 text-muted-foreground" />
-            <span class="hidden sm:inline">{{ modeAudio ? 'Voix active' : 'Voix muette' }}</span>
+            <span class="hidden sm:inline">{{ modeAudio ? $t('Voix active') : $t('Voix muette') }}</span>
           </button>
 
           <button
             @click="fermerModal"
             class="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition cursor-pointer"
-            aria-label="Fermer"
+            :aria-label="$t('Fermer')"
           >
             <X class="h-4 w-4" />
           </button>
@@ -295,18 +299,18 @@ const styleOption = (opt: QuizQuestion['options'][number]) => {
       <div v-if="!termine" class="flex-1 space-y-3 overflow-y-auto p-4">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <div class="text-[11px] font-medium text-brand-dark">{{ question.theme }}</div>
-            <p class="mt-1 text-xs font-semibold leading-snug text-foreground">{{ question.enonce }}</p>
+            <div class="text-[11px] font-medium text-brand-dark">{{ $t(question.theme) }}</div>
+            <p class="mt-1 text-xs font-semibold leading-snug text-foreground">{{ $t(question.enonce) }}</p>
           </div>
           <button
             v-if="modeAudio"
             type="button"
             @click="lireQuestionCourante"
             class="shrink-0 flex items-center gap-1 text-[10px] font-bold text-brand bg-brand/10 hover:bg-brand/20 border border-brand/20 px-2 py-1 rounded transition cursor-pointer"
-            title="Réécouter la question et les choix"
+            :title="$t('Réécouter la question et les choix')"
           >
             <Volume2 class="w-3 h-3" />
-            <span>Réécouter</span>
+            <span>{{ $t("Réécouter") }}</span>
           </button>
         </div>
 
@@ -322,7 +326,7 @@ const styleOption = (opt: QuizQuestion['options'][number]) => {
             <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] bg-muted text-[10px] font-semibold text-muted-foreground">
               {{ LETTRES[i] }}
             </span>
-            <span class="flex-1">{{ opt.texte }}</span>
+            <span class="flex-1">{{ $t(opt.texte) }}</span>
             <Check v-if="corrige && opt.est_correcte" class="h-4 w-4 shrink-0 text-brand-dark" />
             <X v-else-if="corrige && choix === opt.id" class="h-4 w-4 shrink-0 text-destructive" />
           </button>
@@ -331,9 +335,9 @@ const styleOption = (opt: QuizQuestion['options'][number]) => {
         <div v-if="corrige" class="rounded-[5px] border border-brand-border bg-brand/5 p-3">
           <div class="flex items-center gap-1.5 text-xs font-semibold text-brand-dark">
             <BookOpen class="h-3.5 w-3.5" />
-            Explication
+            {{ $t("Explication") }}
           </div>
-          <p class="mt-1 text-xs leading-relaxed text-muted-foreground">{{ question.explication }}</p>
+          <p class="mt-1 text-xs leading-relaxed text-muted-foreground">{{ $t(question.explication) }}</p>
         </div>
       </div>
 
@@ -345,7 +349,7 @@ const styleOption = (opt: QuizQuestion['options'][number]) => {
             {{ note }}<span class="text-base text-muted-foreground"> / {{ NOTE_MAX }}</span>
           </div>
           <div class="mt-1 text-xs text-muted-foreground">
-            {{ score }} bonnes réponses sur {{ total }} ({{ pourcentage }} %)
+            {{ score }} {{ $t("bonnes réponses sur") }} {{ total }} ({{ pourcentage }} %)
           </div>
         </div>
         <p class="max-w-xs text-xs leading-relaxed text-muted-foreground">{{ appreciation }}</p>
@@ -358,7 +362,7 @@ const styleOption = (opt: QuizQuestion['options'][number]) => {
           @click="fermerModal"
           class="inline-flex h-10 sm:h-8 items-center rounded-[3px] border border-border bg-card px-3 text-xs font-medium text-foreground hover:bg-muted transition"
         >
-          Fermer
+          {{ $t("Fermer") }}
         </button>
 
         <template v-if="!termine">
@@ -370,7 +374,7 @@ const styleOption = (opt: QuizQuestion['options'][number]) => {
             class="flex-1 sm:flex-initial inline-flex h-10 sm:h-8 items-center justify-center gap-1.5 rounded-[3px] bg-brand-dark px-3 text-xs font-semibold text-white hover:bg-brand disabled:cursor-not-allowed disabled:opacity-40 transition"
           >
             <Check class="h-3.5 w-3.5" />
-            Valider
+            {{ $t("Valider") }}
           </button>
           <button
             v-else
@@ -378,7 +382,7 @@ const styleOption = (opt: QuizQuestion['options'][number]) => {
             @click="suivante"
             class="flex-1 sm:flex-initial inline-flex h-10 sm:h-8 items-center justify-center gap-1.5 rounded-[3px] bg-brand-dark px-3 text-xs font-semibold text-white hover:bg-brand transition"
           >
-            {{ dernier ? 'Voir le résultat' : 'Suivante' }}
+            {{ dernier ? $t('Voir le résultat') : $t('Suivante') }}
             <ArrowRight class="h-3.5 w-3.5" />
           </button>
         </template>
@@ -390,7 +394,7 @@ const styleOption = (opt: QuizQuestion['options'][number]) => {
           class="flex-1 sm:flex-initial inline-flex h-10 sm:h-8 items-center justify-center gap-1.5 rounded-[3px] bg-brand-dark px-3 text-xs font-semibold text-white hover:bg-brand transition"
         >
           <RotateCcw class="h-3.5 w-3.5" />
-          Recommencer
+          {{ $t("Recommencer") }}
         </button>
       </footer>
     </div>

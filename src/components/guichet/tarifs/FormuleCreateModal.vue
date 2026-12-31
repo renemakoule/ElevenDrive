@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from "vue";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import type { TranchePaiementConfig } from "../../../types";
 import { formatFcfa, type TranchesMode } from "./tranchesUtils";
 import TranchesPaymentEditor from "./TranchesPaymentEditor.vue";
@@ -15,6 +16,8 @@ const emit = defineEmits<{
 }>();
 
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
+const t = (txt: string) => languageStore.t(txt);
 
 const newCategorie = ref("B");
 const newIntitule = ref("");
@@ -55,7 +58,7 @@ const newTranchesEcart = computed(() => {
 const handleCreateFormule = async () => {
   if (!newIntitule.value.trim()) {
     guichetStore.showToast(
-      "L'intitulé de la formule est obligatoire.",
+      t("L'intitulé de la formule est obligatoire."),
       "error",
     );
     return;
@@ -63,14 +66,14 @@ const handleCreateFormule = async () => {
   const prix = Number(newPrixTotal.value);
   if (!prix || prix <= 0) {
     guichetStore.showToast(
-      "Veuillez saisir un prix total valide supérieur à 0.",
+      t("Veuillez saisir un prix total valide supérieur à 0."),
       "error",
     );
     return;
   }
   if (newTranches.value.length > 0 && newTranchesEcart.value !== 0) {
     guichetStore.showToast(
-      `La somme des tranches (${formatFcfa(newTranchesTotal.value)}) doit correspondre exactement au prix total (${formatFcfa(prix)}).`,
+      `${t("La somme des tranches")} (${formatFcfa(newTranchesTotal.value)}) ${t("doit correspondre exactement au prix total")} (${formatFcfa(prix)}).`,
       "error",
     );
     return;
@@ -80,7 +83,7 @@ const handleCreateFormule = async () => {
     Number(newAcompteMinimum.value) || newTranches.value[0]?.montant || 0;
   if (acompte > prix) {
     guichetStore.showToast(
-      "L'acompte minimum ne peut excéder le prix total.",
+      t("L'acompte minimum ne peut excéder le prix total."),
       "error",
     );
     return;
@@ -122,11 +125,10 @@ const handleCreateFormule = async () => {
           <PlusCircle class="w-4 h-4 text-brand" />
           <div>
             <h2 class="text-sm font-bold text-foreground">
-              Nouvelle Formule & Modalités Tarifaires
+              {{ $t("Nouvelle Formule & Modalités Tarifaires") }}
             </h2>
             <p class="text-[10px] text-muted-foreground">
-              Fixez le tarif officiel et définissez l'échéancier des tranches de
-              paiement
+              {{ $t("Fixez le tarif officiel et définissez l'échéancier des tranches de paiement") }}
             </p>
           </div>
         </div>
@@ -143,34 +145,34 @@ const handleCreateFormule = async () => {
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-medium text-foreground mb-1"
-              >Catégorie de Permis *</label
+              >{{ $t("Catégorie de Permis *") }}</label
             >
             <select
               v-model="newCategorie"
               class="w-full h-8 px-2 rounded-[4px] border border-border bg-background text-foreground"
             >
-              <option value="A">Permis A (Motos & Gros Cubes)</option>
-              <option value="A1">Permis A1 (Léger 2 roues)</option>
-              <option value="B">Permis B (Véhicule Léger / Tourisme)</option>
+              <option value="A">{{ $t("Permis A (Motos & Gros Cubes)") }}</option>
+              <option value="A1">{{ $t("Permis A1 (Léger 2 roues)") }}</option>
+              <option value="B">{{ $t("Permis B (Véhicule Léger / Tourisme)") }}</option>
               <option value="C">
-                Permis C (Poids Lourd / Transport Marchandises)
+                {{ $t("Permis C (Poids Lourd / Transport Marchandises)") }}
               </option>
               <option value="D">
-                Permis D (Transport en Commun / Autocar)
+                {{ $t("Permis D (Transport en Commun / Autocar)") }}
               </option>
-              <option value="E">Permis E (Remorques & Semi-remorques)</option>
-              <option value="REC">Recyclage / Performance (Perfectionnement)</option>
+              <option value="E">{{ $t("Permis E (Remorques & Semi-remorques)") }}</option>
+              <option value="REC">{{ $t("Recyclage / Performance (Perfectionnement)") }}</option>
             </select>
           </div>
           <div>
             <label class="block font-medium text-foreground mb-1"
-              >Intitulé Commercial *</label
+              >{{ $t("Intitulé Commercial *") }}</label
             >
             <input
               type="text"
               v-model="newIntitule"
               required
-              placeholder="Ex: Permis B VIP Accéléré"
+              :placeholder="$t('Ex: Permis B VIP Accéléré')"
               class="w-full h-8 px-2 rounded-[4px] border border-border bg-background text-foreground"
             />
           </div>
@@ -178,12 +180,12 @@ const handleCreateFormule = async () => {
 
         <div>
           <label class="block font-medium text-foreground mb-1"
-            >Description pédagogique</label
+            >{{ $t("Description pédagogique") }}</label
           >
           <input
             type="text"
             v-model="newDescription"
-            placeholder="Ex: Formule intensive, cours de code illimités et simulateur inclus"
+            :placeholder="$t('Ex: Formule intensive, cours de code illimités et simulateur inclus')"
             class="w-full h-8 px-2 rounded-[4px] border border-border bg-background text-foreground"
           />
         </div>
@@ -191,7 +193,7 @@ const handleCreateFormule = async () => {
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-medium text-foreground mb-1"
-              >Heures Théorie (Code)</label
+              >{{ $t("Heures Théorie (Code)") }}</label
             >
             <input
               type="number"
@@ -202,7 +204,7 @@ const handleCreateFormule = async () => {
           </div>
           <div>
             <label class="block font-medium text-foreground mb-1"
-              >Heures Pratique (Conduite)</label
+              >{{ $t("Heures Pratique (Conduite)") }}</label
             >
             <input
               type="number"
@@ -216,7 +218,7 @@ const handleCreateFormule = async () => {
         <div class="grid grid-cols-2 gap-3 pt-2 border-t border-border">
           <div>
             <label class="block font-bold text-foreground mb-1">
-              Prix Total Fixé (FCFA) *
+              {{ $t("Prix Total Fixé (FCFA) *") }}
             </label>
             <input
               type="number"
@@ -224,16 +226,16 @@ const handleCreateFormule = async () => {
               min="0"
               step="any"
               required
-              placeholder="Saisir le tarif (ex: 150000)"
+              :placeholder="$t('Saisir le tarif (ex: 150000)')"
               class="w-full h-8 px-2.5 rounded-[4px] border border-brand bg-background text-foreground font-bold tabular-nums focus:ring-1 focus:ring-brand"
             />
             <span class="text-[10px] text-muted-foreground mt-0.5 block">
-              Montant global net de la formation
+              {{ $t("Montant global net de la formation") }}
             </span>
           </div>
           <div>
             <label class="block font-medium text-foreground mb-1">
-              Acompte Minimum Requis (FCFA) *
+              {{ $t("Acompte Minimum Requis (FCFA) *") }}
             </label>
             <input
               type="number"
@@ -241,11 +243,11 @@ const handleCreateFormule = async () => {
               min="0"
               step="any"
               required
-              placeholder="Montant 1ère tranche"
+              :placeholder="$t('Montant 1ère tranche')"
               class="w-full h-8 px-2.5 rounded-[4px] border border-border bg-background text-foreground tabular-nums font-semibold"
             />
             <span class="text-[10px] text-muted-foreground mt-0.5 block">
-              Synchronisé avec la 1ère tranche
+              {{ $t("Synchronisé avec la 1ère tranche") }}
             </span>
           </div>
         </div>
@@ -267,7 +269,7 @@ const handleCreateFormule = async () => {
             @click="emit('close')"
             class="px-3 py-1.5 rounded-[4px] border border-border text-muted-foreground hover:bg-muted font-medium transition"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
@@ -279,8 +281,8 @@ const handleCreateFormule = async () => {
           >
             {{
               guichetStore.loading
-                ? "Enregistrement..."
-                : "Fixer le Tarif & Enregistrer"
+                ? $t("Enregistrement...")
+                : $t("Fixer le Tarif & Enregistrer")
             }}
           </button>
         </div>

@@ -65,6 +65,7 @@ type Candidat struct {
 	DateExpirationPiece  *string    `json:"date_expiration_piece,omitempty"`
 	VisiteMedicaleStatut string     `json:"visite_medicale_statut"`
 	DateVisiteMedicale   *string    `json:"date_visite_medicale,omitempty"`
+	CodeAccesWeb         *string    `json:"code_acces_web,omitempty"`
 	CreatedAt            time.Time  `json:"created_at"`
 	UpdatedAt            time.Time  `json:"updated_at"`
 	SyncedAt             *time.Time `json:"synced_at,omitempty"`
@@ -92,6 +93,7 @@ type DossierInscription struct {
 	HeuresCodeEffectuees       int        `json:"heures_code_effectuees"`
 	HeuresConduiteEffectuees   int        `json:"heures_conduite_effectuees"`
 	DerogationConduiteAccordee bool       `json:"derogation_conduite_accordee"`
+	ModeFormationTheorique     *string    `json:"mode_formation_theorique,omitempty"`
 	CreatedAt                  time.Time  `json:"created_at"`
 	UpdatedAt                  time.Time  `json:"updated_at"`
 	SyncedAt                   *time.Time `json:"synced_at,omitempty"`

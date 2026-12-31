@@ -254,7 +254,7 @@ const publierQuiz = async () => {
             class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-dark"
           >
             <FileCheck2 class="h-3.5 w-3.5 text-brand" />
-            Constructeur de Quiz Interactif · Diffusion Temps Réel
+            {{ $t("Constructeur de Quiz Interactif · Diffusion Temps Réel") }}
           </span>
           <button
             type="button"
@@ -262,30 +262,30 @@ const publierQuiz = async () => {
             class="inline-flex items-center gap-1.5 rounded-md border border-brand-border bg-brand-light/50 px-2.5 py-1 text-[11px] font-semibold text-brand-dark hover:bg-brand-light transition cursor-pointer"
           >
             <Plus class="h-3 w-3 text-brand" />
-            Pré-remplir avec un modèle Code de la Route
+            {{ $t("Pré-remplir avec un modèle Code de la Route") }}
           </button>
         </div>
 
         <div>
           <label class="block text-[11px] font-semibold text-muted-foreground mb-1">
-            Titre du Formulaire de Quiz *
+            {{ $t("Titre du Formulaire de Quiz *") }}
           </label>
           <input
             v-model="formTitre"
             type="text"
-            placeholder="Ex : Série N°4 — Priorités, Croisements et Dépassements"
+            :placeholder="$t('Ex : Série N°4 — Priorités, Croisements et Dépassements')"
             class="w-full border-b-2 border-border bg-transparent px-1 py-2 text-base font-bold text-foreground focus:border-brand focus:outline-none transition"
           />
         </div>
 
         <div>
           <label class="block text-[11px] font-semibold text-muted-foreground mb-1">
-            Description & Consignes pour l'élève
+            {{ $t("Description & Consignes pour l'élève") }}
           </label>
           <textarea
             v-model="formDescription"
             rows="2"
-            placeholder="Instructions affichées en haut du formulaire côté élève..."
+            :placeholder="$t('Instructions affichées en haut du formulaire côté élève...')"
             class="w-full rounded-md border border-border bg-muted/20 px-3 py-2 text-xs text-foreground focus:border-brand focus:outline-none"
           ></textarea>
         </div>
@@ -297,18 +297,18 @@ const publierQuiz = async () => {
             <label
               class="block text-[10px] font-semibold uppercase text-muted-foreground mb-1"
             >
-              Catégorie Permis ciblée
+              {{ $t("Catégorie Permis ciblée") }}
             </label>
             <select
               v-model="formCategorie"
               class="w-full rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-semibold text-foreground focus:border-brand focus:outline-none"
             >
-              <option value="TOUTES">Toutes catégories (A, B, C, D...)</option>
-              <option value="B">Permis B (Véhicule léger)</option>
-              <option value="A">Permis A / A1 (Moto)</option>
-              <option value="C">Permis C (Poids lourd)</option>
-              <option value="D">Permis D (Transport commun)</option>
-              <option value="E">Permis E (Remorque)</option>
+              <option value="TOUTES">{{ $t("Toutes catégories (A, B, C, D...)") }}</option>
+              <option value="B">{{ $t("Permis B (Véhicule léger)") }}</option>
+              <option value="A">{{ $t("Permis A / A1 (Moto)") }}</option>
+              <option value="C">{{ $t("Permis C (Poids lourd)") }}</option>
+              <option value="D">{{ $t("Permis D (Transport commun)") }}</option>
+              <option value="E">{{ $t("Permis E (Remorque)") }}</option>
             </select>
           </div>
 
@@ -316,7 +316,7 @@ const publierQuiz = async () => {
             <label
               class="block text-[10px] font-semibold uppercase text-muted-foreground mb-1"
             >
-              Durée impartie (min)
+              {{ $t("Durée impartie (min)") }}
             </label>
             <input
               v-model.number="formDuree"
@@ -331,7 +331,7 @@ const publierQuiz = async () => {
             <label
               class="block text-[10px] font-semibold uppercase text-muted-foreground mb-1"
             >
-              Seuil de réussite (%)
+              {{ $t("Seuil de réussite (%)") }}
             </label>
             <input
               v-model.number="formSeuil"
@@ -345,9 +345,9 @@ const publierQuiz = async () => {
           <div
             class="flex flex-col justify-center rounded-md bg-muted/40 px-3 py-1.5 border border-border"
           >
-            <span class="text-[10px] text-muted-foreground">Barème total</span>
+            <span class="text-[10px] text-muted-foreground">{{ $t("Barème total") }}</span>
             <span class="text-xs font-extrabold text-brand-dark">
-              {{ questions.length }} question(s) · {{ totalPointsFormulaire }} pts
+              {{ questions.length }} {{ $t("question(s)") }} · {{ totalPointsFormulaire }} pts
             </span>
           </div>
         </div>
@@ -376,7 +376,7 @@ const publierQuiz = async () => {
         class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-brand-border bg-brand-light px-4 py-2 text-xs font-bold text-brand-dark hover:bg-brand-light/80 transition cursor-pointer"
       >
         <Plus class="h-4 w-4 text-brand" />
-        <span>Ajouter une nouvelle question</span>
+        <span>{{ $t("Ajouter une nouvelle question") }}</span>
       </button>
 
       <button
@@ -389,8 +389,8 @@ const publierQuiz = async () => {
         <span>
           {{
             quizStore.submitting
-              ? "Publication en cours..."
-              : "Publier & Envoyer aux Élèves en Temps Réel"
+              ? $t("Publication en cours...")
+              : $t("Publier & Envoyer aux Élèves en Temps Réel")
           }}
         </span>
       </button>

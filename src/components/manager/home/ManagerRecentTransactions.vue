@@ -173,7 +173,7 @@ const transactions = computed(() => {
                   class="h-1.5 w-1.5 rounded-full"
                   :class="pointMode[tx.mode] || 'bg-slate-400'"
                 ></span>
-                {{ libelleMode[tx.mode] || tx.mode }}
+                {{ t(libelleMode[tx.mode] || tx.mode) }}
               </span>
             </td>
             <td class="px-3 py-2 text-muted-foreground">{{ tx.date }}</td>

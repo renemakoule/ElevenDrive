@@ -81,7 +81,7 @@ const formatDuration = (sec: number) => {
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
       <div class="rounded-lg border border-border bg-card p-3.5">
         <div class="text-[11px] text-muted-foreground">
-          Copies d'élèves reçues
+          {{ $t("Copies d'élèves reçues") }}
         </div>
         <div class="mt-1 text-xl font-extrabold text-foreground tabular-nums">
           {{ statsReponses.total }}
@@ -89,14 +89,14 @@ const formatDuration = (sec: number) => {
       </div>
 
       <div class="rounded-lg border border-border bg-card p-3.5">
-        <div class="text-[11px] text-muted-foreground">Moyenne générale</div>
+        <div class="text-[11px] text-muted-foreground">{{ $t("Moyenne générale") }}</div>
         <div class="mt-1 text-xl font-extrabold text-brand-dark tabular-nums">
           {{ statsReponses.moyennePct }} %
         </div>
       </div>
 
       <div class="rounded-lg border border-border bg-card p-3.5">
-        <div class="text-[11px] text-muted-foreground">Taux de réussite</div>
+        <div class="text-[11px] text-muted-foreground">{{ $t("Taux de réussite") }}</div>
         <div class="mt-1 text-xl font-extrabold text-emerald-600 tabular-nums">
           {{ statsReponses.tauxReussite }} %
         </div>
@@ -104,7 +104,7 @@ const formatDuration = (sec: number) => {
 
       <div class="rounded-lg border border-border bg-card p-3.5">
         <div class="text-[11px] text-muted-foreground">
-          Élèves admis au seuil
+          {{ $t("Élèves admis au seuil") }}
         </div>
         <div class="mt-1 text-xl font-extrabold text-foreground tabular-nums">
           {{ statsReponses.admisCount }} / {{ statsReponses.total }}
@@ -121,7 +121,7 @@ const formatDuration = (sec: number) => {
         <input
           v-model="searchStudentTerm"
           type="text"
-          placeholder="Rechercher un élève par nom, prénom, N° de dossier ou titre du quiz..."
+          :placeholder="$t('Rechercher un élève par nom, prénom, N° de dossier ou titre du quiz...')"
           class="w-full bg-transparent text-xs text-foreground focus:outline-none"
         />
       </div>
@@ -137,13 +137,13 @@ const formatDuration = (sec: number) => {
           "
           class="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-semibold text-foreground focus:border-brand focus:outline-none"
         >
-          <option value="ALL">Tous les formulaires de quiz</option>
+          <option value="ALL">{{ $t("Tous les formulaires de quiz") }}</option>
           <option
             v-for="qf in quizStore.formulaires"
             :key="qf.id"
             :value="qf.id"
           >
-            {{ qf.titre }}
+            {{ $td(qf.titre) }}
           </option>
         </select>
       </div>
@@ -156,12 +156,10 @@ const formatDuration = (sec: number) => {
     >
       <FileCheck2 class="h-10 w-10 text-muted-foreground/40 mx-auto" />
       <h3 class="text-sm font-bold text-foreground">
-        Aucune réponse d'élève reçue pour le moment
+        {{ $t("Aucune réponse d'élève reçue pour le moment") }}
       </h3>
       <p class="text-xs text-muted-foreground max-w-md mx-auto">
-        Dès qu'un élève valide un formulaire de quiz depuis son espace apprenant,
-        sa copie complète et ses réponses question par question s'affichent
-        instantanément ici.
+        {{ $t("Dès qu'un élève valide un formulaire de quiz depuis son espace apprenant, sa copie complète et ses réponses question par question s'affichent instantanément ici.") }}
       </p>
     </div>
 
@@ -173,12 +171,12 @@ const formatDuration = (sec: number) => {
             class="border-b border-border bg-muted/50 text-[11px] font-semibold text-muted-foreground"
           >
             <tr>
-              <th class="px-4 py-2.5">Élève / Candidat</th>
-              <th class="px-3 py-2.5">Formulaire de Quiz</th>
-              <th class="px-3 py-2.5 text-center">Score & Note</th>
-              <th class="px-3 py-2.5 text-center">Statut</th>
-              <th class="px-3 py-2.5">Durée & Date</th>
-              <th class="px-4 py-2.5 text-right">Détail des réponses</th>
+              <th class="px-4 py-2.5">{{ $t("Élève / Candidat") }}</th>
+              <th class="px-3 py-2.5">{{ $t("Formulaire de Quiz") }}</th>
+              <th class="px-3 py-2.5 text-center">{{ $t("Score & Note") }}</th>
+              <th class="px-3 py-2.5 text-center">{{ $t("Statut") }}</th>
+              <th class="px-3 py-2.5">{{ $t("Durée & Date") }}</th>
+              <th class="px-4 py-2.5 text-right">{{ $t("Détail des réponses") }}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-border">
@@ -192,17 +190,17 @@ const formatDuration = (sec: number) => {
                   {{ sub.candidat_nom }}
                 </div>
                 <div class="font-mono text-[10px] text-muted-foreground">
-                  {{ sub.numero_dossier || "Dossier Actif" }} · Permis
+                  {{ sub.numero_dossier || $t("Dossier Actif") }} · {{ $t("Permis") }}
                   {{ sub.categorie_permis }}
                 </div>
               </td>
 
               <td class="px-3 py-3">
                 <div class="font-semibold text-foreground line-clamp-1">
-                  {{ sub.quiz_titre }}
+                  {{ $td(sub.quiz_titre) }}
                 </div>
                 <div class="text-[10px] text-muted-foreground">
-                  {{ sub.details?.length || 0 }} question(s) répondues
+                  {{ sub.details?.length || 0 }} {{ $t("question(s) répondues") }}
                 </div>
               </td>
 
@@ -226,7 +224,7 @@ const formatDuration = (sec: number) => {
                 >
                   <CheckCircle2 v-if="sub.est_reussi" class="h-3 w-3" />
                   <XCircle v-else class="h-3 w-3" />
-                  {{ sub.est_reussi ? "Réussi" : "À renforcer" }}
+                  {{ sub.est_reussi ? $t("Réussi") : $t("À renforcer") }}
                 </span>
               </td>
 
@@ -246,7 +244,7 @@ const formatDuration = (sec: number) => {
                   class="inline-flex items-center gap-1.5 rounded-md bg-brand-light border border-brand-border px-2.5 py-1 text-xs font-bold text-brand-dark hover:bg-brand hover:text-white transition cursor-pointer"
                 >
                   <Eye class="h-3.5 w-3.5" />
-                  <span>Voir les réponses</span>
+                  <span>{{ $t("Voir les réponses") }}</span>
                 </button>
               </td>
             </tr>

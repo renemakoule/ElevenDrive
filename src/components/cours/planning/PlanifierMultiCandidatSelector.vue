@@ -117,12 +117,12 @@ const candidatsAffiches = computed(() => {
         class="flex items-center gap-1.5 text-xs font-bold text-foreground"
       >
         <Users class="h-3.5 w-3.5 text-brand" />
-        <span>1. Sélectionner un ou plusieurs élèves</span>
+        <span>{{ $t("1. Sélectionner un ou plusieurs élèves") }}</span>
         <span class="text-red-500">*</span>
       </label>
       <div class="flex items-center gap-2 text-[10px]">
         <span class="font-semibold text-brand">
-          {{ selectedCandidats.length }} sélectionné(s)
+          {{ selectedCandidats.length }} {{ $t("sélectionné(s)") }}
         </span>
         <button
           v-if="selectedCandidats.length > 0"
@@ -130,7 +130,7 @@ const candidatsAffiches = computed(() => {
           @click="emit('clear-all')"
           class="text-muted-foreground hover:text-rose-600 underline cursor-pointer"
         >
-          Tout effacer
+          {{ $t("Tout effacer") }}
         </button>
       </div>
     </div>
@@ -158,7 +158,7 @@ const candidatsAffiches = computed(() => {
           type="button"
           @click="emit('remove-candidat', sel.id)"
           class="rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-rose-600"
-          aria-label="Retirer"
+          :aria-label="$t('Retirer')"
         >
           <X class="h-3 w-3" />
         </button>
@@ -180,7 +180,7 @@ const candidatsAffiches = computed(() => {
         "
       >
         <span>{{ cat.icon }}</span>
-        <span>{{ cat.label }}</span>
+        <span>{{ $t(cat.label) }}</span>
         <span class="font-mono text-[9px] opacity-80">
           ({{ countsParCategorie[cat.code] || 0 }})
         </span>
@@ -193,7 +193,7 @@ const candidatsAffiches = computed(() => {
       <input
         type="text"
         v-model="searchQuery"
-        placeholder="Rechercher par nom, prénom, téléphone ou dossier..."
+        :placeholder="$t('Rechercher par nom, prénom, téléphone ou dossier...')"
         class="w-full pl-9 pr-3 py-2 text-xs rounded-[4px] bg-background border border-border focus:border-brand focus:ring-1 focus:ring-brand outline-none"
       />
     </div>
@@ -206,7 +206,7 @@ const candidatsAffiches = computed(() => {
         v-if="candidatsAffiches.length === 0"
         class="p-4 text-center text-xs text-muted-foreground italic"
       >
-        Aucun élève trouvé pour cette catégorie ou recherche.
+        {{ $t("Aucun élève trouvé pour cette catégorie ou recherche.") }}
       </div>
 
       <button
@@ -233,9 +233,9 @@ const candidatsAffiches = computed(() => {
               {{ c.nom }} {{ c.prenoms }}
             </p>
             <p class="text-[10px] text-muted-foreground truncate">
-              {{ c.telephone_whatsapp || c.telephone || "Non renseigné" }}
+              {{ c.telephone_whatsapp || c.telephone || $t("Non renseigné") }}
               <span v-if="c.formule_nom" class="font-medium text-brand">
-                · {{ c.formule_nom }}
+                · {{ $td(c.formule_nom) }}
               </span>
             </p>
           </div>

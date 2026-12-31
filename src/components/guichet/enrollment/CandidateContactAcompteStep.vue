@@ -55,7 +55,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
     <!-- Contact et pièce -->
     <section class="space-y-3 px-4 py-4">
       <h3 class="text-xs font-semibold text-foreground">
-        Contact et pièce d'identité
+        {{ $t("Contact et pièce d'identité") }}
       </h3>
 
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -79,7 +79,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
           />
         </div>
         <div>
-          <label for="type-piece" :class="label">Type de pièce</label>
+          <label for="type-piece" :class="label">{{ $t("Type de pièce") }}</label>
           <select
             id="type-piece"
             :value="typePiece"
@@ -91,15 +91,15 @@ const label = "mb-1 block text-xs text-muted-foreground";
             "
             :class="field"
           >
-            <option value="CNI">CNI nationale</option>
-            <option value="PASSEPORT">Passeport</option>
-            <option value="ATTESTATION">Attestation d'identité</option>
-            <option value="CONSULAIRE">Carte consulaire</option>
+            <option value="CNI">{{ $t("CNI nationale") }}</option>
+            <option value="PASSEPORT">{{ $t("Passeport") }}</option>
+            <option value="ATTESTATION">{{ $t("Attestation d'identité") }}</option>
+            <option value="CONSULAIRE">{{ $t("Carte consulaire") }}</option>
           </select>
         </div>
         <div>
           <label for="num-piece" :class="label"
-            >N° de la pièce <span class="text-rose-500">*</span></label
+            >{{ $t("N° de la pièce") }} <span class="text-rose-500">*</span></label
           >
           <input
             id="num-piece"
@@ -119,7 +119,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
       </div>
 
       <fieldset>
-        <legend :class="label">Visite médicale</legend>
+        <legend :class="label">{{ $t("Visite médicale") }}</legend>
         <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <label
             v-for="o in medicalOptions"
@@ -138,7 +138,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
               @change="emit('update:visiteMedicale', o.value)"
               class="sr-only"
             />
-            {{ o.label }}
+            {{ $t(o.label) }}
           </label>
         </div>
       </fieldset>
@@ -146,11 +146,11 @@ const label = "mb-1 block text-xs text-muted-foreground";
 
     <!-- Acompte initial -->
     <section class="space-y-3 border-t border-border px-4 py-4">
-      <h3 class="text-xs font-semibold text-foreground">Acompte initial</h3>
+      <h3 class="text-xs font-semibold text-foreground">{{ $t("Acompte initial") }}</h3>
 
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label for="acompte" :class="label">Montant versé</label>
+          <label for="acompte" :class="label">{{ $t("Montant versé") }}</label>
           <div class="relative">
             <input
               id="acompte"
@@ -183,18 +183,18 @@ const label = "mb-1 block text-xs text-muted-foreground";
             "
           >
             <template v-if="acompteTropBas && selectedFormule">
-              Minimum requis :
+              {{ $t("Minimum requis :") }}
               {{ fcfa(selectedFormule.acompte_minimum) }} FCFA
             </template>
             <template v-else
-              >Reste à payer après acompte :
+              >{{ $t("Reste à payer après acompte :") }}
               {{ fcfa(soldeApresAcompte) }} FCFA</template
             >
           </p>
         </div>
 
         <div>
-          <label for="mode" :class="label">Mode de règlement</label>
+          <label for="mode" :class="label">{{ $t("Mode de règlement") }}</label>
           <select
             id="mode"
             :value="modeReglement"
@@ -206,7 +206,7 @@ const label = "mb-1 block text-xs text-muted-foreground";
             "
             :class="field"
           >
-            <option value="ESPECES">Espèces (tiroir-caisse)</option>
+            <option value="ESPECES">{{ $t("Espèces (tiroir-caisse)") }}</option>
             <option value="WAVE">Wave</option>
             <option value="ORANGE_MONEY">Orange Money</option>
             <option value="MTN_MOMO">MTN MoMo</option>

@@ -44,15 +44,15 @@ defineExpose({
     >
       <div class="flex items-center gap-2 text-xs">
         <span class="font-semibold text-foreground"
-          >Journal d'Audit Système & Sécurité</span
+          >{{ $t("Journal d'Audit Système & Sécurité") }}</span
         >
         <span class="text-muted-foreground font-mono"
-          >({{ logs.length }} événements récents)</span
+          >({{ logs.length }} {{ $t("événements récents") }})</span
         >
       </div>
 
       <div class="text-[11px] font-mono text-muted-foreground">
-        Traçabilité: <span class="text-brand font-medium">Immuable & Signé</span>
+        {{ $t("Traçabilité:") }} <span class="text-brand font-medium">{{ $t("Immuable & Signé") }}</span>
       </div>
     </div>
 
@@ -63,11 +63,11 @@ defineExpose({
           class="sticky top-0 bg-muted/80 backdrop-blur-xs border-b border-border text-[11px] text-muted-foreground font-mono uppercase tracking-wider select-none z-10"
         >
           <tr>
-            <th class="py-2.5 px-3">Date & Heure</th>
-            <th class="py-2.5 px-3">Action Système</th>
-            <th class="py-2.5 px-3">Entité Cible</th>
-            <th class="py-2.5 px-3">Détails de l'Opération</th>
-            <th class="py-2.5 px-3 text-right">Adresse IP</th>
+            <th class="py-2.5 px-3">{{ $t("Date & Heure") }}</th>
+            <th class="py-2.5 px-3">{{ $t("Action Système") }}</th>
+            <th class="py-2.5 px-3">{{ $t("Entité Cible") }}</th>
+            <th class="py-2.5 px-3">{{ $t("Détails de l'Opération") }}</th>
+            <th class="py-2.5 px-3 text-right">{{ $t("Adresse IP") }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-border font-mono text-foreground">
@@ -103,7 +103,7 @@ defineExpose({
 
             <!-- Détails -->
             <td class="py-2.5 px-3 font-sans text-foreground">
-              {{ log.details }}
+              {{ $td(log.details) }}
             </td>
 
             <!-- IP -->
@@ -114,7 +114,7 @@ defineExpose({
 
           <tr v-if="logs.length === 0 && !isLoading">
             <td colspan="5" class="text-center py-12 text-muted-foreground font-sans">
-              Aucune action enregistrée dans le journal pour le moment.
+              {{ $t("Aucune action enregistrée dans le journal pour le moment.") }}
             </td>
           </tr>
           <tr v-if="isLoading && logs.length === 0">
@@ -122,7 +122,7 @@ defineExpose({
               colspan="5"
               class="text-center py-12 text-muted-foreground font-sans font-mono"
             >
-              Chargement du journal d'audit...
+              {{ $t("Chargement du journal d'audit...") }}
             </td>
           </tr>
         </tbody>

@@ -384,7 +384,7 @@ const shareWhatsAppCredentials = () => {
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="rounded-[5px] border border-border bg-card p-4">
         <span class="text-xs font-medium text-muted-foreground"
-          >Effectif total</span
+          >{{ $t("Effectif total") }}</span
         >
         <div class="mt-1 flex items-baseline gap-2">
           <span class="text-2xl font-bold text-foreground">{{
@@ -395,7 +395,7 @@ const shareWhatsAppCredentials = () => {
       </div>
       <div class="rounded-[5px] border border-border bg-card p-4">
         <span class="text-xs font-medium text-muted-foreground"
-          >Moniteurs de conduite</span
+          >{{ $t("Moniteurs de conduite") }}</span
         >
         <div class="mt-1 flex items-baseline gap-2">
           <span class="text-2xl font-bold text-sky-600 dark:text-sky-400">{{
@@ -406,7 +406,7 @@ const shareWhatsAppCredentials = () => {
       </div>
       <div class="rounded-[5px] border border-border bg-card p-4">
         <span class="text-xs font-medium text-muted-foreground"
-          >Secrétariat & Caisse</span
+          >{{ $t("Secrétariat & Caisse") }}</span
         >
         <div class="mt-1 flex items-baseline gap-2">
           <span

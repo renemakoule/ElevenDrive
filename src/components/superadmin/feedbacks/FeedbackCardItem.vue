@@ -60,10 +60,10 @@ const formatDate = (iso: string) => {
           >
             {{
               feedback.statut === "resolu"
-                ? "Pris en compte"
+                ? $t("Pris en compte")
                 : feedback.statut === "en_cours"
-                  ? "En étude"
-                  : "Nouveau"
+                  ? $t("En étude")
+                  : $t("Nouveau")
             }}
           </span>
         </div>
@@ -98,7 +98,7 @@ const formatDate = (iso: string) => {
         >
           <MessageSquare class="w-3 h-3 text-brand" />
           <span>{{
-            feedback.reponseAdmin ? "Modifier réponse" : "Répondre"
+            feedback.reponseAdmin ? $t("Modifier réponse") : $t("Répondre")
           }}</span>
         </button>
 
@@ -113,15 +113,15 @@ const formatDate = (iso: string) => {
           "
           class="text-[11px] p-1 rounded border border-border bg-background cursor-pointer"
         >
-          <option value="nouveau">Nouveau</option>
-          <option value="en_cours">En étude</option>
-          <option value="resolu">Pris en compte</option>
+          <option value="nouveau">{{ $t("Nouveau") }}</option>
+          <option value="en_cours">{{ $t("En étude") }}</option>
+          <option value="resolu">{{ $t("Pris en compte") }}</option>
         </select>
         <button
           type="button"
           @click="emit('delete', feedback.id)"
           class="p-1 rounded text-muted-foreground hover:text-rose-600 transition"
-          title="Supprimer"
+          :title="$t('Supprimer')"
         >
           <Trash2 class="w-3.5 h-3.5" />
         </button>
@@ -131,7 +131,7 @@ const formatDate = (iso: string) => {
     <p
       class="text-xs text-foreground leading-relaxed bg-muted/20 p-3 rounded-[4px] border border-border/40"
     >
-      « {{ feedback.commentaire }} »
+      « {{ $td(feedback.commentaire) }} »
     </p>
 
     <div
@@ -140,16 +140,16 @@ const formatDate = (iso: string) => {
     >
       <div class="font-bold text-[11px] text-brand flex items-center gap-1">
         <MessageSquare class="w-3 h-3" />
-        <span>Réponse de l'équipe ElevenDrive Core :</span>
+        <span>{{ $t("Réponse de l'équipe ElevenDrive Core :") }}</span>
       </div>
       <p class="text-[11px] text-muted-foreground leading-relaxed">
-        {{ feedback.reponseAdmin }}
+        {{ $td(feedback.reponseAdmin) }}
       </p>
     </div>
 
     <div class="text-[10px] text-muted-foreground flex items-center gap-1 pt-1">
       <Clock class="w-3 h-3" />
-      <span>Reçu le {{ formatDate(feedback.date) }}</span>
+      <span>{{ $t("Reçu le") }} {{ formatDate(feedback.date) }}</span>
     </div>
   </div>
 </template>

@@ -117,7 +117,7 @@ const cycleSpeed = () => {
       class="flex items-center justify-center space-x-2 py-1 text-xs text-brand font-medium"
     >
       <Loader2 class="w-4 h-4 animate-spin text-brand" />
-      <span>Préparation de la lecture audio du document...</span>
+      <span>{{ $t("Préparation de la lecture audio du document...") }}</span>
     </div>
 
     <div v-else class="flex flex-col space-y-2">
@@ -135,7 +135,7 @@ const cycleSpeed = () => {
                   ? 'bg-brand/10 border-brand/30 text-brand'
                   : 'bg-muted border-border text-muted-foreground'
               "
-              title="Régler le volume"
+              :title="$t('Régler le volume')"
             >
               <div
                 v-if="speechAudioService.isPlaying.value && !speechAudioService.isPaused.value && volume > 0"
@@ -161,7 +161,7 @@ const cycleSpeed = () => {
                 type="button"
                 @click="toggleMute"
                 class="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer"
-                :title="volume === 0 ? 'Réactiver le son' : 'Couper le son'"
+                :title="volume === 0 ? $t('Réactiver le son') : $t('Couper le son')"
               >
                 <component :is="VolumeIcon" class="w-4 h-4" />
               </button>
@@ -173,7 +173,7 @@ const cycleSpeed = () => {
                 :value="volume"
                 @input="onVolumeInput"
                 class="w-28 h-1 cursor-pointer accent-[var(--color-brand,theme(colors.brand))]"
-                aria-label="Volume"
+                :aria-label="$t('Volume')"
               />
               <span class="text-[11px] font-mono w-8 text-right text-muted-foreground">
                 {{ Math.round(volume * 100) }}%
@@ -184,7 +184,7 @@ const cycleSpeed = () => {
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-foreground truncate max-w-[200px] sm:max-w-xs">
-                {{ title }}
+                {{ $td(title) }}
               </span>
               <span
                 v-if="speechAudioService.totalSegments.value > 0"
@@ -210,7 +210,7 @@ const cycleSpeed = () => {
             @click="speechAudioService.precedent()"
             :disabled="speechAudioService.currentSegmentIndex.value <= 0"
             class="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
-            title="Phrase précédente"
+            :title="$t('Phrase précédente')"
           >
             <SkipBack class="w-4 h-4" />
           </button>
@@ -219,7 +219,7 @@ const cycleSpeed = () => {
             type="button"
             @click="handlePlayPause"
             class="flex items-center justify-center w-8 h-8 rounded-full bg-brand hover:bg-brand-dark text-white shadow-xs transition active:scale-95 cursor-pointer"
-            :title="speechAudioService.isPaused.value ? 'Reprendre' : 'Mettre en pause'"
+            :title="speechAudioService.isPaused.value ? $t('Reprendre') : $t('Mettre en pause')"
           >
             <Play
               v-if="speechAudioService.isPaused.value || !speechAudioService.isPlaying.value"
@@ -236,7 +236,7 @@ const cycleSpeed = () => {
               speechAudioService.totalSegments.value - 1
             "
             class="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
-            title="Phrase suivante"
+            :title="$t('Phrase suivante')"
           >
             <SkipForward class="w-4 h-4" />
           </button>
@@ -247,7 +247,7 @@ const cycleSpeed = () => {
             @click="handleStopPlayback"
             :disabled="!speechAudioService.isPlaying.value"
             class="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-destructive disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
-            title="Arrêter la lecture"
+            :title="$t('Arrêter la lecture')"
           >
             <Square class="w-4 h-4" />
           </button>
@@ -256,7 +256,7 @@ const cycleSpeed = () => {
             type="button"
             @click="cycleSpeed"
             class="flex items-center gap-1 px-2 py-1 rounded-md bg-muted hover:bg-muted/80 text-[11px] font-bold text-foreground border border-border transition cursor-pointer"
-            title="Changer la vitesse d'élocution"
+            :title="$t('Changer la vitesse d\'élocution')"
           >
             <Gauge class="w-3 h-3 text-muted-foreground" />
             <span>{{ speechAudioService.currentRate.value }}x</span>
@@ -266,7 +266,7 @@ const cycleSpeed = () => {
             type="button"
             @click="isExpanded = !isExpanded"
             class="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition cursor-pointer hidden sm:inline-flex"
-            :title="isExpanded ? 'Masquer la transcription' : 'Afficher la transcription'"
+            :title="isExpanded ? $t('Masquer la transcription') : $t('Afficher la transcription')"
           >
             <component :is="isExpanded ? ChevronDown : ChevronUp" class="w-4 h-4" />
           </button>
@@ -275,7 +275,7 @@ const cycleSpeed = () => {
             type="button"
             @click="handleClose"
             class="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition cursor-pointer ml-1"
-            title="Fermer le lecteur vocal"
+            :title="$t('Fermer le lecteur vocal')"
           >
             <X class="w-4 h-4" />
           </button>
@@ -296,7 +296,7 @@ const cycleSpeed = () => {
         class="bg-muted/30 border border-border rounded-[5px] p-2.5 text-xs text-foreground leading-relaxed animate-in fade-in flex items-start gap-2"
       >
         <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand/10 text-brand border border-brand/20 shrink-0">
-          En cours
+          {{ $t("En cours") }}
         </span>
         <p class="font-medium text-foreground">
           {{ speechAudioService.currentSegmentText.value }}

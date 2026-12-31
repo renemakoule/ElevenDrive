@@ -280,14 +280,14 @@ onMounted(async () => {
             class="px-3.5 py-1.5 rounded-xl border border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 font-semibold transition flex items-center space-x-1.5"
           >
             <LogOut class="w-3.5 h-3.5" />
-            <span>Se déconnecter</span>
+            <span>{{ $t("Déconnexion") }}</span>
           </button>
           <button
             type="button"
             @click="emit('close')"
             class="px-4 py-1.5 rounded-xl border border-border text-foreground hover:bg-muted font-semibold transition"
           >
-            Fermer
+            {{ $t("Fermer") }}
           </button>
         </div>
       </div>

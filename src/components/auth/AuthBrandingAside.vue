@@ -51,10 +51,10 @@ import appLogo from "@root/app-icon.png";
       <h2
         class="text-3xl font-semibold leading-tight tracking-tight text-foreground"
       >
-        Pilotez votre auto-école, du guichet à la route.
+        {{ $t("Pilotez votre auto-école, du guichet à la route.") }}
       </h2>
       <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
-        Plateforme intégrée pour les auto-écoles en Afrique.
+        {{ $t("Plateforme intégrée pour les auto-écoles en Afrique.") }}
       </p>
     </div>
 

@@ -7,6 +7,7 @@ import type {
 } from "../../../types";
 import { superAdminApi } from "../../../services/superAdminService";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import { toUserFriendlyMessage } from "../../../services/errorTelemetryService";
 import SchoolInspectionPanel from "../panels/SchoolInspectionPanel.vue";
 import EditSchoolModal from "../modals/EditSchoolModal.vue";
@@ -28,6 +29,7 @@ const emit = defineEmits<{
 
 const selectedFilter = ref<"all" | "active" | "suspended">("all");
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 const selectedSchool = ref<SchoolItemSummary | null>(null);
 
 watch(
@@ -106,7 +108,7 @@ const handleSaveLicence = async (payload: UpdateSchoolLicencePayload) => {
   try {
     await superAdminApi.updateLicence(payload);
     isLicenceModalOpen.value = false;
-    guichetStore.showToast("Licence mise à jour avec succès.", "success");
+    guichetStore.showToast(languageStore.t("Licence mise à jour avec succès."), "success");
     emit("reload");
   } catch (err: any) {
     guichetStore.showToast(
@@ -123,7 +125,7 @@ const handleSaveModules = async (schoolId: string, modules: string[]) => {
   try {
     await superAdminApi.updateModules(schoolId, modules);
     isModulesModalOpen.value = false;
-    guichetStore.showToast("Modules mis à jour avec succès.", "success");
+    guichetStore.showToast(languageStore.t("Modules mis à jour avec succès."), "success");
     emit("reload");
   } catch (err: any) {
     guichetStore.showToast(
@@ -143,7 +145,7 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
     if (selectedSchool.value?.id === schoolId) {
       selectedSchool.value = null;
     }
-    guichetStore.showToast("Auto-école supprimée.", "success");
+    guichetStore.showToast(languageStore.t("Auto-école supprimée."), "success");
     emit("reload");
   } catch (err: any) {
     guichetStore.showToast(
@@ -163,7 +165,7 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
       class="h-11 border-b border-border bg-card px-4 flex items-center justify-between shrink-0"
     >
       <div class="flex items-center gap-2 text-xs">
-        <span class="font-semibold text-foreground">Auto-Écoles Enregistrées</span>
+        <span class="font-semibold text-foreground">{{ $t("Auto-Écoles Enregistrées") }}</span>
         <span class="text-muted-foreground font-mono"
           >({{ filteredSchools.length }})</span
         >
@@ -183,7 +185,7 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Toutes
+            {{ $t("Toutes") }}
           </button>
           <button
             type="button"
@@ -195,7 +197,7 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Actives
+            {{ $t("Actives") }}
           </button>
           <button
             type="button"
@@ -207,14 +209,14 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
                 : 'text-muted-foreground hover:text-foreground',
             ]"
           >
-            Suspendues
+            {{ $t("Suspendues") }}
           </button>
         </div>
       </div>
 
       <div class="text-[11px] font-mono text-muted-foreground">
-        Supervision:
-        <span class="text-brand font-medium">Flotte & Droits d'Accès</span>
+        {{ $t("Supervision:") }}
+        <span class="text-brand font-medium">{{ $t("Flotte & Droits d'Accès") }}</span>
       </div>
     </div>
 
@@ -232,15 +234,15 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
             class="sticky top-0 bg-muted/80 backdrop-blur-xs border-b border-border text-[11px] text-muted-foreground font-mono uppercase tracking-wider select-none z-10 whitespace-nowrap"
           >
             <tr>
-              <th class="py-2.5 px-3">Statut</th>
-              <th class="py-2.5 px-3">Établissement / Nom</th>
-              <th class="py-2.5 px-3">Slug (Code)</th>
-              <th class="py-2.5 px-3 text-center">Postes / Machines</th>
-              <th class="py-2.5 px-3">Licence & Échéance</th>
-              <th class="py-2.5 px-3">Téléphone</th>
-              <th class="py-2.5 px-3 text-right">Agences</th>
-              <th class="py-2.5 px-3">Directeurs</th>
-              <th class="py-2.5 px-3 text-right">Volume</th>
+              <th class="py-2.5 px-3">{{ $t("Statut") }}</th>
+              <th class="py-2.5 px-3">{{ $t("Établissement") }}</th>
+              <th class="py-2.5 px-3">{{ $t("Slug (Code)") }}</th>
+              <th class="py-2.5 px-3 text-center">{{ $t("Postes / Machines") }}</th>
+              <th class="py-2.5 px-3">{{ $t("Licence & Échéance") }}</th>
+              <th class="py-2.5 px-3">{{ $t("Téléphone") }}</th>
+              <th class="py-2.5 px-3 text-right">{{ $t("Agences") }}</th>
+              <th class="py-2.5 px-3">{{ $t("Directeurs") }}</th>
+              <th class="py-2.5 px-3 text-right">{{ $t("Volume") }}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-border font-mono text-foreground">
@@ -269,7 +271,7 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
                     class="w-1.5 h-1.5 rounded-full"
                     :class="school.est_actif ? 'bg-brand' : 'bg-destructive'"
                   ></span>
-                  {{ school.est_actif ? "ACTIF" : "SUSPENDU" }}
+                  {{ school.est_actif ? $t("ACTIF") : $t("SUSPENDU") }}
                 </span>
               </td>
 
@@ -334,7 +336,7 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
 
               <!-- Directeurs -->
               <td class="py-2 px-3 font-sans text-foreground font-medium">
-                {{ school.directeur_nom || "Non assigné" }}
+                {{ school.directeur_nom || $t("Non assigné") }}
               </td>
 
               <!-- Volume -->
@@ -348,7 +350,7 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
                 colspan="9"
                 class="text-center py-12 text-muted-foreground font-sans"
               >
-                Aucun établissement trouvé pour cette recherche.
+                {{ $t("Aucun établissement trouvé pour cette recherche.") }}
               </td>
             </tr>
             <tr v-if="isLoading && filteredSchools.length === 0">
@@ -356,7 +358,7 @@ const handleDeleteConfirm = async (schoolId: string, confirmName: string) => {
                 colspan="9"
                 class="text-center py-12 text-muted-foreground font-sans font-mono"
               >
-                Chargement des auto-écoles...
+                {{ $t("Chargement des auto-écoles...") }}
               </td>
             </tr>
           </tbody>

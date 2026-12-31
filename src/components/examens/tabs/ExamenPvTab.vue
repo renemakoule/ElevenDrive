@@ -35,11 +35,10 @@ const styleResultat = (r: string) =>
     >
       <Calendar class="mx-auto h-8 w-8 text-muted-foreground/60 mb-2" />
       <h4 class="text-xs font-semibold text-foreground">
-        Aucune session d'examen active
+        {{ $t("Aucune session d'examen active") }}
       </h4>
       <p class="text-[11px] text-muted-foreground max-w-sm mx-auto mt-1 mb-3">
-        Vous devez planifier une session d'examen d'État avant de pouvoir
-        enregistrer les résultats officiels des épreuves.
+        {{ $t("Vous devez planifier une session d'examen d'État avant de pouvoir enregistrer les résultats officiels des épreuves.") }}
       </p>
       <button
         type="button"
@@ -47,26 +46,25 @@ const styleResultat = (r: string) =>
         class="inline-flex items-center gap-1.5 rounded-md bg-brand-dark px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand transition"
       >
         <Plus class="h-3.5 w-3.5" />
-        Planifier une session
+        {{ $t("Planifier une session") }}
       </button>
     </div>
 
     <template v-else>
       <div class="text-muted-foreground">
-        Cliquez sur un bouton d'épreuve pour basculer le résultat entre Admis,
-        Ajourné et Absent.
+        {{ $t("Cliquez sur un bouton d'épreuve pour basculer le résultat entre Admis, Ajourné et Absent.") }}
       </div>
 
       <div class="overflow-hidden rounded-[5px] border border-border">
         <table class="w-full border-collapse text-left text-[10px]">
           <thead class="bg-muted/40 text-muted-foreground">
             <tr>
-              <th class="w-20 px-3 py-1.5 font-medium">Table</th>
-              <th class="px-3 py-1.5 font-medium">Candidat</th>
-              <th class="w-24 px-3 py-1.5 text-center font-medium">Code</th>
-              <th class="w-24 px-3 py-1.5 text-center font-medium">Conduite</th>
+              <th class="w-20 px-3 py-1.5 font-medium">{{ $t("Table") }}</th>
+              <th class="px-3 py-1.5 font-medium">{{ $t("Candidat") }}</th>
+              <th class="w-24 px-3 py-1.5 text-center font-medium">{{ $t("Code") }}</th>
+              <th class="w-24 px-3 py-1.5 text-center font-medium">{{ $t("Conduite") }}</th>
               <th class="w-24 px-3 py-1.5 text-center font-medium">
-                Résultat officiel
+                {{ $t("Résultat officiel") }}
               </th>
             </tr>
           </thead>
@@ -76,7 +74,7 @@ const styleResultat = (r: string) =>
                 colspan="5"
                 class="px-3 py-6 text-center text-muted-foreground"
               >
-                Aucun candidat sur ce procès-verbal.
+                {{ $t("Aucun candidat sur ce procès-verbal.") }}
               </td>
             </tr>
             <tr
@@ -104,7 +102,7 @@ const styleResultat = (r: string) =>
                     styleResultat(c.resultat_code),
                   ]"
                 >
-                  {{ libelleResultat[c.resultat_code] }}
+                  {{ $t(libelleResultat[c.resultat_code]) }}
                 </button>
               </td>
               <td class="px-3 py-1.5 text-center">
@@ -116,7 +114,7 @@ const styleResultat = (r: string) =>
                     styleResultat(c.resultat_conduite),
                   ]"
                 >
-                  {{ libelleResultat[c.resultat_conduite] }}
+                  {{ $t(libelleResultat[c.resultat_conduite]) }}
                 </button>
               </td>
               <td class="px-3 py-1.5 text-center">
@@ -126,7 +124,7 @@ const styleResultat = (r: string) =>
                     styleResultat(c.resultat_final),
                   ]"
                 >
-                  {{ libelleResultat[c.resultat_final] }}
+                  {{ $t(libelleResultat[c.resultat_final]) }}
                 </span>
               </td>
             </tr>
@@ -136,7 +134,7 @@ const styleResultat = (r: string) =>
 
       <div class="flex items-center justify-end gap-2 pt-1">
         <span v-if="publie" class="text-[10px] font-medium text-brand"
-          >✓ Procès-verbal validé & publié</span
+          >{{ $t("✓ Procès-verbal validé & publié") }}</span
         >
         <button
           type="button"
@@ -145,7 +143,7 @@ const styleResultat = (r: string) =>
           class="flex items-center gap-1 rounded-md bg-brand-dark px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-brand disabled:opacity-40 transition"
         >
           <CheckCircle2 class="h-3 w-3" />
-          Enregistrer et valider le procès-verbal
+          {{ $t("Enregistrer et valider le procès-verbal") }}
         </button>
       </div>
     </template>

@@ -22,10 +22,10 @@ const pct = (n: number) => Math.max(0, Math.min(100, Math.round(n ?? 0)));
   <div class="flex flex-1 flex-col overflow-hidden">
     <div class="flex items-center justify-between gap-3 px-4 py-3">
       <h2 class="text-sm font-semibold text-foreground">
-        Au moins 80 % du volume de code
+        {{ $t("Au moins 80 % du volume de code") }}
       </h2>
       <span class="text-[11px] text-muted-foreground"
-        >Éligibles pour débuter la conduite</span
+        >{{ $t("Éligibles pour débuter la conduite") }}</span
       >
     </div>
 
@@ -51,7 +51,7 @@ const pct = (n: number) => Math.max(0, Math.min(100, Math.round(n ?? 0)));
             class="flex flex-wrap items-center gap-x-3 text-[11px] text-muted-foreground"
           >
             <span>
-              Code
+              {{ $t("Code") }}
               <span class="font-medium tabular-nums text-foreground">
                 {{ cand.heures_code_effectuees }} /
                 {{ cand.heures_theoriques }} h
@@ -85,8 +85,8 @@ const pct = (n: number) => Math.max(0, Math.min(100, Math.round(n ?? 0)));
             {{
               Boolean(cand.conduite_debloquee_financierement) ||
               derogationsAccorde.includes(cand.dossier_id)
-                ? "Conduite débloquée"
-                : `En attente tranche 2 (${pct(cand.taux_financier_pct)} % payé)`
+                ? $t("Conduite débloquée")
+                : `${$t("En attente tranche 2")} (${pct(cand.taux_financier_pct)} % ${$t("payé")})`
             }}
           </span>
 
@@ -100,10 +100,10 @@ const pct = (n: number) => Math.max(0, Math.min(100, Math.round(n ?? 0)));
             type="button"
             @click="emit('override', cand)"
             class="inline-flex h-9 sm:h-7 items-center gap-1.5 rounded-[3px] bg-brand-light px-3 sm:px-2.5 text-xs font-semibold text-brand-dark border border-brand-border hover:bg-brand-light/80 transition cursor-pointer"
-            title="Débloquer la conduite par dérogation avec code PIN"
+            :title="$t('Débloquer la conduite par dérogation avec code PIN')"
           >
             <ShieldAlert class="h-3.5 w-3.5 text-amber-600" />
-            <span>Débloquer (PIN)</span>
+            <span>{{ $t("Débloquer (PIN)") }}</span>
           </button>
         </div>
       </li>
@@ -112,7 +112,7 @@ const pct = (n: number) => Math.max(0, Math.min(100, Math.round(n ?? 0)));
       v-else
       class="border-t border-border px-4 py-10 text-center text-xs text-muted-foreground"
     >
-      Aucun élève n'a encore atteint 80 % du code.
+      {{ $t("Aucun élève n'a encore atteint 80 % du code.") }}
     </p>
   </div>
 </template>

@@ -49,7 +49,7 @@ const num = (n: number) => n.toLocaleString("fr-FR");
                 {{ vehiculeInfo.modele }}
               </h2>
               <p class="font-mono text-xs text-muted-foreground">
-                Immatriculation : {{ vehiculeInfo.immatriculation }}
+                {{ $t("Immatriculation :") }} {{ vehiculeInfo.immatriculation }}
               </p>
             </div>
           </div>
@@ -78,7 +78,7 @@ const num = (n: number) => n.toLocaleString("fr-FR");
         >
           <div class="rounded-[4px] border border-border bg-muted/20 p-3">
             <span class="text-[11px] text-muted-foreground"
-              >Compteur Kilométrique</span
+              >{{ $t("Compteur Kilométrique") }}</span
             >
             <p class="mt-1 font-mono text-lg font-bold text-foreground">
               {{ num(vehiculeInfo.kilometrage) }} km
@@ -86,14 +86,14 @@ const num = (n: number) => n.toLocaleString("fr-FR");
           </div>
           <div class="rounded-xl border border-border bg-muted/20 p-3">
             <span class="text-[11px] text-muted-foreground"
-              >Visite Technique</span
+              >{{ $t("Visite Technique") }}</span
             >
             <p class="mt-1 text-xs font-semibold text-foreground">
               {{ vehiculeInfo.visiteTechnique }}
             </p>
           </div>
           <div class="rounded-[4px] border border-border bg-muted/20 p-3">
-            <span class="text-[11px] text-muted-foreground">Assurance</span>
+            <span class="text-[11px] text-muted-foreground">{{ $t("Assurance") }}</span>
             <p class="mt-1 text-xs font-semibold text-brand-dark">
               {{ vehiculeInfo.assurance }}
             </p>
@@ -106,7 +106,7 @@ const num = (n: number) => n.toLocaleString("fr-FR");
           class="space-y-2 pt-2 border-t border-border"
         >
           <span class="text-xs font-semibold text-foreground block">
-            Mettre à jour la disponibilité du véhicule en temps réel :
+            {{ $t("Mettre à jour la disponibilité du véhicule en temps réel :") }}
           </span>
           <div class="grid grid-cols-3 gap-2">
             <button
@@ -120,7 +120,7 @@ const num = (n: number) => n.toLocaleString("fr-FR");
                   : 'border-border bg-background text-muted-foreground hover:bg-muted'
               "
             >
-              ✅ Disponible
+              ✅ {{ $t("Disponible") }}
             </button>
             <button
               type="button"
@@ -135,7 +135,7 @@ const num = (n: number) => n.toLocaleString("fr-FR");
                   : 'border-border bg-background text-muted-foreground hover:bg-muted'
               "
             >
-              🔧 En maintenance
+              🔧 {{ $t("En maintenance") }}
             </button>
             <button
               type="button"
@@ -148,7 +148,7 @@ const num = (n: number) => n.toLocaleString("fr-FR");
                   : 'border-border bg-background text-muted-foreground hover:bg-muted'
               "
             >
-              ⚠️ En panne
+              ⚠️ {{ $t("En panne") }}
             </button>
           </div>
         </div>
@@ -162,10 +162,10 @@ const num = (n: number) => n.toLocaleString("fr-FR");
           <h3
             class="text-xs font-bold uppercase tracking-wider text-foreground"
           >
-            Flotte de l'auto-école ({{ vehiculesDisponibles.length }})
+            {{ $t("Flotte de l'auto-école") }} ({{ vehiculesDisponibles.length }})
           </h3>
           <span class="text-[11px] text-muted-foreground"
-            >Sélectionner un véhicule</span
+            >{{ $t("Sélectionner un véhicule") }}</span
           >
         </div>
 
@@ -212,7 +212,7 @@ const num = (n: number) => n.toLocaleString("fr-FR");
           v-else
           class="rounded-[4px] border border-dashed border-border p-6 text-center text-xs text-muted-foreground"
         >
-          Aucun véhicule enregistré dans la base de données.
+          {{ $t("Aucun véhicule enregistré dans la base de données.") }}
         </div>
       </section>
     </div>

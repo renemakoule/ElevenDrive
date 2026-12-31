@@ -109,17 +109,17 @@ const toggleAllForSchool = async (school: SchoolItemSummary) => {
     >
       <div class="flex items-center gap-2 text-xs">
         <span class="font-semibold text-foreground"
-          >Matrice des Droits d'Accès & Modules Système</span
+          >{{ $t("Matrice des Droits d'Accès & Modules Système") }}</span
         >
         <span class="text-muted-foreground font-mono"
-          >({{ schools.length }} établissements)</span
+          >({{ schools.length }} {{ $t("établissements") }})</span
         >
       </div>
 
       <div class="text-[11px] font-mono text-muted-foreground">
-        Règle:
+        {{ $t("Règle:") }}
         <span class="text-brand font-medium"
-          >Contrôle RLS & Modules Dédiés</span
+          >{{ $t("Contrôle RLS & Modules Dédiés") }}</span
         >
       </div>
     </div>
@@ -131,15 +131,15 @@ const toggleAllForSchool = async (school: SchoolItemSummary) => {
           class="sticky top-0 bg-muted/80 backdrop-blur-xs border-b border-border text-[11px] text-muted-foreground font-mono uppercase tracking-wider select-none z-10"
         >
           <tr>
-            <th class="py-2.5 px-3 min-w-[200px]">Établissement</th>
+            <th class="py-2.5 px-3 min-w-[200px]">{{ $t("Établissement") }}</th>
             <th
               v-for="mod in modulesConfig"
               :key="mod.id"
               class="py-2.5 px-3 text-center"
             >
-              {{ mod.label }}
+              {{ $t(mod.label) }}
             </th>
-            <th class="py-2.5 px-3 text-right">Action Rapide</th>
+            <th class="py-2.5 px-3 text-right">{{ $t("Action Rapide") }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-border font-mono text-foreground">
@@ -169,8 +169,8 @@ const toggleAllForSchool = async (school: SchoolItemSummary) => {
                 @click="toggleSchoolModule(school, mod.id)"
                 :title="
                   isModuleActive(school, mod.id)
-                    ? 'Désactiver le module'
-                    : 'Activer le module'
+                    ? $t('Désactiver le module')
+                    : $t('Activer le module')
                 "
                 :class="[
                   'inline-flex items-center justify-center p-1.5 rounded-[4px] transition cursor-pointer',
@@ -201,8 +201,8 @@ const toggleAllForSchool = async (school: SchoolItemSummary) => {
               >
                 {{
                   areAllActive(school)
-                    ? "Tout verrouiller"
-                    : "Tout déverrouiller"
+                    ? $t("Tout verrouiller")
+                    : $t("Tout déverrouiller")
                 }}
               </button>
             </td>
@@ -213,7 +213,7 @@ const toggleAllForSchool = async (school: SchoolItemSummary) => {
               :colspan="modulesConfig.length + 2"
               class="text-center py-12 text-muted-foreground"
             >
-              Aucune auto-école enregistrée.
+              {{ $t("Aucune auto-école enregistrée.") }}
             </td>
           </tr>
         </tbody>

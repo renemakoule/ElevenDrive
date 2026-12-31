@@ -162,8 +162,8 @@ pub fn appliquer_snapshot_cloud(snapshot: Value, db: State<Database>) -> Result<
                 continue;
             }
             tx.execute(
-                "INSERT INTO candidats (id, auto_ecole_id, agence_id, nom, prenoms, genre, date_naissance, lieu_naissance, nationalite, telephone_whatsapp, photo_url, type_piece_id, numero_piece_id, visite_medicale_statut)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)
+                "INSERT INTO candidats (id, auto_ecole_id, agence_id, nom, prenoms, genre, date_naissance, lieu_naissance, nationalite, telephone_whatsapp, photo_url, type_piece_id, numero_piece_id, visite_medicale_statut, code_acces_web)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)
                  ON CONFLICT(id) DO UPDATE SET
                    nom = excluded.nom,
                    prenoms = excluded.prenoms,
@@ -175,7 +175,8 @@ pub fn appliquer_snapshot_cloud(snapshot: Value, db: State<Database>) -> Result<
                    photo_url = excluded.photo_url,
                    type_piece_id = excluded.type_piece_id,
                    numero_piece_id = excluded.numero_piece_id,
-                   visite_medicale_statut = excluded.visite_medicale_statut",
+                   visite_medicale_statut = excluded.visite_medicale_statut,
+                   code_acces_web = COALESCE(NULLIF(excluded.code_acces_web, ''), candidats.code_acces_web)",
                 params![
                     id,
                     str_val(c, "auto_ecole_id"),
@@ -191,6 +192,7 @@ pub fn appliquer_snapshot_cloud(snapshot: Value, db: State<Database>) -> Result<
                     str_val(c, "type_piece_id"),
                     str_val(c, "numero_piece_id"),
                     str_val(c, "visite_medicale_statut"),
+                    opt_str(c, "code_acces_web"),
                 ],
             )
             .map_err(|e| e.to_string())?;
@@ -212,8 +214,8 @@ pub fn appliquer_snapshot_cloud(snapshot: Value, db: State<Database>) -> Result<
                 continue;
             }
             let res = tx.execute(
-                "INSERT INTO dossiers_inscription (id, auto_ecole_id, agence_id, candidat_id, formule_id, numero_dossier, date_inscription, montant_total, remise_accordee, solde_restant, statut_dossier, heures_code_effectuees, heures_conduite_effectuees, derogation_conduite_accordee)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)
+                "INSERT INTO dossiers_inscription (id, auto_ecole_id, agence_id, candidat_id, formule_id, numero_dossier, date_inscription, montant_total, remise_accordee, solde_restant, statut_dossier, heures_code_effectuees, heures_conduite_effectuees, derogation_conduite_accordee, mode_formation_theorique)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)
                  ON CONFLICT(id) DO UPDATE SET
                    formule_id = excluded.formule_id,
                    montant_total = excluded.montant_total,
@@ -222,7 +224,8 @@ pub fn appliquer_snapshot_cloud(snapshot: Value, db: State<Database>) -> Result<
                    statut_dossier = excluded.statut_dossier,
                    heures_code_effectuees = excluded.heures_code_effectuees,
                    heures_conduite_effectuees = excluded.heures_conduite_effectuees,
-                   derogation_conduite_accordee = excluded.derogation_conduite_accordee",
+                   derogation_conduite_accordee = excluded.derogation_conduite_accordee,
+                   mode_formation_theorique = excluded.mode_formation_theorique",
                 params![
                     id,
                     str_val(d, "auto_ecole_id"),
@@ -238,6 +241,7 @@ pub fn appliquer_snapshot_cloud(snapshot: Value, db: State<Database>) -> Result<
                     i64_val(d, "heures_code_effectuees", 0),
                     i64_val(d, "heures_conduite_effectuees", 0),
                     bool_int(d, "derogation_conduite_accordee", 0),
+                    opt_str(d, "mode_formation_theorique").unwrap_or("PRESENTIEL"),
                 ],
             );
             if res.is_ok() {
@@ -261,22 +265,32 @@ pub fn appliquer_snapshot_cloud(snapshot: Value, db: State<Database>) -> Result<
             }
             let ae_id = str_val(p, "auto_ecole_id");
             let ag_id = str_val(p, "agence_id");
-            let enc_id = str_val(p, "encaisse_par_id");
-            let sess_id = str_val(p, "session_caisse_id");
+            let raw_enc_id = str_val(p, "encaisse_par_id");
+            let enc_id_owned = if raw_enc_id.is_empty() {
+                "sync-system-user".to_string()
+            } else {
+                raw_enc_id.to_string()
+            };
+            let raw_sess_id = str_val(p, "session_caisse_id");
+            let sess_id_owned = if raw_sess_id.is_empty() {
+                format!("sync-session-{}", if ag_id.is_empty() { "default" } else { ag_id })
+            } else {
+                raw_sess_id.to_string()
+            };
             let date_p = str_val(p, "date_paiement");
 
-            if !enc_id.is_empty() && !ae_id.is_empty() && !ag_id.is_empty() {
+            if !ae_id.is_empty() && !ag_id.is_empty() {
                 let _ = tx.execute(
                     "INSERT OR IGNORE INTO utilisateurs (id, auto_ecole_id, agence_id, nom, prenoms, telephone, role)
                      VALUES (?1, ?2, ?3, 'Cloud', 'Sync', ?1, 'SECRETAIRE')",
-                    params![enc_id, ae_id, ag_id],
+                    params![&enc_id_owned, ae_id, ag_id],
                 );
             }
-            if !sess_id.is_empty() && !ag_id.is_empty() && !enc_id.is_empty() {
+            if !ag_id.is_empty() {
                 let _ = tx.execute(
                     "INSERT OR IGNORE INTO sessions_caisse (id, agence_id, caissier_id, date_ouverture, statut)
                      VALUES (?1, ?2, ?3, ?4, 'FERMEE')",
-                    params![sess_id, ag_id, enc_id, date_p],
+                    params![&sess_id_owned, ag_id, &enc_id_owned, date_p],
                 );
             }
 
@@ -286,23 +300,34 @@ pub fn appliquer_snapshot_cloud(snapshot: Value, db: State<Database>) -> Result<
                  ON CONFLICT(id) DO UPDATE SET
                    montant = excluded.montant,
                    mode_reglement = excluded.mode_reglement,
+                   reference_transaction = excluded.reference_transaction,
+                   date_paiement = excluded.date_paiement,
                    est_annule = excluded.est_annule",
                 params![
                     id,
                     ae_id,
                     ag_id,
                     dos_id,
-                    sess_id,
+                    &sess_id_owned,
                     f64_val(p, "montant"),
                     str_val(p, "mode_reglement"),
                     opt_str(p, "reference_transaction"),
                     date_p,
-                    enc_id,
+                    &enc_id_owned,
                     bool_int(p, "est_annule", 0),
                 ],
             );
             if res.is_ok() {
                 paiements_ok += 1;
+                let ref_recu = str_val(p, "reference_recu");
+                if !ref_recu.is_empty() {
+                    let recu_id = format!("recu-{}", id);
+                    let _ = tx.execute(
+                        "INSERT OR IGNORE INTO recus_caisse (id, paiement_id, numero_recu, code_securite_hash, nombre_impressions)
+                         VALUES (?1, ?2, ?3, ?4, 1)",
+                        params![recu_id, id, ref_recu, id],
+                    );
+                }
             }
         }
     }
@@ -361,6 +386,7 @@ pub fn appliquer_snapshot_cloud(snapshot: Value, db: State<Database>) -> Result<
         "utilisateurs_appliques": extra.utilisateurs,
         "sessions_caisse_appliquees": extra.sessions_caisse,
         "seances_code_appliquees": extra.seances_code,
+        "seances_conduite_appliquees": extra.seances_conduite,
         "sessions_examen_appliquees": extra.sessions_examen,
         "candidats_examen_appliquees": extra.candidats_examen,
         "ignores_en_attente": ignores,

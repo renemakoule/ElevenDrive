@@ -24,10 +24,10 @@ const emit = defineEmits<{
     >
       <Megaphone class="w-10 h-10 text-muted-foreground mx-auto opacity-40" />
       <div class="font-bold text-foreground text-sm">
-        Aucun panneau d'annonce actif
+        {{ $t("Aucun panneau d'annonce actif") }}
       </div>
       <p class="text-[11px] max-w-sm mx-auto">
-        Toutes les annonces ont été consultées ou fermées.
+        {{ $t("Toutes les annonces ont été consultées ou fermées.") }}
       </p>
       <button
         v-if="dismissedCount > 0"
@@ -36,7 +36,7 @@ const emit = defineEmits<{
         class="mt-2 inline-flex items-center gap-1.5 text-[11px] text-brand hover:underline font-semibold cursor-pointer"
       >
         <RotateCcw class="w-3.5 h-3.5" />
-        <span>Réafficher les {{ dismissedCount }} annonces masquées</span>
+        <span>{{ $t("Réafficher les") }} {{ dismissedCount }} {{ $t("annonces masquées") }}</span>
       </button>
     </div>
 

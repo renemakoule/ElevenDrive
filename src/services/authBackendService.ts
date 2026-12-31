@@ -137,9 +137,12 @@ class AuthBackendService {
 
   /** Récupérer les informations publiques d'une Auto-École via son slug */
   async getSchoolByCode(code: string): Promise<AutoEcole | null> {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 3000) : null;
     try {
       const response = await fetch(
         `${API_BASE_URL}/school?slug=${encodeURIComponent(code)}`,
+        controller ? { signal: controller.signal } : undefined,
       );
       const result = await response.json();
       if (!response.ok || !result.success) return null;
@@ -162,6 +165,8 @@ class AuthBackendService {
       };
     } catch {
       return null;
+    } finally {
+      if (timer) clearTimeout(timer);
     }
   }
 
@@ -233,6 +238,8 @@ class AuthBackendService {
       return newAccessToken;
     } catch {
       return null;
+    } finally {
+      if (timer) clearTimeout(timer);
     }
   }
 

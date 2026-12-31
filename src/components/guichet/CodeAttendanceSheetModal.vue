@@ -75,17 +75,17 @@ const printSheet = () => {
       >
         <div class="min-w-0">
           <h2 id="sheet-title" class="text-sm font-semibold text-foreground">
-            Feuille d'émargement
+            {{ $t("Feuille d'émargement") }}
           </h2>
           <p class="text-[11px] text-muted-foreground">
-            Registre officiel de code · format A4
+            {{ $t("Registre officiel de code · format A4") }}
           </p>
         </div>
         <button
           type="button"
           @click="emit('close')"
           class="flex h-7 w-7 items-center justify-center rounded-[4px] text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
-          aria-label="Fermer"
+          :aria-label="$t('Fermer')"
         >
           <X class="h-4 w-4" />
         </button>
@@ -107,7 +107,7 @@ const printSheet = () => {
                 {{ authStore.schoolName.toUpperCase() }}
               </div>
               <div class="text-[10px] font-medium text-slate-700">
-                Agrément ministériel : {{ authStore.schoolAgrement }}
+                {{ $t("Agrément ministériel :") }} {{ authStore.schoolAgrement }}
               </div>
               <div class="text-[10px] text-slate-500">
                 {{ authStore.schoolAddress }}
@@ -118,10 +118,10 @@ const printSheet = () => {
               <div
                 class="inline-block rounded border border-slate-900 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
               >
-                Registre de code théorique
+                {{ $t("Registre de code théorique") }}
               </div>
               <div class="mt-1 text-[10px] text-slate-500">
-                Date : {{ today }}
+                {{ $t("Date :") }} {{ today }}
               </div>
             </div>
           </header>
@@ -129,13 +129,13 @@ const printSheet = () => {
           <h3
             class="text-center text-[11px] font-semibold uppercase tracking-wider"
           >
-            Feuille d'émargement et de contrôle pédagogique
+            {{ $t("Feuille d'émargement et de contrôle pédagogique") }}
           </h3>
 
           <!-- Séance -->
           <dl class="grid grid-cols-3 gap-4">
             <div v-for="m in meta" :key="m.label">
-              <dt class="text-[10px] text-slate-500">{{ m.label }}</dt>
+              <dt class="text-[10px] text-slate-500">{{ $t(m.label) }}</dt>
               <dd class="font-medium">{{ m.value }}</dd>
             </div>
           </dl>
@@ -152,23 +152,23 @@ const printSheet = () => {
                   N°
                 </th>
                 <th class="border-r border-slate-200 px-2 py-1.5 font-medium">
-                  Candidat
+                  {{ $t("Candidat") }}
                 </th>
                 <th class="border-r border-slate-200 px-2 py-1.5 font-medium">
-                  Dossier
+                  {{ $t("Dossier") }}
                 </th>
                 <th
                   class="w-20 border-r border-slate-200 px-2 py-1.5 text-center font-medium"
                 >
-                  Présence
+                  {{ $t("Présence") }}
                 </th>
                 <th
                   class="w-16 border-r border-slate-200 px-2 py-1.5 text-center font-medium"
                 >
-                  Score
+                  {{ $t("Score") }}
                 </th>
                 <th class="w-32 px-2 py-1.5 text-center font-medium">
-                  Signature
+                  {{ $t("Signature") }}
                 </th>
               </tr>
             </thead>
@@ -195,7 +195,7 @@ const printSheet = () => {
                   class="border-r border-slate-200 px-2 py-2 text-center font-medium"
                   :class="s.present ? 'text-slate-900' : 'text-slate-400'"
                 >
-                  {{ s.present ? "Présent" : "Absent" }}
+                  {{ s.present ? $t("Présent") : $t("Absent") }}
                 </td>
                 <td
                   class="border-r border-slate-200 px-2 py-2 text-center font-mono font-semibold"
@@ -205,7 +205,7 @@ const printSheet = () => {
                 <td
                   class="px-2 py-2 text-center text-[10px] italic text-slate-400"
                 >
-                  {{ s.present ? "[Émargé]" : "" }}
+                  {{ s.present ? `[${$t("Émargé")}]` : "" }}
                 </td>
               </tr>
             </tbody>
@@ -215,19 +215,19 @@ const printSheet = () => {
           <div class="grid grid-cols-2 gap-6 pt-1">
             <dl class="space-y-1.5">
               <div class="flex justify-between gap-2">
-                <dt class="text-slate-500">Total inscrits</dt>
+                <dt class="text-slate-500">{{ $t("Total inscrits") }}</dt>
                 <dd class="font-semibold tabular-nums">
                   {{ students.length }}
                 </dd>
               </div>
               <div class="flex justify-between gap-2">
-                <dt class="text-slate-500">Présents en salle</dt>
+                <dt class="text-slate-500">{{ $t("Présents en salle") }}</dt>
                 <dd class="font-semibold tabular-nums text-emerald-700">
                   {{ nbPresents }}
                 </dd>
               </div>
               <div class="flex justify-between gap-2">
-                <dt class="text-slate-500">Absents</dt>
+                <dt class="text-slate-500">{{ $t("Absents") }}</dt>
                 <dd class="font-semibold tabular-nums">{{ nbAbsents }}</dd>
               </div>
             </dl>
@@ -236,7 +236,7 @@ const printSheet = () => {
               class="flex h-24 flex-col justify-between rounded border border-slate-200 p-2.5 text-right"
             >
               <span class="text-[10px] uppercase tracking-wide text-slate-500"
-                >Visa et signature du formateur</span
+                >{{ $t("Visa et signature du formateur") }}</span
               >
               <span class="text-[10px] font-semibold text-slate-800">{{
                 formateur
@@ -255,10 +255,10 @@ const printSheet = () => {
           @click="emit('close')"
           class="inline-flex h-8 items-center gap-2 rounded-[4px] border border-border bg-card px-3 text-xs font-medium text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
         >
-          Fermer
+          {{ $t("Fermer") }}
           <kbd
             class="rounded bg-muted px-1 font-mono text-[10px] text-muted-foreground"
-            >Échap</kbd
+            >{{ $t("Échap") }}</kbd
           >
         </button>
 
@@ -268,10 +268,10 @@ const printSheet = () => {
           class="inline-flex h-8 items-center gap-1.5 rounded-[4px] bg-brand-dark px-3 text-xs font-medium text-white transition hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40 focus-visible:ring-offset-1"
         >
           <Printer class="h-3.5 w-3.5" />
-          Imprimer la feuille A4
+          {{ $t("Imprimer la feuille A4") }}
           <kbd
             class="rounded bg-white/20 px-1 font-mono text-[10px] text-white/90"
-            >Entrée</kbd
+            >{{ $t("Entrée") }}</kbd
           >
         </button>
       </footer>

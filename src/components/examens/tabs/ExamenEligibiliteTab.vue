@@ -48,9 +48,7 @@ const criteres = (c: CandidatExamenItem) => [
 <template>
   <div class="flex-1 space-y-3 overflow-y-auto p-3 text-[10px]">
     <div class="text-muted-foreground">
-      Critères réglementaires d'inscription au bordereau : solde soldé (0 FCFA),
-      quotas d'heures de code et de conduite atteints, certificat médical
-      valide.
+      {{ $t("Critères réglementaires d'inscription au bordereau : solde soldé (0 FCFA), quotas d'heures de code et de conduite atteints, certificat médical valide.") }}
     </div>
 
     <div>
@@ -58,12 +56,12 @@ const criteres = (c: CandidatExamenItem) => [
         <span class="text-[11px] font-semibold text-foreground">
           {{
             hasActiveSession
-              ? "Candidats retenus (Éligibles au bordereau)"
-              : "Candidats prêts pour le prochain examen (Éligibles)"
+              ? $t("Candidats retenus (Éligibles au bordereau)")
+              : $t("Candidats prêts pour le prochain examen (Éligibles)")
           }}
         </span>
         <span class="text-muted-foreground"
-          >{{ candidats.length }} candidat(s)</span
+          >{{ candidats.length }} {{ $t("candidat(s)") }}</span
         >
       </div>
 
@@ -76,8 +74,8 @@ const criteres = (c: CandidatExamenItem) => [
         >
           {{
             isLoading
-              ? "Analyse de l'éligibilité des dossiers en cours..."
-              : "Aucun candidat n'est actuellement éligible. Les dossiers doivent avoir un solde soldé, les heures requises validées et un certificat médical conforme."
+              ? $t("Analyse de l'éligibilité des dossiers en cours...")
+              : $t("Aucun candidat n'est actuellement éligible. Les dossiers doivent avoir un solde soldé, les heures requises validées et un certificat médical conforme.")
           }}
         </div>
         <div
@@ -102,16 +100,16 @@ const criteres = (c: CandidatExamenItem) => [
                 <span
                   v-if="c.est_derogation"
                   class="inline-flex items-center gap-1 rounded bg-amber-500/15 border border-amber-300 dark:border-amber-700/60 px-1.5 py-0.5 text-[8px] font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wide"
-                  title="Candidat inscrit sous dérogation exceptionnelle de la Direction"
+                  :title="$t('Candidat inscrit sous dérogation exceptionnelle de la Direction')"
                 >
                   <ShieldAlert
                     class="h-2.5 w-2.5 text-amber-600 dark:text-amber-400"
                   />
-                  Dérogation Direction
+                  {{ $t("Dérogation Direction") }}
                 </span>
               </div>
               <div class="text-[9px] text-muted-foreground">
-                Né(e) le {{ dateCourte(c.date_naissance) }} ·
+                {{ $t("Né(e) le") }} {{ dateCourte(c.date_naissance) }} ·
                 {{ c.type_piece_id }} {{ c.numero_piece_id }} ·
                 {{ c.telephone_whatsapp }}
               </div>
@@ -137,7 +135,7 @@ const criteres = (c: CandidatExamenItem) => [
 
     <div>
       <div class="mb-1 text-[11px] font-semibold text-foreground">
-        Dossiers non éligibles (Critères non remplis)
+        {{ $t("Dossiers non éligibles (Critères non remplis)") }}
       </div>
       <div
         class="divide-y divide-border overflow-hidden rounded-[5px] border border-border"
@@ -146,7 +144,7 @@ const criteres = (c: CandidatExamenItem) => [
           v-if="autresDossiers.length === 0"
           class="py-4 px-3 text-center text-muted-foreground"
         >
-          Aucun dossier bloqué. Tous les candidats enregistrés sont conformes !
+          {{ $t("Aucun dossier bloqué. Tous les candidats enregistrés sont conformes !") }}
         </div>
         <div
           v-for="d in autresDossiers"
@@ -165,24 +163,24 @@ const criteres = (c: CandidatExamenItem) => [
               class="mt-0.5 flex flex-wrap items-center gap-1 text-[9px] text-amber-700 dark:text-amber-400"
             >
               <AlertTriangle class="h-2.5 w-2.5 shrink-0 text-amber-500" />
-              {{ d.motifs.join(" · ") }}
+              {{ $td(d.motifs.join(" · ")) }}
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <span class="text-[9px] text-muted-foreground hidden sm:inline"
-              >En cours de formation</span
+              >{{ $t("En cours de formation") }}</span
             >
             <button
               v-if="hasActiveSession && canForce"
               type="button"
               @click="emit('force', d)"
               class="inline-flex items-center gap-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/70 px-2 py-1 text-[10px] font-semibold transition shadow-xs"
-              title="Accorder une dérogation exceptionnelle pour ajouter cet élève au bordereau d'État"
+              :title="$t('Accorder une dérogation exceptionnelle pour ajouter cet élève au bordereau d\'État')"
             >
               <ShieldAlert
                 class="h-3 w-3 text-amber-600 dark:text-amber-400"
               />
-              <span>Forcer au bordereau</span>
+              <span>{{ $t("Forcer au bordereau") }}</span>
             </button>
           </div>
         </div>

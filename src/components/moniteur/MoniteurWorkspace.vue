@@ -6,6 +6,7 @@ import { useCoursCodeStore } from '../../stores/coursCodeStore';
 import { useSupportsCoursStore } from '../../stores/supportsCoursStore';
 import { useEpreuvesStore } from '../../stores/epreuvesStore';
 import { useQuizFormsStore } from '../../stores/quizFormsStore';
+import { useLanguageStore } from '../../stores/languageStore';
 import { realtimeSocket } from '../../services/realtimeSocketService';
 import MoniteurPwaView from './MoniteurPwaView.vue';
 import CoursCodePlanningView from '../cours/CoursCodePlanningView.vue';
@@ -21,6 +22,8 @@ const coursStore = useCoursCodeStore();
 const supportsStore = useSupportsCoursStore();
 const epreuvesStore = useEpreuvesStore();
 const quizStore = useQuizFormsStore();
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 
 let unsubscribeWs: (() => void) | null = null;
 
@@ -53,7 +56,7 @@ onMounted(() => {
         if (msg.data?.id) {
           quizStore.registerIncomingSubmission(msg.data);
           guichetStore.showToast(
-            `Nouvelle réponse au Quiz de ${msg.data.candidat_nom} (${msg.data.pourcentage}%)`,
+            `${t("Nouvelle réponse au Quiz de")} ${msg.data.candidat_nom} (${msg.data.pourcentage}%)`,
             'success'
           );
         } else {

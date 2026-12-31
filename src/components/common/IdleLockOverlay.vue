@@ -138,7 +138,7 @@ const logoutNow = () => {
           <Lock class="h-5 w-5" />
         </div>
         <div class="min-w-0">
-          <h2 class="text-sm font-bold text-foreground">Poste verrouillé</h2>
+          <h2 class="text-sm font-bold text-foreground">{{ $t("Poste verrouillé") }}</h2>
           <p class="text-xs text-muted-foreground truncate">
             {{ authStore.currentUser?.prenom }}
             {{ authStore.currentUser?.nom }} ·
@@ -148,8 +148,7 @@ const logoutNow = () => {
       </div>
 
       <p class="text-xs text-muted-foreground">
-        Session verrouillée après 15 minutes d'inactivité pour protéger les
-        données du guichet.
+        {{ $t("Session verrouillée après 15 minutes d'inactivité pour protéger les données du guichet.") }}
       </p>
 
       <form @submit.prevent="unlock" class="space-y-3">
@@ -159,8 +158,8 @@ const logoutNow = () => {
           autofocus
           :placeholder="
             authStore.currentRole === 'super_admin'
-              ? 'Mot de passe Super-Admin...'
-              : 'Mot de passe ou Code PIN...'
+              ? $t('Mot de passe Super-Admin...')
+              : $t('Mot de passe ou Code PIN...')
           "
           class="h-9 w-full rounded-[4px] border border-border bg-background px-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
         />
@@ -176,7 +175,7 @@ const logoutNow = () => {
             class="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-border bg-muted/40 px-3 text-xs font-medium text-muted-foreground hover:text-foreground transition cursor-pointer"
           >
             <LogOut class="h-3.5 w-3.5" />
-            <span>Déconnexion</span>
+            <span>{{ $t("Déconnexion") }}</span>
           </button>
 
           <button
@@ -186,7 +185,7 @@ const logoutNow = () => {
           >
             <Loader2 v-if="isChecking" class="h-3.5 w-3.5 animate-spin" />
             <ShieldCheck v-else class="h-3.5 w-3.5" />
-            <span>Déverrouiller</span>
+            <span>{{ $t("Déverrouiller") }}</span>
           </button>
         </div>
       </form>

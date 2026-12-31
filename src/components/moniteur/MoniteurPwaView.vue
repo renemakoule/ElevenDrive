@@ -6,6 +6,7 @@ import { useCoursCodeStore } from "../../stores/coursCodeStore";
 import { useSupportsCoursStore } from "../../stores/supportsCoursStore";
 import { useEpreuvesStore } from "../../stores/epreuvesStore";
 import { useQuizFormsStore } from "../../stores/quizFormsStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import { api } from "../../db/api";
 import type { SeanceConduite, CompetenceItem, SeanceCode } from "../../types";
 import ConduiteSessionModal from "./ConduiteSessionModal.vue";
@@ -25,6 +26,8 @@ const coursStore = useCoursCodeStore();
 const supportsStore = useSupportsCoursStore();
 const epreuvesStore = useEpreuvesStore();
 const quizStore = useQuizFormsStore();
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 
 const activeSession = ref<SeanceConduite | null>(null);
 const isSessionModalOpen = ref(false);
@@ -48,11 +51,11 @@ const openClasseVirtuelle = (s: SeanceCode) => {
 const activeMoniteur = computed(() => {
   const u = authStore.currentUser;
   const nomComplet =
-    `${u?.prenom || ""} ${u?.nom || ""}`.trim() || "Moniteur Principal";
+    `${u?.prenom || ""} ${u?.nom || ""}`.trim() || t("Moniteur Principal");
   return {
     id: u?.id || "",
     nom: nomComplet,
-    titre: u?.roleLabel || "Moniteur titulaire · Enseignement pratique",
+    titre: u?.roleLabel || t("Moniteur titulaire · Enseignement pratique"),
     telephone: u?.telephone || "+225 01 02 03 04 05",
   };
 });
@@ -91,8 +94,8 @@ const vehiculeInfo = computed(() => {
   const v = vehiculeAssigne.value;
   if (!v) {
     return {
-      immatriculation: "Non assigné",
-      modele: "Aucun véhicule",
+      immatriculation: t("Non assigné"),
+      modele: t("Aucun véhicule"),
       visiteTechnique: "—",
       assurance: "—",
       kilometrage: 0,
@@ -104,10 +107,10 @@ const vehiculeInfo = computed(() => {
         month: "long",
         year: "numeric",
       })
-    : "Non renseignée";
+    : t("Non renseignée");
   const ass = v.date_expiration_assurance
-    ? `Expire le ${new Date(v.date_expiration_assurance).toLocaleDateString("fr-FR")}`
-    : "À jour";
+    ? `${t("Expire le")} ${new Date(v.date_expiration_assurance).toLocaleDateString("fr-FR")}`
+    : t("À jour");
 
   return {
     id: v.id,
@@ -181,25 +184,25 @@ const stats = computed(() => [
   {
     key: "emargement",
     featured: true,
-    label: "Leçons du jour",
+    label: t("Leçons du jour"),
     value: `${nbTerminees.value} / ${sessions.value.length}`,
-    tag: selectedDate.value === todayIso ? "Aujourd'hui" : selectedDate.value,
+    tag: selectedDate.value === todayIso ? t("Aujourd'hui") : selectedDate.value,
     progress: pct(nbTerminees.value, sessions.value.length),
-    caption: `${nbEnCours.value} en cours · ${nbAVenir.value} à venir`,
+    caption: `${nbEnCours.value} ${t("en cours")} · ${nbAVenir.value} ${t("à venir")}`,
   },
   {
     key: "heures",
     featured: false,
-    label: "Heures conduite",
+    label: t("Heures conduite"),
     value: formatDuree(totalMinutes.value),
-    tag: `${formatDuree(minutesFaites.value)} faites`,
+    tag: `${formatDuree(minutesFaites.value)} ${t("faites")}`,
     progress: pct(minutesFaites.value, totalMinutes.value),
-    caption: `${formatDuree(Math.max(0, totalMinutes.value - minutesFaites.value))} restantes`,
+    caption: `${formatDuree(Math.max(0, totalMinutes.value - minutesFaites.value))} ${t("restantes")}`,
   },
   {
     key: "vehicule",
     featured: false,
-    label: "Véhicule assigné",
+    label: t("Véhicule assigné"),
     value: vehiculeInfo.value.immatriculation,
     tag: `${num(compteur.value)} km`,
     progress: 100,
@@ -208,11 +211,11 @@ const stats = computed(() => [
   {
     key: "pedagogie",
     featured: false,
-    label: "Quiz & Supports",
-    value: `${quizStore.soumissions.length} copies`,
-    tag: `${coursStore.seances.length} cours`,
+    label: t("Quiz & Supports"),
+    value: `${quizStore.soumissions.length} ${t("copies")}`,
+    tag: `${coursStore.seances.length} ${t("cours")}`,
     progress: pct(quizStore.soumissions.length, Math.max(1, quizStore.soumissions.length + 2)),
-    caption: `${supportsStore.supportsList.length} supports · ${epreuvesStore.epreuvesList.length} épreuves`,
+    caption: `${supportsStore.supportsList.length} ${t("supports")} · ${epreuvesStore.epreuvesList.length} ${t("épreuves")}`,
   },
 ]);
 
@@ -253,11 +256,11 @@ const handleSaveSession = async (payload: {
     isSessionModalOpen.value = false;
     await store.loadVehicules();
     store.showToast(
-      `Leçon validée : ${payload.dureeHeures ?? 2} h décomptées du forfait !`,
+      `${t("Leçon validée :")} ${payload.dureeHeures ?? 2} h ${t("décomptées du forfait !")}`,
       "success",
     );
   } catch (err: any) {
-    store.showToast("Erreur validation leçon: " + err.message, "error");
+    store.showToast(`${t("Erreur validation leçon:")} ` + err.message, "error");
   }
 };
 
@@ -275,7 +278,7 @@ const handleQuickValidate = async (session: SeanceConduite) => {
     kmFin: kmF,
     commentaire:
       session.commentaire_moniteur ||
-      "Présence validée en 1 clic par le moniteur",
+      t("Présence validée en 1 clic par le moniteur"),
     competences:
       session.competences && session.competences.length > 0
         ? session.competences
@@ -294,11 +297,11 @@ const handleChangerStatutVehicule = async (
     await api.updateVehiculeStatut(vehiculeId, statut);
     await store.loadVehicules();
     store.showToast(
-      `Statut du véhicule mis à jour en temps réel : ${statut}`,
+      `${t("Statut du véhicule mis à jour en temps réel :")} ${statut}`,
       "success",
     );
   } catch (err: any) {
-    store.showToast("Erreur mise à jour véhicule : " + err.message, "error");
+    store.showToast(`${t("Erreur mise à jour véhicule :")} ` + err.message, "error");
   } finally {
     isUpdatingVehiculeStatut.value = false;
   }

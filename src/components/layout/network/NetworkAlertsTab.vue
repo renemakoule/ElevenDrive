@@ -30,9 +30,9 @@ const formatDate = (iso: string) => {
       class="py-14 text-center text-muted-foreground space-y-2"
     >
       <CheckCircle2 class="w-10 h-10 text-emerald-500 mx-auto opacity-80" />
-      <div class="font-bold text-foreground text-sm">Système Nominal</div>
+      <div class="font-bold text-foreground text-sm">{{ $t("Système Nominal") }}</div>
       <p class="text-[11px]">
-        Aucune alerte technique ou opérationnelle n'est active actuellement.
+        {{ $t("Aucune alerte technique ou opérationnelle n'est active actuellement.") }}
       </p>
       <button
         v-if="dismissedCount > 0"
@@ -41,7 +41,7 @@ const formatDate = (iso: string) => {
         class="mt-2 inline-flex items-center gap-1.5 text-[11px] text-brand hover:underline font-semibold cursor-pointer"
       >
         <RotateCcw class="w-3.5 h-3.5" />
-        <span>Réafficher les alertes masquées</span>
+        <span>{{ $t("Réafficher les alertes masquées") }}</span>
       </button>
     </div>
 
@@ -64,7 +64,7 @@ const formatDate = (iso: string) => {
           type="button"
           @click="emit('dismiss', alt.id)"
           class="absolute top-3 right-3 p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition cursor-pointer"
-          title="Masquer cette alerte"
+          :title="$t('Masquer cette alerte')"
         >
           <X class="w-3.5 h-3.5" />
         </button>
@@ -82,10 +82,10 @@ const formatDate = (iso: string) => {
           >
             {{
               alt.severite === "critical"
-                ? "Alerte Critique"
+                ? $t("Alerte Critique")
                 : alt.severite === "warning"
-                  ? "Avertissement"
-                  : "Information Réseau"
+                  ? $t("Avertissement")
+                  : $t("Information Réseau")
             }}
           </span>
 
@@ -97,11 +97,11 @@ const formatDate = (iso: string) => {
           </span>
         </div>
 
-        <div class="font-bold text-foreground text-sm">{{ alt.titre }}</div>
+        <div class="font-bold text-foreground text-sm">{{ $td(alt.titre) }}</div>
         <p
           class="text-xs text-muted-foreground leading-relaxed whitespace-pre-line"
         >
-          {{ alt.message }}
+          {{ $td(alt.message) }}
         </p>
 
         <div class="pt-1 flex items-center justify-end">
@@ -111,7 +111,7 @@ const formatDate = (iso: string) => {
             class="text-[11px] text-muted-foreground hover:text-foreground font-medium flex items-center gap-1 cursor-pointer transition"
           >
             <EyeOff class="w-3 h-3" />
-            <span>Masquer cette alerte</span>
+            <span>{{ $t("Masquer cette alerte") }}</span>
           </button>
         </div>
       </div>

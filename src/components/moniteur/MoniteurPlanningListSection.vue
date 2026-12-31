@@ -80,11 +80,11 @@ const trajet = (s: SeanceConduite) => {
           v-if="selectedDate === todayIso"
           class="rounded-full border border-brand-border bg-brand-light px-2 py-0.5 text-[9.5px] sm:text-[10px] font-semibold text-primary"
         >
-          Aujourd'hui
+          {{ $t("Aujourd'hui") }}
         </span>
       </div>
       <span class="text-[11px] sm:text-xs text-muted-foreground">
-        {{ sessions.length }} leçon(s)
+        {{ sessions.length }} {{ $t("leçon(s)") }}
       </span>
     </div>
 
@@ -125,11 +125,11 @@ const trajet = (s: SeanceConduite) => {
                   class="h-1.5 w-1.5 rounded-full"
                   :class="statusOf(session).dot"
                 />
-                {{ statusOf(session).label }}
+                {{ $t(statusOf(session).label) }}
               </span>
             </div>
             <p class="text-xs text-muted-foreground">
-              {{ session.formule_nom }}
+              {{ $td(session.formule_nom) }}
             </p>
           </div>
 
@@ -192,7 +192,7 @@ const trajet = (s: SeanceConduite) => {
             v-if="session.telephone_whatsapp"
             :href="`tel:${session.telephone_whatsapp}`"
             class="flex h-8 w-8 items-center justify-center rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
-            aria-label="Appeler l'élève"
+            :aria-label="$t('Appeler l\'élève')"
           >
             <Phone class="h-3.5 w-3.5" />
           </a>
@@ -202,7 +202,7 @@ const trajet = (s: SeanceConduite) => {
             target="_blank"
             rel="noopener noreferrer"
             class="flex h-8 w-8 items-center justify-center rounded-full sm:rounded-[3px] border border-border/70 sm:border-border bg-card text-primary transition hover:bg-brand-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
-            aria-label="Écrire sur WhatsApp"
+            :aria-label="$t('Écrire sur WhatsApp')"
           >
             <MessageCircle class="h-3.5 w-3.5" />
           </a>
@@ -212,11 +212,11 @@ const trajet = (s: SeanceConduite) => {
             type="button"
             @click.stop="emit('quickValidate', session)"
             class="flex-1 sm:flex-initial inline-flex h-8 items-center justify-center gap-1.5 rounded-full sm:rounded-[3px] px-3 sm:px-2.5 text-[11px] sm:text-xs font-medium sm:font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition active:scale-95"
-            title="Cocher l'élève présent et valider la leçon en 1 clic"
+            :title="$t('Cocher l\'élève présent et valider la leçon en 1 clic')"
           >
             <Check class="h-3 w-3 sm:h-3.5 sm:w-3.5 stroke-[2.5]" />
-            <span class="hidden sm:inline">Présent (1 clic)</span>
-            <span class="sm:hidden">Présent</span>
+            <span class="hidden sm:inline">{{ $t("Présent (1 clic)") }}</span>
+            <span class="sm:hidden">{{ $t("Présent") }}</span>
           </button>
 
           <button
@@ -231,8 +231,8 @@ const trajet = (s: SeanceConduite) => {
           >
             {{
               session.statut === "EFFECTUE"
-                ? "Voir le livret"
-                : "Émarger et valider"
+                ? $t("Voir le livret")
+                : $t("Émarger et valider")
             }}
             <ChevronRight class="h-3.5 w-3.5" />
           </button>
@@ -250,11 +250,10 @@ const trajet = (s: SeanceConduite) => {
         <Calendar class="h-5 w-5" />
       </div>
       <p class="font-medium text-foreground">
-        Aucune leçon de conduite planifiée pour cette date
+        {{ $t("Aucune leçon de conduite planifiée pour cette date") }}
       </p>
       <p class="text-[11px] max-w-xs mx-auto">
-        Sélectionnez un autre jour dans le bandeau de la semaine ci-dessus ou
-        basculez en vue semaine.
+        {{ $t("Sélectionnez un autre jour dans le bandeau de la semaine ci-dessus ou basculez en vue semaine.") }}
       </p>
       <button
         v-if="selectedDate !== todayIso"
@@ -262,7 +261,7 @@ const trajet = (s: SeanceConduite) => {
         @click="emit('resetToday')"
         class="inline-flex items-center gap-1.5 rounded-[4px] border border-brand-border bg-brand-light px-3 py-1.5 text-xs font-semibold text-brand-dark hover:bg-brand-light/80 transition"
       >
-        Revenir à aujourd'hui
+        {{ $t("Revenir à aujourd'hui") }}
       </button>
     </div>
   </section>
@@ -275,16 +274,16 @@ const trajet = (s: SeanceConduite) => {
     <div class="flex items-center justify-between pb-3 border-b border-border">
       <div>
         <h2 class="text-sm font-semibold text-foreground">
-          Feuille de route hebdomadaire
+          {{ $t("Feuille de route hebdomadaire") }}
         </h2>
         <p class="text-xs text-muted-foreground">
-          Aperçu global de vos leçons pour les 7 jours de la semaine
+          {{ $t("Aperçu global de vos leçons pour les 7 jours de la semaine") }}
         </p>
       </div>
       <span
         class="rounded-md border border-brand-border bg-brand-light px-2.5 py-1 text-xs font-semibold text-brand-dark"
       >
-        Semaine du {{ weekDays[0]?.dayNumber }} au
+        {{ $t("Semaine du") }} {{ weekDays[0]?.dayNumber }} {{ $t("au") }}
         {{ weekDays[6]?.dayNumber }}
       </span>
     </div>
@@ -313,7 +312,7 @@ const trajet = (s: SeanceConduite) => {
               <span
                 v-if="day.isToday"
                 class="text-[10px] font-semibold text-brand bg-brand-light px-1.5 py-0.2 rounded"
-                >Aujourd'hui</span
+                >{{ $t("Aujourd'hui") }}</span
               >
             </div>
           </div>
@@ -325,7 +324,7 @@ const trajet = (s: SeanceConduite) => {
                 : 'bg-muted text-muted-foreground border border-border'
             "
           >
-            {{ day.count }} leçon{{ day.count > 1 ? "s" : "" }}
+            {{ day.count }} {{ day.count > 1 ? $t("leçons") : $t("leçon") }}
           </span>
         </div>
 
@@ -350,11 +349,11 @@ const trajet = (s: SeanceConduite) => {
             v-if="weekSessionsMap[day.date].length > 2"
             class="text-[10px] text-muted-foreground italic block"
           >
-            +{{ weekSessionsMap[day.date].length - 2 }} autre(s) élève(s)...
+            +{{ weekSessionsMap[day.date].length - 2 }} {{ $t("autre(s) élève(s)...") }}
           </span>
         </div>
         <div v-else class="my-2 text-[11px] text-muted-foreground italic">
-          Aucune leçon planifiée
+          {{ $t("Aucune leçon planifiée") }}
         </div>
 
         <button
@@ -362,7 +361,7 @@ const trajet = (s: SeanceConduite) => {
           @click="emit('selectDayFromWeek', day.date)"
           class="w-full mt-2 inline-flex items-center justify-center gap-1 rounded-[4px] border border-border bg-background py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
         >
-          <span>Consulter la journée</span>
+          <span>{{ $t("Consulter la journée") }}</span>
           <ChevronRight class="h-3 w-3 text-muted-foreground" />
         </button>
       </div>

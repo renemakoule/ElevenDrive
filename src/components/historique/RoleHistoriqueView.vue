@@ -104,7 +104,7 @@ const exportPdfHistory = async () => {
             <History class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </div>
           <h1 class="text-[15px] sm:text-lg font-semibold sm:font-bold text-foreground tracking-tight">
-            Historique & Activités
+            {{ $t("Historique & Activités") }}
           </h1>
           <span
             class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] sm:text-[11px] font-semibold border"
@@ -120,14 +120,14 @@ const exportPdfHistory = async () => {
                 isWsConnected ? 'bg-emerald-500' : 'bg-amber-500'
               "
             />
-            {{ isWsConnected ? "En direct" : "Hors-ligne" }}
+            {{ isWsConnected ? $t("En direct") : $t("Hors-ligne") }}
           </span>
         </div>
         <p class="text-[11px] sm:text-xs text-muted-foreground/85 mt-1">
-          Journal d'audit et suivi des opérations pour le rôle :
-          <span class="font-semibold text-foreground">{{ roleTitle }}</span>
+          {{ $t("Journal d'audit et suivi des opérations pour le rôle :") }}
+          <span class="font-semibold text-foreground">{{ $t(roleTitle) }}</span>
           <span v-if="lastSyncAt" class="ml-2">
-            • Maj : {{ lastSyncAt }}
+            • {{ $t("Maj :") }} {{ lastSyncAt }}
           </span>
         </p>
       </div>
@@ -138,13 +138,13 @@ const exportPdfHistory = async () => {
           @click="refreshAllData"
           :disabled="isRefreshing"
           class="inline-flex h-7 sm:h-auto items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full sm:rounded-[4px] border border-border/70 sm:border-border bg-card text-[11px] sm:text-xs font-medium text-foreground hover:bg-muted transition active:scale-95 disabled:opacity-50"
-          title="Actualiser les données"
+          :title="$t('Actualiser les données')"
         >
           <RefreshCw
             class="h-3.5 w-3.5"
             :class="{ 'animate-spin': isRefreshing }"
           />
-          Actualiser
+          {{ $t("Actualiser") }}
         </button>
 
         <button
@@ -152,21 +152,21 @@ const exportPdfHistory = async () => {
           @click="exportPdfHistory"
           :disabled="isExporting || filteredItems.length === 0"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-brand-dark text-xs font-medium text-white hover:bg-brand transition active:scale-95 disabled:opacity-50"
-          title="Exporter l'historique en PDF"
+          :title="$t('Exporter l\'historique en PDF')"
         >
           <Loader2 v-if="isExporting" class="h-3.5 w-3.5 animate-spin" />
           <Download v-else class="h-3.5 w-3.5" />
-          {{ isExporting ? "Export..." : "Exporter" }}
+          {{ isExporting ? $t("Export...") : $t("Exporter") }}
         </button>
 
         <button
           type="button"
           @click="printHistory"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] border border-border bg-card text-xs font-medium text-foreground hover:bg-muted transition active:scale-95"
-          title="Imprimer l'historique"
+          :title="$t('Imprimer l\'historique')"
         >
           <Printer class="h-3.5 w-3.5" />
-          Imprimer
+          {{ $t("Imprimer") }}
         </button>
       </div>
     </div>

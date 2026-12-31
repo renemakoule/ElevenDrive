@@ -79,7 +79,7 @@ const handleSubmit = () => {
         <div class="flex items-center space-x-2">
           <Car class="w-4 h-4 text-brand" />
           <h2 class="text-sm font-bold text-foreground">
-            Enregistrer un véhicule de l'auto-école
+            {{ $t("Enregistrer un véhicule de l'auto-école") }}
           </h2>
         </div>
         <button
@@ -95,7 +95,7 @@ const handleSubmit = () => {
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-medium text-foreground mb-1"
-              >Immatriculation *</label
+              >{{ $t("Immatriculation *") }}</label
             >
             <input
               type="text"
@@ -107,13 +107,13 @@ const handleSubmit = () => {
           </div>
           <div>
             <label class="block font-medium text-foreground mb-1"
-              >Marque & Modèle *</label
+              >{{ $t("Marque & Modèle *") }}</label
             >
             <input
               type="text"
               v-model="marqueModele"
               required
-              placeholder="Peugeot 208 double pédale"
+              :placeholder="$t('Peugeot 208 double pédale')"
               class="w-full h-8 px-2.5 rounded-lg border border-border bg-background text-foreground focus:border-brand focus:outline-none"
             />
           </div>
@@ -122,19 +122,19 @@ const handleSubmit = () => {
         <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block font-medium text-foreground mb-1"
-              >Transmission</label
+              >{{ $t("Transmission") }}</label
             >
             <select
               v-model="typeBoite"
               class="w-full h-8 px-2 rounded-lg border border-border bg-background text-foreground"
             >
-              <option value="MANUELLE">Manuelle</option>
-              <option value="AUTOMATIQUE">Automatique</option>
+              <option value="MANUELLE">{{ $t("Manuelle") }}</option>
+              <option value="AUTOMATIQUE">{{ $t("Automatique") }}</option>
             </select>
           </div>
           <div>
             <label class="block font-medium text-foreground mb-1"
-              >Kilométrage initial</label
+              >{{ $t("Kilométrage initial") }}</label
             >
             <input
               type="number"
@@ -145,15 +145,15 @@ const handleSubmit = () => {
           </div>
           <div>
             <label class="block font-medium text-foreground mb-1"
-              >Statut initial</label
+              >{{ $t("Statut initial") }}</label
             >
             <select
               v-model="statut"
               class="w-full h-8 px-2 rounded-lg border border-border bg-background text-foreground"
             >
-              <option value="DISPONIBLE">Disponible</option>
-              <option value="EN_ENTRETIEN">En entretien</option>
-              <option value="EN_PANNE">En panne</option>
+              <option value="DISPONIBLE">{{ $t("Disponible") }}</option>
+              <option value="EN_ENTRETIEN">{{ $t("En entretien") }}</option>
+              <option value="EN_PANNE">{{ $t("En panne") }}</option>
             </select>
           </div>
         </div>
@@ -161,7 +161,7 @@ const handleSubmit = () => {
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-medium text-foreground mb-1"
-              >Expiration Visite Technique *</label
+              >{{ $t("Expiration Visite Technique *") }}</label
             >
             <input
               type="date"
@@ -172,7 +172,7 @@ const handleSubmit = () => {
           </div>
           <div>
             <label class="block font-medium text-foreground mb-1"
-              >Expiration Assurance *</label
+              >{{ $t("Expiration Assurance *") }}</label
             >
             <input
               type="date"
@@ -192,14 +192,14 @@ const handleSubmit = () => {
             :disabled="isSubmitting"
             class="px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:bg-muted font-medium transition"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
             :disabled="isSubmitting"
             class="px-4 py-1.5 rounded-lg bg-brand text-brand-foreground font-semibold shadow-xs hover:bg-brand/90 transition disabled:opacity-50"
           >
-            {{ isSubmitting ? "Enregistrement..." : "Enregistrer en base" }}
+            {{ isSubmitting ? $t("Enregistrement...") : $t("Enregistrer en base") }}
           </button>
         </div>
       </form>

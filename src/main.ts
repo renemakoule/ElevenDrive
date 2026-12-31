@@ -31,10 +31,14 @@ const pinia = createPinia();
 
 app.use(pinia);
 
-// Rendre la fonction $t universelle dans tous les templates de l'application
+// Rendre les fonctions $t (i18n UI) et $td (DeepL données DB) universelles dans tous les templates
 app.config.globalProperties.$t = (text: string) => {
   const languageStore = useLanguageStore();
   return languageStore.t(text);
+};
+app.config.globalProperties.$td = (text: string) => {
+  const languageStore = useLanguageStore();
+  return languageStore.translateDynamic(text);
 };
 
 app.mount('#app');

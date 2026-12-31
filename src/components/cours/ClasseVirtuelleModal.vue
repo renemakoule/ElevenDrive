@@ -271,23 +271,23 @@ const handleValidateOnlinePresences = async () => {
             class="inline-flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-rose-500/15 text-rose-600 border border-rose-500/30 uppercase tracking-wider"
           >
             <span class="w-2 h-2 rounded-full bg-rose-600" />
-            Direct Visio Jitsi
+            {{ $t("Direct Visio Jitsi") }}
           </span>
 
           <div class="min-w-0 truncate">
             <h2
               class="text-xs sm:text-sm font-bold text-foreground truncate flex items-center gap-2"
             >
-              <span>{{ seance.theme_traite }}</span>
+              <span>{{ $td(seance.theme_traite) }}</span>
               <span
                 v-if="isHost"
                 class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-brand-light text-brand-dark border border-brand-border"
               >
-                Hôte Modérateur
+                {{ $t("Hôte Modérateur") }}
               </span>
             </h2>
             <p class="text-[10px] text-muted-foreground truncate">
-              Formateur : <strong>{{ seance.formateur_nom }}</strong> ·
+              {{ $t("Formateur :") }} <strong>{{ seance.formateur_nom }}</strong> ·
               {{ seance.heure_debut }} - {{ seance.heure_fin }}
             </p>
           </div>
@@ -305,24 +305,24 @@ const handleValidateOnlinePresences = async () => {
                 ? 'bg-brand-light text-brand-dark border-brand-border font-bold'
                 : 'border-border bg-card hover:bg-muted text-foreground'
             "
-            title="Afficher les élèves connectés"
+            :title="$t('Afficher les élèves connectés')"
           >
             <Users class="w-3.5 h-3.5 text-brand" />
-            <span>Connectés ({{ connectedStudents.length }})</span>
+            <span>{{ $t("Connectés") }} ({{ connectedStudents.length }})</span>
           </button>
 
           <button
             type="button"
             @click="copyLink"
             class="flex items-center space-x-1 px-2.5 py-1 rounded-[4px] border border-border bg-card hover:bg-muted text-xs font-semibold text-foreground transition cursor-pointer"
-            title="Copier le lien d'invitation"
+            :title="$t('Copier le lien d\'invitation')"
           >
             <component
               :is="hasCopied ? Check : Copy"
               class="w-3.5 h-3.5 text-brand"
             />
             <span class="hidden sm:inline">{{
-              hasCopied ? "Copié !" : "Partager"
+              hasCopied ? $t("Copié !") : $t("Partager")
             }}</span>
           </button>
 
@@ -330,17 +330,17 @@ const handleValidateOnlinePresences = async () => {
             type="button"
             @click="openExternal"
             class="flex items-center space-x-1 px-2.5 py-1 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-xs font-semibold transition cursor-pointer"
-            title="Ouvrir en plein écran dans un nouvel onglet"
+            :title="$t('Ouvrir en plein écran dans un nouvel onglet')"
           >
             <ExternalLink class="w-3.5 h-3.5" />
-            <span class="hidden sm:inline">Plein écran</span>
+            <span class="hidden sm:inline">{{ $t("Plein écran") }}</span>
           </button>
 
           <button
             type="button"
             @click="$emit('close')"
             class="p-1.5 rounded-[4px] text-muted-foreground hover:text-foreground transition cursor-pointer ml-1"
-            title="Quitter la classe virtuelle"
+            :title="$t('Quitter la classe virtuelle')"
           >
             <X class="w-5 h-5" />
           </button>
@@ -357,10 +357,10 @@ const handleValidateOnlinePresences = async () => {
           >
             <Clock class="w-10 h-10 text-amber-400" />
             <p class="text-sm font-semibold text-white">
-              Séance terminée — Accès au salon fermé
+              {{ $t("Séance terminée — Accès au salon fermé") }}
             </p>
             <p class="text-xs text-zinc-400">
-              L'horaire de fin ({{ seance?.heure_fin }}) est dépassé.
+              {{ $t("L'horaire de fin") }} ({{ seance?.heure_fin }}) {{ $t("est dépassé.") }}
             </p>
           </div>
           <iframe
@@ -368,7 +368,7 @@ const handleValidateOnlinePresences = async () => {
             :src="computedVisioUrl"
             class="w-full h-full border-none"
             allow="camera; microphone; fullscreen; display-capture; autoplay"
-            title="Salle de classe virtuelle interactive"
+            :title="$t('Salle de classe virtuelle interactive')"
           />
           <div
             v-else
@@ -376,7 +376,7 @@ const handleValidateOnlinePresences = async () => {
           >
             <Video class="w-10 h-10 text-muted-foreground/40" />
             <p class="text-sm font-semibold text-white">
-              Lien de visioconférence non configuré
+              {{ $t("Lien de visioconférence non configuré") }}
             </p>
           </div>
         </div>
@@ -394,16 +394,16 @@ const handleValidateOnlinePresences = async () => {
                 class="text-xs font-bold text-foreground flex items-center gap-1.5"
               >
                 <Users class="w-3.5 h-3.5 text-brand" />
-                <span>Apprenants en direct</span>
+                <span>{{ $t("Apprenants en direct") }}</span>
               </h3>
               <p class="text-[10px] text-muted-foreground">
-                Détection automatique WebSocket
+                {{ $t("Détection automatique WebSocket") }}
               </p>
             </div>
             <span
               class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
             >
-              {{ connectedStudents.length }} connecté(s)
+              {{ connectedStudents.length }} {{ $t("connecté(s)") }}
             </span>
           </div>
 
@@ -414,10 +414,9 @@ const handleValidateOnlinePresences = async () => {
               class="h-full flex flex-col items-center justify-center text-center p-4 text-muted-foreground space-y-2"
             >
               <Users class="w-8 h-8 opacity-40" />
-              <p class="text-xs">En attente de connexion des élèves…</p>
+              <p class="text-xs">{{ $t("En attente de connexion des élèves…") }}</p>
               <p class="text-[10px] opacity-75">
-                Dès qu'un élève clique sur « Rejoindre la classe », il apparaît
-                automatiquement ici.
+                {{ $t("Dès qu'un élève clique sur « Rejoindre la classe », il apparaît automatiquement ici.") }}
               </p>
             </div>
 
@@ -441,13 +440,13 @@ const handleValidateOnlinePresences = async () => {
                   <span class="font-mono text-primary font-medium">{{
                     student.numeroDossier
                   }}</span>
-                  <span>· Connecté à {{ student.joinedAt }}</span>
+                  <span>· {{ $t("Connecté à") }} {{ student.joinedAt }}</span>
                 </div>
               </div>
 
               <label
                 class="flex items-center cursor-pointer shrink-0"
-                title="Valider la présence"
+                :title="$t('Valider la présence')"
               >
                 <input
                   v-model="student.estPresent"
@@ -471,11 +470,10 @@ const handleValidateOnlinePresences = async () => {
                 class="w-3.5 h-3.5 animate-spin"
               />
               <Check v-else class="w-3.5 h-3.5 stroke-[3]" />
-              <span>Valider présences (+2h créditées)</span>
+              <span>{{ $t("Valider présences (+2h créditées)") }}</span>
             </button>
             <p class="text-[10px] text-muted-foreground text-center">
-              Crédite automatiquement 2h officielles de code sur le dossier des
-              élèves cochés.
+              {{ $t("Crédite automatiquement 2h officielles de code sur le dossier des élèves cochés.") }}
             </p>
           </div>
         </aside>
@@ -486,14 +484,13 @@ const handleValidateOnlinePresences = async () => {
         class="px-4 py-2 border-t border-border bg-card flex items-center justify-between text-[11px] text-muted-foreground"
       >
         <span
-          >Partage d'écran & Micro activés · Utilisez des écouteurs pour un
-          meilleur confort sonore.</span
+          >{{ $t("Partage d'écran & Micro activés · Utilisez des écouteurs pour un meilleur confort sonore.") }}</span
         >
         <span
           class="text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1"
         >
           <ShieldCheck class="w-3.5 h-3.5" />
-          Identification sécurisée certifiée
+          {{ $t("Identification sécurisée certifiée") }}
         </span>
       </footer>
     </div>

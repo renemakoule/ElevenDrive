@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from "vue";
 import { superAdminApi } from "../../../services/superAdminService";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import { toUserFriendlyMessage } from "../../../services/errorTelemetryService";
 import type { SupportTicket } from "../../../types";
 import {
@@ -22,6 +23,7 @@ const props = defineProps<{
 }>();
 
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 
 const tickets = ref<SupportTicket[]>([]);
 const isLoading = ref(false);
@@ -99,7 +101,7 @@ const saveTicketContent = async () => {
     if (idx !== -1) tickets.value[idx] = updated;
     selectedTicket.value = updated;
     isEditingTicket.value = false;
-    guichetStore.showToast("Ticket modifié.", "success");
+    guichetStore.showToast(languageStore.t("Ticket modifié."), "success");
   } catch (err: any) {
     guichetStore.showToast(
       toUserFriendlyMessage(
@@ -122,7 +124,7 @@ const deleteSelectedTicket = async () => {
     tickets.value = tickets.value.filter((t) => t.id !== id);
     selectedTicket.value = null;
     confirmDelete.value = false;
-    guichetStore.showToast("Ticket supprimé.", "success");
+    guichetStore.showToast(languageStore.t("Ticket supprimé."), "success");
   } catch (err: any) {
     guichetStore.showToast(
       toUserFriendlyMessage(
@@ -154,8 +156,8 @@ const submitResponse = async (forcedStatut?: "ouvert" | "en_cours" | "resolu") =
     editStatut.value = (updated.statut as "ouvert" | "en_cours" | "resolu") || targetStatut;
     guichetStore.showToast(
       updated.auto_ecole_id
-        ? "Ticket mis à jour et notification envoyée à l'établissement."
-        : "Ticket mis à jour.",
+        ? languageStore.t("Ticket mis à jour et notification envoyée à l'établissement.")
+        : languageStore.t("Ticket mis à jour."),
       "success",
     );
   } catch (err: any) {
@@ -250,10 +252,10 @@ defineExpose({ reload: loadTickets });
         </div>
         <div>
           <h2 class="text-sm font-bold text-foreground">
-            Tickets Support &amp; Interventions ({{ filteredTickets.length }})
+            {{ $t("Tickets Support & Interventions") }} ({{ filteredTickets.length }})
           </h2>
           <p class="text-[11px] text-muted-foreground">
-            Prise en charge, réponse directe et notification temps réel vers l'établissement concerné
+            {{ $t("Prise en charge, réponse directe et notification temps réel vers l'établissement concerné") }}
           </p>
         </div>
       </div>
@@ -272,7 +274,7 @@ defineExpose({ reload: loadTickets });
                 : 'text-muted-foreground hover:text-foreground'
             "
           >
-            Tous ({{ counts.all }})
+            {{ $t("Tous") }} ({{ counts.all }})
           </button>
           <button
             type="button"
@@ -284,7 +286,7 @@ defineExpose({ reload: loadTickets });
                 : 'text-muted-foreground hover:text-foreground'
             "
           >
-            Ouverts ({{ counts.ouvert }})
+            {{ $t("Ouverts") }} ({{ counts.ouvert }})
           </button>
           <button
             type="button"
@@ -296,7 +298,7 @@ defineExpose({ reload: loadTickets });
                 : 'text-muted-foreground hover:text-foreground'
             "
           >
-            En cours ({{ counts.en_cours }})
+            {{ $t("En cours") }} ({{ counts.en_cours }})
           </button>
           <button
             type="button"
@@ -308,7 +310,7 @@ defineExpose({ reload: loadTickets });
                 : 'text-muted-foreground hover:text-foreground'
             "
           >
-            Résolus ({{ counts.resolu }})
+            {{ $t("Résolus") }} ({{ counts.resolu }})
           </button>
         </div>
 
@@ -319,7 +321,7 @@ defineExpose({ reload: loadTickets });
           class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] border border-border bg-card text-xs font-medium text-foreground hover:bg-muted transition cursor-pointer disabled:opacity-50"
         >
           <RefreshCw class="w-3.5 h-3.5" :class="{ 'animate-spin': isLoading }" />
-          <span>Actualiser</span>
+          <span>{{ $t("Actualiser") }}</span>
         </button>
       </div>
     </div>
@@ -335,12 +337,12 @@ defineExpose({ reload: loadTickets });
             class="sticky top-0 z-10 bg-muted/80 backdrop-blur-xs border-b border-border text-[11px] text-muted-foreground font-mono uppercase tracking-wider whitespace-nowrap"
           >
             <tr>
-              <th class="py-2.5 px-3">Statut</th>
-              <th class="py-2.5 px-3">Établissement</th>
-              <th class="py-2.5 px-3">Demandeur</th>
-              <th class="py-2.5 px-3">Sujet</th>
-              <th class="py-2.5 px-3 text-center">Priorité</th>
-              <th class="py-2.5 px-3 text-right">Date</th>
+              <th class="py-2.5 px-3">{{ $t("Statut") }}</th>
+              <th class="py-2.5 px-3">{{ $t("Établissement") }}</th>
+              <th class="py-2.5 px-3">{{ $t("Demandeur") }}</th>
+              <th class="py-2.5 px-3">{{ $t("Sujet") }}</th>
+              <th class="py-2.5 px-3 text-center">{{ $t("Priorité") }}</th>
+              <th class="py-2.5 px-3 text-right">{{ $t("Date") }}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-border">
@@ -351,8 +353,8 @@ defineExpose({ reload: loadTickets });
               >
                 {{
                   isLoading
-                    ? "Chargement des tickets..."
-                    : "Aucun ticket support pour cette sélection."
+                    ? $t("Chargement des tickets...")
+                    : $t("Aucun ticket support pour cette sélection.")
                 }}
               </td>
             </tr>
@@ -368,11 +370,11 @@ defineExpose({ reload: loadTickets });
                   class="inline-flex items-center px-2 py-0.5 rounded-[3px] border text-[10px] font-semibold uppercase"
                   :class="statutMeta(t.statut).cls"
                 >
-                  {{ statutMeta(t.statut).label }}
+                  {{ $t(statutMeta(t.statut).label) }}
                 </span>
               </td>
               <td class="py-2.5 px-3 align-middle whitespace-nowrap font-medium text-foreground">
-                {{ t.auto_ecole_nom || "Général" }}
+                {{ t.auto_ecole_nom || $t("Général") }}
               </td>
               <td class="py-2.5 px-3 align-middle">
                 <div class="font-semibold text-foreground truncate max-w-[160px]">
@@ -383,7 +385,7 @@ defineExpose({ reload: loadTickets });
                 </div>
               </td>
               <td class="py-2.5 px-3 align-middle text-foreground max-w-[220px] truncate">
-                {{ sujetLabels[t.sujet] || t.sujet }}
+                {{ sujetLabels[t.sujet] ? $t(sujetLabels[t.sujet]) : $td(t.sujet) }}
               </td>
               <td class="py-2.5 px-3 align-middle whitespace-nowrap text-center">
                 <span
@@ -415,14 +417,14 @@ defineExpose({ reload: loadTickets });
                 class="px-1.5 py-0.5 rounded-[3px] border text-[10px] font-semibold uppercase"
                 :class="statutMeta(selectedTicket.statut).cls"
               >
-                {{ statutMeta(selectedTicket.statut).label }}
+                {{ $t(statutMeta(selectedTicket.statut).label) }}
               </span>
               <span class="text-[10px] font-mono text-muted-foreground">
                 #{{ selectedTicket.id.slice(0, 8) }}
               </span>
             </div>
             <h3 class="text-xs font-bold text-foreground mt-1 truncate">
-              {{ sujetLabels[selectedTicket.sujet] || selectedTicket.sujet }}
+              {{ sujetLabels[selectedTicket.sujet] ? $t(sujetLabels[selectedTicket.sujet]) : $td(selectedTicket.sujet) }}
             </h3>
           </div>
           <div class="flex items-center gap-1 shrink-0">
@@ -430,7 +432,7 @@ defineExpose({ reload: loadTickets });
               type="button"
               @click="startEditTicketContent"
               class="p-1 rounded-[3px] text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
-              title="Modifier le ticket"
+              :title="$t('Modifier le ticket')"
             >
               <Pencil class="w-3.5 h-3.5" />
             </button>
@@ -438,7 +440,7 @@ defineExpose({ reload: loadTickets });
               type="button"
               @click="confirmDelete = !confirmDelete; isEditingTicket = false"
               class="p-1 rounded-[3px] text-muted-foreground hover:text-rose-600 hover:bg-muted transition cursor-pointer"
-              title="Supprimer le ticket"
+              :title="$t('Supprimer le ticket')"
             >
               <Trash2 class="w-3.5 h-3.5" />
             </button>
@@ -459,7 +461,7 @@ defineExpose({ reload: loadTickets });
             class="rounded-[4px] border border-rose-500/30 bg-rose-500/10 p-3 flex items-center justify-between gap-2"
           >
             <span class="text-[11px] font-medium text-rose-700 dark:text-rose-400">
-              Supprimer ce ticket définitivement ?
+              {{ $t("Supprimer ce ticket définitivement ?") }}
             </span>
             <div class="flex items-center gap-1.5 shrink-0">
               <button
@@ -467,7 +469,7 @@ defineExpose({ reload: loadTickets });
                 @click="confirmDelete = false"
                 class="px-2 py-1 rounded-[3px] border border-border bg-card text-[11px] text-foreground hover:bg-muted cursor-pointer"
               >
-                Annuler
+                {{ $t("Annuler") }}
               </button>
               <button
                 type="button"
@@ -475,7 +477,7 @@ defineExpose({ reload: loadTickets });
                 @click="deleteSelectedTicket"
                 class="px-2 py-1 rounded-[3px] bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold cursor-pointer disabled:opacity-50"
               >
-                Supprimer
+                {{ $t("Supprimer") }}
               </button>
             </div>
           </div>
@@ -486,22 +488,22 @@ defineExpose({ reload: loadTickets });
             class="rounded-[4px] border border-brand/30 bg-muted/20 p-3 space-y-2.5"
           >
             <div class="text-[10px] font-bold uppercase tracking-wider text-brand">
-              Modifier le ticket
+              {{ $t("Modifier le ticket") }}
             </div>
             <div class="grid grid-cols-2 gap-2">
               <input
                 v-model="editTicketContent.sujet"
                 type="text"
                 class="w-full h-7 px-2 rounded-[3px] border border-border bg-background text-[11px]"
-                placeholder="Sujet"
+                :placeholder="$t('Sujet')"
               />
               <select
                 v-model="editTicketContent.priorite"
                 class="w-full h-7 px-2 rounded-[3px] border border-border bg-background text-[11px]"
               >
-                <option value="normale">Normale</option>
-                <option value="urgente">Urgente</option>
-                <option value="bloquante">Bloquante</option>
+                <option value="normale">{{ $t("Normale") }}</option>
+                <option value="urgente">{{ $t("Urgente") }}</option>
+                <option value="bloquante">{{ $t("Bloquante") }}</option>
               </select>
             </div>
             <textarea
@@ -515,7 +517,7 @@ defineExpose({ reload: loadTickets });
                 @click="isEditingTicket = false"
                 class="px-2.5 py-1 rounded-[3px] border border-border bg-card text-[11px] cursor-pointer"
               >
-                Annuler
+                {{ $t("Annuler") }}
               </button>
               <button
                 type="button"
@@ -523,7 +525,7 @@ defineExpose({ reload: loadTickets });
                 @click="saveTicketContent"
                 class="px-2.5 py-1 rounded-[3px] bg-brand text-white text-[11px] font-semibold cursor-pointer disabled:opacity-50"
               >
-                Enregistrer
+                {{ $t("Enregistrer") }}
               </button>
             </div>
           </div>
@@ -531,55 +533,55 @@ defineExpose({ reload: loadTickets });
           <div class="rounded-[4px] border border-border bg-muted/20 p-3 space-y-1.5">
             <div class="flex items-center gap-1.5 text-foreground font-semibold">
               <Building2 class="w-3.5 h-3.5 text-brand shrink-0" />
-              <span>{{ selectedTicket.auto_ecole_nom || "Général" }}</span>
+              <span>{{ selectedTicket.auto_ecole_nom || $t("Général") }}</span>
             </div>
             <div class="text-[11px] text-muted-foreground flex items-center gap-1.5">
               <Mail class="w-3 h-3 shrink-0" />
               <span>{{ selectedTicket.nom }} · {{ selectedTicket.email }}</span>
             </div>
             <div class="text-[10px] font-mono text-muted-foreground">
-              Reçu le {{ new Date(selectedTicket.created_at).toLocaleString("fr-FR") }}
+              {{ $t("Reçu le") }} {{ new Date(selectedTicket.created_at).toLocaleString("fr-FR") }}
             </div>
           </div>
 
           <!-- Description du problème -->
           <div class="space-y-1">
             <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-              Description du problème
+              {{ $t("Description du problème") }}
             </div>
             <div class="p-3 rounded-[4px] border border-border bg-background text-xs text-foreground whitespace-pre-wrap leading-relaxed">
-              {{ selectedTicket.message }}
+              {{ $td(selectedTicket.message) }}
             </div>
           </div>
 
           <!-- Statut d'intervention -->
           <div class="space-y-1">
             <label class="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-              Statut d'intervention
+              {{ $t("Statut d'intervention") }}
             </label>
             <select
               v-model="editStatut"
               class="w-full h-8 px-2.5 rounded-[4px] border border-border bg-background text-xs text-foreground focus:outline-none focus:border-brand"
             >
-              <option value="ouvert">Ouvert</option>
-              <option value="en_cours">En cours de traitement</option>
-              <option value="resolu">Résolu / Clôturé</option>
+              <option value="ouvert">{{ $t("Ouvert") }}</option>
+              <option value="en_cours">{{ $t("En cours de traitement") }}</option>
+              <option value="resolu">{{ $t("Résolu / Clôturé") }}</option>
             </select>
           </div>
 
           <!-- Réponse au client -->
           <div class="space-y-1">
             <label class="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-              Réponse / Compte-rendu d'intervention
+              {{ $t("Réponse / Compte-rendu d'intervention") }}
             </label>
             <textarea
               v-model="editReponse"
               rows="4"
-              placeholder="Saisissez votre réponse technique ou les instructions pour l'auto-école..."
+              :placeholder="$t('Saisissez votre réponse technique ou les instructions pour l\'auto-école...')"
               class="w-full p-2.5 rounded-[4px] border border-border bg-background text-xs text-foreground focus:outline-none focus:border-brand resize-none"
             ></textarea>
             <p class="text-[10px] text-muted-foreground">
-              Une notification temps réel et push système sera envoyée à l'établissement lors de la validation.
+              {{ $t("Une notification temps réel et push système sera envoyée à l'établissement lors de la validation.") }}
             </p>
           </div>
         </div>
@@ -597,7 +599,7 @@ defineExpose({ reload: loadTickets });
               class="px-2.5 py-1.5 rounded-[4px] border border-border bg-card hover:bg-muted text-[11px] font-semibold text-foreground transition cursor-pointer inline-flex items-center gap-1"
             >
               <Clock class="w-3 h-3 text-amber-500" />
-              <span>Prendre en charge</span>
+              <span>{{ $t("Prendre en charge") }}</span>
             </button>
             <button
               v-if="selectedTicket.statut !== 'resolu'"
@@ -607,7 +609,7 @@ defineExpose({ reload: loadTickets });
               class="px-2.5 py-1.5 rounded-[4px] border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 transition cursor-pointer inline-flex items-center gap-1"
             >
               <CheckCircle2 class="w-3 h-3" />
-              <span>Clôturer</span>
+              <span>{{ $t("Clôturer") }}</span>
             </button>
           </div>
 
@@ -618,7 +620,7 @@ defineExpose({ reload: loadTickets });
             class="px-3 py-1.5 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50"
           >
             <Send class="w-3 h-3" />
-            <span>{{ isSaving ? "Envoi..." : "Enregistrer & Notifier" }}</span>
+            <span>{{ isSaving ? $t("Envoi...") : $t("Enregistrer & Notifier") }}</span>
           </button>
         </div>
       </div>

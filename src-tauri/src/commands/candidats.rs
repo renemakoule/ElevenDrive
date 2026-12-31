@@ -30,7 +30,13 @@ fn map_candidat_row(row: &rusqlite::Row) -> rusqlite::Result<Candidat> {
         date_expiration_piece: row.get(17)?,
         visite_medicale_statut: row.get(18)?,
         date_visite_medicale: row.get(19)?,
-        created_at: row.get(20)?,
+        code_acces_web: row.get(20)?,
+        created_at: row.get(21)?,
+        numero_dossier: row.get(22).ok().flatten(),
+        formule_nom: row.get(23).ok().flatten(),
+        categorie_permis: row.get(24).ok().flatten(),
+        solde_restant: row.get(25).ok().flatten(),
+        statut_dossier: row.get(26).ok().flatten(),
     })
 }
 
@@ -45,15 +51,22 @@ pub fn search_candidats(query: String, db: State<Database>) -> Result<Vec<Candid
                     c.lieu_naissance, c.nationalite, c.profession, c.quartier_residence, 
                     c.telephone_whatsapp, c.telephone_urgence, c.groupe_sanguin, c.photo_url, 
                     c.type_piece_id, c.numero_piece_id, c.date_expiration_piece, 
-                    c.visite_medicale_statut, c.date_visite_medicale, c.created_at
+                    c.visite_medicale_statut, c.date_visite_medicale, c.code_acces_web,
+                    COALESCE(d.date_inscription, c.created_at),
+                    d.numero_dossier, f.intitule, f.categorie_permis, d.solde_restant, d.statut_dossier
              FROM candidats c
-             LEFT JOIN dossiers_inscription d ON d.candidat_id = c.id
+             LEFT JOIN dossiers_inscription d ON d.id = (
+                SELECT d2.id FROM dossiers_inscription d2
+                WHERE d2.candidat_id = c.id
+                ORDER BY d2.date_inscription DESC LIMIT 1
+             )
+             LEFT JOIN formules_permis f ON f.id = d.formule_id
              WHERE c.nom LIKE ?1 
                 OR c.prenoms LIKE ?1 
                 OR c.telephone_whatsapp LIKE ?1 
                 OR c.numero_piece_id LIKE ?1 
                 OR d.numero_dossier LIKE ?1
-             ORDER BY c.created_at DESC LIMIT 25",
+             ORDER BY c.created_at DESC LIMIT 500",
         )
         .map_err(|e| e.to_string())?;
 
@@ -76,7 +89,7 @@ pub fn get_candidat_dossier(candidat_id: String, db: State<Database>) -> Result<
                 lieu_naissance, nationalite, profession, quartier_residence, 
                 telephone_whatsapp, telephone_urgence, groupe_sanguin, photo_url, 
                 type_piece_id, numero_piece_id, date_expiration_piece, 
-                visite_medicale_statut, date_visite_medicale, created_at
+                visite_medicale_statut, date_visite_medicale, code_acces_web, created_at
          FROM candidats WHERE id = ?1",
         params![candidat_id],
         map_candidat_row,
@@ -443,7 +456,13 @@ pub fn creer_candidat_avec_dossier(
         date_expiration_piece: None,
         visite_medicale_statut: visite_statut,
         date_visite_medicale: None,
+        code_acces_web: None,
         created_at: now_str,
+        numero_dossier: Some(num_dossier.clone()),
+        formule_nom: Some(formule.intitule.clone()),
+        categorie_permis: Some(formule.categorie_permis.clone()),
+        solde_restant: Some(solde_restant),
+        statut_dossier: Some("EN_COURS".to_string()),
     };
 
     let dossier = DossierInscription {

@@ -2,6 +2,7 @@
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from "vue";
 import { useGuichetStore } from "../../stores/guichetStore";
 import { realtimeSocket } from "../../services/realtimeSocketService";
+import { useLanguageStore } from "../../stores/languageStore";
 import type { SeanceConduite, CompetenceItem } from "../../types";
 import {
   ChevronLeft,
@@ -39,6 +40,8 @@ const emit = defineEmits<{
 }>();
 
 const store = useGuichetStore();
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 
 const statusMap = {
   EFFECTUE: { label: "Terminé", dot: "bg-brand", text: "text-brand-dark" },
@@ -244,7 +247,7 @@ const handleSaveInlineLivret = () => {
   if (!s) return;
   if (livretKmFin.value < livretKmDebut.value) {
     store.showToast(
-      "Le kilométrage final doit être supérieur ou égal au kilométrage de départ.",
+      t("Le kilométrage final doit être supérieur ou égal au kilométrage de départ."),
       "error",
     );
     return;
@@ -280,7 +283,7 @@ const handleQuickInlinePresent = () => {
     kmFin: kmF,
     commentaire:
       livretCommentaire.value.trim() ||
-      "Présence validée en 1 clic par le moniteur",
+      t("Présence validée en 1 clic par le moniteur"),
     competences: livretCompetences.value,
     signatureEleve: s.signature_eleve_url || "PRESENCE_VALIDEE_1_CLIC",
   });
@@ -296,12 +299,12 @@ const handleQuickInlinePresent = () => {
           <h2
             class="text-xs font-bold uppercase tracking-wider text-foreground"
           >
-            Séances du {{ dateLongue }}
+            {{ $t("Séances du") }} {{ dateLongue }}
           </h2>
           <span
             class="rounded-full bg-brand-light px-2 py-0.5 text-[10px] font-bold text-brand-dark"
           >
-            {{ sessions.length }} élève(s)
+            {{ sessions.length }} {{ $t("élève(s)") }}
           </span>
         </div>
 
@@ -357,7 +360,7 @@ const handleQuickInlinePresent = () => {
             </div>
             <div class="flex items-center justify-between mt-1.5 text-[11px]">
               <span class="text-muted-foreground truncate">{{
-                s.formule_nom
+                $td(s.formule_nom)
               }}</span>
               <span
                 class="flex items-center gap-1 font-medium"
@@ -367,7 +370,7 @@ const handleQuickInlinePresent = () => {
                   class="h-1.5 w-1.5 rounded-full"
                   :class="statusOf(s).dot"
                 />
-                {{ statusOf(s).label }}
+                {{ $t(statusOf(s).label) }}
               </span>
             </div>
             <div class="mt-2 flex items-center gap-2">
@@ -392,7 +395,7 @@ const handleQuickInlinePresent = () => {
           v-else
           class="rounded-[4px] border border-dashed border-border p-6 text-center text-xs text-muted-foreground"
         >
-          Aucune séance planifiée à cette date.
+          {{ $t("Aucune séance planifiée à cette date.") }}
         </div>
       </div>
     </aside>
@@ -414,12 +417,12 @@ const handleQuickInlinePresent = () => {
               <span
                 class="rounded bg-brand-light px-2 py-0.5 text-[10px] font-bold text-brand-dark"
               >
-                {{ selectedLivretSession.formule_nom }}
+                {{ $td(selectedLivretSession.formule_nom) }}
               </span>
             </div>
             <p class="text-xs text-muted-foreground">
-              Créneau : {{ selectedLivretSession.heure_debut }} –
-              {{ selectedLivretSession.heure_fin }} · Progression :
+              {{ $t("Créneau :") }} {{ selectedLivretSession.heure_debut }} –
+              {{ selectedLivretSession.heure_fin }} · {{ $t("Progression :") }}
               {{ selectedLivretSession.heures_deja_effectuees }} /
               {{ selectedLivretSession.heures_forfait_total }} h
             </p>
@@ -435,7 +438,7 @@ const handleQuickInlinePresent = () => {
               "
             >
               <Radio class="h-3 w-3" />
-              Diffusion WebSocket instantanée
+              {{ $t("Diffusion WebSocket instantanée") }}
             </span>
           </div>
         </div>
@@ -447,7 +450,7 @@ const handleQuickInlinePresent = () => {
               class="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5"
             >
               <Award class="h-3.5 w-3.5 text-brand" />
-              1. Évaluation des compétences REMC en direct
+              {{ $t("1. Évaluation des compétences REMC en direct") }}
             </h4>
             <div class="grid gap-2.5 sm:grid-cols-2">
               <div
@@ -462,11 +465,11 @@ const handleQuickInlinePresent = () => {
                     {{ comp.code }}
                   </span>
                   <span class="text-[10px] text-muted-foreground">{{
-                    comp.categorie
+                    $td(comp.categorie)
                   }}</span>
                 </div>
                 <p class="text-xs font-medium text-foreground leading-snug">
-                  {{ comp.libelle }}
+                  {{ $td(comp.libelle) }}
                 </p>
                 <div class="grid grid-cols-2 gap-1.5 pt-1">
                   <button
@@ -481,7 +484,7 @@ const handleQuickInlinePresent = () => {
                         : 'border-border text-muted-foreground hover:bg-muted'
                     "
                   >
-                    {{ niv.label }}
+                    {{ $t(niv.label) }}
                   </button>
                 </div>
               </div>
@@ -494,7 +497,7 @@ const handleQuickInlinePresent = () => {
           >
             <label class="block">
               <span class="mb-1 block text-xs font-medium text-muted-foreground"
-                >Kilométrage départ</span
+                >{{ $t("Kilométrage départ") }}</span
               >
               <input
                 v-model.number="livretKmDebut"
@@ -507,7 +510,7 @@ const handleQuickInlinePresent = () => {
             </label>
             <label class="block">
               <span class="mb-1 block text-xs font-medium text-muted-foreground"
-                >Kilométrage arrivée</span
+                >{{ $t("Kilométrage arrivée") }}</span
               >
               <input
                 v-model.number="livretKmFin"
@@ -522,7 +525,7 @@ const handleQuickInlinePresent = () => {
               <div
                 class="min-h-[40px] sm:min-h-0 rounded-[3px] border border-border bg-muted/30 px-3 py-2 sm:py-1.5 flex items-center justify-between"
               >
-                <span class="text-xs text-muted-foreground">Distance :</span>
+                <span class="text-xs text-muted-foreground">{{ $t("Distance :") }}</span>
                 <span class="font-mono text-xs font-bold text-brand-dark">
                   +{{ Math.max(0, livretKmFin - livretKmDebut) }} km
                 </span>
@@ -532,14 +535,13 @@ const handleQuickInlinePresent = () => {
 
           <label class="block">
             <span class="mb-1 block text-xs font-medium text-muted-foreground">
-              Bilan pédagogique et observations du moniteur (synchronisé en
-              direct)
+              {{ $t("Bilan pédagogique et observations du moniteur (synchronisé en direct)") }}
             </span>
             <textarea
               v-model="livretCommentaire"
               @input="broadcastInlineLivretLive('COMMENTAIRE')"
               rows="2"
-              placeholder="Observations sur la maîtrise du véhicule, trajectoires, priorités..."
+              :placeholder="$t('Observations sur la maîtrise du véhicule, trajectoires, priorités...')"
               class="w-full rounded-[4px] border border-border bg-background p-2.5 text-xs text-foreground"
             ></textarea>
           </label>
@@ -548,7 +550,7 @@ const handleQuickInlinePresent = () => {
           <div class="space-y-2 pt-2 border-t border-border">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-foreground"
-                >Signature tactile de l'apprenant</span
+                >{{ $t("Signature tactile de l'apprenant") }}</span
               >
               <button
                 type="button"
@@ -556,7 +558,7 @@ const handleQuickInlinePresent = () => {
                 class="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-destructive cursor-pointer"
               >
                 <RotateCcw class="h-3 w-3" />
-                Effacer la signature
+                {{ $t("Effacer la signature") }}
               </button>
             </div>
 
@@ -568,7 +570,7 @@ const handleQuickInlinePresent = () => {
                   selectedLivretSession.signature_eleve_url && !livretHasSigned
                 "
                 :src="selectedLivretSession.signature_eleve_url"
-                alt="Signature élève"
+                :alt="$t('Signature élève')"
                 class="absolute inset-0 h-full w-full object-contain p-2 pointer-events-none"
               />
               <canvas
@@ -586,8 +588,7 @@ const handleQuickInlinePresent = () => {
                 "
                 class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-muted-foreground/60"
               >
-                Signez ici au doigt, au stylet ou à la souris pour émarger la
-                séance
+                {{ $t("Signez ici au doigt, au stylet ou à la souris pour émarger la séance") }}
               </div>
             </div>
           </div>
@@ -601,10 +602,10 @@ const handleQuickInlinePresent = () => {
               type="button"
               @click="handleQuickInlinePresent"
               class="flex-1 sm:flex-initial min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 rounded-[3px] bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 text-xs font-semibold transition cursor-pointer active:scale-95"
-              title="Marquer présent et valider la séance immédiatement"
+              :title="$t('Marquer présent et valider la séance immédiatement')"
             >
               <Check class="h-4 w-4 stroke-[3]" />
-              <span>Présent (1 clic)</span>
+              <span>{{ $t("Présent (1 clic)") }}</span>
             </button>
             <div v-else class="hidden sm:block"></div>
 
@@ -616,8 +617,8 @@ const handleQuickInlinePresent = () => {
               <Check class="h-4 w-4" />
               <span>{{
                 selectedLivretSession.statut === "EFFECTUE"
-                  ? "Mettre à jour l'émargement"
-                  : "Valider et émarger avec signature"
+                  ? $t("Mettre à jour l'émargement")
+                  : $t("Valider et émarger avec signature")
               }}</span>
             </button>
           </div>
@@ -629,10 +630,10 @@ const handleQuickInlinePresent = () => {
         class="rounded-[4px] border border-border bg-card p-10 text-center space-y-2"
       >
         <p class="text-sm font-semibold text-foreground">
-          Aucune séance sélectionnée
+          {{ $t("Aucune séance sélectionnée") }}
         </p>
         <p class="text-xs text-muted-foreground">
-          Choisissez une séance de conduite à gauche ou changez de date.
+          {{ $t("Choisissez une séance de conduite à gauche ou changez de date.") }}
         </p>
       </div>
     </section>

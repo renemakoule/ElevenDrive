@@ -126,8 +126,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
       class="md:hidden mb-2.5 px-3 py-2 rounded-[3px] border border-brand-border bg-brand-light/70 text-brand-dark text-[11px] flex items-center justify-between gap-2 shrink-0"
     >
       <span class="font-medium leading-snug">
-        <strong>Mode Compagnon Mobile</strong> · Consultation dossiers, pointage
-        Code et plannings en direct.
+        <strong>{{ $t("Mode Compagnon Mobile") }}</strong> · {{ $t("Consultation dossiers, pointage Code et plannings en direct.") }}
       </span>
     </div>
 
@@ -139,7 +138,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
         <span
           class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider mr-1 hidden sm:inline"
         >
-          Accès Clavier :
+          {{ $t("Accès Clavier :") }}
         </span>
 
         <!-- F1 Inscription -->
@@ -150,7 +149,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
         >
           <kbd class="hidden sm:inline-flex">F1</kbd>
           <UserPlus class="w-3.5 h-3.5 md:w-3 md:h-3 text-brand" />
-          <span>Inscription</span>
+          <span>{{ $t("Inscription") }}</span>
         </button>
 
         <!-- Import Excel -->
@@ -160,7 +159,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
           class="min-h-[38px] md:min-h-0 flex items-center space-x-1.5 px-3 md:px-2 py-1.5 md:py-1 rounded-[3px] bg-muted hover:bg-muted/80 border border-border text-foreground text-xs md:text-[11px] font-medium transition active:scale-95 shrink-0"
         >
           <FileSpreadsheet class="w-3.5 h-3.5 md:w-3 md:h-3 text-emerald-600" />
-          <span>Import Excel</span>
+          <span>{{ $t("Import Excel") }}</span>
         </button>
 
         <!-- F2 Encaissement -->
@@ -182,7 +181,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
         >
           <kbd class="hidden sm:inline-flex">F3</kbd>
           <Search class="w-3.5 h-3.5 md:w-3 md:h-3 text-muted-foreground" />
-          <span>Recherche</span>
+          <span>{{ $t("Recherche") }}</span>
         </button>
 
         <!-- F4 Caisse Z -->
@@ -332,16 +331,16 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
                 type="button"
                 @click="authStore.setActiveSection('overview')"
                 class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground transition"
-                title="Retour à la vue d'ensemble"
+                :title="$t('Retour à la vue d\'ensemble')"
               >
                 <ArrowLeft class="h-4 w-4" />
               </button>
               <div>
                 <h2 class="text-sm font-semibold text-foreground">
-                  Point de Caisse Z & Clôture
+                  {{ $t("Point de Caisse Z & Clôture") }}
                 </h2>
                 <p class="text-xs text-muted-foreground">
-                  Session de caisse active du guichet.
+                  {{ $t("Session de caisse active du guichet.") }}
                 </p>
               </div>
             </div>
@@ -352,7 +351,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
               class="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand-dark px-3 text-xs font-medium text-white transition hover:bg-brand"
             >
               <Calculator class="h-3.5 w-3.5" />
-              Ouvrir Pointage Z
+              {{ $t("Ouvrir Pointage Z") }}
               <kbd
                 class="rounded bg-white/20 px-1 font-mono text-[10px] text-white/90"
                 >F4</kbd
@@ -368,12 +367,12 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
             >
               <div>
                 <span class="text-xs text-muted-foreground"
-                  >Caissière / Agent en poste</span
+                  >{{ $t("Caissière / Agent en poste") }}</span
                 >
                 <p class="font-medium text-sm text-foreground">
                   {{ authStore.currentUser.prenom }}
                   {{ authStore.currentUser.nom }} ({{
-                    authStore.currentUser.roleLabel || "Guichet"
+                    authStore.currentUser.roleLabel || $t("Guichet")
                   }})
                 </p>
               </div>
@@ -383,14 +382,14 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
                 <span
                   class="h-1.5 w-1.5 rounded-full bg-emerald-500"
                 />
-                Session active
+                {{ $t("Session active") }}
               </span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="p-3.5 rounded-lg border border-border bg-muted/30">
                 <span class="text-xs text-muted-foreground"
-                  >Fond de caisse initial</span
+                  >{{ $t("Fond de caisse initial") }}</span
                 >
                 <p
                   class="mt-1 text-base font-semibold tabular-nums text-foreground"
@@ -407,7 +406,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
 
               <div class="p-3.5 rounded-lg border border-border bg-muted/30">
                 <span class="text-xs text-muted-foreground"
-                  >Espèces encaissées (tiroir)</span
+                  >{{ $t("Espèces encaissées (tiroir)") }}</span
                 >
                 <p
                   class="mt-1 text-base font-semibold tabular-nums text-brand-dark"
@@ -424,7 +423,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
 
               <div class="p-3.5 rounded-lg border border-border bg-muted/30">
                 <span class="text-xs text-muted-foreground"
-                  >Recette totale ({{
+                  >{{ $t("Recette totale") }} ({{
                     guichetStore.sessionCaisseDetail?.nombre_transactions ?? 0
                   }}
                   tx)</span
@@ -448,7 +447,7 @@ const fcfa = (n: number) => (n || 0).toLocaleString("fr-FR");
               class="flex items-center justify-between pt-2 border-t border-border text-xs"
             >
               <span class="text-muted-foreground"
-                >Total théorique attendu au tiroir :</span
+                >{{ $t("Total théorique attendu au tiroir :") }}</span
               >
               <span class="text-base font-bold tabular-nums text-foreground">
                 {{

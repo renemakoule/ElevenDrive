@@ -393,7 +393,7 @@ const reinitialiser = () => {
                       {{ ticketStatusBadge(tk.statut).label }}
                     </span>
                     <span class="font-bold text-foreground text-xs truncate">
-                      {{ sujetLabels[tk.sujet] || tk.sujet }}
+                      {{ t(sujetLabels[tk.sujet] || tk.sujet) }}
                     </span>
                   </div>
                   <div class="text-[10px] font-mono text-muted-foreground mt-0.5">
@@ -499,7 +499,7 @@ const reinitialiser = () => {
               </div>
 
               <p v-else class="text-[11px] text-foreground/90 whitespace-pre-wrap bg-muted/30 p-2 rounded-[3px] border border-border/60">
-                {{ tk.message }}
+                {{ languageStore.translateDynamic(tk.message) }}
               </p>
 
               <div
@@ -513,7 +513,7 @@ const reinitialiser = () => {
                   </span>
                 </div>
                 <p class="text-[11px] text-foreground whitespace-pre-wrap">
-                  {{ tk.reponse_admin }}
+                  {{ languageStore.translateDynamic(tk.reponse_admin) }}
                 </p>
               </div>
             </div>

@@ -1,5 +1,6 @@
 // ==============================================================================
-// ElevenDrive - Service de Traduction DeepL API (Zero i18n, 100% Natif & Hybride)
+// ElevenDrive - Service DeepL dédié aux données dynamiques de la base
+// (Cours, Épreuves, Quiz, Annonces, Notifications, Tickets) avec cache local
 // ==============================================================================
 
 import { DEEPL_LOCAL_CACHE, type SupportedLanguage } from "./deepLDictionary";

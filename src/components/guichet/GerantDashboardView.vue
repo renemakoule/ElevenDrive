@@ -2,6 +2,7 @@
 import { ref, computed, watch, onMounted } from "vue";
 import { useGuichetStore } from "../../stores/guichetStore";
 import { useAuthStore } from "../../stores/authStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import { realtimeSocket } from "../../services/realtimeSocketService";
 import GerantImpayesTab from "./gerant/GerantImpayesTab.vue";
 import GerantAssidusTab from "./gerant/GerantAssidusTab.vue";
@@ -11,6 +12,8 @@ import { ArrowLeft, Check, CheckCircle2, Radio } from "lucide-vue-next";
 
 const store = useGuichetStore();
 const authStore = useAuthStore();
+const languageStore = useLanguageStore();
+const t = (txt: string) => languageStore.t(txt);
 const isWsConnected = realtimeSocket.isConnected;
 type TabKey = "impayes" | "assidus" | "recette";
 const activeTab = ref<TabKey>("impayes");
@@ -48,17 +51,17 @@ const fcfa = (n: number) => (n ?? 0).toLocaleString("fr-FR");
 const tabs = computed(() => [
   {
     key: "impayes" as TabKey,
-    label: "Impayés et relances",
+    label: t("Impayés et relances"),
     count: impayes.value.length,
   },
   {
     key: "assidus" as TabKey,
-    label: "Élèves assidus",
+    label: t("Élèves assidus"),
     count: assidus.value.length,
   },
   {
     key: "recette" as TabKey,
-    label: "Recette MVP",
+    label: t("Recette MVP"),
     count: undefined as number | undefined,
   },
 ]);
@@ -66,17 +69,17 @@ const tabs = computed(() => [
 const stats = computed(() => [
   {
     key: "creances",
-    label: "Créances impayées",
+    label: t("Créances impayées"),
     value: `${fcfa(totalCreances.value)} FCFA`,
     tone: "text-amber-600",
-    caption: `${impayes.value.length} dossiers concernés`,
+    caption: `${impayes.value.length} ${t("dossiers concernés")}`,
   },
   {
     key: "assidus",
-    label: "Élèves assidus au code",
+    label: t("Élèves assidus au code"),
     value: String(assidus.value.length),
     tone: "text-foreground",
-    caption: "Prêts pour la conduite (≥ 80 % du code)",
+    caption: t("Prêts pour la conduite (≥ 80 % du code)"),
   },
 ]);
 
@@ -120,7 +123,7 @@ const sendWhatsAppRelance = (cand: any) => {
     "noopener,noreferrer",
   );
   store.showToast(
-    `Relance WhatsApp préparée pour ${cand.candidat_nom}`,
+    `${t("Relance WhatsApp préparée pour")} ${cand.candidat_nom}`,
     "success",
   );
 };
@@ -168,10 +171,10 @@ const submitOverride = async ({
           class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] border border-border bg-card px-3 text-xs font-medium text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark/40"
         >
           <ArrowLeft class="h-3.5 w-3.5 text-muted-foreground" />
-          Guichet
+          {{ $t("Guichet") }}
           <kbd
             class="rounded bg-muted px-1 font-mono text-[10px] text-muted-foreground"
-            >Échap</kbd
+            >{{ $t("Échap") }}</kbd
           >
         </button>
 
@@ -180,8 +183,8 @@ const submitOverride = async ({
             <h1 class="truncate text-base font-semibold text-foreground">
               {{
                 authStore.activeSection === "derogations"
-                  ? "Dérogations Manager (PIN) & Déblocages"
-                  : "Tableau de bord du gérant"
+                  ? $t("Dérogations Manager (PIN) & Déblocages")
+                  : $t("Tableau de bord du gérant")
               }}
             </h1>
             <span
@@ -193,14 +196,14 @@ const submitOverride = async ({
               "
             >
               <Radio class="h-3 w-3" />
-              {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
+              {{ isWsConnected ? $t("Temps réel WS") : $t("Reconnexion WS...") }}
             </span>
           </div>
           <p class="truncate text-xs text-muted-foreground">
             {{
               authStore.activeSection === "derogations"
-                ? "Débloquez exceptionnellement l'accès aux leçons pratiques pour les élèves en retard de paiement."
-                : "Impayés, assiduité au code et conformité hors ligne."
+                ? $t("Débloquez exceptionnellement l'accès aux leçons pratiques pour les élèves en retard de paiement.")
+                : $t("Impayés, assiduité au code et conformité hors ligne.")
             }}
           </p>
         </div>
@@ -274,13 +277,10 @@ const submitOverride = async ({
           </div>
           <div class="min-w-0">
             <h2 class="text-sm font-semibold text-foreground">
-              Jalon 1 atteint · MVP guichet d'agence validé
+              {{ $t("Jalon 1 atteint · MVP guichet d'agence validé") }}
             </h2>
             <p class="mt-1 text-xs leading-relaxed text-muted-foreground">
-              Le logiciel desktop est 100 % autonome. Inscriptions, photos
-              webcam, encaissements par tranche, reçus thermiques 80 mm et
-              présences de code fonctionnent sans Internet, même lors de
-              coupures d'électricité prolongées.
+              {{ $t("Le logiciel desktop est 100 % autonome. Inscriptions, photos webcam, encaissements par tranche, reçus thermiques 80 mm et présences de code fonctionnent sans Internet, même lors de coupures d'électricité prolongées.") }}
             </p>
           </div>
         </div>
@@ -290,7 +290,7 @@ const submitOverride = async ({
         >
           <div v-for="g in CHECKLIST" :key="g.title">
             <h3 class="mb-2 text-xs font-semibold text-foreground">
-              {{ g.title }}
+              {{ $t(g.title) }}
             </h3>
             <ul class="space-y-1.5">
               <li
@@ -299,7 +299,7 @@ const submitOverride = async ({
                 class="flex items-start gap-2 text-xs text-muted-foreground"
               >
                 <Check class="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-dark" />
-                <span>{{ item }}</span>
+                <span>{{ $t(item) }}</span>
               </li>
             </ul>
           </div>

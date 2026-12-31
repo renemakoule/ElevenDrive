@@ -34,7 +34,7 @@ const showDirectorPassword = ref(false);
     <div v-show="step === 3" class="space-y-4">
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label for="reg-dir-nom" :class="labelClass">Nom de famille</label>
+          <label for="reg-dir-nom" :class="labelClass">{{ $t("Nom de famille") }}</label>
           <input
             id="reg-dir-nom"
             v-model="form.directeur_nom"
@@ -47,7 +47,7 @@ const showDirectorPassword = ref(false);
           />
         </div>
         <div>
-          <label for="reg-dir-prenoms" :class="labelClass">Prénoms</label>
+          <label for="reg-dir-prenoms" :class="labelClass">{{ $t("Prénoms") }}</label>
           <input
             id="reg-dir-prenoms"
             v-model="form.directeur_prenoms"
@@ -63,7 +63,7 @@ const showDirectorPassword = ref(false);
 
       <div>
         <label for="reg-dir-tel" :class="labelClass"
-          >Numéro WhatsApp du directeur</label
+          >{{ $t("Numéro WhatsApp du directeur") }}</label
         >
         <input
           id="reg-dir-tel"
@@ -76,7 +76,7 @@ const showDirectorPassword = ref(false);
           :class="[inputBase, 'px-3']"
         />
         <p class="mt-1 text-[11px] text-muted-foreground">
-          Sera utilisé comme identifiant de connexion guichet.
+          {{ $t("Sera utilisé comme identifiant de connexion guichet.") }}
         </p>
       </div>
 
@@ -86,15 +86,15 @@ const showDirectorPassword = ref(false);
             for="reg-dir-email"
             class="block text-xs font-medium text-foreground"
           >
-            Adresse email
-            <span class="font-normal text-muted-foreground">(facultatif)</span>
+            {{ $t("Adresse email") }}
+            <span class="font-normal text-muted-foreground">({{ $t("facultatif") }})</span>
           </label>
           <span
             v-if="connectedOAuthProvider"
             class="inline-flex items-center gap-1 rounded bg-brand-light px-1.5 py-0.5 text-[10px] font-medium text-brand-dark"
           >
             <CheckCircle2 class="h-3 w-3 text-brand" />
-            Vérifié via {{ connectedOAuthProvider.toUpperCase() }}
+            {{ $t("Vérifié via") }} {{ connectedOAuthProvider.toUpperCase() }}
           </span>
         </div>
         <input
@@ -113,12 +113,12 @@ const showDirectorPassword = ref(false);
           type="button"
           @click="emit('prev')"
           :class="[ghostBtn, 'shrink-0']"
-          aria-label="Retour à l'étape 2"
+          :aria-label="$t('Retour à l\'étape 2')"
         >
           <ArrowLeft class="h-4 w-4" />
         </button>
         <button type="button" @click="emit('next')" :class="primaryBtn">
-          <span>Continuer vers la sécurité</span>
+          <span>{{ $t("Continuer vers la sécurité") }}</span>
           <ArrowRight class="h-4 w-4" />
         </button>
       </div>
@@ -131,14 +131,14 @@ const showDirectorPassword = ref(false);
       >
         <div class="flex items-center justify-between">
           <span class="font-semibold text-brand-dark">{{
-            form.nom_commercial || "Votre établissement"
+            form.nom_commercial || $t("Votre établissement")
           }}</span>
           <span class="text-[11px] text-muted-foreground"
-            >{{ form.ville || "Siège" }}, {{ form.pays }}</span
+            >{{ form.ville || $t("Siège") }}, {{ form.pays }}</span
           >
         </div>
         <div class="mt-1 text-muted-foreground">
-          Directeur :
+          {{ $t("Directeur :") }}
           <span class="font-medium text-foreground"
             >{{ form.directeur_prenoms }} {{ form.directeur_nom }}</span
           >
@@ -150,7 +150,7 @@ const showDirectorPassword = ref(false);
 
       <div>
         <label for="reg-dir-password" :class="labelClass"
-          >Mot de passe (6 caractères minimum)</label
+          >{{ $t("Mot de passe (6 caractères minimum)") }}</label
         >
         <div class="relative">
           <input
@@ -170,8 +170,8 @@ const showDirectorPassword = ref(false);
             @click="showDirectorPassword = !showDirectorPassword"
             :aria-label="
               showDirectorPassword
-                ? 'Masquer le mot de passe'
-                : 'Afficher le mot de passe'
+                ? $t('Masquer le mot de passe')
+                : $t('Afficher le mot de passe')
             "
             class="absolute right-2 top-2 rounded p-1 text-muted-foreground transition hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
           >
@@ -183,7 +183,7 @@ const showDirectorPassword = ref(false);
 
       <div>
         <label for="reg-pin" :class="labelClass"
-          >Code PIN managérial (4 chiffres)</label
+          >{{ $t("Code PIN managérial (4 chiffres)") }}</label
         >
         <input
           id="reg-pin"
@@ -198,8 +198,7 @@ const showDirectorPassword = ref(false);
           :class="[inputBase, 'px-3 text-center font-mono tracking-[0.5em] text-lg']"
         />
         <p class="mt-1.5 text-xs text-muted-foreground">
-          Code secret autorisant les remises spéciales, annulations et
-          dérogations au guichet.
+          {{ $t("Code secret autorisant les remises spéciales, annulations et dérogations au guichet.") }}
         </p>
       </div>
 
@@ -208,12 +207,12 @@ const showDirectorPassword = ref(false);
           type="button"
           @click="emit('prev')"
           :class="[ghostBtn, 'shrink-0']"
-          aria-label="Retour à l'étape 3"
+          :aria-label="$t('Retour à l\'étape 3')"
         >
           <ArrowLeft class="h-4 w-4" />
         </button>
         <button type="button" @click="emit('next')" :class="primaryBtn">
-          <span>Continuer vers le récapitulatif</span>
+          <span>{{ $t("Continuer vers le récapitulatif") }}</span>
           <ArrowRight class="h-4 w-4" />
         </button>
       </div>

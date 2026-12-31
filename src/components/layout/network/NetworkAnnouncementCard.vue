@@ -37,7 +37,7 @@ const formatDate = (iso: string) => {
       type="button"
       @click.stop="emit('dismiss', announcement.id)"
       class="absolute top-2.5 right-2.5 z-20 p-1.5 rounded-full bg-black/60 hover:bg-black text-white/90 hover:text-white transition cursor-pointer"
-      title="Fermer et masquer cette annonce"
+      :title="$t('Fermer et masquer cette annonce')"
     >
       <X class="w-3.5 h-3.5" />
     </button>
@@ -48,7 +48,7 @@ const formatDate = (iso: string) => {
         v-if="announcement.image_url"
         @click="emit('preview', announcement)"
         class="relative w-full h-40 sm:h-44 shrink-0 overflow-hidden bg-neutral-950 flex items-center justify-center cursor-pointer group/img select-none border-b border-border"
-        title="Cliquer pour afficher l'image complète en plein écran"
+        :title="$t('Cliquer pour afficher l\'image complète en plein écran')"
       >
         <!-- Image réelle intégrale (ratio naturel préservé) -->
         <img
@@ -62,7 +62,7 @@ const formatDate = (iso: string) => {
           class="absolute inset-0 z-20 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white font-semibold text-xs"
         >
           <ZoomIn class="w-4 h-4 text-white" />
-          <span>Plein écran</span>
+          <span>{{ $t("Plein écran") }}</span>
         </div>
 
         <!-- Badge catégorie sur l'image -->
@@ -70,7 +70,7 @@ const formatDate = (iso: string) => {
           <span
             class="px-2 py-0.5 rounded-[3px] bg-brand text-white font-bold text-[9px] uppercase tracking-wider"
           >
-            Annonce · {{ announcement.categorie }}
+            {{ $t("Annonce") }} · {{ $td(announcement.categorie) }}
           </span>
         </div>
 
@@ -89,7 +89,7 @@ const formatDate = (iso: string) => {
             v-if="!announcement.image_url"
             class="text-[9px] px-2 py-0.5 rounded-[3px] bg-brand/10 text-brand font-bold uppercase tracking-wider"
           >
-            Annonce · {{ announcement.categorie }}
+            {{ $t("Annonce") }} · {{ $td(announcement.categorie) }}
           </span>
           <span
             class="text-[10px] text-muted-foreground flex items-center gap-1 font-mono ml-auto"
@@ -108,11 +108,11 @@ const formatDate = (iso: string) => {
               : ''
           "
         >
-          {{ announcement.titre }}
+          {{ $td(announcement.titre) }}
         </h4>
 
         <p class="text-xs text-muted-foreground leading-relaxed line-clamp-3">
-          {{ announcement.contenu }}
+          {{ $td(announcement.contenu) }}
         </p>
       </div>
     </div>
@@ -129,7 +129,7 @@ const formatDate = (iso: string) => {
           rel="noopener"
           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-[3px] bg-brand text-white font-bold text-[10px] shadow-xs hover:bg-brand-dark transition cursor-pointer"
         >
-          <span>En savoir plus</span>
+          <span>{{ $t("En savoir plus") }}</span>
           <ExternalLink class="w-3 h-3" />
         </a>
 
@@ -140,7 +140,7 @@ const formatDate = (iso: string) => {
           class="inline-flex items-center gap-1 text-[10px] text-brand hover:underline font-semibold cursor-pointer"
         >
           <ZoomIn class="w-3 h-3" />
-          <span>Agrandir</span>
+          <span>{{ $t("Agrandir") }}</span>
         </button>
         <span
           v-else-if="!announcement.lien_action"
@@ -154,10 +154,10 @@ const formatDate = (iso: string) => {
         type="button"
         @click="emit('dismiss', announcement.id)"
         class="pt-2 text-[10px] text-muted-foreground hover:text-foreground flex items-center gap-1 cursor-pointer transition ml-auto"
-        title="Masquer cette annonce"
+        :title="$t('Masquer cette annonce')"
       >
         <EyeOff class="w-3 h-3" />
-        <span>Masquer</span>
+        <span>{{ $t("Masquer") }}</span>
       </button>
     </div>
   </div>

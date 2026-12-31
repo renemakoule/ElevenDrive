@@ -42,11 +42,11 @@ const emit = defineEmits<{
                 : 'bg-amber-500/15 text-amber-700'
             "
           >
-            ✓ Réponses envoyées en direct à votre moniteur
+            {{ $t("✓ Réponses envoyées en direct à votre moniteur") }}
           </span>
           <h3 class="text-base font-extrabold text-foreground mt-1">
-            Score obtenu : {{ result.score_obtenu }} /
-            {{ result.total_points }} points ({{ result.pourcentage }}%)
+            {{ $t("Score obtenu :") }} {{ result.score_obtenu }} /
+            {{ result.total_points }} {{ $t("points") }} ({{ result.pourcentage }}%)
           </h3>
         </div>
       </div>
@@ -58,14 +58,14 @@ const emit = defineEmits<{
           class="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
         >
           <RotateCcw class="h-3.5 w-3.5" />
-          <span>Recommencer</span>
+          <span>{{ $t("Recommencer") }}</span>
         </button>
         <button
           type="button"
           @click="emit('close')"
           class="rounded-md bg-brand-dark px-4 py-1.5 text-xs font-bold text-white hover:bg-brand cursor-pointer"
         >
-          Terminer
+          {{ $t("Terminer") }}
         </button>
       </div>
     </div>
@@ -83,7 +83,7 @@ const emit = defineEmits<{
       >
         <div class="flex items-start justify-between gap-2">
           <span class="font-bold text-foreground">
-            {{ idx + 1 }}. {{ det.intitule_question }}
+            {{ idx + 1 }}. {{ $td(det.intitule_question) }}
           </span>
           <span
             class="shrink-0 font-bold"
@@ -93,21 +93,21 @@ const emit = defineEmits<{
           </span>
         </div>
         <div>
-          Votre réponse :
+          {{ $t("Votre réponse :") }}
           <strong
             :class="det.est_correcte ? 'text-emerald-700' : 'text-rose-600'"
           >
-            {{ det.texte_reponse || "Aucune réponse" }}
+            {{ det.texte_reponse ? $td(det.texte_reponse) : $t("Aucune réponse") }}
           </strong>
         </div>
         <div
           v-if="!det.est_correcte && det.bonne_reponse_label"
           class="text-emerald-700 dark:text-emerald-300"
         >
-          Bonne réponse : <strong>{{ det.bonne_reponse_label }}</strong>
+          {{ $t("Bonne réponse :") }} <strong>{{ $td(det.bonne_reponse_label) }}</strong>
         </div>
         <p v-if="det.explication" class="italic text-muted-foreground">
-          {{ det.explication }}
+          {{ $td(det.explication) }}
         </p>
       </div>
     </div>

@@ -2,6 +2,7 @@
 import { ref, computed } from "vue";
 import { useAuthStore } from "../../stores/authStore";
 import { useGuichetStore } from "../../stores/guichetStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import {
   X,
   Check,
@@ -23,6 +24,8 @@ const emit = defineEmits<{
 
 const authStore = useAuthStore();
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 void guichetStore;
 
 const isAnnual = ref(true);
@@ -163,26 +166,26 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
           </div>
           <div>
             <div class="font-bold text-foreground text-sm flex items-center gap-2 flex-wrap">
-              <span>Abonnements & Formules</span>
+              <span>{{ t("Abonnements & Formules") }}</span>
               <span
                 v-if="!isLicenceExpired && school"
                 class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold border border-emerald-500/25 inline-flex items-center gap-1"
               >
                 <CheckCircle2 class="w-3 h-3" />
-                <span>{{ isTrial ? 'Essai 30j' : 'Actif' }} · {{ daysRemainingLabel }}</span>
+                <span>{{ isTrial ? t('Essai 30j') : t('Actif') }} · {{ daysRemainingLabel }}</span>
               </span>
               <span
                 v-else-if="isLicenceExpired && school"
                 class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-700 dark:text-rose-400 font-semibold border border-rose-500/25 inline-flex items-center gap-1"
               >
                 <AlertTriangle class="w-3 h-3" />
-                <span>Licence expirée</span>
+                <span>{{ t("Expiré") }}</span>
               </span>
             </div>
             <p class="text-[11px] text-muted-foreground">
-              Choisissez la formule adaptée à votre établissement
+              {{ t("Choisissez la formule adaptée à votre établissement") }}
               <span v-if="expirationDateFormatted && !isLicenceExpired" class="font-mono">
-                · Échéance : {{ expirationDateFormatted }}
+                · {{ t("Échéance") }} : {{ expirationDateFormatted }}
               </span>
             </p>
           </div>
@@ -227,7 +230,7 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
                   : 'text-muted-foreground hover:text-foreground'
               "
             >
-              Facturation mensuelle
+              {{ t("Facturation mensuelle") }}
             </button>
             <button
               type="button"
@@ -239,7 +242,7 @@ const handleSelectPlan = (planId: "eleven" | "customeleven", isActive: boolean) 
                   : 'text-muted-foreground hover:text-foreground'
               "
             >
-              <span>Facturation annuelle</span>
+              <span>{{ t("Facturation annuelle") }}</span>
               <span
                 class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-white/20 text-white font-bold"
               >

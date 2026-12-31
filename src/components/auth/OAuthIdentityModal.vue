@@ -132,16 +132,16 @@ const handleSubmit = () => {
           </div>
           <div>
             <h3 class="text-sm font-semibold text-foreground">
-              Continuer avec {{ providerDetails.name }}
+              {{ $t("Continuer avec") }} {{ $t(providerDetails.name) }}
             </h3>
-            <p class="text-[11px] text-muted-foreground">Authentification sécurisée</p>
+            <p class="text-[11px] text-muted-foreground">{{ $t("Authentification sécurisée") }}</p>
           </div>
         </div>
         <button
           type="button"
           @click="emit('close')"
           class="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition"
-          aria-label="Fermer"
+          :aria-label="$t('Fermer')"
         >
           <X class="h-4 w-4" />
         </button>
@@ -152,14 +152,14 @@ const handleSubmit = () => {
         <div class="rounded-lg border border-border/80 bg-muted/30 p-2.5 text-[11px] text-muted-foreground flex items-center gap-2">
           <ShieldCheck class="h-4 w-4 text-brand shrink-0" />
           <span>
-            Si vous avez déjà un compte, vous serez connecté automatiquement. Sinon, vos informations seront pré-remplies pour finaliser votre inscription.
+            {{ $t("Si vous avez déjà un compte, vous serez connecté automatiquement. Sinon, vos informations seront pré-remplies pour finaliser votre inscription.") }}
           </span>
         </div>
 
         <!-- Comptes existants mémorisés (pour test rapide) -->
         <div v-if="detectedAccounts.length > 0" class="rounded-lg border border-border/60 bg-background/50 p-2.5">
           <span class="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider block mb-1.5">
-            Comptes existants détectés :
+            {{ $t("Comptes existants détectés :") }}
           </span>
           <div class="flex flex-wrap gap-1.5">
             <button
@@ -178,33 +178,33 @@ const handleSubmit = () => {
 
         <div>
           <label class="block font-medium text-foreground mb-1">
-            Adresse email {{ providerDetails.name }} *
+            {{ $t("Adresse email") }} {{ $t(providerDetails.name) }} *
           </label>
           <input
             v-model="email"
             type="email"
             required
-            :placeholder="'Ex: ' + providerDetails.placeholderEmail"
+            :placeholder="$t('Ex :') + ' ' + providerDetails.placeholderEmail"
             class="w-full h-9 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:border-brand focus:outline-none"
           />
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block font-medium text-foreground mb-1">Prénom</label>
+            <label class="block font-medium text-foreground mb-1">{{ $t("Prénom") }}</label>
             <input
               v-model="prenoms"
               type="text"
-              placeholder="Votre prénom"
+              :placeholder="$t('Votre prénom')"
               class="w-full h-9 px-3 rounded-lg border border-border bg-background text-foreground text-xs focus:border-brand focus:outline-none"
             />
           </div>
           <div>
-            <label class="block font-medium text-foreground mb-1">Nom</label>
+            <label class="block font-medium text-foreground mb-1">{{ $t("Nom") }}</label>
             <input
               v-model="nom"
               type="text"
-              placeholder="Votre nom de famille"
+              :placeholder="$t('Votre nom de famille')"
               class="w-full h-9 px-3 rounded-lg border border-border bg-background text-foreground text-xs uppercase focus:border-brand focus:outline-none"
             />
           </div>
@@ -217,16 +217,16 @@ const handleSubmit = () => {
             @click="emit('close')"
             class="h-9 flex-1 rounded-lg border border-border bg-background text-xs font-medium text-foreground hover:bg-muted transition"
           >
-            Annuler
+            {{ $t("Annuler") }}
           </button>
           <button
             type="submit"
             :disabled="isLoading || !email.trim()"
             class="h-9 flex-[2] inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand text-xs font-semibold text-white hover:bg-brand-dark transition disabled:opacity-50"
           >
-            <span v-if="isLoading">Vérification...</span>
+            <span v-if="isLoading">{{ $t("Vérification...") }}</span>
             <template v-else>
-              <span>Continuer</span>
+              <span>{{ $t("Continuer") }}</span>
               <ArrowRight class="h-3.5 w-3.5" />
             </template>
           </button>

@@ -2,7 +2,9 @@
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { useAuthStore } from "../../stores/authStore";
 import { useGuichetStore } from "../../stores/guichetStore";
+import { useLanguageStore } from "../../stores/languageStore";
 import { api } from "../../db/api";
+import { authBackend } from "../../services/authBackendService";
 import type { UserRole, LoginCredentials } from "../../types";
 import {
   GraduationCap,
@@ -20,7 +22,6 @@ import {
   Sun,
   Moon,
   MessageCircle,
-  Receipt,
 } from "lucide-vue-next";
 import OAuthIdentityModal from "../auth/OAuthIdentityModal.vue";
 
@@ -41,6 +42,7 @@ const emit = defineEmits<{
 
 const authStore = useAuthStore();
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 
 const selectedRole = ref<UserRole>(props.initialRole || "eleve");
 const identifiant = ref("");
@@ -85,18 +87,18 @@ const handleOAuthMessage = async (event: MessageEvent) => {
       );
     }
     guichetStore.showToast(
-      `Bienvenue, ${authStore.currentUser?.prenom || result.user?.prenom || "Élève"} ! Connexion réussie.`,
+      `${languageStore.t("Bienvenue,")} ${authStore.currentUser?.prenom || result.user?.prenom || languageStore.t("Élève")} ! ${languageStore.t("Connexion réussie.")}`,
       "success",
     );
     emit("login-success");
   } else if (result.status === "needs_registration") {
-    errorMessage.value = `Aucun compte élève associé à l'adresse "${result.email}". Rapprochez-vous de votre auto-école pour votre inscription.`;
+    errorMessage.value = `${languageStore.t("Aucun compte élève associé à l'adresse")} "${result.email}". ${languageStore.t("Rapprochez-vous de votre auto-école pour votre inscription.")}`;
   } else if (result.status === "error") {
-    errorMessage.value = result.error || "Erreur d'authentification Google.";
+    errorMessage.value = result.error || languageStore.t("Erreur d'authentification Google.");
   }
 };
 
-onMounted(() => {
+onMounted(async () => {
   window.addEventListener("message", handleOAuthMessage);
   if (
     props.initialRole &&
@@ -111,6 +113,14 @@ onMounted(() => {
     lastProvider.value = stored ?? "google";
   } catch {
     lastProvider.value = "google";
+  }
+  if (authStore.schoolSlug) {
+    const fetched = await authBackend.getSchoolByCode(
+      authStore.schoolSlug,
+    );
+    if (fetched) {
+      authStore.currentSchool = fetched;
+    }
   }
 });
 
@@ -159,7 +169,7 @@ const roleConfig = computed(() => {
         icon: ShieldCheck,
         identifiantLabel: "Identifiant professionnel",
         identifiantPlaceholder: "Ex: +237 651 727 932 ou email",
-        hint: "Numéro WhatsApp ou adresse email utilisés lors de votre enregistrement.",
+        hint: "Connexion Direction (Directeur ou Secrétaire) avec votre numéro WhatsApp ou adresse email.",
       };
     default:
       return {
@@ -172,10 +182,19 @@ const roleConfig = computed(() => {
   }
 });
 
+const schoolLogoUrl = computed(
+  () => authStore.currentSchool?.logo_url || "",
+);
+const schoolDisplayName = computed(
+  () =>
+    authStore.currentSchool?.nom_commercial ||
+    authStore.schoolName ||
+    "ElevenDrive",
+);
+
 const roles: { id: UserRole; label: string; icon: any }[] = [
   { id: "eleve", label: "Élève", icon: GraduationCap },
   { id: "moniteur", label: "Moniteur", icon: Smartphone },
-  { id: "secretaire", label: "Secrétaire", icon: Receipt },
   { id: "manager", label: "Direction", icon: ShieldCheck },
 ];
 
@@ -251,17 +270,17 @@ const handleOAuthConfirm = async (data: {
       }
 
       guichetStore.showToast(
-        `Bienvenue, ${res.session.user.prenom || res.session.user.nom || ""} ! Connexion réussie.`,
+        `${languageStore.t("Bienvenue,")} ${res.session.user.prenom || res.session.user.nom || ""} ! ${languageStore.t("Connexion réussie.")}`,
         "success",
       );
       emit("login-success");
     } else {
-      errorMessage.value = `Aucun compte élève associé à "${data.email}". Veuillez utiliser votre numéro WhatsApp ou vous rapprocher du guichet.`;
+      errorMessage.value = `${languageStore.t("Aucun compte élève associé à")} "${data.email}". ${languageStore.t("Veuillez utiliser votre numéro WhatsApp ou vous rapprocher du guichet.")}`;
     }
   } catch (err: any) {
     errorMessage.value =
       err?.message ||
-      `La connexion avec ${data.provider} a échoué. Réessayez ou utilisez vos accès.`;
+      `${languageStore.t("La connexion avec")} ${data.provider} ${languageStore.t("a échoué. Réessayez ou utilisez vos accès.")}`;
   } finally {
     socialLoading.value = null;
   }
@@ -272,12 +291,12 @@ const handleLogin = async () => {
   const cleanId = identifiant.value.trim();
 
   if (!cleanId) {
-    errorMessage.value = "Saisissez votre identifiant ou numéro de téléphone.";
+    errorMessage.value = languageStore.t("Saisissez votre identifiant ou numéro de téléphone.");
     return;
   }
 
   if (!isCandidateFastLogin.value && !motDePasse.value) {
-    errorMessage.value = "Saisissez votre mot de passe.";
+    errorMessage.value = languageStore.t("Saisissez votre mot de passe.");
     return;
   }
 
@@ -308,7 +327,7 @@ const handleLogin = async () => {
         }
 
         guichetStore.showToast(
-          `Bienvenue, ${session.user.prenom || session.user.nom} ! Connexion réussie.`,
+          `${languageStore.t("Bienvenue,")} ${session.user.prenom || session.user.nom} ! ${languageStore.t("Connexion réussie.")}`,
           "success",
         );
         emit("login-success");
@@ -345,21 +364,21 @@ const handleLogin = async () => {
         });
 
         guichetStore.showToast(
-          `Bienvenue ${foundCandidate.prenoms} ! Accès à votre livret d'apprentissage.`,
+          `${languageStore.t("Bienvenue")} ${foundCandidate.prenoms} ! ${languageStore.t("Accès à votre livret d'apprentissage.")}`,
           "success",
         );
         emit("login-success");
         return;
       }
       throw new Error(
-        `Aucun dossier trouvé pour « ${cleanId} » dans cette auto-école. Vérifiez votre numéro ou contactez le guichet.`,
+        `${languageStore.t("Aucun dossier trouvé pour")} « ${cleanId} » ${languageStore.t("dans cette auto-école. Vérifiez votre numéro ou contactez le guichet.")}`,
       );
     }
 
-    throw new Error("Identifiant ou mot de passe incorrect.");
+    throw new Error(languageStore.t("Identifiant ou mot de passe incorrect."));
   } catch (err: any) {
     errorMessage.value =
-      err?.message || "Connexion impossible. Vérifiez vos identifiants.";
+      err?.message || languageStore.t("Connexion impossible. Vérifiez vos identifiants.");
   } finally {
     isLoading.value = false;
   }
@@ -382,30 +401,21 @@ const handleLogin = async () => {
 
       <!-- Logo -->
       <div class="relative z-10 flex items-center gap-3 px-10 pt-9">
-        <svg viewBox="0 0 32 32" class="w-8 h-8" aria-hidden="true">
-          <defs>
-            <linearGradient id="ed-g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#a855f7" />
-              <stop offset="1" stop-color="#38bdf8" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M16 2 28 9v14L16 30 4 23V9z"
-            fill="none"
-            stroke="url(#ed-g)"
-            stroke-width="1.6"
-          />
-          <path
-            d="M16 2v28M4 9l24 14M28 9 4 23"
-            stroke="url(#ed-g)"
-            stroke-width="0.9"
-            opacity="0.7"
-          />
-          <circle cx="16" cy="16" r="3.2" fill="url(#ed-g)" />
-        </svg>
-        <span class="text-[15px] font-semibold tracking-tight"
-          >ElevenDrive<span class="text-brand">.</span></span
+        <img
+          v-if="schoolLogoUrl"
+          :src="schoolLogoUrl"
+          :alt="schoolDisplayName"
+          class="w-8 h-8 rounded-[5px] object-contain border border-border bg-card p-0.5"
+        />
+        <div
+          v-else
+          class="w-8 h-8 rounded-[5px] border border-border bg-card flex items-center justify-center text-brand"
         >
+          <Building2 class="w-4 h-4" />
+        </div>
+        <span class="text-[15px] font-semibold tracking-tight">
+          {{ schoolDisplayName }}
+        </span>
       </div>
 
       <!-- Message central -->
@@ -413,32 +423,24 @@ const handleLogin = async () => {
         class="relative z-10 flex-1 flex flex-col items-center justify-center px-12 text-center"
       >
         <div
-          class="w-[52px] h-[52px] border border-border bg-background flex items-center justify-center mb-24"
+          class="w-16 h-16 rounded-[8px] border border-border bg-card flex items-center justify-center mb-16 overflow-hidden p-1.5"
         >
-          <svg viewBox="0 0 32 32" class="w-8 h-8" aria-hidden="true">
-            <path
-              d="M16 2 28 9v14L16 30 4 23V9z"
-              fill="none"
-              stroke="url(#ed-g)"
-              stroke-width="1.6"
-            />
-            <path
-              d="M16 2v28M4 9l24 14M28 9 4 23"
-              stroke="url(#ed-g)"
-              stroke-width="0.9"
-              opacity="0.7"
-            />
-            <circle cx="16" cy="16" r="3.2" fill="url(#ed-g)" />
-          </svg>
+          <img
+            v-if="schoolLogoUrl"
+            :src="schoolLogoUrl"
+            :alt="schoolDisplayName"
+            class="w-full h-full object-contain"
+          />
+          <Building2 v-else class="w-7 h-7 text-brand" />
         </div>
 
         <h1
           class="max-w-md text-[34px] leading-[1.15] font-bold tracking-tight text-balance"
         >
-          Pilotez votre auto-école, du guichet à la route.
+          {{ $t("Pilotez votre auto-école, du guichet à la route.") }}
         </h1>
         <p class="mt-4 text-sm text-muted-foreground">
-          Plateforme intégrée pour les auto-écoles en Afrique.
+          {{ $t("Plateforme intégrée pour les auto-écoles en Afrique.") }}
         </p>
       </div>
     </aside>
@@ -457,14 +459,14 @@ const handleLogin = async () => {
           class="inline-flex items-center gap-1.5 h-8 px-3 rounded-[4px] border border-border bg-card text-xs font-medium hover:bg-muted transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
         >
           <ArrowLeft class="w-3.5 h-3.5" />
-          <span>Retour à l'accueil</span>
+          <span>{{ $t("Retour à l'accueil") }}</span>
         </button>
 
         <button
           type="button"
           @click="authStore.toggleDarkMode()"
           class="h-8 w-8 inline-flex items-center justify-center rounded-[4px] border border-border bg-card hover:bg-muted transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
-          aria-label="Changer de thème"
+          :aria-label="$t('Changer de thème')"
         >
           <Sun v-if="authStore.isDark" class="w-4 h-4 text-amber-400" />
           <Moon v-else class="w-4 h-4 text-slate-600" />
@@ -474,22 +476,28 @@ const handleLogin = async () => {
       <div class="w-full max-w-[385px]">
         <!-- En-tête -->
         <div class="text-center">
-          <h2 class="text-[22px] font-bold tracking-tight">Connexion</h2>
+          <h2 class="text-[22px] font-bold tracking-tight">{{ $t("Connexion") }}</h2>
           <p class="mt-1.5 text-xs text-muted-foreground">
-            Accédez à votre espace Auto-école.
+            {{ $t("Accédez à votre espace Auto-école.") }}
           </p>
 
           <div
             class="mt-4 inline-flex items-center gap-1.5 h-7 px-3.5 rounded-full text-xs font-semibold border border-brand/40 bg-brand/5 text-brand"
           >
-            <Building2 class="w-3.5 h-3.5" />
-            <span>{{ authStore.schoolName }}</span>
+            <img
+              v-if="schoolLogoUrl"
+              :src="schoolLogoUrl"
+              :alt="schoolDisplayName"
+              class="w-3.5 h-3.5 rounded-full object-cover"
+            />
+            <Building2 v-else class="w-3.5 h-3.5" />
+            <span>{{ schoolDisplayName }}</span>
           </div>
         </div>
 
         <!-- Sélecteur de rôle -->
         <div
-          class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-[4px] bg-muted/60 border border-border"
+          class="mt-6 grid grid-cols-3 gap-1 p-1 rounded-[4px] bg-muted/60 border border-border"
           role="tablist"
         >
           <button
@@ -507,7 +515,7 @@ const handleLogin = async () => {
             "
           >
             <component :is="r.icon" class="w-3.5 h-3.5" />
-            <span>{{ r.label }}</span>
+            <span>{{ $t(r.label) }}</span>
           </button>
         </div>
 
@@ -526,7 +534,7 @@ const handleLogin = async () => {
                 v-if="lastProvider === p.id"
                 class="absolute -top-2 right-3 px-1.5 py-px rounded-[4px] bg-brand text-white text-[9px] font-semibold leading-tight"
               >
-                Dernier
+                {{ $t("Dernier") }}
               </span>
 
               <Loader2
@@ -615,7 +623,7 @@ const handleLogin = async () => {
             class="mt-5 flex items-center gap-4 text-[11px] font-medium text-muted-foreground"
           >
             <span class="flex-1 h-px bg-border"></span>
-            <span>OU AVEC VOS ACCÈS</span>
+            <span>{{ $t("OU AVEC VOS ACCÈS") }}</span>
             <span class="flex-1 h-px bg-border"></span>
           </div>
         </template>
@@ -634,7 +642,7 @@ const handleLogin = async () => {
           <!-- Identifiant -->
           <div>
             <label for="login-id" class="block text-xs font-semibold mb-1.5">
-              {{ roleConfig.identifiantLabel }}
+              {{ $t(roleConfig.identifiantLabel) }}
             </label>
             <div class="relative flex items-center">
               <Phone class="absolute left-3 w-4 h-4 text-muted-foreground" />
@@ -643,7 +651,7 @@ const handleLogin = async () => {
                 v-model="identifiant"
                 type="text"
                 autocomplete="username"
-                :placeholder="roleConfig.identifiantPlaceholder"
+                :placeholder="$t(roleConfig.identifiantPlaceholder)"
                 class="w-full h-10 pl-9 pr-3 rounded-[4px] border border-border bg-card text-[13px] placeholder:text-muted-foreground/70 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none transition"
               />
             </div>
@@ -651,14 +659,14 @@ const handleLogin = async () => {
               v-if="roleConfig.hint"
               class="mt-1.5 text-[10.5px] text-muted-foreground leading-snug"
             >
-              {{ roleConfig.hint }}
+              {{ $t(roleConfig.hint) }}
             </p>
           </div>
 
           <!-- Mot de passe -->
           <div v-if="!isCandidateFastLogin">
             <label for="login-pwd" class="block text-xs font-semibold mb-1.5"
-              >Mot de passe</label
+              >{{ $t("Mot de passe") }}</label
             >
             <div class="relative flex items-center">
               <Lock class="absolute left-3 w-4 h-4 text-muted-foreground" />
@@ -667,7 +675,7 @@ const handleLogin = async () => {
                 v-model="motDePasse"
                 :type="showPassword ? 'text' : 'password'"
                 autocomplete="current-password"
-                placeholder="Votre mot de passe"
+                :placeholder="$t('Votre mot de passe')"
                 class="w-full h-10 pl-9 pr-10 rounded-[4px] border border-border bg-card text-[13px] placeholder:text-muted-foreground/70 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none transition"
               />
               <button
@@ -676,8 +684,8 @@ const handleLogin = async () => {
                 class="absolute right-3 p-1 text-muted-foreground hover:text-foreground transition"
                 :aria-label="
                   showPassword
-                    ? 'Masquer le mot de passe'
-                    : 'Afficher le mot de passe'
+                    ? $t('Masquer le mot de passe')
+                    : $t('Afficher le mot de passe')
                 "
               >
                 <EyeOff v-if="showPassword" class="w-4 h-4" />
@@ -695,8 +703,8 @@ const handleLogin = async () => {
           >
             {{
               isCandidateFastLogin
-                ? "Se connecter avec un mot de passe"
-                : "Inscription récente ? Connexion par n° WhatsApp ou dossier"
+                ? $t("Se connecter avec un mot de passe")
+                : $t("Inscription récente ? Connexion par n° WhatsApp ou dossier")
             }}
           </button>
 
@@ -709,7 +717,7 @@ const handleLogin = async () => {
               type="checkbox"
               class="w-4 h-4 rounded border-border text-brand focus:ring-brand"
             />
-            Garder ma session active
+            {{ $t("Garder ma session active") }}
           </label>
 
           <!-- Bouton -->
@@ -720,7 +728,7 @@ const handleLogin = async () => {
           >
             <Loader2 v-if="isLoading" class="w-4 h-4 animate-spin" />
             <span>{{
-              isLoading ? "Connexion en cours…" : "Se connecter"
+              isLoading ? $t("Connexion en cours…") : $t("Se connecter")
             }}</span>
             <ArrowRight v-if="!isLoading" class="w-4 h-4" />
           </button>

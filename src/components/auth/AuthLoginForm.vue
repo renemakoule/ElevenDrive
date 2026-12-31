@@ -54,7 +54,7 @@ const handleSubmit = () => {
     <div class="my-5 flex items-center gap-3">
       <span class="h-px flex-1 bg-border"></span>
       <span class="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
-        Ou avec vos accès
+        {{ $t("Ou avec vos accès") }}
       </span>
       <span class="h-px flex-1 bg-border"></span>
     </div>
@@ -62,7 +62,7 @@ const handleSubmit = () => {
     <!-- Formulaire classique -->
     <form @submit.prevent="handleSubmit" class="space-y-4">
       <div>
-        <label for="login-id" :class="labelClass">Identifiant professionnel</label>
+        <label for="login-id" :class="labelClass">{{ $t("Identifiant professionnel") }}</label>
         <div class="relative">
           <Phone class="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
           <input
@@ -72,17 +72,17 @@ const handleSubmit = () => {
             type="text"
             required
             autocomplete="username"
-            placeholder="Ex: +237 651 727 932 ou email"
+            :placeholder="$t('Ex: +237 651 727 932 ou email')"
             :class="[inputBase, 'pl-9 pr-3']"
           />
         </div>
         <p class="mt-1 text-[10px] text-muted-foreground">
-          Numéro WhatsApp ou adresse email utilisé lors de votre enregistrement.
+          {{ $t("Numéro WhatsApp ou adresse email utilisé lors de votre enregistrement.") }}
         </p>
       </div>
 
       <div>
-        <label for="login-password" :class="labelClass">Mot de passe</label>
+        <label for="login-password" :class="labelClass">{{ $t("Mot de passe") }}</label>
         <div class="relative">
           <Lock class="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
           <input
@@ -92,13 +92,13 @@ const handleSubmit = () => {
             :type="showPassword ? 'text' : 'password'"
             required
             autocomplete="current-password"
-            placeholder="Votre mot de passe"
+            :placeholder="$t('Votre mot de passe')"
             :class="[inputBase, 'pl-9 pr-10']"
           />
           <button
             type="button"
             @click="showPassword = !showPassword"
-            :aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+            :aria-label="showPassword ? $t('Masquer le mot de passe') : $t('Afficher le mot de passe')"
             class="absolute right-2 top-2 rounded p-1 text-muted-foreground transition hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
           >
             <EyeOff v-if="showPassword" class="h-4 w-4" />
@@ -112,9 +112,9 @@ const handleSubmit = () => {
         :disabled="isLoading || !loginForm.identifiant || !loginForm.mot_de_passe"
         :class="[primaryBtn, 'mt-6']"
       >
-        <span v-if="isLoading">Vérification des accès...</span>
+        <span v-if="isLoading">{{ $t("Vérification des accès...") }}</span>
         <template v-else>
-          <span>Se connecter</span>
+          <span>{{ $t("Se connecter") }}</span>
           <ArrowRight class="h-4 w-4" />
         </template>
       </button>

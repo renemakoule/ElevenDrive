@@ -60,12 +60,12 @@ const schoolMeta = computed(() => ({
       >
         <div class="flex items-center gap-2 text-foreground">
           <Printer class="h-4 w-4 text-brand-dark" />
-          <span class="text-xs font-semibold">Reçu de paiement</span>
+          <span class="text-xs font-semibold">{{ $t("Reçu de paiement") }}</span>
         </div>
         <button
           @click="close"
           class="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition"
-          aria-label="Fermer"
+          :aria-label="$t('Fermer')"
         >
           <X class="h-4 w-4" />
         </button>
@@ -86,7 +86,7 @@ const schoolMeta = computed(() => ({
                 {{ schoolMeta.nomCommercial }}
               </div>
               <div class="mt-1 text-[8.5px] font-medium text-gray-600">
-                Agrément ministériel : {{ schoolMeta.numeroAgrement }}
+                {{ $t("Agrément ministériel :") }} {{ schoolMeta.numeroAgrement }}
               </div>
               <div class="mt-0.5 text-[8.5px] text-gray-500">
                 {{ schoolMeta.agence }} · {{ schoolMeta.adresse }}
@@ -95,7 +95,7 @@ const schoolMeta = computed(() => ({
                 v-if="schoolMeta.telephone"
                 class="text-[8.5px] text-gray-500"
               >
-                Tél. {{ schoolMeta.telephone }}
+                {{ $t("Tél.") }} {{ schoolMeta.telephone }}
               </div>
             </div>
 
@@ -103,7 +103,7 @@ const schoolMeta = computed(() => ({
               <div
                 class="inline-block rounded-[3px] border-[1.5px] border-gray-900 px-2 py-1 font-mono text-[9px] font-medium tracking-wide"
               >
-                Reçu N° {{ recu.numero_recu }}
+                {{ $t("Reçu N°") }} {{ recu.numero_recu }}
               </div>
               <div class="mt-1.5 text-[8.5px] text-gray-500">
                 {{ dateTexte }}
@@ -116,33 +116,32 @@ const schoolMeta = computed(() => ({
           <!-- Titre -->
           <div class="py-3 text-center">
             <div class="text-[9px] font-semibold uppercase tracking-[0.12em]">
-              Reçu d'encaissement · Attestation de paiement
+              {{ $t("Reçu d'encaissement · Attestation de paiement") }}
             </div>
             <div
               v-if="recu.est_duplicata"
               class="mx-auto mt-1.5 inline-block rounded-[3px] border border-dashed border-red-600 px-2 py-0.5 text-[8px] font-semibold text-red-700"
             >
-              Duplicata n° {{ recu.nombre_impressions || 2 }} · réimpression
-              certifiée conforme
+              {{ $t("Duplicata n°") }} {{ recu.nombre_impressions || 2 }} · {{ $t("réimpression certifiée conforme") }}
             </div>
           </div>
 
           <!-- Informations -->
           <div class="grid grid-cols-2 gap-x-6 gap-y-1.5">
             <div class="flex gap-3">
-              <span class="w-14 shrink-0 text-gray-500">Dossier</span>
+              <span class="w-14 shrink-0 text-gray-500">{{ $t("Dossier") }}</span>
               <span class="font-medium">{{ recu.numero_dossier }}</span>
             </div>
             <div class="flex gap-3">
-              <span class="w-14 shrink-0 text-gray-500">Candidat</span>
+              <span class="w-14 shrink-0 text-gray-500">{{ $t("Candidat") }}</span>
               <span class="font-medium">{{ recu.candidat_nom }}</span>
             </div>
             <div class="flex gap-3">
-              <span class="w-14 shrink-0 text-gray-500">Prestation</span>
-              <span class="font-medium">{{ recu.formule_nom }}</span>
+              <span class="w-14 shrink-0 text-gray-500">{{ $t("Prestation") }}</span>
+              <span class="font-medium">{{ $td(recu.formule_nom) }}</span>
             </div>
             <div class="flex gap-3">
-              <span class="w-14 shrink-0 text-gray-500">Règlement</span>
+              <span class="w-14 shrink-0 text-gray-500">{{ $t("Règlement") }}</span>
               <span class="font-medium">{{ recu.mode_reglement }}</span>
             </div>
           </div>
@@ -152,15 +151,15 @@ const schoolMeta = computed(() => ({
             <div
               class="grid grid-cols-[1fr_auto_auto] gap-4 border-b border-gray-200 py-1.5 text-[8px] uppercase tracking-wide text-gray-500"
             >
-              <span>Désignation</span>
-              <span class="w-16 text-center">Mode</span>
-              <span class="w-24 text-right">Montant encaissé</span>
+              <span>{{ $t("Désignation") }}</span>
+              <span class="w-16 text-center">{{ $t("Mode") }}</span>
+              <span class="w-24 text-right">{{ $t("Montant encaissé") }}</span>
             </div>
             <div class="grid grid-cols-[1fr_auto_auto] items-start gap-4 py-2">
               <div>
-                <div>Versement · formation conduite automobile</div>
+                <div>{{ $t("Versement · formation conduite automobile") }}</div>
                 <div class="mt-0.5 font-mono text-[7px] text-gray-400">
-                  Sécurité : {{ recu.code_securite_hash.substring(0, 32) }}
+                  {{ $t("Sécurité :") }} {{ recu.code_securite_hash.substring(0, 32) }}
                 </div>
               </div>
               <span class="w-16 text-center">{{ recu.mode_reglement }}</span>
@@ -175,7 +174,7 @@ const schoolMeta = computed(() => ({
             class="mt-3 rounded-md border border-gray-200 bg-gray-50 px-3 py-2"
           >
             <div class="text-[8.5px] text-gray-500">
-              Arrêté le présent reçu à la somme de
+              {{ $t("Arrêté le présent reçu à la somme de") }}
             </div>
             <div
               class="mt-0.5 font-serif text-[12px] font-bold italic leading-tight"
@@ -189,10 +188,10 @@ const schoolMeta = computed(() => ({
             <div class="flex flex-col justify-between py-1">
               <div>
                 <div class="text-[8px] uppercase tracking-wide text-gray-500">
-                  Situation du dossier
+                  {{ $t("Situation du dossier") }}
                 </div>
                 <div class="mt-1.5 flex items-baseline justify-between gap-2">
-                  <span>Reste à payer</span>
+                  <span>{{ $t("Reste à payer") }}</span>
                   <span
                     :class="[
                       'text-[10px] font-bold',
@@ -206,8 +205,8 @@ const schoolMeta = computed(() => ({
               <div class="mt-2 text-[8px] text-gray-500">
                 {{
                   solde === 0
-                    ? "Dossier entièrement soldé"
-                    : "Solde à régler avant la prochaine tranche"
+                    ? $t("Dossier entièrement soldé")
+                    : $t("Solde à régler avant la prochaine tranche")
                 }}
               </div>
             </div>
@@ -216,12 +215,12 @@ const schoolMeta = computed(() => ({
               class="rounded-[4px] border border-gray-300 px-3 py-2 text-right"
             >
               <div class="text-[8px] uppercase tracking-wide text-gray-500">
-                L'auto-école · La caissière
+                {{ $t("L'auto-école · La caissière") }}
               </div>
               <div
                 class="mt-1.5 inline-block rounded-[3px] border border-emerald-700 px-1.5 py-0.5 text-[7.5px] font-semibold uppercase tracking-wide text-emerald-700"
               >
-                Tampon officiel · Encaissé
+                {{ $t("Tampon officiel · Encaissé") }}
               </div>
               <div class="mt-2.5 font-mono text-[8.5px] text-gray-700">
                 {{ recu.caissier_nom }}
@@ -230,7 +229,7 @@ const schoolMeta = computed(() => ({
           </div>
 
           <div class="mt-3 text-center text-[7.5px] text-gray-400">
-            Les acomptes ne sont pas remboursables. Conservez ce reçu.
+            {{ $t("Les acomptes ne sont pas remboursables. Conservez ce reçu.") }}
           </div>
         </div>
       </div>
@@ -243,10 +242,10 @@ const schoolMeta = computed(() => ({
           type="button"
           @click="isA5ModalOpen = true"
           class="inline-flex items-center gap-1.5 rounded-[4px] border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition"
-          title="Reçu A5 avec en-tête et tampon"
+          :title="$t('Reçu A5 avec en-tête et tampon')"
         >
           <FileText class="h-3.5 w-3.5 text-sky-500" />
-          Format A5
+          {{ $t("Format A5") }}
         </button>
 
         <div class="flex items-center gap-2">
@@ -255,10 +254,10 @@ const schoolMeta = computed(() => ({
             @click="close"
             class="inline-flex items-center gap-1 rounded-[4px] border border-border bg-card px-3 py-1.5 text-xs text-foreground hover:bg-muted transition"
           >
-            Fermer
+            {{ $t("Fermer") }}
             <kbd
               class="rounded bg-muted px-1 font-mono text-[10px] text-muted-foreground"
-              >Échap</kbd
+              >{{ $t("Échap") }}</kbd
             >
           </button>
           <button
@@ -267,10 +266,10 @@ const schoolMeta = computed(() => ({
             class="inline-flex items-center gap-1.5 rounded-lg bg-brand-dark px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand transition"
           >
             <Printer class="h-3.5 w-3.5" />
-            Imprimer
+            {{ $t("Imprimer") }}
             <kbd
               class="rounded bg-white/20 px-1 font-mono text-[10px] text-white/90"
-              >Entrée</kbd
+              >{{ $t("Entrée") }}</kbd
             >
           </button>
         </div>

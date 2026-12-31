@@ -98,7 +98,7 @@ const onSubmit = () => {
         <div class="flex items-center gap-2">
           <UploadCloud class="h-5 w-5 text-brand" />
           <h2 class="text-base font-bold text-foreground">
-            Téléverser un Document Important
+            {{ $t("Téléverser un Document Important") }}
           </h2>
         </div>
         <button
@@ -113,7 +113,7 @@ const onSubmit = () => {
       <div class="space-y-3 text-xs">
         <div>
           <label class="block font-medium text-foreground mb-1">
-            Apprenant Concerné
+            {{ $t("Apprenant Concerné") }}
           </label>
           <select
             v-model="uploadCandidatId"
@@ -128,44 +128,44 @@ const onSubmit = () => {
 
         <div>
           <label class="block font-medium text-foreground mb-1">
-            Type de Document
+            {{ $t("Type de Document") }}
           </label>
           <select
             v-model="uploadDocType"
             class="w-full rounded-[4px] border border-border bg-background p-2 text-foreground focus:outline-none"
           >
             <option value="PIECE_IDENTITE">
-              Pièce d'Identité (CNI / Passeport / Titre)
+              {{ $t("Pièce d'Identité (CNI / Passeport / Titre)") }}
             </option>
             <option value="VISITE_MEDICALE">
-              Certificat d'Aptitude Médicale
+              {{ $t("Certificat d'Aptitude Médicale") }}
             </option>
-            <option value="PHOTO_IDENTITE">Photo d'Identité 4x4 Récente</option>
+            <option value="PHOTO_IDENTITE">{{ $t("Photo d'Identité 4x4 Récente") }}</option>
             <option value="CONTRAT_FORMATION">
-              Contrat de Formation d'Auto-École
+              {{ $t("Contrat de Formation d'Auto-École") }}
             </option>
             <option value="ATTESTATION_EXAMEN">
-              Attestation de Réussite / Permis Provisoire
+              {{ $t("Attestation de Réussite / Permis Provisoire") }}
             </option>
-            <option value="AUTRE">Autre Document Justificatif</option>
+            <option value="AUTRE">{{ $t("Autre Document Justificatif") }}</option>
           </select>
         </div>
 
         <div>
           <label class="block font-medium text-foreground mb-1">
-            Titre / Description du document
+            {{ $t("Titre / Description du document") }}
           </label>
           <input
             v-model="uploadDocTitre"
             type="text"
-            placeholder="Ex: CNI Recto-Verso KOUAME Marc"
+            :placeholder="$t('Ex: CNI Recto-Verso KOUAME Marc')"
             class="w-full rounded-[4px] border border-border bg-background p-2 text-foreground focus:outline-none"
           />
         </div>
 
         <div>
           <label class="block font-medium text-foreground mb-1">
-            Fichier (PDF ou Image)
+            {{ $t("Fichier (PDF ou Image)") }}
           </label>
           <input
             type="file"
@@ -177,12 +177,12 @@ const onSubmit = () => {
 
         <div>
           <label class="block font-medium text-foreground mb-1">
-            Notes administratives (Optionnel)
+            {{ $t("Notes administratives (Optionnel)") }}
           </label>
           <input
             v-model="uploadDocNotes"
             type="text"
-            placeholder="Validité, conformité, observations..."
+            :placeholder="$t('Validité, conformité, observations...')"
             class="w-full rounded-[4px] border border-border bg-background p-2 text-foreground focus:outline-none"
           />
         </div>
@@ -196,7 +196,7 @@ const onSubmit = () => {
           @click="emit('close')"
           class="px-3 py-1.5 rounded-[4px] border border-border bg-card text-xs font-medium text-foreground hover:bg-muted"
         >
-          Annuler
+          {{ $t("Annuler") }}
         </button>
 
         <button
@@ -204,7 +204,7 @@ const onSubmit = () => {
           @click="onSubmit"
           class="px-4 py-1.5 rounded-[4px] bg-brand text-white font-bold text-xs hover:bg-brand-dark transition"
         >
-          Téléverser et Sécuriser
+          {{ $t("Téléverser et Sécuriser") }}
         </button>
       </div>
     </div>

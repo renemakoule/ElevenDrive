@@ -136,7 +136,7 @@ onUnmounted(() => {
             </span>
           </div>
           <div class="text-[11px] text-white/50">
-            Initialisation de l'établissement :
+            {{ $t("Initialisation de l'établissement :") }}
             <strong class="text-white/90">{{
               sessionData.auto_ecole.nom_commercial
             }}</strong>
@@ -149,7 +149,7 @@ onUnmounted(() => {
       >
         <Clock class="w-3.5 h-3.5 text-brand" />
         <span v-if="!isCompleted" class="text-white/80">
-          Temps estimé :
+          {{ $t("Temps estimé :") }}
           <strong class="text-brand">{{ remainingSeconds }}s</strong> / 60s
         </span>
         <span
@@ -157,7 +157,7 @@ onUnmounted(() => {
           class="text-emerald-400 font-semibold flex items-center gap-1"
         >
           <CheckCircle2 class="w-3.5 h-3.5" />
-          <span>Configuration terminée !</span>
+          <span>{{ $t("Configuration terminée !") }}</span>
         </span>
       </div>
     </div>
@@ -168,13 +168,11 @@ onUnmounted(() => {
         <h2
           class="text-xl sm:text-2xl font-extrabold text-white tracking-tight"
         >
-          Traitement des données & création de votre Auto-École
+          {{ $t("Traitement des données & création de votre Auto-École") }}
         </h2>
         <p class="text-xs sm:text-sm text-white/60 leading-relaxed">
-          Veuillez patienter pendant le déploiement sécurisé de votre
-          environnement multi-tenant, l'injection des référentiels ministériels
-          et la synchronisation locale. Cette étape automatique ne prend que
-          <strong class="text-brand font-semibold">60 secondes</strong>.
+          {{ $t("Veuillez patienter pendant le déploiement sécurisé de votre environnement multi-tenant, l'injection des référentiels ministériels et la synchronisation locale. Cette étape automatique ne prend que") }}
+          <strong class="text-brand font-semibold">{{ $t("60 secondes") }}</strong>.
         </p>
       </div>
 
@@ -185,15 +183,15 @@ onUnmounted(() => {
         <div class="flex items-center justify-between text-xs font-mono">
           <span class="text-white/70 flex items-center gap-2">
             <Zap class="w-4 h-4 text-brand" />
-            <span>Progression globale :</span>
+            <span>{{ $t("Progression globale :") }}</span>
             <strong class="text-white font-bold"
               >{{ Math.round(progressPercent) }}%</strong
             >
           </span>
           <span class="text-white/50">
-            Étape en cours :
+            {{ $t("Étape en cours :") }}
             <span class="text-white font-semibold">{{
-              currentStep.title
+              $t(currentStep.title)
             }}</span>
           </span>
         </div>
@@ -215,7 +213,7 @@ onUnmounted(() => {
               class="text-[10px] uppercase font-mono text-white/40 flex items-center gap-1.5"
             >
               <Activity class="w-3.5 h-3.5 text-cyan-400" />
-              <span>Vitesse (Data)</span>
+              <span>{{ $t("Vitesse (Data)") }}</span>
             </div>
             <div class="text-base font-bold font-mono text-cyan-300">
               {{ currentSpeed }}
@@ -229,7 +227,7 @@ onUnmounted(() => {
               class="text-[10px] uppercase font-mono text-white/40 flex items-center gap-1.5"
             >
               <Cpu class="w-3.5 h-3.5 text-amber-400" />
-              <span>Débit IOPS</span>
+              <span>{{ $t("Débit IOPS") }}</span>
             </div>
             <div class="text-base font-bold font-mono text-amber-300">
               {{ currentIOPS }} IOPS
@@ -243,7 +241,7 @@ onUnmounted(() => {
               class="text-[10px] uppercase font-mono text-white/40 flex items-center gap-1.5"
             >
               <Server class="w-3.5 h-3.5 text-emerald-400" />
-              <span>Latence Base</span>
+              <span>{{ $t("Latence Base") }}</span>
             </div>
             <div class="text-base font-bold font-mono text-emerald-300">
               {{ latencyMs }} ms
@@ -257,11 +255,11 @@ onUnmounted(() => {
               class="text-[10px] uppercase font-mono text-white/40 flex items-center gap-1.5"
             >
               <HardDrive class="w-3.5 h-3.5 text-purple-400" />
-              <span>Structures</span>
+              <span>{{ $t("Structures") }}</span>
             </div>
             <div class="text-base font-bold font-mono text-purple-300">
               {{ Math.min(24, Math.floor((progressPercent / 100) * 24)) }} / 24
-              prêtes
+              {{ $t("prêtes") }}
             </div>
           </div>
         </div>
@@ -281,20 +279,19 @@ onUnmounted(() => {
           class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold uppercase tracking-wider"
         >
           <ShieldCheck class="w-4 h-4 text-emerald-400" />
-          <span>Attribution Super-Admin Officielle</span>
+          <span>{{ $t("Attribution Super-Admin Officielle") }}</span>
         </div>
 
         <h3 class="text-lg font-bold text-white">
-          Félicitations ! Votre Auto-École est prête avec 30 jours gratuits
+          {{ $t("Félicitations ! Votre Auto-École est prête avec 30 jours gratuits") }}
         </h3>
 
         <p class="text-xs text-white/80 max-w-xl mx-auto leading-relaxed">
-          Le système Super-Administrateur ElevenDrive vous a accordé une
+          {{ $t("Le système Super-Administrateur ElevenDrive vous a accordé une") }}
           <strong class="text-emerald-300"
-            >période d'essai gratuit de 30 jours complets</strong
+            >{{ $t("période d'essai gratuit de 30 jours complets") }}</strong
           >
-          avec tous les modules débloqués (Guichet, Caisse, Examens, Flotte et
-          Portails Mobiles).
+          {{ $t("avec tous les modules débloqués (Guichet, Caisse, Examens, Flotte et Portails Mobiles).") }}
         </p>
 
         <div class="pt-2">
@@ -303,7 +300,7 @@ onUnmounted(() => {
             @click="emit('finish')"
             class="inline-flex items-center gap-2 px-6 py-2.5 rounded-[4px] bg-emerald-500 hover:bg-emerald-600 text-black font-extrabold text-xs transition cursor-pointer"
           >
-            <span>Accéder à mon tableau de bord Directeur</span>
+            <span>{{ $t("Accéder à mon tableau de bord Directeur") }}</span>
             <ArrowRight class="w-4 h-4" />
           </button>
         </div>
@@ -313,9 +310,9 @@ onUnmounted(() => {
     <div
       class="w-full text-center text-white/30 text-[11px] font-mono border-t border-white/10 pt-3 max-w-5xl mx-auto flex items-center justify-between"
     >
-      <span>AutoSchool & ElevenDrive Architecture · Protocole Sécurisé</span>
+      <span>{{ $t("AutoSchool & ElevenDrive Architecture · Protocole Sécurisé") }}</span>
       <span
-        >Session Directeur Active · {{ sessionData.user.prenom }}
+        >{{ $t("Session Directeur Active") }} · {{ sessionData.user.prenom }}
         {{ sessionData.user.nom }}</span
       >
     </div>

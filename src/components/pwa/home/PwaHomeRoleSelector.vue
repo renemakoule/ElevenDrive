@@ -19,11 +19,10 @@ const handleSelect = (role: UserRole) => {
     <div class="border border-primary rounded-[4px] py-8 px-10">
       <div class="text-center mb-8">
         <h3 class="text-lg sm:text-xl font-bold text-foreground">
-          Choisissez votre espace de connexion
+          {{ $t("Choisissez votre espace de connexion") }}
         </h3>
         <p class="text-xs sm:text-sm text-muted-foreground mt-1">
-          Accédez directement à vos outils pédagogiques et administratifs selon
-          votre profil.
+          {{ $t("Accédez directement à vos outils pédagogiques et administratifs selon votre profil.") }}
         </p>
       </div>
 

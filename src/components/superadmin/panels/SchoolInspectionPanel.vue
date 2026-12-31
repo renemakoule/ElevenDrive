@@ -62,15 +62,15 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
                 class="w-1.5 h-1.5 rounded-full"
                 :class="school.est_actif ? 'bg-brand' : 'bg-destructive'"
               />
-              {{ school.est_actif ? "ACTIF" : "SUSPENDU" }}
+              {{ school.est_actif ? $t("ACTIF") : $t("SUSPENDU") }}
             </span>
           </div>
           <p class="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1.5">
             <User class="w-3 h-3 text-brand shrink-0" />
             <span class="truncate">
-              Directeur :
+              {{ $t("Directeur :") }}
               <strong class="text-foreground font-medium">{{
-                school.directeur_nom || "Non assigné"
+                school.directeur_nom || $t("Non assigné")
               }}</strong>
             </span>
           </p>
@@ -80,7 +80,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
           type="button"
           @click="emit('close')"
           class="p-1.5 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer shrink-0"
-          title="Fermer (Échap)"
+          :title="$t('Fermer (Échap)')"
         >
           <X class="w-4 h-4" />
         </button>
@@ -96,7 +96,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
             <span
               class="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
             >
-              Licence &amp; Quotas
+              {{ $t("Licence & Quotas") }}
             </span>
             <span
               class="px-2 py-0.5 rounded-[3px] text-[10px] font-mono font-bold border"
@@ -120,7 +120,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
             >
               <Monitor class="w-3.5 h-3.5 text-brand shrink-0" />
               <div class="min-w-0">
-                <div class="text-[10px] text-muted-foreground">Postes</div>
+                <div class="text-[10px] text-muted-foreground">{{ $t("Postes") }}</div>
                 <div class="font-mono font-semibold text-foreground">
                   {{ school.machines_actives || 0 }} /
                   {{ school.max_machines || 3 }}
@@ -133,7 +133,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
             >
               <Calendar class="w-3.5 h-3.5 text-brand shrink-0" />
               <div class="min-w-0">
-                <div class="text-[10px] text-muted-foreground">Échéance</div>
+                <div class="text-[10px] text-muted-foreground">{{ $t("Échéance") }}</div>
                 <div class="font-mono font-semibold text-foreground truncate">
                   {{ school.jours_restants ?? 365 }}j ·
                   {{
@@ -152,19 +152,19 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
         <!-- Résumé compact en 3 colonnes -->
         <section class="grid grid-cols-3 gap-2 text-xs">
           <div class="rounded-[4px] border border-border bg-card p-2.5">
-            <span class="text-[10px] text-muted-foreground">Agences</span>
+            <span class="text-[10px] text-muted-foreground">{{ $t("Agences") }}</span>
             <div class="text-sm font-bold font-mono text-foreground mt-0.5">
               {{ school.agences_count }}
             </div>
           </div>
           <div class="rounded-[4px] border border-border bg-card p-2.5">
-            <span class="text-[10px] text-muted-foreground">Devise</span>
+            <span class="text-[10px] text-muted-foreground">{{ $t("Devise") }}</span>
             <div class="text-sm font-bold font-mono text-foreground mt-0.5">
               {{ school.devise }}
             </div>
           </div>
           <div class="rounded-[4px] border border-border bg-card p-2.5">
-            <span class="text-[10px] text-muted-foreground">Volume</span>
+            <span class="text-[10px] text-muted-foreground">{{ $t("Volume") }}</span>
             <div class="text-sm font-bold font-mono text-foreground mt-0.5 truncate">
               {{ formatFCFA(school.total_volume) }}
             </div>
@@ -177,7 +177,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
         >
           <div class="px-3 py-2 flex items-center justify-between gap-3">
             <span class="text-[11px] text-muted-foreground shrink-0"
-              >Agrément</span
+              >{{ $t("Agrément") }}</span
             >
             <span class="font-mono font-medium text-foreground truncate">
               {{ school.numero_agrement }}
@@ -185,7 +185,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
           </div>
           <div class="px-3 py-2 flex items-center justify-between gap-3">
             <span class="text-[11px] text-muted-foreground shrink-0"
-              >Lien Web</span
+              >{{ $t("Lien Web") }}</span
             >
             <span class="font-mono text-brand truncate">
               /{{ school.code_unique }}
@@ -193,7 +193,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
           </div>
           <div class="px-3 py-2 flex items-center justify-between gap-3">
             <span class="text-[11px] text-muted-foreground shrink-0"
-              >Téléphone</span
+              >{{ $t("Téléphone") }}</span
             >
             <span class="font-mono text-foreground truncate">
               {{ school.telephone }}
@@ -201,7 +201,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
           </div>
           <div class="px-3 py-2 flex items-center justify-between gap-3">
             <span class="text-[11px] text-muted-foreground shrink-0"
-              >Localisation</span
+              >{{ $t("Localisation") }}</span
             >
             <span class="text-foreground truncate">
               {{ school.ville || "Douala" }}, {{ school.pays }}
@@ -216,7 +216,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
           >
             <Building2 class="w-3.5 h-3.5 text-brand" />
             <span>
-              Agences ({{ school.agences?.length || school.agences_count || 1 }})
+              {{ $t("Agences") }} ({{ school.agences?.length || school.agences_count || 1 }})
             </span>
           </div>
 
@@ -237,7 +237,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
                   v-if="ag.est_siege"
                   class="px-1.5 py-0.5 rounded-[3px] text-[9px] bg-brand/10 text-brand font-semibold border border-brand/20"
                 >
-                  Siège
+                  {{ $t("Siège") }}
                 </span>
               </div>
               <div
@@ -260,7 +260,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
             </div>
           </div>
           <div v-else class="text-[11px] text-muted-foreground font-mono">
-            Siège social : {{ school.ville || "Douala" }}
+            {{ $t("Siège social :") }} {{ school.ville || "Douala" }}
           </div>
         </section>
       </div>
@@ -276,7 +276,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
             class="h-8 px-2.5 rounded-[4px] text-[11px] font-medium bg-card hover:bg-muted text-foreground border border-border flex items-center justify-center gap-1.5 transition cursor-pointer"
           >
             <Edit3 class="w-3.5 h-3.5 text-brand" />
-            <span>Modifier</span>
+            <span>{{ $t("Modifier") }}</span>
           </button>
 
           <button
@@ -285,7 +285,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
             class="h-8 px-2.5 rounded-[4px] text-[11px] font-medium bg-card hover:bg-muted text-foreground border border-border flex items-center justify-center gap-1.5 transition cursor-pointer"
           >
             <ShieldCheck class="w-3.5 h-3.5 text-brand" />
-            <span>Licence &amp; Postes</span>
+            <span>{{ $t("Licence & Postes") }}</span>
           </button>
 
           <button
@@ -294,7 +294,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
             class="h-8 px-2.5 rounded-[4px] text-[11px] font-medium bg-card hover:bg-muted text-foreground border border-border flex items-center justify-center gap-1.5 transition cursor-pointer"
           >
             <Layers class="w-3.5 h-3.5 text-brand" />
-            <span>Modules</span>
+            <span>{{ $t("Modules") }}</span>
           </button>
 
           <button
@@ -308,7 +308,7 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
             ]"
           >
             <Power class="w-3.5 h-3.5" />
-            <span>{{ school.est_actif ? "Suspendre" : "Activer" }}</span>
+            <span>{{ school.est_actif ? $t("Suspendre") : $t("Activer") }}</span>
           </button>
         </div>
 
@@ -318,14 +318,14 @@ const formatFCFA = (val: number) => (val || 0).toLocaleString("fr-FR");
             target="_blank"
             class="flex-1 h-8 px-2.5 rounded-[4px] text-[11px] font-medium text-foreground bg-card border border-border hover:bg-muted flex items-center justify-center gap-1.5 transition"
           >
-            <span>Ouvrir le Portail Web</span>
+            <span>{{ $t("Ouvrir le Portail Web") }}</span>
             <ExternalLink class="w-3 h-3" />
           </a>
 
           <button
             type="button"
             @click="emit('delete', school)"
-            title="Supprimer définitivement l'auto-école"
+            :title="$t('Supprimer définitivement l\'auto-école')"
             class="h-8 px-2.5 rounded-[4px] text-destructive bg-card hover:bg-destructive/10 border border-destructive/30 flex items-center justify-center transition cursor-pointer"
           >
             <Trash2 class="w-3.5 h-3.5" />

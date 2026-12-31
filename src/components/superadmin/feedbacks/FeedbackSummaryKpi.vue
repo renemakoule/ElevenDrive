@@ -24,7 +24,7 @@ const emit = defineEmits<{
         <span
           class="text-[11px] font-bold text-muted-foreground uppercase tracking-wider"
         >
-          Indice de Satisfaction Global
+          {{ $t("Indice de Satisfaction Global") }}
         </span>
         <div class="flex items-baseline gap-2">
           <span
@@ -47,7 +47,7 @@ const emit = defineEmits<{
           />
         </div>
         <span class="text-[11px] text-muted-foreground">
-          Basé sur {{ totalCount }} avis certifiés
+          {{ $t("Basé sur") }} {{ totalCount }} {{ $t("avis certifiés") }}
         </span>
       </div>
 
@@ -57,7 +57,7 @@ const emit = defineEmits<{
         <span
           class="text-[11px] font-bold text-muted-foreground uppercase tracking-wider block mb-2"
         >
-          Répartition des Notes
+          {{ $t("Répartition des Notes") }}
         </span>
         <div
           v-for="star in [5, 4, 3, 2, 1] as const"
@@ -92,7 +92,7 @@ const emit = defineEmits<{
     <div class="flex items-center justify-between gap-2 flex-wrap">
       <div class="flex items-center gap-1.5 text-xs">
         <span class="text-muted-foreground text-[11px] font-semibold mr-1"
-          >Filtrer par note :</span
+          >{{ $t("Filtrer par note :") }}</span
         >
         <button
           type="button"
@@ -104,7 +104,7 @@ const emit = defineEmits<{
               : 'bg-muted text-muted-foreground hover:text-foreground'
           "
         >
-          Tous ({{ totalCount }})
+          {{ $t("Tous") }} ({{ totalCount }})
         </button>
         <button
           v-for="s in [5, 4, 3, 2, 1]"
@@ -124,7 +124,7 @@ const emit = defineEmits<{
       </div>
 
       <span class="text-xs text-muted-foreground">
-        {{ filteredCount }} avis affiché{{ filteredCount > 1 ? "s" : "" }}
+        {{ filteredCount }} {{ filteredCount > 1 ? $t("avis affichés") : $t("avis affiché") }}
       </span>
     </div>
   </div>

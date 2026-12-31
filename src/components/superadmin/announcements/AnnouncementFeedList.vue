@@ -33,7 +33,7 @@ const formatDate = (iso: string) => {
     <span
       class="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-2"
     >
-      <span>Fil des annonces publiées ({{ announcements.length }})</span>
+      <span>{{ $t("Fil des annonces publiées") }} ({{ announcements.length }})</span>
       <Loader2 v-if="isLoading" class="w-3.5 h-3.5 animate-spin text-brand" />
     </span>
 
@@ -42,14 +42,14 @@ const formatDate = (iso: string) => {
       class="p-8 text-center text-xs text-muted-foreground border border-border rounded-[3px] bg-card flex flex-col items-center justify-center gap-2"
     >
       <Loader2 class="w-5 h-5 animate-spin text-brand" />
-      <span>Chargement des annonces depuis la base de données...</span>
+      <span>{{ $t("Chargement des annonces depuis la base de données...") }}</span>
     </div>
 
     <div
       v-else-if="announcements.length === 0"
       class="p-8 text-center text-xs text-muted-foreground border border-border rounded-[3px] bg-card"
     >
-      Aucune annonce n'a encore été diffusée.
+      {{ $t("Aucune annonce n'a encore été diffusée.") }}
     </div>
 
     <div
@@ -99,7 +99,7 @@ const formatDate = (iso: string) => {
             type="button"
             @click="emit('delete', ann.id)"
             class="p-1 rounded text-muted-foreground hover:text-rose-600 transition"
-            title="Supprimer"
+            :title="$t('Supprimer')"
           >
             <Trash2 class="w-3.5 h-3.5" />
           </button>
@@ -107,13 +107,13 @@ const formatDate = (iso: string) => {
 
         <div>
           <div class="flex items-start justify-between">
-            <h4 class="text-sm font-bold text-foreground">{{ ann.titre }}</h4>
+            <h4 class="text-sm font-bold text-foreground">{{ $td(ann.titre) }}</h4>
             <button
               v-if="ann.imageUrl"
               type="button"
               @click="emit('delete', ann.id)"
               class="p-1 rounded text-muted-foreground hover:text-rose-600 transition"
-              title="Supprimer"
+              :title="$t('Supprimer')"
             >
               <Trash2 class="w-3.5 h-3.5" />
             </button>
@@ -122,7 +122,7 @@ const formatDate = (iso: string) => {
             v-if="ann.contenu"
             class="text-xs text-muted-foreground mt-1.5 leading-relaxed whitespace-pre-line"
           >
-            {{ ann.contenu }}
+            {{ $td(ann.contenu) }}
           </p>
         </div>
 
@@ -136,7 +136,7 @@ const formatDate = (iso: string) => {
             >
               <Calendar class="w-3.5 h-3.5" />
               <span
-                >Événement le
+                >{{ $t("Événement le") }}
                 {{
                   new Date(ann.dateEvenement).toLocaleDateString("fr-FR")
                 }}</span
@@ -154,7 +154,7 @@ const formatDate = (iso: string) => {
             target="_blank"
             class="text-brand hover:underline font-semibold flex items-center gap-1"
           >
-            <span>Accéder</span>
+            <span>{{ $t("Accéder") }}</span>
             <ExternalLink class="w-3 h-3" />
           </a>
         </div>

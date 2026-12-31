@@ -2,6 +2,7 @@
 import { ref, reactive, computed, watch } from "vue";
 import { useAuthStore } from "../../../stores/authStore";
 import { useGuichetStore } from "../../../stores/guichetStore";
+import { useLanguageStore } from "../../../stores/languageStore";
 import {
   Building2,
   CheckCircle2,
@@ -16,6 +17,8 @@ import { compressImageFileToDataUrl } from "../../../utils/imageUpload";
 
 const authStore = useAuthStore();
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
+const t = (text: string) => languageStore.t(text);
 
 const isSaving = ref(false);
 const copiedLink = ref<string | null>(null);
@@ -59,10 +62,10 @@ const handleLogoUpload = async (e: Event) => {
   try {
     schoolForm.logo_url = await compressImageFileToDataUrl(file, 256, 0.88);
     await authStore.updateSchool({ logo_url: schoolForm.logo_url });
-    guichetStore.showToast("Logo de l'auto-école mis à jour.", "success");
+    guichetStore.showToast(t("Logo de l'auto-école mis à jour."), "success");
   } catch (err: any) {
     guichetStore.showToast(
-      err?.message || "Impossible de charger le logo.",
+      err?.message || t("Impossible de charger le logo."),
       "error",
     );
   }
@@ -73,7 +76,7 @@ const removeLogo = async () => {
   schoolForm.logo_url = "";
   try {
     await authStore.updateSchool({ logo_url: "" });
-    guichetStore.showToast("Logo de l'auto-école supprimé.", "info");
+    guichetStore.showToast(t("Logo de l'auto-école supprimé."), "info");
   } catch {}
 };
 
@@ -85,20 +88,20 @@ const copyToClipboard = async (text: string, key: string) => {
     setTimeout(() => {
       copiedLink.value = null;
     }, 2000);
-    guichetStore.showToast("Lien copié dans le presse-papier !", "info");
+    guichetStore.showToast(t("Lien copié dans le presse-papier !"), "info");
   } catch {}
 };
 
 const saveSchool = async () => {
   if (!perms.value.canManageSchool) {
     guichetStore.showToast(
-      "Accès refusé : seul le Directeur peut modifier les informations de l'établissement.",
+      t("Accès refusé : seul le Directeur peut modifier les informations de l'établissement."),
       "error",
     );
     return;
   }
   if (!schoolForm.nom_commercial.trim()) {
-    guichetStore.showToast("Le nom de l'auto-école est requis.", "error");
+    guichetStore.showToast(t("Le nom de l'auto-école est requis."), "error");
     return;
   }
 
@@ -116,12 +119,12 @@ const saveSchool = async () => {
       logo_url: schoolForm.logo_url || undefined,
     });
     guichetStore.showToast(
-      "Les informations de l'établissement ont été mises à jour.",
+      t("Les informations de l'établissement ont été mises à jour."),
       "success",
     );
   } catch (err: any) {
     guichetStore.showToast(
-      err?.message || "Erreur lors de la mise à jour de l'établissement.",
+      err?.message || t("Erreur lors de la mise à jour de l'établissement."),
       "error",
     );
   } finally {
@@ -152,7 +155,7 @@ const saveSchool = async () => {
             {{ schoolForm.nom_commercial }}
           </h3>
           <p class="text-[11px] text-muted-foreground mt-0.5">
-            Agrément :
+            {{ $t("Agrément :") }}
             <span class="font-medium text-foreground">{{
               schoolForm.numero_agrement
             }}</span>
@@ -169,7 +172,7 @@ const saveSchool = async () => {
             class="inline-flex h-7 items-center gap-1.5 rounded-[4px] border border-border bg-background px-2.5 text-[11px] font-medium text-foreground hover:bg-muted transition cursor-pointer"
           >
             <Upload class="w-3 h-3 text-brand" />
-            <span>{{ schoolForm.logo_url ? "Changer le logo" : "Importer un logo" }}</span>
+            <span>{{ schoolForm.logo_url ? $t("Changer le logo") : $t("Importer un logo") }}</span>
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
@@ -182,7 +185,7 @@ const saveSchool = async () => {
             type="button"
             @click="removeLogo"
             class="inline-flex h-7 items-center justify-center rounded-[4px] border border-border bg-background px-2 text-muted-foreground hover:text-destructive transition cursor-pointer"
-            title="Supprimer le logo"
+            :title="$t('Supprimer le logo')"
           >
             <Trash2 class="w-3 h-3" />
           </button>
@@ -192,7 +195,7 @@ const saveSchool = async () => {
           class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] text-[11px] font-medium bg-muted text-muted-foreground border border-border"
         >
           <Eye class="w-3 h-3" />
-          Lecture seule
+          {{ $t("Lecture seule") }}
         </span>
       </div>
     </div>
@@ -201,7 +204,7 @@ const saveSchool = async () => {
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1.5">
-            Nom Commercial de l'Auto-École *
+            {{ $t("Nom Commercial de l'Auto-École *") }}
           </label>
           <input
             v-model="schoolForm.nom_commercial"
@@ -214,7 +217,7 @@ const saveSchool = async () => {
 
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1.5">
-            Identifiant Web Unique (URL & QR Code) *
+            {{ $t("Identifiant Web Unique (URL & QR Code) *") }}
           </label>
           <input
             v-model="schoolForm.code_unique"
@@ -227,7 +230,7 @@ const saveSchool = async () => {
 
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1.5">
-            Numéro d'Agrément Ministériel *
+            {{ $t("Numéro d'Agrément Ministériel *") }}
           </label>
           <input
             v-model="schoolForm.numero_agrement"
@@ -240,7 +243,7 @@ const saveSchool = async () => {
 
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1.5">
-            Pays du Siège Social
+            {{ $t("Pays du Siège Social") }}
           </label>
           <input
             v-model="schoolForm.pays"
@@ -252,7 +255,7 @@ const saveSchool = async () => {
 
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1.5">
-            Ville du Siège
+            {{ $t("Ville du Siège") }}
           </label>
           <input
             v-model="schoolForm.ville"
@@ -264,24 +267,24 @@ const saveSchool = async () => {
 
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1.5">
-            Devise Comptable Officielle
+            {{ $t("Devise Comptable Officielle") }}
           </label>
           <select
             v-model="schoolForm.devise"
             :disabled="!perms.canManageSchool"
             class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 focus:border-brand outline-none transition disabled:opacity-70 disabled:cursor-not-allowed"
           >
-            <option value="XAF">FCFA (XAF - Afrique Centrale)</option>
-            <option value="XOF">FCFA (XOF - Afrique de l'Ouest)</option>
-            <option value="GNF">Franc Guinéen (GNF)</option>
-            <option value="EUR">Euro (€)</option>
-            <option value="USD">Dollar ($)</option>
+            <option value="XAF">{{ $t("FCFA (XAF - Afrique Centrale)") }}</option>
+            <option value="XOF">{{ $t("FCFA (XOF - Afrique de l'Ouest)") }}</option>
+            <option value="GNF">{{ $t("Franc Guinéen (GNF)") }}</option>
+            <option value="EUR">{{ $t("Euro (€)") }}</option>
+            <option value="USD">{{ $t("Dollar ($)") }}</option>
           </select>
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1.5">
-            Téléphone Standard de l'Établissement
+            {{ $t("Téléphone Standard de l'Établissement") }}
           </label>
           <input
             v-model="schoolForm.telephone"
@@ -293,7 +296,7 @@ const saveSchool = async () => {
 
         <div>
           <label class="block text-xs font-semibold text-muted-foreground mb-1.5">
-            Email Officiel de Contact
+            {{ $t("Email Officiel de Contact") }}
           </label>
           <input
             v-model="schoolForm.email"
@@ -309,8 +312,7 @@ const saveSchool = async () => {
         <h3
           class="text-xs font-bold uppercase text-muted-foreground tracking-wider mb-3 flex items-center gap-1.5"
         >
-          <Globe class="w-3.5 h-3.5 text-brand" /> Lien d'accès Web Unique
-          (Élèves, Moniteurs & Inscriptions)
+          <Globe class="w-3.5 h-3.5 text-brand" /> {{ $t("Lien d'accès Web Unique (Élèves, Moniteurs & Inscriptions)") }}
         </h3>
 
         <div
@@ -318,7 +320,7 @@ const saveSchool = async () => {
         >
           <div class="min-w-0 pr-2">
             <div class="text-xs font-bold text-foreground">
-              Portail Web Officiel de l'Auto-École
+              {{ $t("Portail Web Officiel de l'Auto-École") }}
             </div>
             <div class="text-[11px] font-mono text-muted-foreground truncate">
               {{
@@ -337,7 +339,7 @@ const saveSchool = async () => {
               )
             "
             class="p-1.5 rounded-lg bg-card border border-border hover:bg-muted text-muted-foreground hover:text-foreground transition shrink-0"
-            title="Copier le lien d'accès unique"
+            :title="$t('Copier le lien d\'accès unique')"
           >
             <CheckCircle2
               v-if="copiedLink === 'portal'"
@@ -357,7 +359,7 @@ const saveSchool = async () => {
         >
           <Save class="w-3.5 h-3.5" />
           <span>
-            {{ isSaving ? "Enregistrement..." : "Enregistrer l'établissement" }}
+            {{ isSaving ? $t("Enregistrement...") : $t("Enregistrer l'établissement") }}
           </span>
         </button>
       </div>

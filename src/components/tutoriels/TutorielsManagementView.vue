@@ -110,7 +110,7 @@ const handleDelete = async (video: TutorielVideo) => {
           class="flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white font-bold text-xs uppercase tracking-wider transition shadow-xs cursor-pointer"
         >
           <Plus class="w-4 h-4" />
-          <span>Ajouter un tutoriel vidéo</span>
+          <span>{{ $t("Ajouter un tutoriel vidéo") }}</span>
         </button>
       </div>
     </header>
@@ -211,7 +211,7 @@ const handleDelete = async (video: TutorielVideo) => {
         class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-xs font-semibold transition cursor-pointer"
       >
         <Plus class="w-3.5 h-3.5" />
-        <span>Publier une première vidéo</span>
+        <span>{{ $t("Publier une première vidéo") }}</span>
       </button>
     </div>
 
@@ -273,13 +273,13 @@ const handleDelete = async (video: TutorielVideo) => {
             <h3
               class="text-xs sm:text-sm font-bold text-foreground leading-snug line-clamp-2"
             >
-              {{ v.titre }}
+              {{ $td(v.titre) }}
             </h3>
             <p
               v-if="v.description"
               class="text-[11px] text-muted-foreground line-clamp-2 mt-1"
             >
-              {{ v.description }}
+              {{ $td(v.description) }}
             </p>
           </div>
 

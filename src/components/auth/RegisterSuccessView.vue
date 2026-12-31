@@ -5,6 +5,7 @@ import {
 } from 'lucide-vue-next';
 import type { AuthSessionData } from '../../types';
 import { useGuichetStore } from '../../stores/guichetStore';
+import { useLanguageStore } from '../../stores/languageStore';
 import { generateQrDataUrl, downloadQrCode } from '../../utils/qrGenerator';
 
 interface AccessLinkItem {
@@ -29,6 +30,7 @@ const emit = defineEmits<{
 }>();
 
 const guichetStore = useGuichetStore();
+const languageStore = useLanguageStore();
 
 const successViewMode = ref<'qrcodes' | 'links'>('qrcodes');
 const qrDataUrls = reactive<Record<string, string>>({});
@@ -64,7 +66,7 @@ const handleDownloadQr = (link: AccessLinkItem) => {
   if (dataUrl) {
     const slug = props.data.auto_ecole.code_unique || 'autoecole';
     downloadQrCode(dataUrl, `qrcode-${link.key}-${slug}.png`);
-    guichetStore.showToast(`QR Code ${link.title} téléchargé avec succès !`, 'success');
+    guichetStore.showToast(`${languageStore.t('QR Code')} ${languageStore.t(link.title)} ${languageStore.t('téléchargé avec succès !')}`, 'success');
   }
 };
 
@@ -72,7 +74,7 @@ const copyToClipboard = async (text: string, fieldName: string) => {
   try {
     await navigator.clipboard.writeText(text);
     copiedField.value = fieldName;
-    guichetStore.showToast('Lien copié dans le presse-papiers !', 'success');
+    guichetStore.showToast(languageStore.t('Lien copié dans le presse-papiers !'), 'success');
     setTimeout(() => {
       if (copiedField.value === fieldName) copiedField.value = null;
     }, 2500);
@@ -103,10 +105,10 @@ const shareOnWhatsApp = (url: string, title: string) => {
         <CheckCircle2 class="h-5 w-5" />
       </div>
       <h1 class="text-2xl font-semibold tracking-tight text-foreground">
-        Votre auto-école est prête
+        {{ $t("Votre auto-école est prête") }}
       </h1>
       <p class="mx-auto mt-2 max-w-xs text-sm text-muted-foreground">
-        Félicitations {{ data.user.prenom }}. Vos accès sont configurés. Transmettez ces liens à votre équipe et apprenants.
+        {{ $t("Félicitations") }} {{ data.user.prenom }}. {{ $t("Vos accès sont configurés. Transmettez ces liens à votre équipe et apprenants.") }}
       </p>
     </div>
 
@@ -121,13 +123,13 @@ const shareOnWhatsApp = (url: string, title: string) => {
             {{ data.auto_ecole.nom_commercial }}
           </div>
           <div class="truncate text-xs text-muted-foreground">
-            Agrément <span class="font-mono text-foreground">{{ data.auto_ecole.numero_agrement }}</span>
-            à {{ data.agence?.commune || 'Siège principal' }}
+            {{ $t("Agrément") }} <span class="font-mono text-foreground">{{ data.auto_ecole.numero_agrement }}</span>
+            {{ $t("à") }} {{ data.agence?.commune || $t('Siège principal') }}
           </div>
         </div>
       </div>
       <div class="shrink-0 text-right">
-        <span class="mb-0.5 block text-[11px] text-muted-foreground">Code établissement</span>
+        <span class="mb-0.5 block text-[11px] text-muted-foreground">{{ $t("Code établissement") }}</span>
         <span class="rounded-md border border-brand-border bg-brand-light px-2 py-0.5 font-mono text-xs font-semibold text-brand-dark">
           {{ data.auto_ecole.code_unique }}
         </span>
@@ -137,7 +139,7 @@ const shareOnWhatsApp = (url: string, title: string) => {
     <!-- Sélecteur d'affichage : QR Codes vs Liens texte -->
     <div class="mt-6 flex items-center justify-between">
       <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        Accès mobiles configurés
+        {{ $t("Accès mobiles configurés") }}
       </span>
       <div class="inline-flex rounded-lg border border-border bg-muted/60 p-0.5">
         <button
@@ -155,7 +157,7 @@ const shareOnWhatsApp = (url: string, title: string) => {
           class="inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition"
           :class="successViewMode === 'links' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'"
         >
-          <span>Liens URL</span>
+          <span>{{ $t("Liens URL") }}</span>
         </button>
       </div>
     </div>
@@ -171,18 +173,18 @@ const shareOnWhatsApp = (url: string, title: string) => {
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="h-2 w-2 rounded-full" :class="link.dot"></span>
-              <span class="text-sm font-semibold text-foreground">{{ link.title }}</span>
+              <span class="text-sm font-semibold text-foreground">{{ $t(link.title) }}</span>
             </div>
             <button
               type="button"
               @click="emit('open-qr', link)"
-              title="Agrandir et imprimer"
+              :title="$t('Agrandir et imprimer')"
               class="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition"
             >
               <Maximize2 class="h-3.5 w-3.5" />
             </button>
           </div>
-          <p class="mt-0.5 text-xs text-muted-foreground leading-tight">{{ link.caption }}</p>
+          <p class="mt-0.5 text-xs text-muted-foreground leading-tight">{{ $t(link.caption) }}</p>
         </div>
 
         <!-- Visuel du QR Code -->
@@ -200,7 +202,7 @@ const shareOnWhatsApp = (url: string, title: string) => {
             </div>
           </div>
           <span class="mt-2 text-[10px] font-medium text-muted-foreground">
-            Visez avec l'appareil photo
+            {{ $t("Visez avec l'appareil photo") }}
           </span>
         </div>
 
@@ -209,11 +211,11 @@ const shareOnWhatsApp = (url: string, title: string) => {
           <button
             type="button"
             @click="handleDownloadQr(link)"
-            title="Télécharger l'image PNG"
+            :title="$t('Télécharger l\'image PNG')"
             class="inline-flex h-8 items-center justify-center gap-1 rounded-md border border-border bg-background px-1.5 text-[11px] font-medium text-foreground transition hover:bg-muted"
           >
             <Download class="h-3 w-3 text-brand" />
-            <span>Image</span>
+            <span>{{ $t("Image") }}</span>
           </button>
           <button
             type="button"
@@ -222,12 +224,12 @@ const shareOnWhatsApp = (url: string, title: string) => {
           >
             <CheckCircle2 v-if="copiedField === link.key" class="h-3 w-3 text-brand" />
             <Copy v-else class="h-3 w-3 text-muted-foreground" />
-            <span>{{ copiedField === link.key ? 'Copié' : 'Lien' }}</span>
+            <span>{{ copiedField === link.key ? $t('Copié') : $t('Lien') }}</span>
           </button>
           <button
             type="button"
             @click="shareOnWhatsApp(link.url, link.shareTitle)"
-            title="Partager sur WhatsApp"
+            :title="$t('Partager sur WhatsApp')"
             class="inline-flex h-8 items-center justify-center gap-1 rounded-md border border-emerald-600/30 bg-emerald-500/10 px-1.5 text-[11px] font-medium text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-400"
           >
             <Share2 class="h-3 w-3" />
@@ -247,9 +249,9 @@ const shareOnWhatsApp = (url: string, title: string) => {
         <div class="mb-2.5 flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="h-2 w-2 rounded-full" :class="link.dot"></span>
-            <span class="text-sm font-medium text-foreground">{{ link.title }}</span>
+            <span class="text-sm font-medium text-foreground">{{ $t(link.title) }}</span>
           </div>
-          <span class="text-xs text-muted-foreground">{{ link.caption }}</span>
+          <span class="text-xs text-muted-foreground">{{ $t(link.caption) }}</span>
         </div>
         <div class="flex items-center gap-2">
           <input
@@ -261,7 +263,7 @@ const shareOnWhatsApp = (url: string, title: string) => {
           <button
             type="button"
             @click="emit('open-qr', link)"
-            title="Afficher le QR Code"
+            :title="$t('Afficher le QR Code')"
             class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-brand-border bg-brand-light/60 px-2.5 text-xs font-medium text-brand-dark transition hover:bg-brand-light focus:outline-none"
           >
             <QrCode class="h-3.5 w-3.5 text-brand" />
@@ -274,12 +276,12 @@ const shareOnWhatsApp = (url: string, title: string) => {
           >
             <CheckCircle2 v-if="copiedField === link.key" class="h-3.5 w-3.5 text-brand" />
             <Copy v-else class="h-3.5 w-3.5 text-muted-foreground" />
-            <span>{{ copiedField === link.key ? 'Copié' : 'Copier' }}</span>
+            <span>{{ copiedField === link.key ? $t('Copié') : $t('Copier') }}</span>
           </button>
           <button
             type="button"
             @click="shareOnWhatsApp(link.url, link.shareTitle)"
-            title="Envoyer par WhatsApp"
+            :title="$t('Envoyer par WhatsApp')"
             class="inline-flex h-9 items-center rounded-lg border border-emerald-600/30 bg-emerald-500/10 px-2.5 text-xs font-medium text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-400"
           >
             WhatsApp
@@ -289,7 +291,7 @@ const shareOnWhatsApp = (url: string, title: string) => {
     </div>
 
     <button type="button" @click="emit('finish')" :class="[primaryBtn, 'mt-6']">
-      <span>Ouvrir mon espace direction et guichet</span>
+      <span>{{ $t("Ouvrir mon espace direction et guichet") }}</span>
       <ArrowRight class="h-4 w-4" />
     </button>
   </div>

@@ -185,7 +185,7 @@ const fermerModalPreview = () => {
                   : 'bg-sky-500/10 text-sky-600 border-sky-500/20'
               "
             >
-              {{ s.type_support === "PDF" ? "Document PDF" : "Lien Web" }}
+              {{ s.type_support === "PDF" ? $t("Document PDF") : $t("Lien Web") }}
             </span>
 
             <a
@@ -211,7 +211,7 @@ const fermerModalPreview = () => {
             class="text-xs sm:text-sm font-bold text-foreground leading-snug line-clamp-2 cursor-pointer hover:text-emerald-600 transition"
             :title="s.titre"
           >
-            {{ s.titre }}
+            {{ $td(s.titre) }}
           </h3>
 
           <!-- Lien Web directement cliquable et visible -->
@@ -234,7 +234,7 @@ const fermerModalPreview = () => {
             v-if="s.description"
             class="text-[11px] text-muted-foreground line-clamp-2"
           >
-            {{ s.description }}
+            {{ $td(s.description) }}
           </p>
         </div>
 

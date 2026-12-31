@@ -19,7 +19,7 @@ import { Loader2 } from "lucide-vue-next";
           ElevenDrive
         </p>
         <p class="text-[11px] text-muted-foreground text-center w-full mt-0.5">
-          Chargement de l'interface...
+          {{ $t("Chargement de l'interface...") }}
         </p>
       </div>
     </div>

@@ -6,6 +6,7 @@ import WebcamCaptureModal from "../webcam/WebcamCaptureModal.vue";
 import RegistrationContractModal from "./RegistrationContractModal.vue";
 import CandidateProgressSection from "./dossier/CandidateProgressSection.vue";
 import CandidatePaymentsHistory from "./dossier/CandidatePaymentsHistory.vue";
+import CandidateCredentialsSection from "./dossier/CandidateCredentialsSection.vue";
 import {
   Search,
   User,
@@ -51,9 +52,12 @@ const derogationActive = computed(() =>
       store.derogationsAccorde.includes(detail.value.dossier.id)
     : false,
 );
-const conduiteVerrouillee = computed(
-  () => detail.value?.dossier.heures_conduite_effectuees === 0,
-);
+const conduiteVerrouillee = computed(() => {
+  if (!detail.value) return false;
+  const soldeRestant = detail.value.dossier.solde_restant ?? 0;
+  if (soldeRestant <= 0) return false;
+  return pctPaye.value < 60;
+});
 
 const infos = computed(() => {
   const c = detail.value?.candidat;
@@ -114,8 +118,8 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
           type="text"
           :value="searchInput"
           @input="onSearchInput"
-          aria-label="Recherche rapide"
-          placeholder="Nom, téléphone, N° CNI ou N° dossier"
+          :aria-label="$t('Recherche rapide')"
+          :placeholder="$t('Nom, téléphone, N° CNI ou N° dossier')"
           class="h-10 w-full rounded-[4px] border border-border bg-muted pl-9 pr-10 text-xs text-foreground transition placeholder:text-muted-foreground focus:border-brand focus:bg-card focus:outline-none focus:ring-2 focus:ring-brand/20"
         />
         <kbd
@@ -130,7 +134,7 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
         class="mt-3 flex items-center gap-2 overflow-x-auto pb-1"
       >
         <span class="shrink-0 text-[11px] font-medium text-muted-foreground"
-          >{{ store.searchResults.length }} résultats</span
+          >{{ store.searchResults.length }} {{ $t("résultats") }}</span
         >
         <button
           v-for="cand in store.searchResults"
@@ -161,12 +165,12 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
           type="button"
           @click="openWebcam"
           class="group relative h-24 w-20 shrink-0 overflow-hidden rounded-[4px] border border-border bg-muted transition hover:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
-          title="Prendre ou mettre à jour la photo 4x4 via webcam"
+          :title="$t('Prendre ou mettre à jour la photo 4x4 via webcam')"
         >
           <img
             v-if="detail.candidat.photo_url"
             :src="detail.candidat.photo_url"
-            alt="Photo d'identité"
+            :alt="$t('Photo d\'identité')"
             class="h-full w-full object-cover"
           />
           <span
@@ -174,14 +178,14 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
             class="flex h-full flex-col items-center justify-center gap-1 text-muted-foreground"
           >
             <User class="h-6 w-6" />
-            <span class="text-[10px]">Ajouter</span>
+            <span class="text-[10px]">{{ $t("Ajouter") }}</span>
           </span>
 
           <span
             class="absolute inset-0 flex flex-col items-center justify-center gap-0.5 bg-black/60 text-[10px] font-medium text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100"
           >
             <Camera class="h-4 w-4" />
-            Changer
+            {{ $t("Changer") }}
           </span>
 
           <span
@@ -206,7 +210,7 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
                   >N° {{ detail.dossier.numero_dossier }}</span
                 >
                 <span class="text-border">·</span>
-                <span>{{ detail.formule.intitule }}</span>
+                <span>{{ $td(detail.formule.intitule) }}</span>
                 <span class="text-border">·</span>
                 <span
                   class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-bold"
@@ -220,10 +224,10 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
                 >
                   {{
                     detail.dossier.mode_formation_theorique === "EN_LIGNE"
-                      ? "En Ligne"
+                      ? $t("En Ligne")
                       : detail.dossier.mode_formation_theorique === "HYBRIDE"
-                        ? "Hybride"
-                        : "En Salle"
+                        ? $t("Hybride")
+                        : $t("En Salle")
                   }}
                 </span>
               </p>
@@ -234,26 +238,26 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
                 class="flex items-center gap-1.5 text-[11px] font-medium text-brand-dark"
               >
                 <span class="h-1.5 w-1.5 rounded-full bg-brand" />
-                {{ statutLabel(detail.dossier.statut_dossier) }}
+                {{ $t(statutLabel(detail.dossier.statut_dossier)) }}
               </span>
               <button
                 type="button"
                 @click="isContractModalOpen = true"
-                title="Générer et imprimer le contrat d'apprentissage et la fiche d'inscription"
+                :title="$t('Générer et imprimer le contrat d\'apprentissage et la fiche d\'inscription')"
                 class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
               >
                 <FileText class="h-3.5 w-3.5 text-muted-foreground" />
-                Contrat A4
+                {{ $t("Contrat A4") }}
               </button>
 
               <button
                 type="button"
                 @click="authStore.setActiveSection('archivage')"
-                title="Accéder au centre d'archivage pour ce dossier"
+                :title="$t('Accéder au centre d\'archivage pour ce dossier')"
                 class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-brand hover:bg-brand/10 transition"
               >
                 <Archive class="h-3.5 w-3.5" />
-                Archivage
+                {{ $t("Archivage") }}
               </button>
             </div>
           </div>
@@ -270,7 +274,7 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
                 class="flex items-center gap-1.5 text-muted-foreground shrink-0"
               >
                 <component :is="i.icon" class="h-3.5 w-3.5" />
-                {{ i.label }}
+                {{ $t(i.label) }}
               </dt>
               <dd
                 class="truncate font-medium text-foreground"
@@ -283,20 +287,23 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
         </div>
       </section>
 
-      <!-- 2. Situation financière -->
+      <!-- 2. Identifiants plateforme élève -->
+      <CandidateCredentialsSection :detail="detail" />
+
+      <!-- 3. Situation financière -->
       <section class="p-5">
         <div class="mb-3 flex items-baseline justify-between">
           <h3 class="text-sm font-semibold text-foreground">
-            Situation financière
+            {{ $t("Situation financière") }}
           </h3>
           <span class="text-[11px] text-muted-foreground"
-            >{{ pctPaye }} % réglé · FCFA</span
+            >{{ pctPaye }} % {{ $t("réglé") }} · FCFA</span
           >
         </div>
 
         <div class="grid grid-cols-3 divide-x divide-border">
           <div class="pr-3">
-            <p class="text-xs text-muted-foreground">Forfait</p>
+            <p class="text-xs text-muted-foreground">{{ $t("Forfait") }}</p>
             <p
               class="mt-0.5 text-sm font-semibold tabular-nums text-foreground"
             >
@@ -304,7 +311,7 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
             </p>
           </div>
           <div class="px-3">
-            <p class="text-xs text-muted-foreground">Encaissé</p>
+            <p class="text-xs text-muted-foreground">{{ $t("Encaissé") }}</p>
             <p
               class="mt-0.5 text-sm font-semibold tabular-nums text-brand-dark"
             >
@@ -315,8 +322,8 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
             <p class="text-xs text-muted-foreground">
               {{
                 detail.dossier.solde_restant > 0
-                  ? "Reste à payer"
-                  : "Solde réglé"
+                  ? $t("Reste à payer")
+                  : $t("Solde réglé")
               }}
             </p>
             <p
@@ -338,7 +345,7 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
           :aria-valuenow="pctPaye"
           aria-valuemin="0"
           aria-valuemax="100"
-          aria-label="Part du forfait réglée"
+          :aria-label="$t('Part du forfait réglée')"
         >
           <div
             class="h-full rounded-full bg-brand transition-all duration-500"
@@ -371,19 +378,19 @@ const onPhotoUpdated = (newPhotoUrl: string) => {
     >
       <User class="mb-2 h-8 w-8 text-muted-foreground/40" />
       <p class="text-sm font-medium text-foreground">
-        Aucun dossier sélectionné
+        {{ $t("Aucun dossier sélectionné") }}
       </p>
       <p class="mt-1 text-xs text-muted-foreground">
         <kbd
           class="rounded bg-muted px-1 font-mono text-[10px] text-muted-foreground"
           >F3</kbd
         >
-        pour rechercher un élève ·
+        {{ $t("pour rechercher un élève") }} ·
         <kbd
           class="rounded bg-muted px-1 font-mono text-[10px] text-muted-foreground"
           >F1</kbd
         >
-        pour une nouvelle inscription
+        {{ $t("pour une nouvelle inscription") }}
       </p>
     </div>
 

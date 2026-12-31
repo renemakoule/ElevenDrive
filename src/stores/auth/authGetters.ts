@@ -93,7 +93,7 @@ export function computeRolePermissions(role: UserRole) {
     canManageAgences: role === "manager",
     canViewAgences: role === "manager" || role === "secretaire",
     canConfigurePin: role === "manager",
-    canChangePassword: role !== "eleve",
+    canChangePassword: true,
     roleTitle:
       role === "manager"
         ? "Directeur / Gérant"

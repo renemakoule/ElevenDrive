@@ -80,23 +80,20 @@ const ROWS = 32;
         class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border mb-4"
       >
         <Award class="w-3.5 h-3.5 text-brand" />
-        <span>Portail Numérique Officiel</span>
+        <span>{{ $t("Portail Numérique Officiel") }}</span>
       </div>
 
       <h2
         class="text-2xl sm:text-4xl mb-8 font-extrabold text-foreground tracking-tight leading-tight"
       >
-        Bienvenue à {{ schoolName }}
+        {{ $t("Bienvenue à") }} {{ schoolName }}
       </h2>
 
       <div class="border border-primary bg-background rounded-[4px] py-2 mb-8">
         <p
           class="mt-3 max-w-2xl mx-auto text-xs sm:text-base text-muted-foreground leading-relaxed"
         >
-          Votre formation au permis de conduire modernisée. Accédez à votre
-          livret tactile de conduite, réservez vos séances, révisez vos cours de
-          code et consultez vos résultats d'examen directement depuis votre
-          smartphone.
+          {{ $t("Votre formation au permis de conduire modernisée. Accédez à votre livret tactile de conduite, réservez vos séances, révisez vos cours de code et consultez vos résultats d'examen directement depuis votre smartphone.") }}
         </p>
       </div>
 
@@ -108,13 +105,13 @@ const ROWS = 32;
           class="inline-flex items-center gap-1.5 rounded-[4px] border border-border bg-muted-foreground px-3 py-1.5"
         >
           <MapPin class="w-3.5 h-3.5 text-primary" />
-          <span>{{ schoolAddress || "Siège Principal" }}</span>
+          <span>{{ schoolAddress || $t("Siège Principal") }}</span>
         </div>
         <div
           class="inline-flex items-center gap-1.5 rounded-[4px] border border-border bg-muted-foreground px-3 py-1.5"
         >
           <Building2 class="w-3.5 h-3.5 text-primary" />
-          <span>{{ agencesCount || 1 }} Agence(s) connectée(s)</span>
+          <span>{{ agencesCount || 1 }} {{ $t("Agence(s) connectée(s)") }}</span>
         </div>
         <div
           class="inline-flex items-center gap-1.5 rounded-[4px] border border-border bg-muted-foreground px-3 py-1.5 font-mono"
@@ -133,7 +130,7 @@ const ROWS = 32;
           @click="emit('navigate-auth')"
           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[4px] bg-brand px-6 py-3.5 text-sm font-bold text-white hover:bg-brand-dark transition"
         >
-          <span>Se connecter à mon espace</span>
+          <span>{{ $t("Se connecter à mon espace") }}</span>
           <ArrowRight class="w-4 h-4" />
         </button>
 
@@ -143,7 +140,7 @@ const ROWS = 32;
           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-5 py-3.5 text-sm font-semibold text-foreground hover:bg-muted hover:border-brand/40 transition shadow-xs"
         >
           <Download class="w-4 h-4 text-brand" />
-          <span>Installer l'application PWA</span>
+          <span>{{ $t("Installer l'application PWA") }}</span>
         </button>
       </div>
     </div>

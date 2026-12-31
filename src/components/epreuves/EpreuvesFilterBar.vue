@@ -16,7 +16,7 @@ const availableCategories = ['B', 'A', 'A1', 'C', 'D', 'E'];
       <input
         v-model="searchQuery"
         type="text"
-        placeholder="Rechercher par titre, mot-clé ou session..."
+        :placeholder="$t('Rechercher par titre, mot-clé ou session...')"
         class="w-full h-8 pl-8 pr-3 text-xs bg-card border border-border rounded-[4px] text-foreground focus:outline-none focus:border-brand-dark"
       />
     </div>
@@ -31,7 +31,7 @@ const availableCategories = ['B', 'A', 'A1', 'C', 'D', 'E'];
           ? 'bg-foreground text-background border-foreground'
           : 'bg-card text-muted-foreground border-border hover:text-foreground'"
       >
-        Toutes
+        {{ $t("Toutes") }}
       </button>
 
       <button
@@ -44,7 +44,7 @@ const availableCategories = ['B', 'A', 'A1', 'C', 'D', 'E'];
           ? 'bg-brand text-white border-brand font-bold'
           : 'bg-card text-muted-foreground border-border hover:text-foreground'"
       >
-        Permis {{ cat }}
+        {{ $t("Permis") }} {{ cat }}
       </button>
 
       <label class="flex items-center space-x-1.5 text-xs text-muted-foreground ml-2 cursor-pointer select-none">
@@ -53,7 +53,7 @@ const availableCategories = ['B', 'A', 'A1', 'C', 'D', 'E'];
           type="checkbox"
           class="rounded border-border text-brand focus:ring-0"
         />
-        <span class="text-[11px]">Corrigé inclus</span>
+        <span class="text-[11px]">{{ $t("Corrigé inclus") }}</span>
       </label>
     </div>
   </div>

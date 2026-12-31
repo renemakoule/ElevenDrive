@@ -28,19 +28,17 @@ const emit = defineEmits<{
       <div class="flex items-center gap-2 text-rose-600">
         <Trash2 class="h-5 w-5" />
         <h3 class="text-sm font-bold text-foreground">
-          Purge Définitive de l'Archive
+          {{ $t("Purge Définitive de l'Archive") }}
         </h3>
       </div>
 
       <p class="text-xs text-muted-foreground">
-        Êtes-vous absolument certain de vouloir purger définitivement l'archive
-        du dossier
+        {{ $t("Êtes-vous absolument certain de vouloir purger définitivement l'archive du dossier") }}
         <strong class="text-foreground">{{ archive.numero_dossier }}</strong>
         ({{ archive.candidat_nom }} {{ archive.candidat_prenoms }}) ?
         <br /><br />
         <span class="text-rose-600 font-semibold">
-          Cette action est irréversible et supprime définitivement les documents
-          scellés.
+          {{ $t("Cette action est irréversible et supprime définitivement les documents scellés.") }}
         </span>
       </p>
 
@@ -52,7 +50,7 @@ const emit = defineEmits<{
           @click="emit('close')"
           class="px-3 py-1.5 rounded-[4px] border border-border bg-card text-xs font-medium text-foreground hover:bg-muted"
         >
-          Annuler
+          {{ $t("Annuler") }}
         </button>
 
         <button
@@ -60,7 +58,7 @@ const emit = defineEmits<{
           @click="emit('confirm')"
           class="px-3 py-1.5 rounded-[4px] bg-rose-600 text-white font-bold text-xs hover:bg-rose-700 transition"
         >
-          Purger Définitivement
+          {{ $t("Purger Définitivement") }}
         </button>
       </div>
     </div>

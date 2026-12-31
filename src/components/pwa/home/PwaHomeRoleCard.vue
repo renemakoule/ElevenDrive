@@ -78,7 +78,7 @@ const currentStyle = colorStyles[props.color] || colorStyles.purple;
           class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border"
           :class="currentStyle.tagBadge"
         >
-          {{ tag }}
+          {{ $t(tag) }}
         </span>
       </div>
 
@@ -86,16 +86,16 @@ const currentStyle = colorStyles[props.color] || colorStyles.purple;
         class="text-base font-bold text-foreground transition"
         :class="currentStyle.titleHover"
       >
-        {{ title }}
+        {{ $t(title) }}
       </h4>
       <p class="mt-2 text-xs text-muted-foreground leading-relaxed">
-        {{ description }}
+        {{ $t(description) }}
       </p>
 
       <ul class="mt-4 space-y-1.5 text-xs text-muted-foreground">
         <li v-for="(feat, idx) in features" :key="idx" class="flex items-center gap-1.5">
           <CheckCircle2 class="w-3.5 h-3.5 shrink-0" :class="currentStyle.checkIcon" />
-          <span>{{ feat }}</span>
+          <span>{{ $t(feat) }}</span>
         </li>
       </ul>
     </div>
@@ -104,7 +104,7 @@ const currentStyle = colorStyles[props.color] || colorStyles.purple;
       class="mt-6 pt-4 border-t border-border flex items-center justify-between text-xs font-semibold"
       :class="currentStyle.actionText"
     >
-      <span>{{ actionLabel }}</span>
+      <span>{{ $t(actionLabel) }}</span>
       <ArrowRight class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
     </div>
   </div>
