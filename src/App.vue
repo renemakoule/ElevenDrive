@@ -370,8 +370,13 @@ onUnmounted(() => {
         "
       />
 
-      <!-- 3. Bouton Flottant "Besoin d'aide ?" (style MaryamE-logistic) -->
-      <HelpFloatingButton />
+      <!-- 3. Bouton Flottant "Besoin d'aide ?" (masqué pour candidat/moniteur) -->
+      <HelpFloatingButton
+        v-if="
+          authStore.currentRole !== 'eleve' &&
+          authStore.currentRole !== 'moniteur'
+        "
+      />
 
       <!-- 4. Modales Globales de Gestion Guichet & Reçus (uniquement si authentifié standard) -->
       <template v-if="authStore.isAuthenticated">

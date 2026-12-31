@@ -73,10 +73,9 @@ const loadCandidatDrivingSessions = async () => {
           s.dossier_id === dosId ||
           (candNom && s.candidat_nom.toLowerCase().includes(candNom)),
       );
-      seancesConduiteCandidat.value =
-        matched.length > 0 ? matched : allSessions || [];
+      seancesConduiteCandidat.value = matched;
     } else {
-      seancesConduiteCandidat.value = allSessions || [];
+      seancesConduiteCandidat.value = [];
     }
   } catch {
     // ignore
@@ -94,20 +93,23 @@ onMounted(async () => {
     tutorielsStore.loadTutoriels(),
     quizStore.loadAll(),
   ]);
-  if (!store.searchResults || store.searchResults.length === 0) {
-    await store.search("");
-  }
+  const currentUser = authStore.currentUser;
+  const searchKey =
+    currentUser?.telephone?.trim() ||
+    currentUser?.nom?.trim() ||
+    "";
+  await store.search(searchKey);
   if (!store.vehicules || store.vehicules.length === 0) {
     await store.loadVehicules();
   }
   if (store.searchResults.length > 0) {
-    const currentUser = authStore.currentUser;
-    let initialId = store.selectedCandidatId || store.searchResults[0].id;
+    let initialId = "";
     if (currentUser && authStore.currentRole === "eleve") {
+      const cleanPhone = (currentUser.telephone || "").replace(/[^0-9]/g, "");
       const matched = store.searchResults.find(
         (c) =>
-          (currentUser.telephone &&
-            c.telephone_whatsapp === currentUser.telephone) ||
+          (cleanPhone &&
+            (c.telephone_whatsapp || "").replace(/[^0-9]/g, "") === cleanPhone) ||
           (`${c.nom} ${c.prenoms}`
             .toLowerCase()
             .includes((currentUser.nom || "").toLowerCase()) &&
@@ -116,13 +118,17 @@ onMounted(async () => {
               .includes((currentUser.prenom || "").toLowerCase())),
       );
       if (matched) initialId = matched.id;
+    } else {
+      initialId = store.selectedCandidatId || store.searchResults[0].id;
     }
-    selectedCandId.value = initialId;
-    if (
-      !store.activeDossierDetail ||
-      store.activeDossierDetail.candidat.id !== initialId
-    ) {
-      await store.selectCandidat(initialId);
+    if (initialId) {
+      selectedCandId.value = initialId;
+      if (
+        !store.activeDossierDetail ||
+        store.activeDossierDetail.candidat.id !== initialId
+      ) {
+        await store.selectCandidat(initialId);
+      }
     }
   }
   await loadCandidatDrivingSessions();
@@ -375,6 +381,27 @@ watch(
   },
   { immediate: true },
 );
+
+const TAB_TO_SIDEBAR_SECTION: Record<CandidatMainTab, string> = {
+  dashboard: "overview",
+  cours: "cours-online",
+  supports: "supports-cours",
+  tutoriels: "tutoriels",
+  epreuves: "epreuves",
+  quiz: "quiz",
+  downloads: "telechargements",
+  historique: "historique",
+};
+
+watch(activeMainTab, (tab) => {
+  if (tab === "dashboard" && authStore.activeSection === "recus") {
+    return;
+  }
+  const targetSection = TAB_TO_SIDEBAR_SECTION[tab];
+  if (targetSection && authStore.activeSection !== targetSection) {
+    authStore.setActiveSection(targetSection);
+  }
+});
 </script>
 
 <template>
@@ -383,8 +410,6 @@ watch(
       :is-recus-section="authStore.activeSection === 'recus'"
       :is-ws-connected="isWsConnected"
       :last-realtime-sync-at="lastRealtimeSyncAt"
-      :search-results="store.searchResults || []"
-      v-model:selected-cand-id="selectedCandId"
       :has-active-cand="Boolean(activeCand)"
       :epreuves-count="studentEpreuves.length"
       :quizzes-count="studentQuizzes.length"

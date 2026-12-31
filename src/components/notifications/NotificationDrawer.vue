@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from "vue";
 import { useNotificationStore } from "../../stores/notificationStore";
+import { useAuthStore } from "../../stores/authStore";
 import { useLanguageStore } from "../../stores/languageStore";
 import {
   Bell,
@@ -35,6 +36,7 @@ const cleanNotifText = (text?: string | null): string =>
     .trim();
 
 const notifStore = useNotificationStore();
+const authStore = useAuthStore();
 const languageStore = useLanguageStore();
 const activeFilter = ref<"all" | "unread" | "alert">("all");
 const isActivatingPush = ref(false);
@@ -148,8 +150,12 @@ const formatDate = (iso: string) => {
         </div>
       </header>
 
-      <!-- Accès direct Annonces & Avis Réseau -->
+      <!-- Accès direct Annonces & Avis Réseau (masqué pour candidat/moniteur) -->
       <div
+        v-if="
+          authStore.currentRole !== 'eleve' &&
+          authStore.currentRole !== 'moniteur'
+        "
         class="px-4 py-2 bg-muted/20 border-b border-border flex items-center justify-between text-xs shrink-0"
       >
         <button

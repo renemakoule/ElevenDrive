@@ -1,20 +1,16 @@
 <script setup lang="ts">
-import type { Candidat } from "../../../types";
 import { Radio, BookOpen, Brain, CalendarPlus } from "lucide-vue-next";
 
 defineProps<{
   isRecusSection: boolean;
   isWsConnected: boolean;
   lastRealtimeSyncAt: string;
-  searchResults: Candidat[];
-  selectedCandId: string;
   hasActiveCand: boolean;
   epreuvesCount: number;
   quizzesCount: number;
 }>();
 
 const emit = defineEmits<{
-  (e: "update:selectedCandId", id: string): void;
   (e: "open-epreuves"): void;
   (e: "open-quiz"): void;
   (e: "open-reservation"): void;
@@ -34,17 +30,6 @@ const emit = defineEmits<{
             </template>
             <template v-else>{{ $t("Mon espace apprenant") }}</template>
           </h1>
-          <span
-            class="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium"
-            :class="
-              isWsConnected
-                ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                : 'bg-amber-500/12 text-amber-700'
-            "
-          >
-            <Radio class="h-2.5 w-2.5" />
-            {{ isWsConnected ? $t("En direct") : $t("Sync") }}
-          </span>
         </div>
         <p class="hidden sm:block text-[11px] text-muted-foreground">
           {{ $t("Suivi de formation, livret REMC, reçus et leçons en temps réel.") }}
@@ -63,23 +48,6 @@ const emit = defineEmits<{
     </div>
 
     <div class="flex flex-wrap items-center gap-1.5">
-      <select
-        v-if="searchResults && searchResults.length > 0"
-        :value="selectedCandId"
-        @change="
-          emit(
-            'update:selectedCandId',
-            ($event.target as HTMLSelectElement).value,
-          )
-        "
-        :aria-label="$t('Sélectionner le candidat')"
-        class="h-8 w-full sm:w-auto rounded-lg sm:rounded-[3px] border border-border bg-card px-2.5 text-[11px] text-foreground focus:border-brand focus:outline-none transition"
-      >
-        <option v-for="c in searchResults" :key="c.id" :value="c.id">
-          {{ c.nom }} {{ c.prenoms }} · {{ c.numero_dossier || "DOS-ATTENTE" }}
-        </option>
-      </select>
-
       <button
         type="button"
         @click="emit('open-epreuves')"

@@ -39,7 +39,7 @@ const emit = defineEmits<{
 const tabs = computed(() => [
   {
     id: "dashboard" as CandidatMainTab,
-    label: "Tableau de Bord & Reçus",
+    label: "Aperçu",
     icon: LayoutGrid,
     iconClass: "text-brand",
     count: undefined,
@@ -47,7 +47,7 @@ const tabs = computed(() => [
   },
   {
     id: "cours" as CandidatMainTab,
-    label: "Cours & Visio",
+    label: "Cours",
     icon: Video,
     iconClass: "text-sky-500",
     count: props.coursCount > 0 ? props.coursCount : undefined,
@@ -55,7 +55,7 @@ const tabs = computed(() => [
   },
   {
     id: "supports" as CandidatMainTab,
-    label: "Supports & Livrets",
+    label: "Supports",
     icon: FileText,
     iconClass: "text-emerald-600",
     count: props.supportsCount,
@@ -66,7 +66,7 @@ const tabs = computed(() => [
   },
   {
     id: "tutoriels" as CandidatMainTab,
-    label: "Tutoriels Vidéo",
+    label: "Tutoriels",
     icon: Film,
     iconClass: "text-red-500",
     count: props.videosCount,
@@ -77,7 +77,7 @@ const tabs = computed(() => [
   },
   {
     id: "epreuves" as CandidatMainTab,
-    label: "Mes Épreuves PDF",
+    label: "Épreuves",
     icon: BookOpen,
     iconClass: "text-brand",
     count: props.epreuvesCount,
@@ -88,7 +88,7 @@ const tabs = computed(() => [
   },
   {
     id: "quiz" as CandidatMainTab,
-    label: "Quiz du Moniteur",
+    label: "Quiz",
     icon: Brain,
     iconClass: "text-brand",
     count: props.quizzesCount,
@@ -99,7 +99,7 @@ const tabs = computed(() => [
   },
   {
     id: "downloads" as CandidatMainTab,
-    label: "Hors-Ligne",
+    label: "Hors-ligne",
     icon: DownloadCloud,
     iconClass: "text-emerald-600",
     count: props.downloadsCount,
@@ -110,7 +110,7 @@ const tabs = computed(() => [
   },
   {
     id: "historique" as CandidatMainTab,
-    label: "Mon Historique",
+    label: "Historique",
     icon: History,
     iconClass: "text-brand",
     count: undefined,
@@ -121,25 +121,25 @@ const tabs = computed(() => [
 
 <template>
   <div
-    class="flex items-center gap-1.5 sm:space-x-1.5 border-0 sm:border sm:border-border bg-transparent sm:bg-muted/15 p-0 sm:p-1 rounded-none sm:rounded-[3px] shrink-0 overflow-x-auto no-scrollbar pb-0.5 sm:pb-1"
+    class="flex items-center gap-1 sm:flex-wrap sm:w-fit max-w-full border-0 sm:border sm:border-border bg-transparent sm:bg-muted/15 p-0 sm:p-1 rounded-none sm:rounded-[4px] shrink-0 overflow-x-auto sm:overflow-visible no-scrollbar"
   >
     <button
       v-for="tab in tabs"
       :key="tab.id"
       type="button"
       @click="emit('update:modelValue', tab.id)"
-      class="flex items-center space-x-1.5 h-7 sm:h-auto px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full sm:rounded-[3px] text-[11px] sm:text-xs font-medium sm:font-semibold transition shrink-0"
+      class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full sm:rounded-[3px] text-[11px] font-medium transition shrink-0 cursor-pointer"
       :class="
         modelValue === tab.id
-          ? 'bg-brand/12 text-brand border border-brand/30 sm:bg-card sm:text-foreground sm:border-border'
+          ? 'bg-brand/12 text-brand border border-brand/30 sm:bg-card sm:text-foreground sm:border-border sm:font-semibold'
           : 'bg-muted/40 sm:bg-transparent text-muted-foreground hover:text-foreground border border-border/40 sm:border-transparent'
       "
     >
-      <component :is="tab.icon" class="w-3 h-3 sm:w-3.5 sm:h-3.5" :class="tab.iconClass" />
-      <span>{{ $t(tab.label) }}<template v-if="tab.id === 'epreuves'"> ({{ $t("Permis") }} {{ studentCategory }})</template></span>
+      <component :is="tab.icon" class="w-3.5 h-3.5 shrink-0" :class="tab.iconClass" />
+      <span>{{ $t(tab.label) }}</span>
       <span
         v-if="tab.count !== undefined"
-        class="px-1.5 py-0.2 rounded-full text-[9.5px] sm:text-[10px] font-bold"
+        class="px-1.5 py-0.2 rounded-full text-[9.5px] font-semibold tabular-nums"
         :class="tab.activeBadgeClass"
       >
         {{ tab.count }}

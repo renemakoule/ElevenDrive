@@ -134,17 +134,6 @@ const handleStatutChange = async (vehiculeId: string, event: Event) => {
             <h1 class="text-[15px] sm:text-sm font-semibold leading-tight text-foreground tracking-tight">
               Flotte automobile
             </h1>
-            <span
-              class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] sm:text-[10px] font-semibold"
-              :class="
-                isWsConnected
-                  ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                  : 'bg-amber-500/12 text-amber-700'
-              "
-            >
-              <Radio class="h-2.5 w-2.5 sm:h-3 sm:w-3" />
-              {{ isWsConnected ? "En direct" : "Sync..." }}
-            </span>
           </div>
           <p class="text-[11px] sm:text-xs text-muted-foreground/85 mt-0.5">
             Parc de véhicules, contrôle technique et assurances officielles

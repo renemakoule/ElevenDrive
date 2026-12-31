@@ -174,37 +174,24 @@ const bouton = (actif: boolean) =>
     @click.self="emit('close')"
   >
     <div
-      class="flex max-h-[92dvh] w-full sm:max-w-md flex-col overflow-hidden rounded-t-[3px] sm:rounded-[3px] border-t sm:border border-border bg-card pb-safe"
+      class="flex max-h-[92dvh] w-full sm:max-w-lg flex-col overflow-hidden rounded-t-xl sm:rounded-[6px] border-t sm:border border-border bg-card shadow-lg pb-safe"
     >
       <div class="sm:hidden mx-auto mt-2 h-1 w-9 rounded-full bg-border shrink-0" />
       <!-- En-tête -->
       <header
-        class="flex items-center justify-between border-b border-border px-4 py-3"
+        class="flex items-center justify-between border-b border-border px-4 sm:px-5 py-3.5"
       >
         <div>
-          <div
-            class="flex items-center gap-2 text-xs font-semibold leading-tight text-foreground"
-          >
-            <span>{{ $t("Réserver une leçon de conduite") }}</span>
-            <span
-              class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
-              :class="
-                isWsConnected
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                  : 'bg-amber-500/15 text-amber-700'
-              "
-            >
-              <Radio class="h-2.5 w-2.5" />
-              {{ isWsConnected ? $t("Temps réel WS") : $t("Sync...") }}
-            </span>
-          </div>
-          <div class="text-[11px] text-muted-foreground">
+          <h2 class="text-sm font-semibold leading-tight text-foreground">
+            {{ $t("Réserver une leçon de conduite") }}
+          </h2>
+          <p class="mt-0.5 text-[11px] text-muted-foreground">
             {{ candidatNom }} · {{ $t("dossier") }} {{ numeroDossier }} · 2 h
-          </div>
+          </p>
         </div>
         <button
           @click="emit('close')"
-          class="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition"
+          class="inline-flex h-7 w-7 items-center justify-center rounded-[4px] border border-border text-muted-foreground hover:bg-muted hover:text-foreground transition cursor-pointer"
           :aria-label="$t('Fermer')"
         >
           <X class="h-4 w-4" />
@@ -212,23 +199,23 @@ const bouton = (actif: boolean) =>
       </header>
 
       <!-- Corps -->
-      <div class="flex-1 space-y-3 overflow-y-auto p-4 text-xs">
+      <div class="flex-1 space-y-4 overflow-y-auto p-4 sm:p-5 text-xs">
         <!-- Éligibilité -->
         <div
           :class="[
-            'flex items-start gap-2 rounded-xl border px-3 py-2 leading-snug',
+            'flex items-center gap-2 rounded-[4px] border px-3 py-2 leading-snug',
             isEligible
-              ? 'border-brand-border bg-brand/10 text-brand-dark'
+              ? 'border-brand-border bg-brand/5 text-brand-dark'
               : 'border-amber-500/20 bg-amber-500/10 text-amber-600 dark:text-amber-400',
           ]"
         >
           <Check
             v-if="isEligible"
-            class="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-dark"
+            class="h-3.5 w-3.5 shrink-0 text-brand-dark"
           />
           <AlertTriangle
             v-else
-            class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500"
+            class="h-3.5 w-3.5 shrink-0 text-amber-500"
           />
           <span v-if="isEligible"
             >{{ $t("Règlement à jour : les créneaux au volant peuvent être réservés.") }}</span
@@ -242,9 +229,9 @@ const bouton = (actif: boolean) =>
         <!-- Jour -->
         <div>
           <div
-            class="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground"
+            class="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground"
           >
-            <Calendar class="h-3.5 w-3.5 text-brand-dark" />
+            <Calendar class="h-3.5 w-3.5 text-brand" />
             <span>{{ $t("Sélectionnez un jour") }}</span>
           </div>
           <div class="grid grid-cols-3 gap-2">
@@ -254,7 +241,7 @@ const bouton = (actif: boolean) =>
               type="button"
               @click="selectedDate = j"
               :class="[
-                'rounded-lg border px-2 py-1.5 text-center text-xs font-medium transition',
+                'h-8 rounded-[4px] border px-2 text-center text-xs font-medium transition cursor-pointer',
                 bouton(selectedDate.iso === j.iso),
               ]"
             >
@@ -266,9 +253,9 @@ const bouton = (actif: boolean) =>
         <!-- Créneau -->
         <div>
           <div
-            class="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground"
+            class="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground"
           >
-            <Clock class="h-3.5 w-3.5 text-brand-dark" />
+            <Clock class="h-3.5 w-3.5 text-brand" />
             <span>{{ $t("Créneau horaire (2 heures)") }}</span>
           </div>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -278,7 +265,7 @@ const bouton = (actif: boolean) =>
               type="button"
               @click="selectedHeure = h"
               :class="[
-                'rounded-lg border px-1.5 py-1.5 text-center font-mono text-[11px] transition',
+                'h-8 whitespace-nowrap rounded-[4px] border px-2 text-center font-mono text-[11px] transition cursor-pointer',
                 bouton(selectedHeure.debut === h.debut),
               ]"
             >

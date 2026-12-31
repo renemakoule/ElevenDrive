@@ -62,7 +62,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="flex-1 overflow-y-auto">
+  <div class="flex-1 overflow-y-auto pr-2 sm:pr-3.5 [scrollbar-gutter:stable]">
     <!-- 1. Vue d'ensemble (style MaryamE-logistic) -->
     <template v-if="authStore.activeSection === 'overview'">
       <ManagerHomeView />

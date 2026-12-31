@@ -34,7 +34,18 @@ export function resolveBackendOrigin(): string {
     }
   }
 
-  // 2. En mode développement local (`npm run dev` / `npm run tauri dev`), cibler le backend Go local (.env VITE_API_DEV_URL)
+  // 2. Tunnel HTTPS dev (ngrok / cloudflared) : passer par le proxy Vite /api du même domaine
+  if (
+    isDevMode &&
+    typeof window !== "undefined" &&
+    /\.(ngrok-free\.app|ngrok-free\.dev|ngrok\.io|trycloudflare\.com|loca\.lt)$/i.test(
+      window.location.hostname,
+    )
+  ) {
+    return window.location.origin;
+  }
+
+  // 3. En mode développement local (`npm run dev` / `npm run tauri dev`), cibler le backend Go local (.env VITE_API_DEV_URL)
   // (sauf si VITE_FORCE_PROD_API=true est explicitement défini dans .env)
   const forceProdInDev =
     String(import.meta.env?.VITE_FORCE_PROD_API || "").toLowerCase() === "true";

@@ -76,7 +76,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="flex-1 overflow-y-auto">
+  <div class="flex-1 overflow-y-auto pr-2 sm:pr-3.5 [scrollbar-gutter:stable]">
     <template v-if="authStore.activeSection === 'supports-cours'">
       <SupportsCoursManagementView />
     </template>

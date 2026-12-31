@@ -121,17 +121,6 @@ const handleDelete = async (support: SupportCours) => {
             Supports de Cours Théoriques & Manuels PDF
           </h1>
           <span
-            class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
-            :class="
-              isWsConnected
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                : 'bg-amber-500/15 text-amber-700'
-            "
-          >
-            <Radio class="h-3 w-3" />
-            {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
-          </span>
-          <span
             class="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-brand/10 text-brand border border-brand/25"
           >
             Pédagogie Code

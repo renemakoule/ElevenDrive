@@ -14,6 +14,8 @@ import {
   Save,
   Camera,
   Trash2,
+  Eye,
+  EyeOff,
 } from "lucide-vue-next";
 import { compressImageFileToDataUrl } from "../../../utils/imageUpload";
 
@@ -34,6 +36,9 @@ const languageStore = useLanguageStore();
 const t = (text: string) => languageStore.t(text);
 
 const isSaving = ref(false);
+const showPin = ref(false);
+const showNewPwd = ref(false);
+const showConfirmPwd = ref(false);
 const perms = computed(() => authStore.rolePermissions);
 const eleveDossier = computed(() => guichetStore.activeDossierDetail);
 const moniteurVehicule = computed(() => guichetStore.vehicules?.[0] || null);
@@ -448,13 +453,24 @@ const saveUserProfile = async () => {
             >
               {{ $t("Code PIN Manager (4 chiffres)") }}
             </label>
-            <input
-              v-model="userForm.code_pin_manager"
-              type="password"
-              maxlength="4"
-              class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm font-mono tracking-widest text-center focus:ring-2 focus:ring-brand/40 focus:border-brand outline-none transition"
-              placeholder="••••"
-            />
+            <div class="relative">
+              <input
+                v-model="userForm.code_pin_manager"
+                :type="showPin ? 'text' : 'password'"
+                maxlength="4"
+                class="w-full pl-3 pr-9 py-2 rounded-xl bg-card border border-border text-foreground text-sm font-mono tracking-widest text-center focus:ring-2 focus:ring-brand/40 focus:border-brand outline-none transition"
+                placeholder="••••"
+              />
+              <button
+                type="button"
+                @click="showPin = !showPin"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition cursor-pointer"
+                :aria-label="showPin ? $t('Masquer') : $t('Afficher')"
+              >
+                <EyeOff v-if="showPin" class="w-4 h-4" />
+                <Eye v-else class="w-4 h-4" />
+              </button>
+            </div>
             <p class="text-[10px] text-muted-foreground mt-1">
               {{ $t("Réservé au Directeur pour autoriser les dérogations au guichet.") }}
             </p>
@@ -466,12 +482,23 @@ const saveUserProfile = async () => {
             >
               {{ $t("Nouveau mot de passe") }}
             </label>
-            <input
-              v-model="userForm.nouveau_mot_de_passe"
-              type="password"
-              class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 focus:border-brand outline-none transition"
-              :placeholder="$t('Laisser vide si inchangé')"
-            />
+            <div class="relative">
+              <input
+                v-model="userForm.nouveau_mot_de_passe"
+                :type="showNewPwd ? 'text' : 'password'"
+                class="w-full pl-3 pr-9 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 focus:border-brand outline-none transition"
+                :placeholder="$t('Laisser vide si inchangé')"
+              />
+              <button
+                type="button"
+                @click="showNewPwd = !showNewPwd"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition cursor-pointer"
+                :aria-label="showNewPwd ? $t('Masquer') : $t('Afficher')"
+              >
+                <EyeOff v-if="showNewPwd" class="w-4 h-4" />
+                <Eye v-else class="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           <div v-if="perms.canChangePassword">
@@ -480,12 +507,23 @@ const saveUserProfile = async () => {
             >
               {{ $t("Confirmer le mot de passe") }}
             </label>
-            <input
-              v-model="userForm.confirmer_mot_de_passe"
-              type="password"
-              class="w-full px-3 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 focus:border-brand outline-none transition"
-              :placeholder="$t('Répéter le mot de passe')"
-            />
+            <div class="relative">
+              <input
+                v-model="userForm.confirmer_mot_de_passe"
+                :type="showConfirmPwd ? 'text' : 'password'"
+                class="w-full pl-3 pr-9 py-2 rounded-xl bg-card border border-border text-foreground text-sm focus:ring-2 focus:ring-brand/40 focus:border-brand outline-none transition"
+                :placeholder="$t('Répéter le mot de passe')"
+              />
+              <button
+                type="button"
+                @click="showConfirmPwd = !showConfirmPwd"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition cursor-pointer"
+                :aria-label="showConfirmPwd ? $t('Masquer') : $t('Afficher')"
+              >
+                <EyeOff v-if="showConfirmPwd" class="w-4 h-4" />
+                <Eye v-else class="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

@@ -16,6 +16,13 @@ const languageStore = useLanguageStore();
 
 const isMenuOpen = ref(false);
 const isLangMenuOpen = ref(false);
+const isScrolled = ref(false);
+
+const updateScroll = (e?: Event) => {
+  const target = e?.target as HTMLElement | Document | null;
+  const targetTop = target && "scrollTop" in target ? target.scrollTop : 0;
+  isScrolled.value = window.scrollY > 8 || targetTop > 8;
+};
 
 const links = computed(() => [
   { id: "about", label: languageStore.t("À propos") },
@@ -53,16 +60,28 @@ const handleDocumentClick = (e: MouseEvent) => {
 
 onMounted(() => {
   document.addEventListener("click", handleDocumentClick);
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  document.addEventListener("scroll", updateScroll, {
+    passive: true,
+    capture: true,
+  });
 });
 
 onUnmounted(() => {
   document.removeEventListener("click", handleDocumentClick);
+  window.removeEventListener("scroll", updateScroll);
+  document.removeEventListener("scroll", updateScroll, { capture: true });
 });
 </script>
 
 <template>
   <header
-    class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xs"
+    class="sticky top-0 z-40 border-b transition-colors duration-150"
+    :class="
+      isScrolled
+        ? 'border-border bg-background'
+        : 'border-transparent bg-background'
+    "
   >
     <nav
       class="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:px-6"
@@ -86,11 +105,13 @@ onUnmounted(() => {
       </button>
 
       <!-- Liens (desktop) -->
-      <ul class="hidden items-center gap-1 md:flex">
+      <ul
+        class="hidden items-center gap-1 md:flex rounded-full border border-border bg-card/60 px-1.5 py-1"
+      >
         <li v-for="link in links" :key="link.id">
           <button
             type="button"
-            class="rounded-[4px] px-3 py-1.5 text-[13px] font-medium text-muted-foreground transition hover:text-foreground"
+            class="rounded-full px-3.5 py-1 text-[13px] font-medium text-muted-foreground transition hover:bg-muted/80 hover:text-foreground cursor-pointer"
             @click="goTo(link.id)"
           >
             {{ link.label }}
@@ -163,7 +184,7 @@ onUnmounted(() => {
         <!-- 3. Bouton Connexion -->
         <button
           type="button"
-          class="rounded-[4px] bg-brand-600 px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:bg-brand-700 active:scale-[0.98]"
+          class="px-2 py-1 text-[13px] font-medium text-foreground underline underline-offset-4 decoration-muted-foreground/60 hover:decoration-foreground transition cursor-pointer"
           @click="goAuth"
         >
           {{ languageStore.t("Connexion") }}

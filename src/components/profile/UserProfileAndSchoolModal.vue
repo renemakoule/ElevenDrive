@@ -222,6 +222,7 @@ onMounted(async () => {
         </button>
 
         <button
+          v-if="!perms.isEleve && !perms.isMoniteur"
           type="button"
           @click="selectTab('licence')"
           class="flex items-center space-x-1.5 py-2.5 px-2.5 text-xs font-semibold border-b-2 transition -mb-px shrink-0 cursor-pointer"
@@ -253,7 +254,7 @@ onMounted(async () => {
           v-else-if="activeTab === 'agences' && perms.canViewAgences"
         />
         <ProfileLicenceTab
-          v-else-if="activeTab === 'licence'"
+          v-else-if="activeTab === 'licence' && !perms.isEleve && !perms.isMoniteur"
           @open-pricing="isPricingOpen = true"
         />
       </div>

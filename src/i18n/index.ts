@@ -8,6 +8,7 @@ import { candidatMoniteurTranslations } from "./modules/candidatMoniteur";
 import { guichetManagerTranslations } from "./modules/guichetManager";
 import { pedagogieArchivageTranslations } from "./modules/pedagogieArchivage";
 import { superadminTranslations } from "./modules/superadmin";
+import { landingTranslations } from "./modules/landing";
 
 export const UI_LOCALES: Record<SupportedLanguage, Record<string, string>> = {
   fr: frLocale,
@@ -18,6 +19,7 @@ export const UI_LOCALES: Record<SupportedLanguage, Record<string, string>> = {
     ...guichetManagerTranslations.en,
     ...pedagogieArchivageTranslations.en,
     ...superadminTranslations.en,
+    ...landingTranslations.en,
   },
   es: {
     ...esLocale,
@@ -26,6 +28,7 @@ export const UI_LOCALES: Record<SupportedLanguage, Record<string, string>> = {
     ...guichetManagerTranslations.es,
     ...pedagogieArchivageTranslations.es,
     ...superadminTranslations.es,
+    ...landingTranslations.es,
   },
   ar: {
     ...arLocale,
@@ -34,6 +37,7 @@ export const UI_LOCALES: Record<SupportedLanguage, Record<string, string>> = {
     ...guichetManagerTranslations.ar,
     ...pedagogieArchivageTranslations.ar,
     ...superadminTranslations.ar,
+    ...landingTranslations.ar,
   },
 };
 

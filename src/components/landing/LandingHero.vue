@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, computed } from "vue";
+import { computed } from "vue";
 import {
   ArrowRight,
   Wallet,
@@ -40,213 +40,113 @@ const marqueeItems = computed(() => [
   { icon: ShieldCheck, label: t("Sécurité") },
   { icon: WifiOff, label: t("Mode hors ligne") },
 ]);
-
-/* ───────── Vague de points (canvas) ───────── */
-const GRID = 14; // espacement des points (px)
-const WAVELENGTH = 260; // distance entre deux crêtes (px)
-const PERIOD = 9; // secondes pour qu'une crête avance d'une longueur d'onde
-const SHARPNESS = 8; // plus grand = anneau plus fin
-const BASE_ALPHA = 0.07; // opacité des points au repos
-const PEAK_ALPHA = 0.28; // opacité maximale au passage de l'onde
-const BASE_RADIUS = 0.6; // rayon des points au repos (px)
-const PEAK_GROW = 0.5; // grossissement max au passage de l'onde (px)
-const WAVE_COLOR = "rgb(37, 99, 235)"; // à remplacer par votre brand-500
-const FRAME_MS = 33; // ~30 images/seconde
-
-const hostRef = ref<HTMLElement | null>(null);
-const canvasRef = ref<HTMLCanvasElement | null>(null);
-let raf = 0;
-let running = false;
-let visible = true;
-let last = 0;
-let ro: ResizeObserver | null = null;
-let io: IntersectionObserver | null = null;
-let reduced = false;
-let w = 0;
-let h = 0;
-let dpr = 1;
-let baseColor = "rgb(0, 0, 0)";
-let lastColorRead = -Infinity;
-
-function resize() {
-  const c = canvasRef.value;
-  if (!c) return;
-  const rect = c.getBoundingClientRect();
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
-  w = rect.width;
-  h = rect.height;
-  c.width = Math.round(w * dpr);
-  c.height = Math.round(h * dpr);
-}
-
-function draw(now: number) {
-  const c = canvasRef.value;
-  const ctx = c?.getContext("2d");
-  if (!c || !ctx || w === 0) return;
-
-  // Relit la couleur du thème une fois par seconde (mode clair/sombre)
-  if (now - lastColorRead > 1000) {
-    baseColor = getComputedStyle(c).color;
-    lastColorRead = now;
-  }
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, w, h);
-
-  const t = now / 1000;
-  const cx = w / 2;
-  const cy = h / 2;
-  const rx = 0.6 * w; // même forme que l'ancien masque CSS
-  const ry = 0.7 * h;
-  const cols = Math.ceil(w / GRID) + 1;
-  const rows = Math.ceil(h / GRID) + 1;
-
-  let currentFill = "";
-
-  for (let i = 0; i < cols; i++) {
-    for (let j = 0; j < rows; j++) {
-      const x = i * GRID + GRID / 2;
-      const y = j * GRID + GRID / 2;
-
-      // Masque intégré : transparent au centre (zone du texte), visible sur les côtés
-      const r = Math.hypot((x - cx) / rx, (y - cy) / ry);
-      const mask = Math.min(Math.max((r - 0.25) / 0.65, 0), 1);
-      if (mask < 0.03) continue;
-
-      const d = Math.hypot(x - cx, y - cy);
-      const wave =
-        0.5 + 0.5 * Math.cos(2 * Math.PI * (d / WAVELENGTH - t / PERIOD));
-      const k = Math.pow(wave, SHARPNESS);
-
-      const fill = k < 0.05 ? baseColor : WAVE_COLOR;
-      if (fill !== currentFill) {
-        ctx.fillStyle = fill;
-        currentFill = fill;
-      }
-      ctx.globalAlpha = (BASE_ALPHA + (PEAK_ALPHA - BASE_ALPHA) * k) * mask;
-      const s = (BASE_RADIUS + PEAK_GROW * k) * 2;
-      ctx.fillRect(x - s / 2, y - s / 2, s, s);
-    }
-  }
-  ctx.globalAlpha = 1;
-}
-
-function loop(now: number) {
-  if (!running) return;
-  raf = requestAnimationFrame(loop);
-  if (now - last < FRAME_MS) return;
-  last = now;
-  draw(now);
-}
-
-function start() {
-  if (running || reduced || !visible) return;
-  running = true;
-  raf = requestAnimationFrame(loop);
-}
-
-function stop() {
-  running = false;
-  cancelAnimationFrame(raf);
-}
-
-onMounted(() => {
-  reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  resize();
-
-  ro = new ResizeObserver(() => {
-    resize();
-    if (!running) draw(performance.now());
-  });
-  if (canvasRef.value) ro.observe(canvasRef.value);
-
-  // Met la trame en pause quand le hero n'est plus visible
-  io = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    visible ? start() : stop();
-  });
-  if (hostRef.value) io.observe(hostRef.value);
-
-  if (reduced)
-    draw(0); // image fixe
-  else start();
-});
-
-onBeforeUnmount(() => {
-  stop();
-  ro?.disconnect();
-  io?.disconnect();
-});
 </script>
 
 <template>
-  <section class="relative bg-background">
-    <!-- Conteneur : ses bordures forment les deux traits verticaux -->
-    <div class="relative mx-auto max-w-6xl border-x border-border">
-      <!-- Bloc texte : la trame est limitée à cette zone -->
+  <section class="relative overflow-hidden bg-background">
+    <!-- Zone hero centrée avec halo multi-couleurs derrière le titre et les boutons -->
+    <div class="relative mx-auto max-w-5xl px-5 pb-16 pt-20 text-center sm:px-6 sm:pb-24 sm:pt-28">
+      <!-- Halo lumineux multi-couleurs centré derrière le titre et les CTA -->
       <div
-        ref="hostRef"
-        class="relative overflow-hidden px-5 pb-14 pt-16 text-center sm:px-6 sm:pb-16 sm:pt-24"
+        class="pointer-events-none absolute inset-0 flex items-center justify-center"
+        aria-hidden="true"
+        style="
+          mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 25%, transparent 100%);
+          -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 25%, transparent 100%);
+        "
       >
-        <!-- Trame de fond (le masque est calculé dans le canvas) -->
-        <canvas
-          ref="canvasRef"
-          class="pointer-events-none absolute inset-0 h-full w-full text-foreground"
-          aria-hidden="true"
-        />
-
-        <!-- Contenu (au-dessus de la trame) -->
-        <div class="relative">
-          <span
-            class="inline-flex items-center gap-2 rounded-[4px] border border-border bg-card px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
-          >
-            <span class="h-1.5 w-1.5 rounded-full bg-brand-500" />
-            {{ t("Plateforme de gestion pour auto-écoles") }}
-          </span>
-
-          <h1
-            class="mx-auto mt-6 max-w-3xl text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[48px]"
-          >
-            {{ t("Pilotez votre auto-école,") }}
-            <span class="text-brand-600">{{ t("du guichet à la route.") }}</span>
-          </h1>
-
-          <p
-            class="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base"
-          >
-            {{
-              t(
-                "Encaissements, dossiers candidats, code, conduite et archivage réunis dans une seule plateforme, en temps réel et même sans connexion."
-              )
-            }}
-          </p>
-
+        <div class="relative h-[300px] w-full max-w-3xl">
+          <!-- Orbe 1 : part du centre, va vers la gauche et revient au centre -->
           <div
-            class="mt-8 flex flex-col items-center justify-center gap-2.5 sm:flex-row"
-          >
-            <button
-              type="button"
-              class="inline-flex w-full items-center justify-center gap-1.5 rounded-[4px] bg-brand-600 px-4 py-2 text-[13px] font-medium text-white transition hover:bg-brand-700 active:scale-[0.98] sm:w-auto"
-              @click="emit('navigate-auth')"
-            >
-              {{ t("Accéder à mon espace") }}
-              <ArrowRight class="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              class="inline-flex w-full items-center justify-center gap-1.5 rounded-[4px] border border-border bg-card px-4 py-2 text-[13px] font-medium text-foreground transition hover:bg-muted active:scale-[0.98] sm:w-auto"
-              @click="emit('scroll-to', 'solutions')"
-            >
-              {{ t("Découvrir les solutions") }}
-            </button>
-          </div>
+            class="halo-orb-left absolute left-1/2 top-8 h-52 w-72 rounded-full opacity-40 dark:opacity-35 blur-[80px]"
+            style="
+              background: radial-gradient(
+                circle at center,
+                color-mix(in oklch, var(--destructive) 55%, #f59e0b 45%) 0%,
+                transparent 72%
+              );
+            "
+          />
+          <!-- Orbe centre : émeraude / primaire (respiration douce) -->
+          <div
+            class="halo-orb-center absolute left-1/2 top-10 h-56 w-80 rounded-full opacity-35 dark:opacity-30 blur-[85px]"
+            style="
+              background: radial-gradient(
+                circle at center,
+                #10b981 0%,
+                var(--brand-emerald) 55%,
+                transparent 75%
+              );
+            "
+          />
+          <!-- Orbe 2 : part du centre, va vers la droite et revient au centre -->
+          <div
+            class="halo-orb-right absolute left-1/2 top-8 h-52 w-72 rounded-full opacity-45 dark:opacity-35 blur-[80px]"
+            style="
+              background: radial-gradient(
+                circle at center,
+                var(--brand-emerald) 0%,
+                var(--primary) 50%,
+                transparent 75%
+              );
+            "
+          />
         </div>
+      </div>
+
+      <h1
+        class="relative mx-auto max-w-3xl text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-[56px] lg:text-[62px]"
+      >
+        <span class="block">{{ $t("Pilotez votre auto-école,") }}</span>
+        <span
+          class="block bg-clip-text text-transparent"
+          style="
+            background-image: linear-gradient(
+              90deg,
+              #d97706 0%,
+              #10b981 48%,
+              var(--brand-emerald) 100%
+            );
+          "
+        >
+          {{ $t("du guichet à la route.") }}
+        </span>
+      </h1>
+
+      <p
+        class="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]"
+      >
+        {{
+          $t(
+            "Encaissements, dossiers candidats, code, conduite et archivage réunis dans une seule plateforme, en temps réel et même sans connexion."
+          )
+        }}
+      </p>
+
+      <div
+        class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+      >
+        <button
+          type="button"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-[12px] font-semibold tracking-wide text-background transition hover:opacity-90 active:scale-[0.98] shadow-[0_0_32px_-8px_var(--brand-emerald)] sm:w-auto cursor-pointer"
+          @click="emit('navigate-auth')"
+        >
+          <span>{{ $t("Accéder à mon espace") }}</span>
+          <ArrowRight class="h-3.5 w-3.5" />
+        </button>
+        <button
+          type="button"
+          class="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-border bg-card/80 backdrop-blur-xs px-5 py-2.5 text-[12px] font-medium text-foreground transition hover:bg-muted active:scale-[0.98] sm:w-auto cursor-pointer"
+          @click="emit('scroll-to', 'solutions')"
+        >
+          {{ $t("Découvrir les solutions") }}
+        </button>
       </div>
     </div>
 
-    <!-- Trait horizontal pleine largeur (après les CTA) -->
-    <div class="relative border-t border-border">
-      <div class="mx-auto max-w-6xl border-x border-border">
+    <!-- Marquee (sans barre horizontale au-dessus) -->
+    <div class="relative">
+      <div class="mx-auto max-w-6xl">
         <!-- Marquee -->
         <div
           class="marquee relative overflow-hidden py-5"
@@ -327,6 +227,59 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation-duration: 120s;
+  }
+  .halo-orb-left,
+  .halo-orb-right,
+  .halo-orb-center {
+    animation: none;
+  }
+}
+
+.halo-orb-left {
+  transform: translate3d(-50%, 0, 0);
+  animation: halo-sweep-left 10s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+
+.halo-orb-right {
+  transform: translate3d(-50%, 0, 0);
+  animation: halo-sweep-right 10s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+
+.halo-orb-center {
+  transform: translate3d(-50%, 0, 0);
+  animation: halo-breathe 10s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes halo-sweep-left {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(calc(-50% - 140px), -8px, 0) scale(1.06);
+  }
+}
+
+@keyframes halo-sweep-right {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(calc(-50% + 140px), 8px, 0) scale(1.06);
+  }
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-50%, 0, 0) scale(1.05);
   }
 }
 </style>

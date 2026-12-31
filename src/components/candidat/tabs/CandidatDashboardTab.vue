@@ -319,16 +319,16 @@ const infos = computed(() => {
       </p>
     </div>
 
-    <!-- Barre de recherche compacte (style Image 2) -->
-    <div class="relative">
+    <!-- Barre de recherche compacte -->
+    <div class="relative w-full sm:max-w-xs">
       <Search
-        class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
+        class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
       />
       <input
         v-model="searchQuery"
         type="text"
         :placeholder="$t('Rechercher une séance, un reçu ou un horaire...')"
-        class="h-9 w-full rounded-xl sm:rounded-[4px] border border-border/70 bg-muted/40 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:bg-card focus:outline-none transition"
+        class="h-8 w-full rounded-xl sm:rounded-[4px] border border-border/70 bg-muted/40 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-brand focus:bg-card focus:outline-none transition"
       />
     </div>
 

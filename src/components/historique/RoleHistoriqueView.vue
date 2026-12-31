@@ -106,22 +106,6 @@ const exportPdfHistory = async () => {
           <h1 class="text-[15px] sm:text-lg font-semibold sm:font-bold text-foreground tracking-tight">
             {{ $t("Historique & Activités") }}
           </h1>
-          <span
-            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] sm:text-[11px] font-semibold border"
-            :class="
-              isWsConnected
-                ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30 dark:text-emerald-400'
-                : 'bg-amber-500/10 text-amber-700 border-amber-500/30 dark:text-amber-400'
-            "
-          >
-            <span
-              class="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full"
-              :class="
-                isWsConnected ? 'bg-emerald-500' : 'bg-amber-500'
-              "
-            />
-            {{ isWsConnected ? $t("En direct") : $t("Hors-ligne") }}
-          </span>
         </div>
         <p class="text-[11px] sm:text-xs text-muted-foreground/85 mt-1">
           {{ $t("Journal d'audit et suivi des opérations pour le rôle :") }}

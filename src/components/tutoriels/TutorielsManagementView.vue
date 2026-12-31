@@ -85,17 +85,6 @@ const handleDelete = async (video: TutorielVideo) => {
           >
             Pédagogie Pratique
           </span>
-          <span
-            class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
-            :class="
-              isWsConnected
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                : 'bg-amber-500/15 text-amber-700'
-            "
-          >
-            <Radio class="h-3 w-3" />
-            {{ isWsConnected ? "Temps réel WS" : "Reconnexion WS..." }}
-          </span>
         </div>
         <p class="text-xs text-muted-foreground">
           Mettez à disposition des vidéos d'apprentissage, repères de manœuvres
